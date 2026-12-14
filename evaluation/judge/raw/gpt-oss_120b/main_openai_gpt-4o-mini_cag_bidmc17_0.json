@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 77.02\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 122.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 122\u202fms falls inside the heuristic range 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 157.00 ms. Below reference range (250-350 ms). Indicates a shortened ventricular systolic phase, often rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 157\u202fms is below the reference 250\u2011350\u202fms, indicating shortening (rate\u2011related)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 69.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 69\u202fms is below 80\u2011120\u202fms; knowledge base notes this likely reflects a delineation artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 46.50 ms. Below reference range (160-200 ms). Indicates a short T-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 46.5\u202fms is below 160\u2011200\u202fms; described as probable artifact per the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Above reference range (120-200 ms). Suggests a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 131\u202fms lies within the reference range 120\u2011200\u202fms, not above it; labeling it prolonged and diagnosing first\u2011degree AV block is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 193.00 ms. Below reference range (350-450 ms). Indicates a short QT interval, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 193\u202fms is below 350\u2011450\u202fms; short QT is noted as likely artifact."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Above reference range (350-450 ms). Indicates a prolonged QTc, which increases the risk of torsade de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217.6\u202fms is well below the reference range 350\u2011450\u202fms; calling it prolonged and a torsade risk is false."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbreaths/min falls within 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented descriptively; no reference range required."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is presented descriptively; no reference range required."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 78.53 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 78.53\u202fbpm is within the normal range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation (more compliant arteries or lower blood pressure) (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 495\u202fms exceeds the heuristic 150\u2011250\u202fms, indicating a longer arrival time; interpretation as uncertain complies with knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc exceeds 500 ms, indicating a high risk for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QTc does not exceed 500\u202fms (it is 217.6\u202fms); the warning about torsade risk is unfounded."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole**: Ventricular systolic phase is shortened, often rate-related; warrants further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ventricular systole (157\u202fms) matches the data; suggestion to review is acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: Indicates first-degree AV block; may require clinical correlation for management.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PR interval is normal (131\u202fms); stating it is prolonged and implying first\u2011degree AV block is not supported."
+  }
+ ]
+}

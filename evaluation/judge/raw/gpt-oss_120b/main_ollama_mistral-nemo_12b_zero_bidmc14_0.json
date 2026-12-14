@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Elevated (>60). Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94.94\u202fbpm is within normal range (60\u2011100) not elevated; tachycardia claim is wrong."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 120.00\u00b0. Within normal range (100\u00b0 - 150\u00b0).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 120\u202fms falls within reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 339.00\u00b0. Prolonged (>300\u00b0). Right bundle branch block suspected.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Venticular systole phase 339\u202fms is within normal 250\u2011350\u202fms; labeling it prolonged and suggesting RBBB is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 100.00 ms. Within normal range (80 ms - 120 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 100\u202fms lies in reference 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 153.00 ms. Prolonged (>140 ms). Left ventricular hypertrophy suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 153\u202fms is below normal range (160\u2011200\u202fms); claim of prolongation and LVH suspicion are incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Elevated (>100 ms). First-degree atrioventricular block suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 111\u202fms is below the normal lower limit (120\u202fms); first\u2011degree AV block requires >200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 290.00 ms. Within normal range (240 ms - 360 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 290\u202fms falls slightly below knowledge\u2011base range (300\u2011400\u202fms); the cited normal window differs from reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 139.00 ms. Elevated (>120 ms). Ischemia suspected.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "ST segment 139\u202fms is above normal (80\u2011120\u202fms) but attributing ischemia is a diagnostic suggestion beyond data."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431.00 ms. Prolonged (>450 ms). Long QT syndrome suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 431\u202fms is within normal 350\u2011450\u202fms; stating it is prolonged is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Prolonged (>460 ms). Long QT syndrome suspected.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 502.93\u202fms exceeds the >460\u202fms threshold, so prolongation is correct; however labeling it as Long QT Syndrome is a diagnosis beyond measurement."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.78 bpm. Elevated (>10). Increased heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.78\u202fbpm is within normal 12\u201120\u202fbpm; interpreting it as increased HRV is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm. Low (<14). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 13.26\u202fbpm lies in normal range (12\u201120); calling it bradypnea is incorrect."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.91 s. Within normal range (1.5 s - 3 s).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.91\u202fs has no explicit reference range; the stated normal window is plausible but not sourced from knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.60 s. Within normal range (1 s - 2 s).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.60\u202fs lacks a defined reference; the claimed normal range is reasonable but not in the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are reported as unavailable, matching patient data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 94.94 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats bullet\u202f1\u2019s error: HR is not tachycardic."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long QT Syndrome Suspected**: QTc interval is prolonged at 502.93 ms.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc prolongation is correct; diagnosing Long QT Syndrome exceeds the data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Increased Heart Rate Variability**: EDR rate is elevated at 15.78 bpm, indicating increased parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Elevated EDR rate does not indicate increased heart\u2011rate variability; interpretation is wrong."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnea**: Respiratory rate is low at 13.26 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats bullet\u202f12\u2019s incorrect claim of bradypnea."
+  }
+ ]
+}

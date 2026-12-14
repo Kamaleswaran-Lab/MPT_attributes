@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc10|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc10",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 82.19 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 82.19\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 331\u202fms is below, not above, the reference range (350\u2011450\u202fms); claim of prolongation is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 366.06 ms. Above reference range (350-450 ms) and plausibility limits (250-700 ms). Unreliable measurement due to physiological implausibility.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 366.06\u202fms lies within both the reference range (350\u2011450\u202fms) and plausibility limits (250\u2011700\u202fms); stating it is above range and unreliable is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.43 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.43\u202fbpm exceeds the upper limit of the reference range (12\u201120\u202fbpm); describing it as within range is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.79 bpm. Below reference range (12-20 breaths/min) and plausibility limits (4-60 breaths/min). Unreliable measurement due to physiological implausibility.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.79\u202fbpm is within the reference range (12\u201120\u202fbpm); labeling it as below range is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms. Above reference range (150-250 ms) and plausibility limits (80-600 ms). Unreliable measurement due to physiological implausibility.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms is correctly identified as above the heuristic reference (150\u2011250\u202fms), but it remains within physiological plausibility limits (80\u2011600\u202fms); calling it unreliable due to implausibility is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_CO**: Not available in the data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO is indeed not present in the provided data; statement is accurate."
+  }
+ ]
+}

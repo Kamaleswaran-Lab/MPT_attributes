@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. Above reference range. Indicates tachycardia, possibly due to stress or illness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia statement matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00 ms. Above reference range. Suggests delayed atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 161\u202fms exceeds the 100\u2011150\u202fms heuristic, indicating delayed AV conduction as described."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 292.00 ms. Within reference range. Normal ventricular systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 292\u202fms falls within the 250\u2011350\u202fms reference; description of normal is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below reference range. Likely a delineation artifact; not clinically significant alone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the 80\u2011120\u202fms range; knowledge notes this likely reflects a delineation artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 154.00 ms. Within reference range. Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 154\u202fms lies within the 120\u2011200\u202fms reference; statement of normal conduction is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 401.64 ms. Within reference range. Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 401.64\u202fms is inside the 350\u2011450\u202fms range; claim of normal QTc aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 592 ms. Below reference range. Corresponds to elevated heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 592\u202fms is below the 600\u20111000\u202fms reference, indicating a faster heart rate as noted."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 95 ms. Above reference range. Indicates high heart rate variability, possibly due to ectopic beats or irregular rhythm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 95\u202fms exceeds the lower limit of \u226550\u202fms but there is no upper \u2018reference range\u2019; saying it is \u201cabove reference range\u201d is inaccurate, though the possible ectopy interpretation fits."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.43 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.43\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range; description is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.43\u202fbreaths/min is also within the normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 102.39 bpm. Above reference range. Consistent with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 102.39\u202fbpm exceeds the 60\u2011100\u202fbpm reference; labeling as tachycardia matches knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 329.00 ms. Descriptive only. No validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time has no validated reference; stating it is descriptive only follows the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 480.00 ms. Above reference range. Suggests slower pulse wave propagation or increased arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 480\u202fms is above the 150\u2011250\u202fms heuristic; interpretation of slower wave propagation aligns with the knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Detected**: Both ECG and PPG heart rates are elevated, indicating tachycardia, which may be due to stress, fever, or other factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are elevated, confirming tachycardia without making a diagnostic claim."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal QTc Interval**: The corrected QT interval is within the normal range, reducing the immediate risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc within normal range reduces torsade risk per the knowledge base; statement is appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Heart Rate Variability**: Elevated HRV_SDNN suggests irregular rhythm or ectopic beats, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High SDNN may reflect irregular rhythm or ectopy as described in the knowledge; no overreaching diagnosis made."
+  }
+ ]
+}

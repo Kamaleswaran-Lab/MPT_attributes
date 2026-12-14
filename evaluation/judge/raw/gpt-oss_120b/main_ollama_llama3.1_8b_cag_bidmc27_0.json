@@ -1,0 +1,187 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 132.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "132\u202fms lies inside the 100\u2011150\u202fms reference; bullet incorrectly calls it above range and prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 318.00 ms. Below reference range (250-350 ms). Shortened ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "318\u202fms is within the 250\u2011350\u202fms ventricular systole range, not below it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below reference range (80-120 ms). Short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "65\u202fms is below the 80\u2011120\u202fms P\u2011wave reference; short duration correctly noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 160.00 ms. Within reference range (160-200 ms). Normal T-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "160\u202fms sits at lower bound of 160\u2011200\u202fms T\u2011wave range; described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 107.00 ms. Above reference range (120-200 ms). Prolonged PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "107\u202fms is below the PR reference (120\u2011200\u202fms); bullet incorrectly says it is prolonged."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 274.00 ms. Below reference range (300-400 ms). Short ST interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "274\u202fms is below the ST interval reference (300\u2011400\u202fms); short ST correctly reported."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 115.00 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "115\u202fms falls within the 80\u2011120\u202fms ST segment range; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "372\u202fms is within QT reference (350\u2011450\u202fms); bullet incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Above reference range (350-450 ms). Prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms lies inside the 350\u2011450\u202fms range; bullet wrongly calls it prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 14.67 bpm. Below reference range (12-20 bpm). Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR 14.67\u202fbpm is within the 12\u201120\u202fbpm range; bullet incorrectly states it is below range."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 685 ms. Above reference range (600-1000 ms). Long mean NN interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 685\u202fms is inside 600\u20111000\u202fms; bullet wrongly says it is above reference."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 73.9 ms. Within reference range (>=50 ms). Normal overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms meets the >=50\u202fms criterion; described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 104 ms. Below reference range (20-50 ms). Reduced short-term HRV.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms exceeds the 20\u201150\u202fms range; bullet incorrectly calls it reduced."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 14.67 bpm. Below reference range (12-20 bpm). Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet 11 with same error (value is within reference, not below)."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 bpm. Below reference range (12-20 bpm). Bradypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 11.16\u202fbpm is below the 12\u201120\u202fbpm reference; correctly identified as bradypnoea."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 14.67 bpm. Below reference range (12-20 bpm). Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet 11/15; value is within range, not below."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (physiologically implausible).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP SBP is missing (nan); cannot claim it is physiologically implausible."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement (physiologically implausible).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP DBP is missing; no basis for stating unreliability due to implausibility."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Unreliable measurement (physiologically implausible).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP is missing; cannot assess plausibility."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 409.00 ms. Above physiological plausibility limits (150-250 ms). Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG PAT 409\u202fms exceeds the 150\u2011250\u202fms plausibility limits; correctly flagged as unreliable."
+  }
+ ]
+}

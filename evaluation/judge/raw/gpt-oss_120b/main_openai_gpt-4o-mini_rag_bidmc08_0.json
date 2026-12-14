@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Above range (60-100 bpm). This indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 99.83\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00 ms. Above range (100-150 ms). This suggests a prolonged atrial systole phase, potentially indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 141\u202fms lies inside the 100\u2011150\u202fms reference range, not above it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 269.00 ms. Within physiological plausibility limits (250-350 ms). This value is consistent with normal ventricular systolic duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 269\u202fms is within both plausibility limits (150\u2011700\u202fms) and reference range (250\u2011350\u202fms)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Within reference range (80-120 ms). This indicates normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 102\u202fms falls within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Below range (160-200 ms). This suggests a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122\u202fms is below the 160\u2011200\u202fms reference; short T\u2011wave likely reflects delineation limits."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Below range (120-200 ms). This indicates a short PR interval, which may suggest pre-excitation or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 127\u202fms is within the 120\u2011200\u202fms range, not below it; suggesting pre\u2011excitation is speculative."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Above range (350-450 ms). This prolonged QTc increases the risk of torsade de pointes and warrants further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.03\u202fms exceeds the 350\u2011450\u202fms reference and correctly flags increased torsade risk."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: Median value not available. Unable to assess mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP is missing (nan), so assessment cannot be made."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 breaths/min. Above range (12-20 breaths/min). This indicates tachypnoea, which may suggest respiratory distress or other underlying issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbreaths/min is above the 12\u201120\u202frange, indicating tachypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Above range (60-100 bpm). This indicates an elevated peripheral pulse rate, which may correlate with the tachycardia observed in the ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 99.83\u202fbpm is within the 60\u2011100\u202fbpm range; calling it above range and linking to tachycardia is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. The presence of a dicrotic notch suggests normal arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is true, but stating it implies normal arterial compliance is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms. Within physiological plausibility limits (150-250 ms). This indicates a normal pulse arrival time, suggesting adequate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 442\u202fms exceeds the physiological plausibility limits (150\u2011250\u202fms); claiming it is normal is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged QTc**: The elevated heart rate and prolonged QTc are concerning and may require further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not tachycardic; pairing a non\u2011existent tachycardia with prolonged QTc overstates risk."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Distress**: The elevated respiratory rate indicates potential respiratory distress, necessitating clinical attention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate suggests possible respiratory distress, which aligns with the data."
+  }
+ ]
+}

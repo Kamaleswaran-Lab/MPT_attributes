@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=94.04 bpm. Above range. Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 94.04\u202fbpm is within the reference range (60\u2011100\u202fbpm), not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=458.86 ms. Within reference range. Normal QTc interval suggests no increased risk of torsade de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 458.86\u202fms exceeds the reference upper limit (450\u202fms); it is not within range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.15 breaths/min. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm of 17.15\u202fbreaths/min lies inside the reference range (12\u201120), not above it."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.19 breaths/min. Above range. High surrogate respiratory rate may indicate respiratory distress or other conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm of 19.19\u202fbreaths/min is within the reference range (12\u201120), not above it."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=75.19 mmHg. Below range. Hypotension and possible hypoperfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP median 75.19\u202fmmHg is below the reference range (90\u2011140) and correctly described as hypotensive."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=537.00 ms. Above range. Long pulse arrival time suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms of 537\u202fms exceeds the heuristic range (150\u2011250\u202fms); interpretation matches knowledge base."
+  }
+ ]
+}

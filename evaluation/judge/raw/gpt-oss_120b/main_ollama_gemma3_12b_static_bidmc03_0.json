@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=75.95 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value matches data and is within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=28.50 ms (slightly decreased compared to typical 80-120ms) (uncertain) - May warrant further investigation if clinically significant.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value is far below plausibility limits; bullet notes decrease but does not flag likely artifact."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=339.49 ms (decreased compared to typical ~350-450 ms) \u2705 - QTc interval is shortened, potentially indicating a faster heart rate or certain medications; clinical significance uncertain without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value correctly identified as slightly below reference range with appropriate uncertainty."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=125 ms (within a reasonable range, but limited data \u2013 n=1) \u2705 - Overall HRV appears acceptable based on the single available measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is within the reasonable reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=174 ms (limited data \u2013 n=1) (uncertain) - Further assessment of parasympathetic activity is needed with more robust data.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is markedly high; bullet calls it uncertain but omits note that such high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO: median=nan (n=unknown) \u26a0\ufe0f - Blood pressure and cardiac output data are missing; critical for comprehensive cardiovascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly reports missing blood pressure data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.09 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within the reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess for respiratory distress. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately states qSOFA respiratory component unavailable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=76.05 bpm (consistent with ECG HR) \u2705 - Pulse rate corroborates heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate within concordance limits."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.51 (within a typical range, but interpretation depends on age/condition)\u2705- Arterial stiffness index appears reasonable.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is within a typical range is unfounded."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=637.00 ms (prolonged compared to typical 150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness, potentially linked to age or hypertension; requires further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is prolonged relative to heuristic range but bullet does not mention device-delay caveat."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 - Dicrotic notch present, which is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence correctly reported as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Missing Blood Pressure Data:** The absence of blood pressure and cardiac output measurements significantly limits the ability to assess cardiovascular status; prioritize obtaining these values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Appropriately highlights missing blood pressure data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended pulse arrival time suggests arterial stiffness, which may warrant further investigation for potential hypertension or vascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Links prolonged PAT to arterial stiffness without noting the uncertainty caveat."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Generally Normal Heart Rate & Respiratory Rate:** Current heart rate and respiratory rates are within expected ranges. \ud83d\udccc **Recommendation:** Prioritize obtaining missing blood pressure data (SBP, DBP, MAP) and consider a more comprehensive cardiovascular assessment given the prolonged pulse arri",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarizes findings and gives reasonable clinical suggestions without making diagnostic claims."
+  }
+ ]
+}

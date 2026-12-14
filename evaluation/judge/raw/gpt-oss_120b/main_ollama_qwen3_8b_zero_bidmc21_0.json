@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Elevated. Suggests increased heart rate, possibly due to sympathetic activation or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123 bpm is above the 60-100 reference range and correctly labeled elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Uncertain. Phase duration appears unusually short; may reflect abnormal atrial conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 119\u202fms lies within the 100\u2011150\u202fms normal range; calling it unusually short is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. Unreliable measurement. Value is physiologically implausible (normal ventricular systolic phase is < 400 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984\u202fms exceeds plausibility limits (150\u2011700\u202fms); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Normal. P wave duration is within expected range for sinus rhythm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is far below the normal 80\u2011120\u202fms range; labeling it normal is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27.00 ms. Normal. T wave duration is within expected range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms is well below the normal 160\u2011200\u202fms and plausibility limits; not normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Prolonged. May indicate first-degree AV block or conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is short (normal 120\u2011200\u202fms); describing it as prolonged is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. Normal. ST interval is within expected range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is below the 300\u2011400\u202fms reference; should be described as short, not normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 100.00 ms. Normal. ST segment duration is within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 100\u202fms falls within the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Normal. EDR rate is within expected range for sinus rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 16.71\u202fbpm is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Elevated. Increased respiratory rate may indicate hypoxia, anxiety, or early respiratory distress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm is within normal range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20 ms. Uncertain. PR interval is unusually long; may reflect abnormal conduction or measurement error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_PR is a pulse rate in bpm, not ms, and the comment about PR interval is unrelated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25. Normal. Stroke index is within expected range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is normal cannot be justified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44. Uncertain. Negative resistance index may indicate abnormal vascular resistance or measurement artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI likely reflects a measurement artifact; speculation about abnormal resistance goes beyond data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. Normal. Systolic time is within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time 369\u202fms is within plausibility limits and can be described as normal."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. Normal. Diastolic time is within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time 169\u202fms lies within plausible range; normal description is acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. Normal. Pulsation time is within expected range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms exceeds the heuristic normal range (150\u2011250\u202fms); calling it normal is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates presence of diastolic notch, which may suggest valvular pathology or arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch is factual; linking it to valvular pathology or stiffness is speculative."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=81.41 bpm (typical range ~60-100 bpm). Slightly elevated heart rate; may indicate increased sympathetic tone or underlying stress (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 81\u202fbpm is within normal range, not slightly elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=49.00 ms (typical 80-120ms). Significantly shortened P wave duration, potentially indicating atrial abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 49\u202fms is well below the 80\u2013120\u202fms reference; interpretation as shortened is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_T_duration: median=26.00 ms (typical 160-200ms). Severely shortened T wave duration; warrants investigation for electrolyte imbalances or cardiac repolarization issues (\u26a0\ufe0f).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 26\u202fms is far below the reference, but attributing it to electrolyte imbalance goes beyond the knowledge base which flags possible artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_pr_interval_ms: median=65.00 ms (typical 120-200ms). Significantly shortened PR interval, potentially indicating accelerated AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 65\u202fms is markedly short relative to 120\u2013200\u202fms; interpretation as accelerated AV conduction is consistent."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=15.2 ms (typical >50ms). Markedly reduced HRV; suggests autonomic dysfunction and decreased adaptability to stress (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is well below the \u226550\u202fms reference, indicating reduced HRV as described."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=25.4 ms (typical ~20-50ms). Reduced RMSSD, consistent with diminished parasympathetic activity (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 25.4\u202fms lies within the normal 20\u201350\u202fms range; calling it reduced is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=0.746% (typical 20-30%). Extremely low pNN50; strongly suggests impaired parasympathetic nervous system function (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 0.746% is far below the \u22655\u202f% reference, correctly described as extremely low."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=24.79 bpm (typical 12-20 bpm). Elevated respiratory rate, potentially indicating respiratory distress or compensation for metabolic changes (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.79\u202fbpm exceeds the 12\u201320\u202fbpm range; description of elevation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.18 s (normal range not provided). Further assessment of inspiratory time is needed to evaluate breathing pattern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported without reference; stating further assessment is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=0.82 (typical range not provided). Arterial stiffness index value requires comparison with age-matched norms for clinical significance (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference range; noting need for age\u2011matched norms is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=565.00 ms (typical 150-250ms). Prolonged pulse arrival time, indicative of reduced arterial compliance and increased peripheral pulse wave velocity (\u26a0\ufe0f).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 565\u202fms exceeds the heuristic 150\u2013250\u202fms range and should be treated as uncertain; claiming reduced arterial compliance is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True. Dicrotic notch present; may reflect increased vascular resistance or altered arterial properties.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; suggesting increased vascular resistance is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Autonomic Dysfunction:** The severely diminished HRV metrics (SDNN, RMSSD, pNN50) are concerning and require further investigation to identify underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics justify noting significant autonomic dysfunction without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Distress/Compensation:** Elevated respiratory rate warrants assessment for potential pulmonary or metabolic issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate appropriately flags possible respiratory distress."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal ECG Findings:** Shortened P wave duration, T wave duration, and PR interval raise concerns about atrial and ventricular function; requires expert review of the full ECG tracing.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ECG intervals are correctly flagged as abnormal, but the T\u2011wave duration likely reflects artifact; overall statement is cautious."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 PPG_RI: median=0.28 (typical range not provided). Pulse reflection index value appears within a reasonable range. \ud83d\udccc **Recommendation:** Comprehensive clinical evaluation including detailed history, physical exam, repeat ECG, and potentially further cardiac and respiratory investigations are warran",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value has no reference; stating it appears reasonable and recommending clinical evaluation is appropriate."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|kag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "kag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range and the comment matches the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms range; interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min reference; description is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms is above the 350\u2011450\u202fms range; the note about >500\u202fms risk follows the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 110.29 bpm. above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm reference; comment is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 147.89 ms. above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD ~148\u202fms is well above the 20\u201150\u202fms range; interpretation matches knowledge base guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 4.66 %. below reference range. pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.66\u202f% is just below the \u22655\u202f% reference; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR repeated; still above reference and correctly described."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. no validated reference range (descriptive only). Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; the bullet correctly labels it descriptive only."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. no validated reference range (descriptive only). Descriptive; prolonged expiration can accompany airflow obstruction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is descriptive only, but adding a comment about \u2018prolonged\u2019 is speculative without a reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the 150\u2011250\u202fms heuristic, but the knowledge base cautions that absolute values are uncertain due to device delay; the bullet lacks this caveat."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: 0. no validated reference range (descriptive only). No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent (0) is reported correctly with no reference range needed."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.41 a.u. no validated reference range (descriptive only). No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude 0.41\u202fa.u. has no reference; the bullet states this appropriately."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged QTc**: ECG_HR_bpm and ECG_qtc_interval_ms are both above reference range, indicating potential arrhythmia and risk of torsade de pointes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR and QTc are above their ranges, but stating a \u2018potential arrhythmia\u2019 is speculative; risk comment is acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Rate Concordance**: P1 and P2 show normal rate concordance between ECG and PPG, and between RESP and ECG, supporting reliable beat detection and respiratory rate estimation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG vs PPG rate difference <5\u202fbpm and RESP vs ECG EDR difference <2\u202fbreaths/min meet concordance rules; bullet correctly reports this."
+  }
+ ]
+}

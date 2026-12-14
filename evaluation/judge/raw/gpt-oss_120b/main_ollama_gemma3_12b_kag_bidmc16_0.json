@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:gemma3:12b|kag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "kag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference and interpretation matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms above reference range. Long P-to-R timing; may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the 100\u2011150\u202fms range; comment aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms below reference range. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below 80\u2011120\u202fms and artifact note matches guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below 120\u2011200\u202fms; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 245.00 ms below reference range. Short ST interval; rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 245\u202fms is below the 300\u2011400\u202fms range; description is consistent."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds 350\u2011450\u202fms reference; risk comment matches knowledge (high\u2011risk threshold >500\u202fms)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553.17 ms below reference range. Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 553\u202fms is below 600\u20111000\u202fms range; explanation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 103.94 ms within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN ~104\u202fms meets the \u226550\u202fms reference; statement correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 147.89 ms above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 147.89\u202fms is above 20\u201150\u202fms; interpretation about ectopy/artifact follows guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 4.66 % below reference range. pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.66\u202f% is below the \u22655\u202f% reference; comment matches knowledge."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min lies within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbreaths/min is just above the 12\u201120\u202freference; description correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds 60\u2011100\u202fbpm reference; interpretation matches knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 446\u202fms is well above the 150\u2011250\u202fms heuristic; knowledge states such values are uncertain and should not be interpreted as slower propagation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia & Prolonged QTc:** Elevated heart rate (110.09 bpm) and prolonged QTc interval (482.99 ms) warrant consideration of underlying causes and potential risk for torsade de pointes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Combines tachycardia (supported) with QTc prolongation; QTc is below the high\u2011risk >500\u202fms threshold, so risk statement is overstated but not wholly incorrect."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Rate Concordance:** The agreement between ECG heart rate and PPG pulse rate supports reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <5\u202fbpm, meeting concordance rule; interpretation aligns with guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate Discrepancy**: The ECG-derived respiratory rate is slightly above the reference range, while the impedance pneumography derived rate is normal; this may indicate a surrogate error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived (20.18) and RESP\u2011derived (19.33) respiratory rates differ by <1\u202fbreath/min, so no discrepancy; statement contradicts data."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.89 bpm. Within reference range. Normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 73.89\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: ECG_atrialSys_phase is above reference range (183.50 ms). May accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183.5\u202fms exceeds the 100\u2011150\u202fms heuristic range; comment about possible delayed AV conduction matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 162.00 ms. Within reference range. Normal PR interval at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 162\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.91 breaths/min. Within reference range. Normal respiratory rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 16.91\u202fbreaths/min is inside the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_edr_rate_Bpm**: 16.91 breaths/min. Within reference range. Normal respiratory rate at rest.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The report cites a non\u2011existent feature RESP_edr_rate_Bpm; the available measurement is ECG_edr_rate_Bpm."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 74.26 bpm. Within reference range. Normal pulse rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 74.26\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Long Pulse Arrival Time**: PPG_pat_ms is above reference range (463.00 ms). May suggest slower propagation or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 463\u202fms exceeds the 150\u2011250\u202fms heuristic range; interpretation aligns with knowledge (long PAT suggests slower propagation or long pre\u2011ejection)."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate**: ECG heart rate and RESP-derived respiratory rates are within normal ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and RESP RR are within normal resting ranges as shown in the data."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: Prolonged atrial systole phase may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged atrial systole phase and its possible link to delayed AV conduction, consistent with knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long Pulse Arrival Time**: Long pulse arrival time may suggest slower propagation or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates long pulse arrival time interpretation, which matches the knowledge base."
+  }
+ ]
+}

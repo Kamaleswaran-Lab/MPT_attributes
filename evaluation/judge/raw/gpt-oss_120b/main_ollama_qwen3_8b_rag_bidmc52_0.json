@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. **Above range (tachycardia)**. Fast ventricular rate; may reflect fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the 60\u2011100\u202fbpm reference range and tachycardia interpretation matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 128.00 ms. **Within range**. Normal AV conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 128\u202fms falls within the 120\u2011200\u202fms reference range; description is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 249.16 ms. **Within range**. QTc is at lower end of normal; no immediate concern.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 249.16\u202fms is below the 350\u2011450\u202fms reference range but bullet says it is within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6 ms. **Below range (reduced overall HRV)**. Low SDNN indicates reduced autonomic variability, possibly reflecting illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is well below the \u226550\u202fms reference; reduced HRV statement aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.78 ms. **Below range (reduced short-term HRV)**. Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.78\u202fms is below the 20\u201150\u202fms range; interpretation of low parasympathetic tone is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0%. **Below range (low vagal modulation)**. Very low pNN50 may indicate autonomic dysfunction or aging.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference; low vagal modulation comment matches guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 153.00 ms. **Within range**. Normal ventricular systolic duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 153\u202fms is below the 250\u2011350\u202fms reference but bullet claims it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 95.50 ms. **Below range (short P-wave duration)**. Short P wave; likely a delineation artifact or mild interatrial conduction delay (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 95.5\u202fms lies inside the 80\u2011120\u202fms reference; bullet incorrectly labels it as short."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 53.00 ms. **Below range (short ST segment)**. May occur with hypercalcaemia or tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 53\u202fms is below the 80\u2011120\u202fms range; possible hypercalcaemia/tachycardia explanation follows knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 breaths/min. **Within range**. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 breaths/min. **Within range**. EDR rate agrees with RESP rate within 5 bpm (rule R_HR_PR_CONCORDANCE), supporting reliable beat detection.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 18.55\u202fbreaths/min agrees with RESP rate; however the bullet cites the wrong rule (HR/PR concordance instead of respiratory\u2011rate concordance)."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 114.72 bpm. **Within range**. PPG pulse rate agrees with ECG HR within 5 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is within the 60\u2011100\u202fbpm range; concordance statement is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 315.00 ms. **Within range**. Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 315\u202fms exceeds the 150\u2011250\u202fms heuristic range; bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 303.00 ms. **Within range**. Normal systolic time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 303\u202fms falls inside plausibility limits but no validated reference exists; claiming \u2018normal\u2019 is slightly overstated."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 222.00 ms. **Within range**. Normal diastolic time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time 222\u202fms is plausible yet lacks a reference range; describing it as \u2018normal\u2019 is mildly overreaching."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.07. **Uncertain**. No validated reference range; RI reflects wave reflection and vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value has no validated range; bullet correctly labels interpretation as uncertain."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; suggests normal arterial compliance and wave reflection.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, but linking it to normal arterial compliance adds an unsupported inference."
+  }
+ ]
+}

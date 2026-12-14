@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the normal 120\u2011200\u202fms range; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Within normal range. Indicates normal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the normal 350\u2011450\u202fms range; claiming it is normal contradicts the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Low. May indicate hypotension.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg lies within the normal 90\u2011140\u202fmmHg range; labeling it low is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Low. Suggests potential inadequate diastolic pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.5\u202fmmHg is below the normal 60\u201190\u202fmmHg range, consistent with a low reading."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Low. Indicates possible insufficient perfusion pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.8\u202fmmHg is slightly below the normal 70\u2011105\u202fmmHg range, justifying the \u201clow\u201d comment."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 112.00 ms. Within normal range. Reflects good autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 112\u202fms exceeds the \u226550\u202fms normal threshold."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 64.6%. High. Suggests increased parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 is indeed high (64.6\u202f%), but attributing it to increased parasympathetic activity ignores the knowledge\u2011base warning that high values often reflect rhythm irregularity."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Within normal range. Indicates adequate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Within normal range. Suggests normal inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for inspiratory time; stating it is \u201cwithin normal\u201d cannot be verified."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Within normal range. Indicates normal expiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for expiratory time; claim of normality is not substantiated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31. Within normal range. Suggests adequate peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG stiffness index has no validated normal range; asserting it is normal and reflects perfusion is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 5.48. Within normal range. Indicates good arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Maximum upslope lacks a reference range; labeling it normal and indicating good arterial compliance is unfounded."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension Indicators**: Low ABP_SBP and ABP_DBP may require further evaluation for potential causes of hypotension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is low, but SBP is not; the insight mixes correct and incorrect statements."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate**: Normal ECG_HR_bpm reflects a stable cardiovascular state.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Consistent with bullet\u202f1 that heart rate is stable and within normal limits."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Increased Parasympathetic Activity**: High HRV_HRV_pNN50 suggests good autonomic balance and potential resilience to stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "High pNN50 does not reliably indicate increased parasympathetic activity; the claim overreaches the data."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=62.18 bpm (within typical resting range). \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 62.18\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=480.10 ms (slightly prolonged, near upper limit of normal). \u26a0\ufe0f Prolonged QTc interval may increase risk of arrhythmias (uncertain - further assessment needed with medication review and electrolyte check).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 480\u202fms exceeds the normal upper limit (450\u202fms) and is correctly described as slightly prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=245 ms (low). \u26a0\ufe0f Reduced overall HRV suggests autonomic dysfunction or reduced adaptability to stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 245\u202fms is well above the low\u2011HRV threshold; it is not a low value."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=316 ms (low). \u26a0\ufe0f Low RMSSD indicates decreased parasympathetic activity, potentially linked to reduced recovery and increased risk of adverse events.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 316\u202fms is far higher than the normal range (20\u201150\u202fms); describing it as low is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=111.51 mmHg (within typical range). \u2705 Systolic blood pressure is acceptable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.5\u202fmmHg falls within the adult resting reference 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_CO: median=3.80 L/min (low). \u26a0\ufe0f Low cardiac output may indicate decreased tissue perfusion or heart failure (uncertain - further investigation warranted).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "CO 3.8\u202fL/min is slightly below the heuristic 4\u20118\u202fL/min range, but the surrogate\u2019s absolute interpretation is uncertain; the statement leans toward a pathological conclusion."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.01 bpm (slightly elevated, near upper limit of normal). \u2705 Respiratory rate is slightly elevated but within acceptable range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=0.88 (within typical range). \u2705 Arterial stiffness appears normal.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference range; stating it is within a typical range cannot be supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=486.00 ms (prolonged). \u26a0\ufe0f Prolonged pulse arrival time suggests slower pulse wave velocity and potentially increased arterial stiffness, though age-dependent variability exists.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms exceeds the heuristic 150\u2011250\u202fms range, suggesting slower wave velocity, but the knowledge base warns that absolute PAT values are uncertain and should not be interpreted definitively."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' (categorical/sample) - presence of dicrotic notch is noted. \u2705 Presence of a dicrotic notch indicates normal vascular function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, but claiming it indicates normal vascular function overstates its significance; the finding is non\u2011specific."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** The combination of low HRV metrics (SDNN, RMSSD) and slightly prolonged QTc interval warrants further investigation to rule out underlying autonomic dysfunction or cardiac risk factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "The primary concern links low HRV (which is not present) and QTc prolongation; the low\u2011HRV claim contradicts the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Secondary Concern:** Low cardiac output requires assessment for potential causes like hypovolemia, heart failure, or medication effects.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low CO may warrant assessment, but given uncertainty of the surrogate value the statement is only partially justified."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Most ECG timing parameters are within normal ranges, suggesting no acute rhythm disturbances. \ud83d\udccc **Recommendation:** Repeat HRV and QTc measurements with consideration of medications and electrolyte status. Assess volume status and consider echocardiography to evaluate cardiac function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall ECG timing values are within reference limits; recommendation to repeat HRV and QTc measurements is appropriate and does not overreach."
+  }
+ ]
+}

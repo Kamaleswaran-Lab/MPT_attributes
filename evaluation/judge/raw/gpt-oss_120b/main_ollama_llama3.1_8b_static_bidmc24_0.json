@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=97.56 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.6\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and tachycardic is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=620 (decreased/shortened/low; typically >50 ms in healthy adults) - **Reduced autonomic variability**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 620\u202fms lies inside the reference 600\u20111000\u202fms; describing it as decreased/low is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=117.25 (elevated vs typical resting range of 90-140 mmHg) - **Elevated systolic blood pressure**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 117\u202fmmHg is within the normal 90\u2011140\u202fmmHg range; calling it elevated is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_edr_rate_Bpm: median=20.03 (uncertain; typically 12-20 breaths/min) - **Uncertain respiratory rate estimate from ECG**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.0\u202fbreaths/min is at the upper edge of the typical 12\u201120 range but still plausible; stating uncertainty is acceptable."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=22.60 (increased/elevated/prolonged/high vs typical resting range of 12-20 breaths/min) - **Tachypnea**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbreaths/min exceeds the 12\u201120\u202fbpm reference, correctly identified as tachypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.28 (uncertain; typically 0.5-2 seconds) - **Uncertain inspiratory time**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.28\u202fs falls within plausible limits; describing it as uncertain is cautious but reasonable."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=97.64 (elevated vs typical resting range of 60-100 bpm) - **Elevated pulse rate**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.6\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.20 (increased/elevated/prolonged/high; typically <1) - **Increased arterial stiffness**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference for PPG_SI; stating a typical <1 and calling 1.20 increased invents a reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=453.00 (uncertain; typically 150-250 ms) - **Uncertain pulse arrival time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms exceeds the heuristic 150\u2011250\u202fms range; correctly noted as uncertain."
+  }
+ ]
+}

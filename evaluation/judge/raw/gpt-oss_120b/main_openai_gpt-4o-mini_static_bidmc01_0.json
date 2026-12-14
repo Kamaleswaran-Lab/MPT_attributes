@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 57 ms (decreased vs typical range of 80-120 ms). Suggests potential atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value (57\u202fms) is below the reference 80\u2011120\u202fms, but attributing it to atrial conduction issues is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340 ms (decreased vs typical range of 350-450 ms). Indicates a shortened QT interval, which may have implications for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 340\u202fms is below the 350\u2011450\u202fms range; interpretation as shortened QT is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 23.8 ms (decreased vs typical >50 ms). Suggests reduced overall heart rate variability, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 3.08% (decreased vs typical 10-20% in middle-aged). Reflects low parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08% is below the KB\u2019s >=5% threshold, but the bullet cites a different typical range (10\u201120%)."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 bpm (elevated vs typical range of 12-20 bpm). Indicates potential tachypnea, which may suggest respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbpm exceeds the 12\u201120\u202fbpm reference, correctly described as elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32 bpm (consistent with ECG_HR_bpm). Confirms heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.03 (normal range uncertain). Suggests normal arterial stiffness but requires context for interpretation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; claiming it indicates normal stiffness is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.32 (normal range uncertain). Indicates potential increased peripheral resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG_RI lacks a reference range; stating it suggests increased peripheral resistance is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (91.32 bpm) may indicate underlying cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 91.32\u202fbpm is not elevated relative to the normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (23.8 ms) suggests autonomic dysfunction, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly linked to reduced HRV/autonomic dysfunction."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate**: Elevated respiratory rate (21.19 bpm) may indicate distress or compensatory response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate appropriately noted as possible distress."
+  }
+ ]
+}

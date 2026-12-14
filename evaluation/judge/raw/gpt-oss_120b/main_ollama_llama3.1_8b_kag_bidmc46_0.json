@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the reference range (60\u2011100) and within plausibility limits; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. Below reference range. QTc <350 ms is short; true short-QT syndrome is rare, so delineation error is more likely on monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 279.29\u202fms is below the reference range (350\u2011450); statement about short QTc and likely delineation error aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.59 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms meets the \u226550\u202fms reference; claim is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms falls within the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.09 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.09\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm. Above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds the 60\u2011100\u202fbpm reference; description of fast peripheral rate is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 465.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is above the 150\u2011250\u202fms heuristic range, matching the suggested interpretation, but the bullet omits the knowledge\u2011base caveat about device delay and uncertainty."
+  }
+ ]
+}

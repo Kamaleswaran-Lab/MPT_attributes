@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o|cag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "cag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.53\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 179.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase; may indicate delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "179\u202fms exceeds the reference range 100\u2011150\u202fms, correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 325.00 ms. Within reference range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "325\u202fms falls within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.00 ms. Below physiological plausibility limits (40-200 ms). Unreliable measurement; likely delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "52\u202fms is above the lower plausibility limit (40\u202fms); the bullet incorrectly claims it is below plausibility limits."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "94\u202fms is below the reference range 120\u2011200\u202fms; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the reference range 350\u2011450\u202fms and is correctly flagged as prolonged."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 28.1 ms. Below reference range (>= 50 ms). Reduced overall HRV; indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 44.9 ms. Within reference range (20-50 ms). Normal short-term HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 44.9\u202fms lies within the 20\u201150\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.45\u202fbreaths/min is within 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 14.84\u202fbreaths/min is within the reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.24 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.24\u202fbpm falls inside 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Above reference range (150-250 ms). Long pulse arrival time; uncertain due to device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 468\u202fms exceeds the heuristic range 150\u2011250\u202fms; uncertainty noted correctly."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. No dicrotic notch detected; non-specific finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of dicrotic notch is a non\u2011specific finding as described in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The QTc interval is prolonged at 470.26 ms, which increases the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc increases torsade risk per knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: SDNN is reduced at 28.1 ms, indicating decreased overall heart rate variability and potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced SDNN reflects decreased overall HRV as stated."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: The atrial systole phase is prolonged at 179.00 ms, suggesting possible delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase may suggest delayed AV conduction, matching the knowledge base."
+  }
+ ]
+}

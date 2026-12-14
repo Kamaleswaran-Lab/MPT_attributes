@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 72.82 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 466.99 ms \u26a0\ufe0f (prolonged; >450 ms) \u2014 may indicate QT prolongation, risk for arrhythmias",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the 350\u2011450\u202fms heuristic range and is considered prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 24.9 ms \u26a0\ufe0f (low; <50 ms) \u2014 reduced autonomic variability, possible autonomic dysfunction",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 24.9\u202fms is below the \u226550\u202fms reference, indicating low overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Median = 4.71% \u26a0\ufe0f (low; <5% in elderly) \u2014 reduced parasympathetic activity, possible vagal insufficiency",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.71\u202f% is slightly under the \u22655\u202f% guideline, consistent with reduced parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median = 99 ms \u2705 (within normal range)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms normal range; labeling it as normal is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not present in the data; statement correctly notes unavailability."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.62 bpm \u26a0\ufe0f (elevated; >20 bpm) \u2014 tachypnea, possible respiratory distress",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbpm is within the normal 12\u201120\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.63 s \u2705 (normal for resting breathing)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.63\u202fs lies within physiological plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.57 s \u2705 (normal for resting breathing)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.57\u202fs is also within normal plausibility limits."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory\u2011rate component for qSOFA not present; statement correctly notes missing data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.58 \u26a0\ufe0f (elevated; higher = stiffer arteries) \u2014 increased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; calling it \u2018elevated\u2019 is unfounded."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 469 ms \u26a0\ufe0f (elevated; >250 ms) \u2014 slower pulse wave propagation, possibly compliant arteries",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms exceeds the heuristic 150\u2011250\u202fms range, indicating a longer arrival time consistent with more compliant arteries."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.22 \u2705 (normal; lower = increased arterial compliance)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RI value is reported correctly; however, labeling it \u2018normal\u2019 lacks a defined reference range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 373 ms \u2705 (normal)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Tsys value is given, but no reference range exists to declare it normal."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Median = 452 ms \u2705 (normal)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Tdias value is reported; without a reference range the claim of normality is not fully supported."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **QT prolongation** (ECG_qtc_interval_ms) and **reduced HRV** (HRV_SDNN, HRV_pNN50) suggest potential cardiac arrhythmia risk and autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc and low HRV are recognized risk factors for arrhythmia and autonomic dysfunction."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea** (RESP_resp_rate_Bpm) may indicate respiratory distress or metabolic imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is not tachypneic; the insight of tachypnea is inaccurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal PPG_Tsys_ms** and **PPG_Tdias_ms** suggest preserved waveform morphology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement infers preserved waveform morphology but lacks a defined normal range for those PPG timings."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.32 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340 ms. Above reference range (350-450 ms). Prolonged QT interval, but note that this is a rate-dependent measure and the corrected QTc should be interpreted instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 340 ms, which is below the reference range of 350-450 ms, not above. The interpretation is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.19 bpm, which is above the reference range of 12-20 breaths/min, not within it."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.05 bpm. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 21.05 bpm, which is above the reference range of 12-20 breaths/min, not within it."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 91.32 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Not available due to missing data.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is not available in the patient data, so the statement cannot be supported."
+  }
+ ]
+}

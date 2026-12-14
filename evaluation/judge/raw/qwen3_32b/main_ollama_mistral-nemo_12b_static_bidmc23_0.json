@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=62.18 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=62.18 bpm is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=480.10 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=480.10 ms is above the reference range of 350-450 ms, indicating a prolonged QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=245 ms, n=1; typical value: >50 ms. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=245 ms is above the reference range of >=50 ms, indicating normal HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=1.18, n=1; no typical range available. **(uncertain)**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_CSI has no validated reference range, so the interpretation as 'uncertain' is correct, but the bullet lacks sufficient detail to be fully supported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Systolic blood pressure (ABP_SBP): median=111.51 mmHg; typical resting range: ~90-140 mmHg. **\u26a0\ufe0f Elevated.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP median=111.51 mmHg is above the reference range of 90-140 mmHg, indicating elevated systolic blood pressure."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=18.01 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=18.01 breaths/min is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=18.73 breaths/min; similar to RESP_resp_rate_Bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median=18.73 breaths/min is similar to RESP_resp_rate_Bpm, indicating concordance."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=62.11 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=62.11 bpm is within 1 bpm of ECG_HR_bpm, indicating concordance."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=0.88; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=0.88 has no validated reference range, so labeling it as 'elevated' is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=486 ms; typical range: ~150-250 ms. **(uncertain)**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=486 ms is well above the reference range of 150-250 ms, but the bullet labels it as 'uncertain' without acknowledging the deviation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern**: Prolonged corrected QT interval (ECG_qtc_interval_ms) may indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc is correctly flagged as a concern, consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Concern**: Elevated systolic blood pressure (ABP_SBP) could suggest hypertension or other cardiovascular issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated systolic blood pressure is correctly flagged as a concern, consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**Normal**: Heart rate variability (HRV_HRV_SDNN) is within normal range, indicating adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is correctly labeled as normal, consistent with the reference range."
+  }
+ ]
+}

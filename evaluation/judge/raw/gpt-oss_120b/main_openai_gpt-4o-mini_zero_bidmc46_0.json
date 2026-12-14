@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Elevated. Indicates potential tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm resting range and correctly described as elevated/tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00. Elevated. Suggests increased atrial activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 119\u202fms lies within the 100\u2011150\u202fms reference; calling it elevated is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00. Elevated. Reflects heightened ventricular activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase of 151\u202fms is well below the 250\u2011350\u202fms normal range, not elevated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 67.00 ms. Within normal range. Indicates normal atrial depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 67\u202fms is below the 80\u2011120\u202fms reference; it is not within normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 37.00 ms. Within normal range. Suggests normal repolarization of the ventricles.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 37\u202fms is far below both the heuristic (160\u2011200\u202fms) and plausibility limits (<50\u202fms), so it cannot be described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. Within normal range. Indicates normal conduction through the atrioventricular node.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 96\u202fms is shorter than the 120\u2011200\u202fms reference; describing it as normal is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 230.00 ms. Shortened. May indicate a risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 230\u202fms is below the 350\u2011450\u202fms range and correctly labeled shortened; risk statement is plausible."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. Shortened. Potentially increases risk for ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 279\u202fms is short (below 350\u2011450\u202fms) but the claim that this increases ventricular arrhythmia risk contradicts knowledge that short QTc is not a recognized risk and likely artifact."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.75 s. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No explicit reference range for inspiratory time; stating it is within normal range cannot be verified."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range. Indicates normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No explicit reference range for expiratory time; the normal\u2011range claim is unverified."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95. Elevated. Suggests increased peripheral resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm is above the 60\u2011100\u202fbpm range (elevated), but linking it to increased peripheral resistance is speculative and not in the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.36. Elevated. Indicates potential vascular stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; calling it elevated and interpreting it as vascular stiffness lacks support."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 251.00 ms. Within normal range. Reflects normal systolic time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No defined normal range for PPG systolic time; the statement of \u2018within normal range\u2019 cannot be confirmed."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 289.00 ms. Within normal range. Suggests normal diastolic time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Similarly, diastolic time lacks a reference range; normal\u2011range claim is unverified."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (107.14 bpm) may indicate underlying cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated heart rate may reflect cardiovascular stress; this insight aligns with the data and knowledge."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Intervals**: QT intervals (230.00 ms and 279.29 ms) are shortened, which could increase arrhythmia risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT intervals are indeed shortened, but stating that short QT increases arrhythmia risk contradicts typical interpretation; risk claim is questionable."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Vascular Resistance**: Elevated PPG parameters suggest potential vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The claim of increased vascular resistance based on \u2018elevated PPG parameters\u2019 is not supported by the data or knowledge base."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 107.14 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm resting range as stated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 279.29 ms (within normal range) \u2705 \u2013 QTc is within typical range, suggesting no significant prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 279\u202fms is below the reference 350\u2011450\u202fms; bullet incorrectly says it is within normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 88.6 ms (elevated vs typical resting range) \u26a0\ufe0f \u2013 Increased SDNN may suggest enhanced autonomic variability, possibly due to increased parasympathetic activity or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value (88.6\u202fms) is correct, but knowledge base provides no upper normal limit; calling it \u201celevated\u201d is not supported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 125 ms (elevated vs typical resting range) \u26a0\ufe0f \u2013 High RMSSD may indicate increased vagal tone, possibly due to relaxation or medication.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD (125\u202fms) exceeds typical range, yet interpretation as increased vagal tone ignores the knowledge that high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 465 ms (elevated vs typical range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may suggest increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is above the 150\u2011250\u202fms heuristic; the bullet\u2019s inference of arterial stiffness is not supported and conflicts with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: Missing data (uncertain) \u2013 Incomplete blood pressure data limits assessment of hemodynamic status.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes missing ABP data without further interpretation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 15.86 bpm (within normal range) \u2705 \u2013 Respiratory rate is within typical resting range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm lies within the 12\u201120\u202fbpm resting range as stated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.75 s (within normal range) \u2705 \u2013 Inspiratory time is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.75\u202fs is plausible; no reference range needed for the claim."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.67 s (within normal range) \u2705 \u2013 Expiratory time is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is within physiological plausibility limits."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 19.09 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Discrepancy between ECG-derived and respiratory rate may suggest artifact or measurement error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.09\u202fbpm is within the 12\u201120\u202fbpm range; bullet incorrectly labels it elevated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 7.36 (elevated vs typical range) \u26a0\ufe0f \u2013 Increased stiffness index may suggest arterial stiffness or hypertension.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it is elevated is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.06 (within normal range) \u2705 \u2013 Low reflection index may suggest decreased peripheral resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a normal range; the bullet\u2019s interpretation of \u201clow\u201d and physiological meaning is not supported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 251 ms (within normal range) \u2705 \u2013 Systolic duration is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time 251\u202fms falls within plausibility limits; claim of normality is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Median = 289 ms (within normal range) \u2705 \u2013 Diastolic duration is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time 289\u202fms is plausible; statement of normal range is reasonable."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated heart rate (107 bpm)** and **prolonged pulse arrival time (465 ms)** suggest potential cardiovascular stress or arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated HR is correct, but linking prolonged PAT to stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV_SDNN and RMSSD** may indicate increased vagal tone, but could also reflect measurement variability or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Acknowledges both possible increased vagal tone and artifact for high SDNN/RMSSD, matching guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Respiratory rate and timing are within normal limits**, suggesting no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate and timing are within normal limits as stated."
+  }
+ ]
+}

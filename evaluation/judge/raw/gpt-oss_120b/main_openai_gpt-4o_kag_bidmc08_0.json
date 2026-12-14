@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 99.83\u202fbpm is within the 60\u2011100\u202fbpm adult resting reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 127\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.03\u202fms is above the 350\u2011450\u202fms reference; comment about >500\u202fms risk is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 13.29 ms. Below reference range. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.29\u202fms is below the \u226550\u202fms reference and indicates reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.15 ratio. Below reference range. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.15 is below the 0.5\u20113.0 reference, indicating relative HF predominance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0.81 %. Below reference range. pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0.81\u202f% is below the \u22655\u202f% reference and reflects low vagal modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 breaths/min. Above reference range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbreaths/min exceeds the 12\u201120\u202fbpm range; statement about early deterioration marker is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 99.83\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 442\u202fms is above the 150\u2011250\u202fms heuristic; knowledge base cautions that absolute PAT is uncertain due to device delay, so physiological inference is tentative."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **SIRS Criteria Met**: Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria (temperature and white-cell count are not available).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90\u202fbpm and RR >20\u202fbreaths/min satisfy two SIRS criteria per the rule."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: QTc interval is above reference range, increasing risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is above reference range; noting increased torsade risk is consistent with knowledge (high\u2011risk threshold is >500\u202fms)."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Reliable Rate Detection**: ECG and PPG rates agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates are identical (difference 0\u202fbpm), meeting the \u22645\u202fbpm concordance rule."
+  }
+ ]
+}

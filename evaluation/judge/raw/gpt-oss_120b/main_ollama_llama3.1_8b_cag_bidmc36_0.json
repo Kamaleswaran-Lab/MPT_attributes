@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 72.82 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 72.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 138.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "138\u202fms lies inside the reference range 100\u2011150\u202fms, not above it as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 368.00 ms. Below reference range (250-350 ms). Shortened ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "368\u202fms exceeds the reference range 250\u2011350\u202fms; the bullet incorrectly calls it below range and shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 48.00 ms. Below reference range (80-120 ms). Short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "48\u202fms is below the reference range 80\u2011120\u202fms; short P\u2011wave description matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 150.00 ms. Within reference range (160-200 ms). Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "150\u202fms is below the T\u2011duration reference 160\u2011200\u202fms, but bullet says it is within range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range (120-200 ms). Short PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "99\u202fms is below the PR interval reference 120\u2011200\u202fms; short PR interval statement is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 349.00 ms. Above reference range (300-400 ms). Prolonged ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "349\u202fms falls within the ST interval range 300\u2011400\u202fms; bullet incorrectly labels it as prolonged above range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 437.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "437\u202fms is inside QT interval reference 350\u2011450\u202fms; bullet wrongly calls it prolonged."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.99 ms. Above reference range (350-450 ms). Prolonged QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "466.99\u202fms exceeds QTc reference 350\u2011450\u202fms; prolonged QTc statement is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.72 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "18.72\u202fbpm lies within respiratory rate reference 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.62 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "18.62\u202fbpm is within the RESP respiratory rate reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.72 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet\u00a010; value and interpretation are correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 72.82 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "72.82\u202fbpm is within the PPG pulse\u2011rate reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.58 a.u.. No validated reference range. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference; stating uncertainty matches knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.22 ratio. No validated reference range. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI has no validated reference; stating uncertainty is appropriate."
+  }
+ ]
+}

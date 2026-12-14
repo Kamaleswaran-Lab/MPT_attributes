@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 83.57\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 266.00 ms. Above reference range (350-450 ms). Uncertain, as QT is strongly rate-dependent; prefer QTc for clinical interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval of 266\u202fms is below, not above, the reference range 350\u2011450\u202fms; the statement misstates its direction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms. Above reference range (350-450 ms). Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 296.67\u202fms is below the reference range 350\u2011450\u202fms, yet the bullet claims it is above and prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.52 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate of 20.52\u202fbpm is just above the upper reference limit (12\u201120); the bullet says it is within range, a minor inaccuracy."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm. Above reference range (12-20 breaths/min). High surrogate respiratory rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate of 21.99\u202fbpm correctly exceeds the reference range, but calling it a \"surrogate\" is inaccurate because RESP provides a direct measurement."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 108.23 mmHg. Below reference range (90-140 mmHg). Hypotension.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Systolic BP of 108.23\u202fmmHg falls within the reference range 90\u2011140\u202fmmHg, yet the bullet states it is below."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 56.65 mmHg. Within reference range (60-90 mmHg). Normal diastolic blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Diastolic BP of 56.65\u202fmmHg is below the reference range 60\u201190\u202fmmHg, but the bullet claims it is within range."
+  }
+ ]
+}

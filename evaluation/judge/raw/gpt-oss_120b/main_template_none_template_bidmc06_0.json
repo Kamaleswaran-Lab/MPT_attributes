@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_pr_interval_ms**: 111.00 ms, below reference range (120-200 ms); short PR interval. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 111\u202fms is below the reference range 120\u2011200\u202fms and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ABP_DBP**: 48.54 mmHg, below reference range (60-90 mmHg); low diastolic pressure. Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below 60\u201190\u202fmmHg; suggested causes align with KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ABP_MAP**: 68.80 mmHg, below reference range (70-105 mmHg); low mean arterial pressure. MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.80\u202fmmHg is below reference 70\u2011105\u202fmmHg; note about ICU threshold is contextual and accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 479.00 ms, above reference range (350-450 ms); prolonged QT interval. Long QT; assess QTc because QT is strongly rate-dependent. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 479\u202fms exceeds 350\u2011450\u202fms; recommendation to assess QTc follows KB."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 184.54 ms, above reference range (20-50 ms); elevated beat-to-beat variability. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD ~185\u202fms is far above 20\u201150\u202fms; interpretation about ectopy/artifact matches KB."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **ECG_edr_rate_Bpm**: 20.47 breaths/min, above reference range (12-20 breaths/min); tachypnoea (ECG-derived). High surrogate respiratory rate. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.47\u202fbreaths/min is just above 12\u201120 range; tachypnoea label follows KB."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: 19.96 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 19.96\u202fbreaths/min lies within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 585.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms exceeds heuristic 150\u2011250\u202fms; interpretation of longer PAT aligns with KB."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 81.74 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm is within 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High beat\u2011to\u2011beat variability inferred from HRV metrics justifies the irregular rhythm/ectopy caution per KB."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range triggers the absolute PAT caveat as described in KB."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <5\u202fbpm; concordance statement matches rule R_HR_PR_CONCORDANCE."
+  }
+ ]
+}

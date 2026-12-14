@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc34|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc34",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=80.86 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value matches data and falls within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=400.28 ms (within typical resting range ~350-450 ms) \u2705 - Corrected QT interval appears normal, reducing risk of arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value is within reference range, but the claim that it reduces arrhythmia risk adds unsupported inference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=89.2 ms (typical >50 ms) \u2705 - Overall HRV is within a reasonable range, suggesting adequate autonomic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN exceeds the \u226550\u202fms threshold, indicating adequate HRV per knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=106 ms (typical ~20-50ms) \ud83d\udcc8 - Elevated RMSSD suggests increased parasympathetic activity; may reflect fitness or relaxation state (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High RMSSD is interpreted as increased parasympathetic tone, which contradicts guidance that high values in critically ill likely reflect ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP/DBP/MAP: median=nan (unavailable) \u26a0\ufe0f - Lack of blood pressure data is a significant limitation, requiring immediate assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Blood pressure fields are missing (nan) as shown in patient data; statement about limitation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.89 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate appears normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate value matches data and lies within the normal reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: unavailable \u2013 Unable to assess respiratory distress risk. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is unavailable in the data; statement correctly notes this."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.52 (uncertain) - Arterial stiffness index value is within a typical range, but interpretation requires comparison to age-matched norms.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is within a typical range is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=473 ms (typical ~150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests reduced arterial compliance and potentially increased peripheral vascular resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value exceeds the heuristic normal range, but interpretation of reduced compliance is tentative given caveats about absolute PAT values."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 \u2013 Dicrotic notch present, indicating normal pulse morphology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence matches data; description as normal morphology is consistent with knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Missing Blood Pressure Data:** The absence of systolic, diastolic, mean arterial pressure, and cardiac output data is a critical concern requiring immediate investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates missing blood\u2011pressure data; accurate assessment of limitation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\ud83d\udcc8 **Elevated RMSSD:** While potentially benign (reflecting fitness), the significantly elevated RMSSD warrants further evaluation to rule out any underlying physiological influence.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD is indeed markedly high, but recommending further evaluation constitutes a clinical recommendation beyond the scope."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended pulse arrival time suggests arterial stiffness, which may be associated with increased cardiovascular risk and should be monitored. \ud83d\udccc **Recommendations:** Prioritize obtaining complete blood pressure measurements. Consider a more detailed assessment ",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Interpretation of prolonged PAT as arterial stiffness is plausible yet uncertain; the advice to monitor represents a management suggestion not justified by data alone."
+  }
+ ]
+}

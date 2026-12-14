@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 73.89 bpm, within typical resting range (~60-100 bpm). \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "73.89\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 183.50 ms, prolonged compared to typical (~100-150 ms). \u26a0\ufe0f Prolonged atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "183.5\u202fms exceeds the atrial systole reference 100\u2011150\u202fms (within plausibility limits)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 272.00 ms, within typical range (~250-350 ms). \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "272\u202fms falls inside the ventricular systole reference 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 61.00 ms, shortened compared to typical (~80-120 ms). \u26a0\ufe0f Shortened P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "61\u202fms is below the P\u2011wave duration reference 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 278.42 ms, shortened compared to typical (~350-450 ms). \u26a0\ufe0f Shortened QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 278.42\u202fms is shorter than the reference 350\u2011450\u202fms and within plausibility limits."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 348 ms, significantly elevated compared to typical (>50 ms). \u26a0\ufe0f Elevated HRV, may indicate high autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 348\u202fms exceeds the physiological plausibility limit (250\u202fms); labeling it as a true elevation is unsupported."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 492 ms, significantly elevated compared to typical (~20-50 ms). \u26a0\ufe0f Elevated short-term vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 492\u202fms is beyond the plausibility ceiling (250\u202fms); interpreting it as elevated vagal activity is not justified."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.91 breaths/min, within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.91\u202fbreaths/min lies within the reference 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 74.26 bpm, consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 74.26\u202fbpm matches ECG HR (73.89\u202fbpm) within a 5\u202fbpm concordance window."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 463.00 ms, prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Prolonged pulse arrival time, may indicate increased arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms is longer than the heuristic 150\u2011250\u202fms; longer PAT can reflect greater arterial compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged atrial systole and shortened QTc interval**: Suggests potential conduction abnormalities; further evaluation recommended.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Linking prolonged atrial systole and short QTc to specific conduction abnormalities is speculative and not derived from the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV metrics (SDNN, RMSSD)**: May indicate high autonomic variability; consider assessing for underlying autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Given SDNN and RMSSD are implausibly high, claiming they indicate high autonomic variability contradicts the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal heart and respiratory rates**: Indicates stable cardiovascular and respiratory function at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal resting ranges, supporting a statement of stability."
+  }
+ ]
+}

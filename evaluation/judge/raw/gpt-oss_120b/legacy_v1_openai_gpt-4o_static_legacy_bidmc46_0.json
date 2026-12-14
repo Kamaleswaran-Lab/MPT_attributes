@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc46|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 107.14 bpm, elevated above typical 60-100 bpm. \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the reference 60\u2011100\u202fbpm and correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 151.00 ms, shortened compared to typical 250-350 ms. \u26a0\ufe0f Suggests potential ventricular conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 151\u202fms is below the 250\u2011350\u202fms range, but linking it to conduction issues is speculative; rate\u2011related shortening is more likely."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 67.00 ms, shortened below typical 80-120 ms. \u26a0\ufe0f May indicate atrial conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 67\u202fms is short relative to 80\u2011120\u202fms, yet attributing atrial conduction abnormality is uncertain because single\u2011lead P\u2011wave measurements are often artefactual."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 279.29 ms, shortened below typical 350-450 ms. \u26a0\ufe0f Suggests potential risk for arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QTc 279\u202fms is below the 350\u2011450\u202fms range; short QTc usually reflects measurement error and does not imply arrhythmia risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 88.6 ms, above typical >50 ms. \u2705 Indicates good autonomic variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the \u226550\u202fms threshold, but high values can arise from ectopy; stating it indicates good variability is only partly justified."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 125 ms, elevated above typical 20-50 ms. \u2705 Reflects strong short-term vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 125\u202fms is far above the 20\u201150\u202fms range; in critically ill such high values more likely reflect ectopy/artifact, not strong vagal activity."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 15.86 breaths/min, within typical 12-20 breaths/min. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 106.95 bpm, elevated, consistent with ECG heart rate. \u26a0\ufe0f Confirms tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm is elevated above 60\u2011100\u202fbpm and matches ECG HR, correctly confirming tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 7.36, elevated, indicating increased arterial stiffness. \u26a0\ufe0f Suggests vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated reference range; labeling it \u2018elevated\u2019 and linking to arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 465.00 ms, prolonged above typical 150-250 ms. \u26a0\ufe0f Indicates decreased arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the 150\u2011250\u202fms heuristic, suggesting reduced compliance, but absolute values are uncertain due to device delays."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Shortened ECG Intervals**: Elevated heart rate and shortened ECG intervals suggest potential arrhythmogenic risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Combining tachycardia with short ECG intervals does not directly indicate arrhythmogenic risk; the claim is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Elevated PPG stiffness index and prolonged pulse arrival time indicate vascular health concerns.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT supports decreased compliance, but the stiffness\u2011index component lacks a reference, making the overall insight only partially supported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory function appears stable with a normal rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits, correctly described as stable."
+  }
+ ]
+}

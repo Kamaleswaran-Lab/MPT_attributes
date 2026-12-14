@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc34|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc34",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.86 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 80.86\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 362 ms (typical range: 350-450 ms) \u2014 Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 362\u202fms falls inside the 350\u2011450\u202fms heuristic range; statement of normality matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 400.28 ms (typical range: 350-450 ms) \u2014 Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 400.28\u202fms is within the 350\u2011450\u202fms reference; description as normal is consistent."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.2 ms (typical: >50 ms) \u2014 Normal overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.2\u202fms exceeds the \u226550\u202fms threshold; labeling it normal aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 3.51% (typical: ~10-20% in middle-aged) \u2014 Decreased parasympathetic activity (low variability).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.51\u202f% is below the \u22655\u202f% guideline, indicating reduced vagal tone, but the cited \u201ctypical ~10\u201120\u202f% in middle\u2011aged\u201d is not in the KB."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.89 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.89\u202fbpm lies within the 12\u201120\u202fbpm range; statement of normality is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 s (uncertain) \u2014 Inspiratory time within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.82\u202fs is within plausibility limits (0.3\u201110\u202fs); saying it is within expected range is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.86 bpm (typical range: compare with ECG_HR_bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is within the 60\u2011100\u202fbpm range; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.52 (uncertain) \u2014 Arterial stiffness not assessed against typical values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; noting uncertainty is consistent with knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 473 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time, suggesting potential arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 473\u202fms exceeds the heuristic 150\u2011250\u202fms range; KB cautions that such values are uncertain and should not be interpreted as indicating arterial stiffness."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased parasympathetic activity** indicated by low HRV_pNN50, which may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low pNN50 suggests reduced parasympathetic activity; linking it to possible autonomic dysfunction is permissible."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased pulse arrival time** may indicate arterial stiffness, warranting further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement hints at arterial stiffness from increased PAT, but KB advises that absolute PAT >250\u202fms is uncertain and not a reliable marker; the wording \u201cmay indicate\u201d softens it but still exceeds caution."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Overall cardiovascular metrics** (heart rate, QT intervals) are within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All cardiovascular measurements reported are within their respective normal ranges."
+  }
+ ]
+}

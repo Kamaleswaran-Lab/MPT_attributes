@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 88.37\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms lies inside the reference range 350\u2011450\u202fms, not above it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Above reference range (350-450 ms) and plausibility limit (250-700 ms). Markedly prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 423.30\u202fms is within both the reference (350\u2011450\u202fms) and plausibility limits; calling it markedly prolonged is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 682 ms. Below reference range (600-1000 ms). Short mean NN interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 682\u202fms falls inside the reference range 600\u20111000\u202fms; stating it is below the range is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4 ms. Within reference range (>=50 ms). Normal SDNN.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms meets the >=50\u202fms reference criterion."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.3 ms. Above reference range (20-50 ms) and plausibility limit (1-250 ms). Elevated beat-to-beat variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 75.3\u202fms is above the 20\u201150\u202fms range, but the interpretation omits the caveat that high values in ICU may reflect ectopy/artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.5\u202fbpm is within the reference range 12\u201120 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Above reference range (12-20 breaths/min) and plausibility limit (4-60 breaths/min). Tachypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbpm is within the reference range 12\u201120\u202fbpm; labeling it tachypnoea is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm lies within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_CO**: Unreliable measurement due to plausibility limits (0.5-20 L/min).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO value is not provided (nan); cannot claim it is unreliable due to plausibility limits."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.42\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 375.29 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms is within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 77.46 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN \u224877\u202fms exceeds the \u226550\u202fms lower limit; thus within reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 103.81 ms. Above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD ~104\u202fms is above the 20\u201150\u202fms range and the note about ectopy/artifact matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.43 ratio. Below reference range. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.43 is below the 0.5\u20113.0 reference; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm is within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 461.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms is above the 150\u2011250\u202fms heuristic, but the physiological interpretation (slower propagation) exceeds the knowledge base which flags such values as uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <5\u202fbpm, satisfying the concordance rule."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-Rate Concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP 17.13 vs EDR 17.39 differ by <2\u202fbreaths/min, meeting the concordance rule."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT Caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The caveat about PAT being above heuristic range matches the knowledge base guidance."
+  }
+ ]
+}

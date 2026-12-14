@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is above the reference range of 350-450 ms, indicating a prolonged QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 144 ms. Elevated. Indicates high heart rate variability, which may suggest good autonomic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 144 ms, which is above the reference range of >=50 ms, but the interpretation as 'elevated' is misleading. SDNN is elevated, but in critically ill patients, high SDNN may reflect ectopy or irregular rhythm, not good autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 225 ms. Elevated. Suggests high parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 225 ms, which is above the reference range of 20-50 ms. In critically ill patients, high RMSSD may reflect ectopy or irregular rhythm, not high parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.99 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.95 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.95 seconds, but the knowledge base does not provide a reference range for this feature. The statement 'within normal range' is not supported."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.26 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 2.26 seconds, but the knowledge base does not provide a reference range for this feature. The statement 'within normal range' is not supported."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.00 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.21. Within normal range. Suggests normal stiffness index.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.21, but the knowledge base does not provide a reference range for this feature. The statement 'within normal range' is not supported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.29. Within normal range. Indicates normal reflection index.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.29, but the knowledge base does not provide a reference range for this feature. The statement 'within normal range' is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged, which may indicate a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is above the reference range of 350-450 ms, indicating a prolonged QTc and potential risk for arrhythmias."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Rates**: Both ECG_HR_bpm and RESP_resp_rate_Bpm are within normal ranges, indicating stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm and RESP_resp_rate_Bpm is 13.99 bpm, both within their respective reference ranges, indicating stable cardiovascular and respiratory function."
+  }
+ ]
+}

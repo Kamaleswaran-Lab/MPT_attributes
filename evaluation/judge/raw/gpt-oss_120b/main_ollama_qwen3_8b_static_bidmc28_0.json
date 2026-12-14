@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 79.58 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 79.58\u202fbpm lies within the reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 346.35 ms \u2705 (within normal range)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 346\u202fms is just below the lower reference limit (350\u202fms) but still plausible; stating it is normal is slightly inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 119 ms (uncertain) \u2014 may indicate reduced autonomic variability",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 119\u202fms is above the low\u2011variability threshold; it does not indicate reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 175 ms (uncertain) \u2014 suggests elevated vagal activity",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 175\u202fms is far above normal and likely reflects ectopy/artifact, not elevated vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Mean = 61.9% (uncertain) \u2014 indicates increased parasympathetic modulation",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 61.9% is unusually high and usually signals irregular rhythm or artifact, not increased parasympathetic tone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 465 ms \u26a0\ufe0f (elevated) \u2014 suggests increased arterial stiffness",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the heuristic range; the knowledge base cautions that such values are uncertain and should not be interpreted as stiffness."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: Missing data (uncertain) \u2014 unable to assess blood pressure status",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing; statement correctly notes inability to assess BP."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.33 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.33\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.45 s",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Provides inspiratory time value without interpretation; matches data."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.73 s",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Provides expiratory time value without interpretation; matches data."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 17.79 bpm \u2705 (consistent with respiratory rate)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.79\u202fbpm is within the normal 12\u201120\u202fbpm range and consistent with RESP rate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.18 (uncertain) \u2014 may indicate moderate arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for PPG_SI; suggesting moderate arterial stiffness is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.19 (uncertain) \u2014 suggests lower peripheral resistance",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a reference range; linking it to lower peripheral resistance is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 363.50 ms (uncertain) \u2014 may indicate prolonged systolic duration",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference for PPG_Tsys_ms; calling it prolonged is not justified."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Median = 335.50 ms (uncertain) \u2014 may indicate prolonged diastolic duration",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference for PPG_Tdias_ms; labeling it prolonged is unsupported."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: Uncertain \u2014 may correlate with vascular stiffness",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "States uncertainty and a possible correlation with stiffness, which aligns with knowledge base caveats."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **PPG_pat_ms** (465 ms) suggests increased arterial stiffness",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Repeats the earlier incorrect claim that elevated PAT indicates increased arterial stiffness."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **HRV_SDNN** (119 ms) may indicate reduced autonomic variability (uncertain)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Repeats the inaccurate interpretation that high SDNN reflects reduced autonomic variability."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **ECG_HR_bpm** and **RESP_resp_rate_Bpm** are within normal ranges **Recommendation**: Further assessment of blood pressure and vascular function is recommended, especially given the potential for increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes normal HR and RR; recommendation for further BP/vascular assessment is a reasonable clinical suggestion without overreaching diagnosis."
+  }
+ ]
+}

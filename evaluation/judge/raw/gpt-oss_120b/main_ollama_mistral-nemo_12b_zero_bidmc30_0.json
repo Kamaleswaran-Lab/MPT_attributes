@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within normal range (60-100 bpm). Mildly elevated heart rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value and range are correct, but calling it 'mildly elevated' contradicts being within normal range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00\u00b0. Within normal range (120\u00b0-240\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Uses incorrect units (degrees) and wrong reference range; does not match knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 316.00\u00b0. Above normal range (270\u00b0-330\u00b0). Prolonged ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value is within normal ventricular systole phase range but bullet claims it is prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Within normal range (50-120 ms). Normal P wave duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value is below the heuristic reference (80\u2011120\u202fms) though within plausibility; stating it as normal is uncertain."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Above normal range (80-120 ms). Prolonged T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration 144\u202fms is below the reference range (160\u2011200\u202fms); bullet incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval within reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Above normal range (150-230 ms). Prolonged ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 242\u202fms is below the reference (300\u2011400\u202fms); bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within normal range (70-120 ms). Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment within reference range; interpretation correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Above normal range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms lies within normal reference (350\u2011450\u202fms); bullet incorrectly says it is prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Above normal range (360-480 ms). Prolonged QTc interval, indicating possible prolonged ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 423.3\u202fms is within normal range; claim of prolongation is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 bpm. Within normal range (10-25 bpm). Normal EDR rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate falls within both plausibility and reference ranges."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Within normal range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within the normal adult range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Within normal range (1-3 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is plausible and described reasonably."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. Within normal range (1-4 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is plausible and description matches knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, and **ABP_CO** are unavailable or unreliable measurements due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing (nan), so stating they are unavailable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Repolarization**: QTc interval of 423.30 ms indicates possible prolonged ventricular repolarization, which may increase the risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged per reference; asserting increased arrhythmia risk overreaches the data."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate Variability**: HRV features such as HRV_MeanNN (682 ms), HRV_SDNN (52.4 ms), and HRV_RMSSD (75.3 ms) suggest normal heart rate variability, indicating adequate autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "MeanNN and SDNN are within normal limits, but RMSSD is above typical range, making blanket statement of 'normal HRV' inaccurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unavailable Blood Pressure Data**: Missing blood pressure data prevents assessment of vascular health and may indicate a need for further investigation or monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes missing blood pressure data prevents vascular assessment."
+  }
+ ]
+}

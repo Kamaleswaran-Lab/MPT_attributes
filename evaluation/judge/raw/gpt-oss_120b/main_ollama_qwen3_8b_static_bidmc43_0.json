@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=89.42 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.42\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=375.29 (elevated vs typical resting range) \u26a0\ufe0f (prolonged QTc may indicate risk for arrhythmias)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 375.29\u202fms is inside the normal 350\u2011450\u202fms range; labeling it elevated and implying arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=77.5 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms meets the \u226550\u202fms reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=104 (elevated vs typical range) \u26a0\ufe0f (suggests increased vagal activity, possibly due to stress or medication)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 104\u202fms is above the typical 20\u201150\u202fms range, but the suggested cause (increased vagal activity) is not supported; high values often reflect ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=461.00 (elevated vs typical range) \u26a0\ufe0f (suggests increased pulse arrival time, possibly indicating arterial stiffness)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 461\u202fms exceeds the heuristic 150\u2011250\u202fms range, but interpreting it as arterial stiffness is unsupported due to device delay caveats."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (data missing) (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), correctly reported as unavailable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.13 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.82 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.82\u202fs lies within plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.65 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.65\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=17.39 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.39\u202fbpm falls in the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=2.39 (elevated vs typical range) \u26a0\ufe0f (suggests increased arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SI has no validated reference; calling it elevated and linking to stiffness is not supported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.39 (within typical range) \u2705",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No typical range for RI; stating it is within typical range cannot be verified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=296.00 (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 296\u202fms is plausible but no reference range exists to label it \u2018within typical\u2019 definitively."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=388.00 (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time 388\u202fms is plausible; same limitation as above regarding lack of a reference range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: sample='True' (normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as true aligns with the data and knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (375.29 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; warning of arrhythmia risk is unwarranted."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated arterial stiffness** (SI=2.39) and **increased pulse arrival time** (461 ms) suggest possible vascular dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both SI and PAT interpretations as arterial stiffness or vascular dysfunction are unsupported given lack of validated ranges and device\u2011delay caveats."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Heart rate and respiratory rate** are within normal ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate (~89\u202fbpm) and respiratory rate (~17\u202fbpm) are within normal resting ranges."
+  }
+ ]
+}

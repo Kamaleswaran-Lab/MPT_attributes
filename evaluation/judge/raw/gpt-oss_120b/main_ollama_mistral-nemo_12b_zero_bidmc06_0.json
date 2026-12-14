@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162\u00b0. Above normal range (<150\u00b0). Possible right bundle branch block or intraventricular conduction delay.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Value (162) is above the atrial systole heuristic range, but unit/clinical speculation (RBBB) is not justified."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185\u00b0. Above normal range (<150\u00b0). Possible left bundle branch block or intraventricular conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase reference is 250\u2011350\u202fms; 185\u202fms is below, not above, and units are mismatched."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 37 ms. Within normal range (20-40 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms is well below the 80\u2011120\u202fms reference and even below plausibility limits; cannot be called normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 40 ms. Within normal range (30-45 ms). Normal T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 40\u202fms is far below the 160\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the normal 120\u2011200\u202fms range; statement of normality is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 170 ms. Above normal range (<160 ms). Prolonged ST segment, may indicate ischemia or other abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 170\u202fms is below the 300\u2011400\u202fms reference; claim of prolongation is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479 ms. Within normal range (350-450 ms). Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 bpm. Within normal range (<30 bpm). Normal ectopic depolarization rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.47\u202fbpm is within plausibility limits and roughly within the 12\u201120\u202fbpm heuristic; wording \"<30\" is vague but not wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Below normal range (12-20 bpm). Decreased respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm lies inside the normal 12\u201120\u202fbpm range, not below it."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Within normal range (1-3 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.44\u202fs is plausible (0.3\u201110\u202fs) and matches typical clinical expectations."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Within normal range (1-3 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is within the plausible range and aligns with normal breathing patterns."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 109.4 mmHg. Within normal range (90-120 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg falls inside the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below normal range (60-90 mmHg). Decreased diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the normal 60\u201190\u202fmmHg range as stated."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 68.8 mmHg. Within normal range (70-100 mmHg). Normal mean arterial pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 68.8\u202fmmHg is slightly below the 70\u2011105\u202fmmHg reference; claim of normality is inaccurate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Within normal range (35-65 mmHg). Normal pulse pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.68\u202fmmHg exceeds the typical 30\u201150\u202fmmHg range; describing it as normal stretches the reference."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal ECG intervals**: Prolonged ST segment may indicate ischemia or other abnormalities.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No evidence of a prolonged ST segment in the data; linking to ischemia is speculative."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and rhythm**: Normal HR, PR interval, QT interval, and ectopic depolarization rate.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Several intervals (PR, QT, ST) are outside normal ranges, so stating overall normality is incorrect."
+  }
+ ]
+}

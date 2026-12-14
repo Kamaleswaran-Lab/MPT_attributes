@@ -1,0 +1,29 @@
+Produce a concise, structured clinical interpretation of the patient's physiomarkers, grounded ONLY in the retrieved knowledge below.
+
+RETRIEVED KNOWLEDGE:
+[{DOC_ID}]
+{RETRIEVED_DOCUMENT_TEXT} (one block per retrieved document)
+
+PATIENT DATA SUMMARY:
+{PATIENT_DATA_SUMMARY}
+
+RULES:
+- Report values exactly as given in the patient data; never invent or estimate values or features that are not in the data.
+- Classify deviations correctly: below range = low/decreased/shortened; above range = high/elevated/prolonged.
+- If a value looks physiologically implausible, call it an unreliable measurement instead of interpreting it.
+- Describe findings; do not state definitive diagnoses. Mark uncertain interpretations with "(uncertain)".
+- Use the retrieved reference ranges and plausibility limits to classify each value. If no reference range is retrieved for a feature, describe it without calling it normal or abnormal.
+
+OUTPUT FORMAT (Markdown, 8-16 bullets in total):
+### ❤️ Cardiovascular Health
+- **<FEATURE_ID>**: <value> <unit>. <comparison with reference range>. <one-line significance>.
+### 🫁 Respiratory Function
+- ...
+### 🩸 Vascular Health
+- ...
+### 🩺 Key Clinical Insights
+- ⚠️ or ✅ **<short title>**: <one of the top 2-3 findings>.
+
+Write feature IDs exactly as given in the data, without the statistic suffix (e.g., **ECG_HR_bpm**).
+
+Produce the report now.

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it; labeling as tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00 ms. Below range (shortened atrial systole phase). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 133\u202fms lies inside the 100\u2011150\u202fms reference range; stating it is below range is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Below range (shortened ventricular systole phase). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the 250\u2011350\u202fms reference range, not below it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below range (short P-wave duration). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the 80\u2011120\u202fms range; short P\u2011wave noted correctly with appropriate uncertainty caveat."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 127.00 ms. Below range (short T-wave duration). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 127\u202fms is below the 160\u2011200\u202fms reference range; description matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below range (short PR interval). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below the 120\u2011200\u202fms range; short PR correctly reported with uncertainty."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 241.00 ms. Above range (long ST interval). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval 241\u202fms is below the 300\u2011400\u202fms reference range, yet bullet claims it is above (long)."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 bpm. Below range (bradypnoea). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG\u2011derived respiratory rate 20.03\u202fbpm is at/just above the upper normal limit (12\u201120), not below; labeling as bradypnoea is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 bpm. Above range (tachypnoea). Tachypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm exceeds the 12\u201120\u202fbpm range, correctly identified as tachypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 bpm. Below range (bradypnoea). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Same ECG\u2011derived respiratory rate error as bullet\u202f8; incorrectly described as bradypnoea."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Above range (hypertension). Hypertension.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SBP 117.25\u202fmmHg falls within the 90\u2011140\u202fmmHg range; calling it hypertension is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Below range (low diastolic pressure). Low diastolic pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "DBP 62.17\u202fmmHg is within the 60\u201190\u202fmmHg normal range; stating it is low diastolic pressure is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 80.77 mmHg. Below range (low mean arterial pressure). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "MAP 80.77\u202fmmHg lies inside the 70\u2011105\u202fmmHg reference range; describing it as low MAP is incorrect."
+  }
+ ]
+}

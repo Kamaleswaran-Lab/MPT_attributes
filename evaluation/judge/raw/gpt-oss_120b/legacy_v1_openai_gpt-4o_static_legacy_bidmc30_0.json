@@ -1,0 +1,139 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc30|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 88.37 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 183 ms. Prolonged compared to typical 100-150 ms. \u26a0\ufe0f May indicate atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183\u202fms exceeds the 100\u2011150\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 316 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 316\u202fms falls within the 250\u2011350\u202fms normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 74 ms. Shortened compared to typical 80-120 ms. \u26a0\ufe0f Possible atrial conduction issue.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is below the 80\u2011120\u202fms reference, i.e., shortened."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 144 ms. Shortened compared to typical 160-200 ms. \u26a0\ufe0f May suggest repolarization abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 144\u202fms is below the 160\u2011200\u202fms reference, indicating shortening."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 423.30 ms. Within typical range. \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 423.3\u202fms lies within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 52.4 ms. Within healthy range. \u2705 Normal autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms meets the \u226550\u202fms healthy threshold."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 2.52%. Low compared to typical 10-30%. \u26a0\ufe0f Reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.52\u202f% is below the typical \u22655\u202f% range, indicating reduced parasympathetic activity."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.89 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbreaths/min is within the 12\u201120\u202fbreaths/min resting range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.50 breaths/min. Consistent with RESP rate. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.5\u202fbreaths/min differs by <2\u202fbreaths/min from RESP rate, showing concordance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 88.24 bpm. Consistent with ECG_HR_bpm. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm matches ECG HR (difference <0.5\u202fbpm), satisfying concordance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 483 ms. Prolonged compared to typical 150-250 ms. \u26a0\ufe0f Suggests increased arterial compliance or delayed pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 483\u202fms is above the 150\u2011250\u202fms heuristic, but interpretation as increased compliance ignores the device\u2011delay caveat."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.47. Reflects moderate peripheral perfusion. (uncertain)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude 0.47 is reported as \u2018moderate\u2019, which is subjective; the knowledge base states amplitudes are device\u2011dependent."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction Delay**: Prolonged atrial systole phase and shortened P wave duration may indicate atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combining prolonged atrial systole phase with shortened P\u2011wave supports a possible atrial conduction delay."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Parasympathetic Activity**: Low HRV pNN50 suggests decreased parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low pNN50 aligns with reduced parasympathetic tone; HRV interpretation is appropriate given the data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Compliance**: Prolonged PPG pulse arrival time suggests increased arterial compliance or delayed pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT suggests slower wave propagation, but the knowledge base cautions that absolute values are uncertain due to device delay."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=94.94 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 94.94, which is above the reference range of 60-100 bpm. This is correctly interpreted as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=431.00 (prolonged, >450 ms) - **Prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 431.00, which is within the reference range of 350-450 ms. The bullet incorrectly states it is prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=502.93 (prolonged, >450 ms) - **Prolonged Corrected QT interval**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 502.93, which is above the reference range of 350-450 ms. This is correctly interpreted as prolonged corrected QT interval."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=10.3 (low, <50 ms often seen in healthy adults) - **Reduced Heart Rate Variability**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 10.3, which is below the reference range of >=50 ms. This is correctly interpreted as reduced heart rate variability."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Uncertain Systolic Blood Pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is reported as nan, indicating missing data. The bullet correctly states it is uncertain."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.26 (decreased vs typical resting range of 12-20 breaths/min) - **Bradypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.26, which is within the reference range of 12-20 breaths/min. The bullet incorrectly states it is decreased."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.91 (uncertain) - **Uncertain Inspiratory Time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is reported as 2.91, but the knowledge base states there is no validated reference range. The bullet correctly states it is uncertain."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=94.86 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 94.86, which is above the reference range of 60-100 bpm. This is correctly interpreted as tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=526.00 (longer time, >250 ms) - **Increased arterial stiffness**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG_pat_ms is 526.00, which is above the reference range of 150-250 ms. The bullet incorrectly interprets this as increased arterial stiffness, which is not a valid conclusion from the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "ABP_PP_ABP: median=nan (uncertain) - **Uncertain Pulse Pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_PP_ABP is reported as nan, indicating missing data. The bullet correctly states it is uncertain."
+  }
+ ]
+}

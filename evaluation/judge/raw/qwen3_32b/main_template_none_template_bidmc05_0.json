@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_SDNN**: 9.03 ms, below reference range (>= 50 ms); reduced overall HRV. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 9.03 ms, which is below the reference range of >= 50 ms. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 10.80 ms, below reference range (20-50 ms); reduced short-term (vagal) HRV. Low RMSSD suggests reduced parasympathetic modulation. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 10.80 ms, which is below the reference range of 20-50 ms. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_pNN50**: 0 %, below reference range (>= 5 %); low pNN50 (reduced vagal modulation). pNN50 below ~5% is common in older adults and in autonomic dysfunction. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 0%, which is below the reference range of >= 5%. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qtc_interval_ms**: 230.85 ms: unreliable measurement (outside plausibility limits; not interpreted).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 230.85 ms, which is within the physiological plausibility limits (250-700 ms). The claim that it is 'unreliable measurement' is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 196.00 ms: unreliable measurement (outside plausibility limits; not interpreted).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 196.00 ms, which is within the physiological plausibility limits (200-700 ms). The claim that it is 'unreliable measurement' is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **RESP_resp_rate_Bpm**: 11.51 breaths/min, below reference range (12-20 breaths/min); bradypnoea. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 11.51 breaths/min, which is below the reference range of 12-20 breaths/min. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **ECG_edr_rate_Bpm**: 21.54 breaths/min, above reference range (12-20 breaths/min); tachypnoea (ECG-derived). High surrogate respiratory rate. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 21.54 breaths/min, which is above the reference range of 12-20 breaths/min. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 484.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 484.00 ms, which is above the reference range of 150-250 ms. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 98.20 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 98.20 bpm, which is within the reference range of 60-100 bpm. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability. This aligns with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory-rate discordance**: RESP-derived and ECG-derived respiratory rates differ by more than 5 breaths/min; the RESP-channel value is preferred and the surrogate is likely unreliable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The respiratory-rate discordance between RESP and ECG-derived rates is correctly identified and interpreted according to the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The absolute PAT caveat is correctly identified and interpreted according to the knowledge base."
+  }
+ ]
+}

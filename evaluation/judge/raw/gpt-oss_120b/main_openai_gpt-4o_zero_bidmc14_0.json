@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Elevated. Indicates possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 94.94\u202fbpm is within the normal reference range (60\u2011100\u202fbpm); labeling it as elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Prolonged. Suggests risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 502.93\u202fms exceeds the normal range (350\u2011450\u202fms) and is correctly described as prolonged with associated arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms. Low. Reflects reduced heart rate variability, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN of 10.3\u202fms is well below the \u226550\u202fms reference, appropriately interpreted as low HRV indicating possible autonomic dysfunction."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.162. Low. Suggests parasympathetic dominance or reduced sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 0.162 is below the 0.5\u20113.0 reference, correctly described as low suggesting parasympathetic dominance/reduced sympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 13.26\u202fbpm falls within the normal range (12\u201120\u202fbpm) and is accurately reported as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.91 seconds. No reference range provided. Normal inspiratory time (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time of 2.91\u202fs lies within plausibility limits, but no validated reference range exists; stating it is \u2018normal\u2019 is uncertain."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm. Elevated. Consistent with elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate of 94.86\u202fbpm is within the normal range (60\u2011100\u202fbpm); calling it elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms. No reference range provided. Normal pulse arrival time (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 526\u202fms exceeds the typical heuristic range (150\u2011250\u202fms) though still plausible; describing it as \u2018normal\u2019 is misleading."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The prolonged QTc interval of 502.93 ms suggests a risk for arrhythmias, which requires further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates the prolonged QTc finding and its arrhythmia risk, which aligns with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low HRV_HRV_SDNN of 10.3 ms indicates potential autonomic dysfunction, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately reflects low SDNN as reduced HRV indicating possible autonomic dysfunction."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm of 13.26 bpm is within the normal range, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly states that the respiratory rate is within normal limits."
+  }
+ ]
+}

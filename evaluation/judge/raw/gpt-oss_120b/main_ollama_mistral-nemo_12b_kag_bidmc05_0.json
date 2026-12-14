@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Above reference range. Prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "166\u202fms exceeds the atrial systole reference (100\u2011150\u202fms) and matches knowledge of possible delayed AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below reference range. Shortened ventricular systole phase, often rate-related (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "151\u202fms is below the ventricular systole reference (250\u2011350\u202fms); linking it to tachycardia is speculative because heart rate is normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "87\u202fms lies within the P\u2011wave duration reference (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "160\u202fms is inside the PR\u2011interval reference (120\u2011200\u202fms)."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 87.50 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "87.5\u202fms falls within the ST\u2011segment reference (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms. Below reference range. Reduced overall HRV, associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f9.03\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 10.80 ms. Below reference range. Reduced short-term (vagal) HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD\u202f10.8\u202fms is below the 20\u201150\u202fms reference, indicating reduced short\u2011term vagal HRV."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.99 ratio. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio\u202f0.99 lies within the 0.5\u20113.0 reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 breaths/min. Below reference range. Bradypnoea, consider sedation, opioids or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbreaths/min is below the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 breaths/min. Above reference range. Tachypnoea (ECG-derived).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.54\u202fbreaths/min exceeds the 12\u201120\u202freference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Above reference range. Long pulse arrival time, suggests slower propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms exceeds the 150\u2011250\u202fms heuristic; knowledge states absolute values are uncertain, so suggesting slower propagation is not fully justified."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are low, matching the rule for globally reduced HRV."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by 0\u202fbpm (<5\u202fbpm), confirming concordance per the rule."
+  }
+ ]
+}

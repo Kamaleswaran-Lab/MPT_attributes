@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.82\u202fbpm lies within the reference range 60\u2011100\u202fbpm; description of normal heart rate is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485 ms. Above reference range (350-450 ms). Prolonged QT interval; may accompany repolarisation abnormality or QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 485\u202fms exceeds the reference range 350\u2011450\u202fms, correctly identified as prolonged with appropriate cautious wording."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm is within the reference range 12\u201120\u202fbreaths/min; statement of normal rate is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 bpm. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.83\u202fbpm exceeds the upper limit of the reference range (12\u201120); bullet incorrectly claims it is within range."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Above reference range (90-140 mmHg). Hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic BP 167.89\u202fmmHg is above the reference range 90\u2011140\u202fmmHg; labeling as hypertension aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 67.63 mmHg. Within reference range (60-90 mmHg). Normal diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic BP 67.63\u202fmmHg falls within the reference range 60\u201190\u202fmmHg; description of normal diastolic pressure is correct."
+  }
+ ]
+}

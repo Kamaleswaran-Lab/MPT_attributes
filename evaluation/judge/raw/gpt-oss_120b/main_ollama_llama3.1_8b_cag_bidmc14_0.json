@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 94.94\u202fbpm is within the reference range (60\u2011100\u202fbpm); the bullet incorrectly labels it as above range and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval of 431\u202fms falls inside the reference range (350\u2011450\u202fms); calling it below range is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 502.93\u202fms exceeds the reference range (350\u2011450\u202fms) and the comment about torsade risk matches the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.78 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate of 15.78\u202fbpm is within the normal range (12\u201120\u202fbpm); labeling it as below range is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate of 13.26\u202fbpm lies within the reference range (12\u201120\u202fbpm); the bullet wrongly calls it low."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is not present in the data; stating it is not reported is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP systolic pressure is missing (nan); the bullet asserts an implausible measurement, which cannot be derived from the data."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP diastolic pressure is missing; claiming it is unreliable due to physiological implausibility is unsupported."
+  }
+ ]
+}

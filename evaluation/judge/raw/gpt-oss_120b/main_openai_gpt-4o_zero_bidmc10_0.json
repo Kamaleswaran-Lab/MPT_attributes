@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc10|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc10",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 82.19 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 82.19\u202fbpm is within the reference 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 79.00 ms. Shortened. May suggest pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 79\u202fms is below the 120\u2011200\u202fms range; short PR may suggest pre\u2011excitation (uncertain)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 366.06 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 366.06\u202fms falls within the normal 350\u2011450\u202fms reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 45.1 ms. Within normal range. Reflects normal heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 45.1\u202fms is below the \u226550\u202fms normal threshold, yet bullet claims it is normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 67.4 ms. Within normal range. Indicates normal parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 67.4\u202fms exceeds the 20\u201150\u202fms reference; bullet incorrectly states it is normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.514. Within normal range. Suggests balanced autonomic nervous system activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.514 lies within the 0.5\u20113.0 normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.79 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.79\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.48 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.48\u202fs is physiologically plausible (0.3\u201110\u202fs) but no formal normal range exists; saying \u2018normal\u2019 is imprecise."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.71 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.71\u202fs is within plausibility limits yet lacks a defined normal range; wording is vague."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 82.19 bpm. Within normal range. Consistent with normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 82.19\u202fbpm matches ECG HR and lies in the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms. No reference range provided. Interpretation uncertain without context.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the heuristic 150\u2011250\u202fms range; knowledge base does provide a reference, contrary to bullet claim of no range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened PR Interval**: The ECG_pr_interval_ms is shortened, which may suggest pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats short PR interval interpretation consistent with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Balanced Autonomic Function**: HRV_HRV_LFHF indicates balanced autonomic nervous system activity, reflecting good cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio within normal range supports a balanced autonomic profile as described."
+  }
+ ]
+}

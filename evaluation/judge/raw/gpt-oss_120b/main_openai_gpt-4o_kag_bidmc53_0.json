@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.74 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 92.74\u202fbpm falls within the 60\u2011100\u202fbpm adult resting reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms is within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms. Below reference range. Short P wave; rarely clinically meaningful in isolation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the 80\u2011120\u202fms range; short P\u2011waves are rarely clinically meaningful alone."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 263.00 ms. Below reference range. Short ST interval; rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 263\u202fms is below the 300\u2011400\u202fms reference range; interpretation matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 121.50 ms. Above reference range. Long ST segment; may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 121.5\u202fms is just above the 80\u2011120\u202fms range; long ST segment can be seen with hypocalcaemia."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 117.92 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN \u2248118\u202fms exceeds the \u226550\u202fms lower limit, thus within reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 165.51 ms. Above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD \u2248166\u202fms is above the 20\u201150\u202fms range; high values often reflect ectopy/artifact in critically ill patients."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.30 ratio. Below reference range. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.30 is below the 0.5\u20113.0 reference, indicating relative HF predominance."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.52 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.61 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.61\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 93.17 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 93.17\u202fbpm falls inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 494.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms is above the heuristic 150\u2011250\u202fms range, but knowledge cautions that absolute PAT values are uncertain due to device delays; physiological interpretation may be overreaching."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <5\u202fbpm, satisfying the concordance rule."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-Rate Concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and EDR rates differ by <2\u202fbreaths/min, meeting the concordance criterion."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular Rhythm or Ectopy Suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone. ```",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Very high RMSSD suggests irregular rhythm or ectopy; aligns with the rule about high beat\u2011to\u2011beat variability in critically ill adults."
+  }
+ ]
+}

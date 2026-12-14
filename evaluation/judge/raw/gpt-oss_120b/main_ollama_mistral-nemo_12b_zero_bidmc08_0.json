@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Above reference range (<70 bpm). Elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range for ECG_HR_bpm is 60-100 bpm; 99.83 is within range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00 ms. Within normal range (120-150 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 141\u202fms is within the correct reference (100\u2011150\u202fms) but the bullet cites an incorrect normal range (120\u2011150\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 269.00 ms. Within normal range (230-280 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "269\u202fms lies in the true reference (250\u2011350\u202fms); bullet uses a slightly different range (230\u2011280\u202fms) but still describes it as normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Above reference range (<120 ms). Prolonged P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 102\u202fms is within the reference 80\u2011120\u202fms; bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Within normal range (100-130 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122\u202fms is below the reference 160\u2011200\u202fms; bullet wrongly states it is normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Within normal range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 127\u202fms falls within the reference 120\u2011200\u202fms and interpretation matches."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 215.00 ms. Above reference range (<160 ms). Prolonged ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 215\u202fms is below the reference 300\u2011400\u202fms; bullet incorrectly labels it as prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 92.00 ms. Below reference range (>140 ms). Shortened ST segment duration (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 92\u202fms lies within its reference 80\u2011120\u202fms; bullet claims it is short and uses wrong threshold (>140\u202fms)."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 396.00 ms. Within normal range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 396\u202fms is within the reference 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Above reference range (<450 ms). Prolonged QT interval corrected.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.03\u202fms exceeds the upper reference limit of 450\u202fms, correctly identified as prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.19 bpm. Within normal range (10-30 bpm).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 21.19\u202fbpm is within plausibility limits (4\u201160) but above the strict reference 12\u201120; bullet\u2019s broader \u201cnormal\u201d range (10\u201130) is only partially aligned."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm. Within normal range (12-20 bpm).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbpm exceeds the reference upper limit of 20\u202fbpm; bullet incorrectly says it is within normal range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.49 s. Within normal range (<1.5 s).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.49\u202fs is within plausibility limits; stating \u201cwithin normal (<1.5\u202fs)\u201d is vague but not contradictory."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.34 s. Within normal range (>1 s).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.34\u202fs is plausible; bullet\u2019s claim of \u201cnormal (>1\u202fs)\u201d lacks a defined reference but is acceptable as descriptive."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** are unreliable measurements (missing values).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are missing (nan), so labeling them unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 99.83 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 99.83\u202fbpm is not tachycardic by the reference (>100\u202fbpm); bullet incorrectly flags tachycardia."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged P wave and ST segment durations**: ECG_P_duration is 102 ms, and ECG_st_interval_ms is 215 ms.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Both P\u2011wave duration and ST interval are within normal limits; bullet falsely labels them as prolonged."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory function**: Respiratory rate is within normal range at 21.31 bpm with normal inspiration and expiration times.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is slightly above the reference range, so calling respiratory function \u201cnormal\u201d is inaccurate."
+  }
+ ]
+}

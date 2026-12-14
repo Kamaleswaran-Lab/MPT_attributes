@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval; may increase risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is above the reference range of 350-450 ms. The interpretation of a prolonged QTc interval is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 144 ms (typical: >50 ms) \u2014 Elevated overall HRV; indicates good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 144 ms, which is above the reference range of >=50 ms. The interpretation of elevated HRV is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 121.18 mmHg, which is within the reference range of 90-140 mmHg. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure; may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 37.44 mmHg, which is below the reference range of 60-90 mmHg. The interpretation of decreased diastolic blood pressure is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.99 bpm, which is within the reference range of 12-20 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.95 s (uncertain) \u2014 Inspiratory time within expected range (typical not provided).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement that inspiratory time is within expected range is correct, but the reference range is not provided in the knowledge base. The interpretation is reasonable but lacks a specific reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm (typical range: compare with ECG_HR) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.00 bpm, which is close to the ECG_HR of 81.19 bpm. The interpretation of a normal pulse rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.21 (uncertain) \u2014 Arterial stiffness index; interpretation uncertain without typical range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.21, but the knowledge base states that it has no validated reference range. The interpretation is reasonable but lacks a specific reference."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 508.00 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time; suggests arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 508.00 ms, which is above the reference range of 150-250 ms. The knowledge base explicitly states that absolute PAT values are uncertain and should not be interpreted as definite arterial compliance. The interpretation is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QTc interval (489.73 ms) may necessitate further cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc interval (489.73 ms) is correctly identified and the recommendation for further cardiac evaluation is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased diastolic blood pressure (37.44 mmHg) raises concern for potential hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The decreased diastolic blood pressure (37.44 mmHg) is correctly identified and the concern for hemodynamic instability is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Overall cardiovascular and respiratory metrics are within normal ranges, indicating stable function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement that cardiovascular and respiratory metrics are within normal ranges is mostly correct, but it omits the prolonged QTc interval and decreased diastolic blood pressure, which are significant findings."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=89.09 bpm (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 89.09 bpm, which is within the reference range of 60-100 bpm. The interpretation as 'normal heart rate' is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=370.00 ms (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 370 ms, which is within the reference range of 350-450 ms. The report incorrectly states it as 'prolonged (>450 ms)' and misinterprets the clinical significance."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=417.85 ms (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 417.85 ms, which is above the reference range of 350-450 ms. The report correctly identifies it as 'prolonged (>450 ms)' and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=201 ms (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: potential decreased resilience to stress",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 201 ms, which is within the reference range of >=50 ms. The interpretation is correct, but the statement 'lower values may indicate reduced autonomic variability' is imprecise since 201 ms is not a low value."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan mmHg (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess blood pressure",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (nan), and the report correctly states it as 'unable to determine due to missing data' with no clinical significance inferred."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.54 bpm (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.54 bpm, which is within the reference range of 12-20 breaths/min. The interpretation as 'normal respiratory rate' is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.42 s (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is missing (nan), and the report correctly states it as 'unable to determine due to missing data' with no clinical significance inferred."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=88.89 bpm (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 88.89 bpm, which is within the reference range of 60-100 bpm. The interpretation as 'normal pulse rate' is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=0.97 (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess arterial stiffness",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 0.97, but the knowledge base states that PPG_SI has no validated reference range. The report correctly states it as 'unable to determine due to missing data' with no clinical significance inferred."
+  }
+ ]
+}

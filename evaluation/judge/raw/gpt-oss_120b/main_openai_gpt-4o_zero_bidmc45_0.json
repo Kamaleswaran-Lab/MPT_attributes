@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 63.46 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 63.46\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.83 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms exceeds the heuristic normal upper limit (450\u202fms) and is correctly described as prolonged with uncertain arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 186 ms. Elevated. Suggests high heart rate variability, which may indicate good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 186\u202fms is above the \u226550\u202fms normal threshold, but interpreting it as unequivocally indicating good autonomic function ignores knowledge that high SDNN can reflect ectopy or artefact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.39. Elevated. Indicates sympathetic dominance in autonomic balance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.39 lies within the reference range 0.5\u20113.0; calling it elevated and indicating sympathetic dominance is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.85 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm 15.85\u202fbpm is within the normal adult resting range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.92 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.92\u202fs is within plausibility limits but no validated normal range exists; stating it is \u2018within normal range\u2019 is slightly overstated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.85 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.85\u202fs is plausible yet lacks a defined normal reference; claiming normality is mildly inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.82 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 66.82\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.07. Within normal range. Suggests normal stiffness index, indicating good arterial elasticity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated normal range; stating it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.37. Within normal range. Suggests normal reflection index, indicating normal vascular tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_RI also lacks a reference range; claiming normality is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged, which may suggest a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats bullet\u202f2: QTc 466.83\u202fms is prolonged and may carry arrhythmia risk (uncertain)."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Rates**: Both ECG_HR_bpm and RESP_resp_rate_Bpm are within normal ranges, indicating stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG heart rate and respiratory rate are within their respective normal ranges, supporting a statement of stable function."
+  }
+ ]
+}

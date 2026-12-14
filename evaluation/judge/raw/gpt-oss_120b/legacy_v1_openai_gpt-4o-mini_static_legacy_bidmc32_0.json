@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc32|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.41 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 81.41\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 347 ms (typical range: 350-450 ms) \u2014 Slightly shortened QT interval; potential risk for arrhythmias (\u26a0\ufe0f).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 347\u202fms is slightly below the 350\u2011450\u202fms range, but stating a risk for arrhythmias adds speculative interpretation not in the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.2 ms (typical: >50 ms) \u2014 Decreased HRV; may indicate reduced autonomic variability (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is well below the \u226550\u202fms reference, correctly interpreted as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 74.6% (typical: ~10-30%) \u2014 Elevated parasympathetic activity; suggests good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Patient data shows pNN50\u202f=\u202f0.746 (\u22480.7\u202f%), not 74.6\u202f%; the bullet vastly overstates the value."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 24.79 bpm (typical range: 12-20 bpm) \u2014 Elevated respiratory rate; potential tachypnea indicating distress (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.79\u202fbpm exceeds the 12\u201120\u202fbpm range, correctly flagged as elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.18 s (uncertain) \u2014 Inspiratory time appears normal but requires further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.18\u202fs is plausible; the bullet appropriately notes uncertainty without false claims."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.19 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.19\u202fbpm lies within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.82 (uncertain) \u2014 Arterial stiffness is within a typical range; further assessment needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is \u2018within a typical range\u2019 is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 565 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests increased arterial compliance (\u2705).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 565\u202fms is above the 150\u2011250\u202fms heuristic, but interpretation as increased compliance ignores the device\u2011delay caveat."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concerns**: Elevated respiratory rate and decreased HRV may indicate underlying stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate and low HRV are both present; suggesting possible stress or autonomic dysfunction is a reasonable insight."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concerns**: Shortened QT interval could pose a risk for arrhythmias; monitoring recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened QT is noted correctly, but asserting arrhythmia risk goes beyond the knowledge base which flags short QT as often artefactual."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal**: Heart rate and pulse rate are within normal limits, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and pulse rate are within normal ranges, supporting a statement of stable cardiovascular function."
+  }
+ ]
+}

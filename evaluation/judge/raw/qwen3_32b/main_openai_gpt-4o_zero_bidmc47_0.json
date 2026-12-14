@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 83.57 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms. Below normal range. Suggests shortened QT interval (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 296.67 ms, which is within the reference range of 350-450 ms, not below it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 34.9 ms. Within normal range. Reflects normal heart rate variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 34.9 ms, which is below the reference range of >=50 ms, not within it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 49.7 ms. Within normal range. Indicates normal parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 49.7 ms, which is within the reference range of 20-50 ms, but the interpretation is incorrect as it suggests normal parasympathetic activity when the value is at the upper limit."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.536. Below normal range. Suggests reduced sympathetic activity (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.536, which is within the reference range of 0.5-3.0, not below it."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm. Slightly elevated. May indicate increased respiratory demand or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.99 bpm, which is slightly above the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 108.23 mmHg. Within normal range. Suggests normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 108.23 mmHg, which is within the reference range of 90-140 mmHg."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 56.65 mmHg. Below normal range. Indicates low diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 56.65 mmHg, which is below the reference range of 60-90 mmHg."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 73.83 mmHg. Within normal range. Suggests adequate mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is 73.83 mmHg, which is within the reference range of 70-105 mmHg."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 105.00 ms. No reference range provided. Interpretation uncertain.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 105.00 ms, which is below the reference range of 150-250 ms, not 'no reference range provided'."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: ABP_DBP is below normal range, which may indicate hypotension or reduced vascular resistance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is below the reference range, indicating low diastolic blood pressure."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: ECG_qtc_interval_ms is below normal range, suggesting potential electrolyte imbalance or other cardiac conditions (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is within the reference range, not below it, so the claim of a shortened QT interval is incorrect."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Variability**: ECG_HR_bpm and HRV metrics indicate normal cardiovascular function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is below the reference range, not within it, so the claim of normal cardiovascular function is incorrect."
+  }
+ ]
+}

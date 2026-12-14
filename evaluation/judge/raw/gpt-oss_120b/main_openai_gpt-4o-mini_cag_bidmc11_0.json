@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.59 bpm. Above range (60-100 bpm). Indicates tachycardia, which may reflect physiological stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.59\u202fbpm is within the normal range (60\u2011100) but bullet calls it above range and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 121.00 ms. Within range (100-150 ms). Suggests normal atrial systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 121\u202fms lies within reference 100\u2011150\u202fms; description matches."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within range (250-350 ms). Indicates normal ventricular systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "293\u202fms is within ventricular systole range 250\u2011350\u202fms; statement correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.50 ms. Below range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52.5\u202fms is below 80\u2011120\u202fms; note of possible artifact aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.50 ms. Above range (160-200 ms). Indicates a prolonged T-wave duration, which may suggest repolarization abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 122.5\u202fms is below the reference (160\u2011200\u202fms), yet bullet says it is above and prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 108.00 ms. Below range (120-200 ms). Suggests a short PR interval, potentially indicating pre-excitation or a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is below 120\u2011200\u202fms; short PR comment matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 334.00 ms. Below range (350-450 ms). Indicates a short QT interval; however, this may be influenced by heart rate (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 334\u202fms is below 350\u2011450\u202fms; short QT note is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 386.61 ms. Within range (350-450 ms). Suggests a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 386.61\u202fms falls within 350\u2011450\u202fms; normal interpretation correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.77 breaths/min. Within range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.77\u202fbpm is within 12\u201120\u202fbpm; statement accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.84 s. Descriptive only. Duration of inspiratory phase; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time described as descriptive only, matching knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.16 s. Descriptive only. Duration of expiratory phase; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described as descriptive only, matching knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 92.59 bpm. Above range (60-100 bpm). Indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 92.59\u202fbpm is within normal range; bullet incorrectly labels it above range and tachycardia."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.38 a.u.. Descriptive only. No validated reference range; higher values may suggest stiffer arteries but must be interpreted with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value has no validated reference; descriptive comment appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.16 ratio. Descriptive only. Reflects wave reflection and peripheral vascular tone; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value described descriptively, consistent with knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 494.00 ms. Above range (150-250 ms). Suggests a long pulse arrival time, which may indicate slower pulse-wave propagation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms exceeds heuristic range; bullet notes uncertainty, aligning with rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate of 92.59 bpm indicates tachycardia, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.59\u202fbpm is not tachycardic; claim of tachycardia is incorrect."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short P-wave Duration**: P-wave duration of 52.50 ms suggests a potential delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short P\u2011wave duration noted as possible artifact, consistent with data and knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged T-wave Duration**: T-wave duration of 122.50 ms may indicate repolarization abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration is short, not prolonged; bullet mischaracterizes it."
+  }
+ ]
+}

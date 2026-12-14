@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=102.39 bpm; elevated vs typical resting range (~60-100 bpm) \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the resting reference (60\u2011100) and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=401.64 ms; prolonged (>450 ms) \u26a0\ufe0f *Prolonged QTc may indicate risk of arrhythmias*",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 401.64\u202fms lies within the normal range (350\u2011450\u202fms); the bullet incorrectly calls it prolonged and suggests arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=95 ms; decreased vs typical range (>50 ms) \u26a0\ufe0f *Reduced HRV may indicate reduced autonomic variability*",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 95\u202fms exceeds the lower reference (\u226550\u202fms), so it is not decreased; the bullet misstates a reduction and infers reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Blood pressure (ABP_SBP, ABP_DBP): missing data \u2753 *Incomplete blood pressure data*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic/diastolic values are missing (nan), matching the statement of incomplete data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=17.43 bpm; normal (~12-20 breaths/min) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm falls within the normal resting range (12\u201120) and is correctly described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time: missing data \u2753 *Incomplete respiratory timing data*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory times are present (1.64\u202fs, 1.67\u202fs); the bullet incorrectly claims missing data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=102.39 bpm; elevated vs typical resting range (~60-100 bpm) \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 102.39\u202fbpm exceeds the resting range (60\u2011100) and is correctly labeled tachycardia."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.50; increased vs typical range may indicate arterial stiffness \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value for PPG_SI is given, but no validated reference range exists; stating it is \u201cincreased vs typical range\u201d is not supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=480 ms; prolonged (>250 ms) \u26a0\ufe0f *Prolonged PAT may indicate decreased arterial stiffness*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 480\u202fms exceeds the heuristic normal (150\u2011250\u202fms); prolonged PAT correctly interpreted as suggesting lower arterial stiffness."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Elevated heart rate and prolonged QTc interval warrant further investigation for potential arrhythmia risk.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged, so linking elevated HR and a prolonged QTc to arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern**: Decreased HRV and increased arterial stiffness index suggest possible cardiovascular dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HRV (SDNN) is not decreased and the stiffness index lacks a reference; the combined claim of dysfunction is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Respiratory rate within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits, correctly stated as normal."
+  }
+ ]
+}

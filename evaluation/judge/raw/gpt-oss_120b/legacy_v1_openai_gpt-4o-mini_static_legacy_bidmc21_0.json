@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc21|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: tachycardia may indicate stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range and described as tachycardia without diagnostic claim."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms (decreased vs typical range of ~100-150 ms). Clinical significance: potential abnormal atrial contraction timing.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 119\u202fms lies within the 100\u2011150\u202fms reference; it is not decreased."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms (prolonged vs typical range of ~250-350 ms). Clinical significance: indicates potential ventricular dysfunction or abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase of 3984.5\u202fms exceeds physiological plausibility limits (\u2264700\u202fms); interpreting it as a cardiac dysfunction is invalid."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms (decreased vs typical >50 ms). Clinical significance: reduced autonomic variability may indicate stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is well below the \u226550\u202fms reference and described as reduced variability."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 11.2 (elevated, typical ~0.5-3). Clinical significance: suggests a strong sympathetic dominance, potentially indicating stress or anxiety.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 is above the typical 0.5\u20113 range, but the statement omits the caveat that HRV indices require sinus rhythm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm (normal vs typical resting range of ~12-20 bpm). Clinical significance: indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm falls within the 12\u201120\u202fbpm reference range and is called normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s (normal, typical not specified). Clinical significance: within expected range for inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.66\u202fs has no defined reference; stating it as normal is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is above the 60\u2011100\u202fbpm range, correctly labeled elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25 (normal, typical not specified). Clinical significance: suggests normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; calling it \"normal\" is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44 (decreased, typical not specified). Clinical significance: may indicate altered peripheral resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Negative reflection index likely reflects fiducial\u2011point error; interpreting it as altered peripheral resistance is unfounded."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (123.20 bpm) may require further evaluation for underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General warning about tachycardia is appropriate and non\u2011diagnostic."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: Ventricular phase duration (3984.50 ms) suggests potential cardiac dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Uses the implausible ventricular phase value to suggest cardiac dysfunction, which is an invalid physiological interpretation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Rate**: Normal respiratory rate (18.43 bpm) indicates no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal respiratory rate correctly described as indicating no immediate distress."
+  }
+ ]
+}

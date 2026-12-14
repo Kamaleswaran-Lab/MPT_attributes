@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 179.00 ms. Within reference range (100-150 ms). Suggests a normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 179\u202fms exceeds the 100\u2011150\u202fms reference range but bullet says it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 325.00 ms. Within reference range (250-350 ms). Suggests a normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 325\u202fms lies inside the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.00 ms. Below reference range (80-120 ms). May be due to delineation artifact on single-lead ECG; treat as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52\u202fms is below the 80\u2011120\u202fms range; note about possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 128.00 ms. Within plausible limits (50-400 ms), but outside heuristic range (160-200ms); interpret with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 128\u202fms is within plausibility limits and outside the heuristic 160\u2011200\u202fms range as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below reference range (120-200 ms). May indicate pre-excitation or junctional/ectopic atrial rhythm; delineation artifact is also possible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms reference; possible causes listed are consistent with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 306.00 ms. Within plausible limits (100-600 ms), but outside heuristic range (300-400ms); interpret with caution.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 306\u202fms falls within the heuristic range 300\u2011400\u202fms, but bullet claims it is outside."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 434.00 ms. Within reference range (350-450 ms). Suggests a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 434\u202fms is inside the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Within reference range (350-450 ms). Suggests a normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the 350\u2011450\u202fms reference; bullet incorrectly says it is normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 bpm. Within reference range (12-20 breaths/min). Suggests a normal surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.45\u202fbpm lies within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm. Within reference range (12-20 breaths/min). Suggests a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 14.84\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; description is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.24 bpm. Within reference range (60-100 bpm). Suggests a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.24\u202fbpm falls within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Outside plausible limits (80-600 ms); unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 468\u202fms is inside plausibility limits (80\u2011600\u202fms); bullet incorrectly labels it unreliable."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. No dicrotic notch detected; may reflect age, arterial stiffness or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent; explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.21 a.u.. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; descriptive comment is fine."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG PR Interval Shortening:** The shortened PR interval (94 ms) warrants further investigation to rule out pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": true,
+   "reason": "Short PR interval factually correct, but recommending further investigation constitutes a clinical recommendation."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate and QTc:** The heart rate (76.53 bpm) and corrected QT interval (470.26 ms) are within normal limits, suggesting no immediate risk of arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is prolonged (470\u202fms); stating no arrhythmia risk is inaccurate and provides unwarranted reassurance."
+  }
+ ]
+}

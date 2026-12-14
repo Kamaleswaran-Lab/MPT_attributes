@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=92.74 bpm; typical resting range: ~60-100 bpm \u2192 **elevated**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=92.74 bpm is above the reference range of 60-100 bpm, correctly labeled as elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Tachycardia may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation is plausible but lacks specificity. The knowledge base does not support 'cardiac pathology' as a direct cause without further context."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=409.09 ms; typical: ~350-450 ms \u2192 **prolonged**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=409.09 ms is above the reference range of 350-450 ms, correctly labeled as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Prolonged QTc may increase risk of arrhythmias and sudden cardiac death.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation aligns with the knowledge base, which states prolonged QTc increases arrhythmia risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=118 ms; typical: >50 ms often seen in healthy adults \u2192 **normal**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=118 ms is within the reference range (>50 ms), correctly labeled as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Normal HRV suggests adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation aligns with the knowledge base, which states normal HRV suggests adequate autonomic function."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=19.52 breaths/min; typical resting range: ~12-20 breaths/min \u2192 **elevated**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=19.52 breaths/min is above the reference range of 12-20 breaths/min, correctly labeled as elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "Clinical significance: Tachypnea may indicate respiratory distress or anxiety.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation is plausible but lacks specificity. The knowledge base does not support 'anxiety' as a direct cause without further context."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=93.17 bpm; compare with ECG_HR_bpm \u2192 **consistent**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=93.17 bpm and ECG_HR_bpm median=92.74 bpm are within 1 bpm, correctly labeled as consistent."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=12.21; higher \u2192 stiffer arteries \u2192 **elevated**.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range, so labeling it as 'elevated' is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Clinical significance: Higher SI may indicate increased arterial stiffness, associated with aging and cardiovascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of PPG_SI as indicating arterial stiffness is speculative, as the knowledge base states it has no validated reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Prolonged QTc interval (409.09 ms) warrants further evaluation for potential arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern is valid and supported by the data and knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Normal: Heart rate variability (HRV_HRV_SDNN) is within normal range, suggesting adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement is accurate and supported by the data and knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\ud83d\udccc Recommendation: Monitor respiratory rate closely due to elevated levels (19.52 breaths/min), which may indicate distress or anxiety. **Uncertain interpretations:**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The recommendation is reasonable and supported by the elevated respiratory rate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "Some features have limited data points (n=unknown), making ranges uncertain. Further monitoring and analysis are recommended for these metrics.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement is accurate and supported by the data (n=unknown for many features)."
+  }
+ ]
+}

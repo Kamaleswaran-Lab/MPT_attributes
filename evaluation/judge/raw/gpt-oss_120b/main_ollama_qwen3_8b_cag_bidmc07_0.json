@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and is within the reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 114.00 ms. Below reference range (120-200 ms). Short PR interval; may reflect delineation error or pre-excitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval value is below the reference range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc exceeds the reference range and the risk comment follows the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 666 ms. Below reference range (600-1000 ms). Short mean NN interval; corresponds to heart rate above ~100 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MeanNN of 666\u202fms is within (not below) the 600\u20111000\u202fms reference range; the bullet states the opposite."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 2.41 ms. Below reference range (>= 50 ms). Reduced overall HRV; indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is far below the \u226550\u202fms reference, correctly described as reduced HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 2.17 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV; suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is below its 20\u201150\u202fms range; interpretation matches knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.23. Above reference range (0.5-3.0). High LF/HF ratio; relative predominance of LF power.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 2.23 lies within the 0.5\u20113.0 reference; bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.07 breaths/min. Within reference range (12-20 breaths/min). Normal resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is effectively within the 12\u201120\u202fbpm resting range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.58 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate is within its reference limits."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. No data to assess PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG\u2011derived respiratory rate was provided; statement reflects the data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 444.00 ms. Above reference range (150-250 ms). Long pulse arrival time; suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is correctly identified as above the heuristic range, but the physiological interpretation exceeds the knowledge\u2011base caution about uncertainty."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 a.u. No validated reference range; descriptive only. Higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; description matches guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.31. No validated reference range; descriptive only. Sensitive to vasomotor tone and probe site.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated reference; statement aligns with knowledge base."
+  }
+ ]
+}

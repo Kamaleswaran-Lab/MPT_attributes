@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.36\u202fbpm falls within the 60\u2011100\u202fbpm reference range and is described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 160.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 160\u202fms exceeds the 100\u2011150\u202fms heuristic range; interpretation of possible delayed AV conduction matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 333.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole, which may be associated with QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 333\u202fms is within the 250\u2011350\u202fms reference, not above it as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 47.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 47\u202fms is below the 80\u2011120\u202fms range; short duration likely a delineation artifact per knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89.00 ms. Below reference range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 89\u202fms is below the 160\u2011200\u202fms range; short T\u2011wave attributed to delineation limits aligns with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, which can indicate pre-excitation or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms lies within the 120\u2011200\u202fms reference, not below it as claimed."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 383.00 ms. Within reference range (350-450 ms). Indicates a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 383\u202fms is inside the 350\u2011450\u202fms range and described as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 439.45 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 439.45\u202fms falls within the 350\u2011450\u202fms reference; interpretation of normal QTc is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbreaths/min is within the 12\u201120 range and labeled normal."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.36 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm is within the 60\u2011100\u202fbpm reference; described as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.08. No validated reference range. Negative values indicate potential fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates possible fiducial\u2011point error, matching knowledge base statement."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch suggests normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is true, but claiming it suggests normal arterial function overstates the evidence; presence is non\u2011specific."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial and Ventricular Systole**: Both atrial and ventricular systolic phases are prolonged, which may indicate conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Only atrial systole is prolonged; ventricular systole phase is within range, so statement of both being prolonged is incorrect."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave and T-wave Durations**: Both P-wave and T-wave durations are below normal ranges, likely due to delineation artifacts.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both P\u2011wave and T\u2011wave durations are below their respective ranges; attribution to delineation artifacts aligns with guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Normal Heart Rate and Respiratory Rate**: Heart rate and respiratory rate are within normal limits, suggesting stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and respiratory rate are within resting reference limits; describing them as indicating stable function is acceptable without diagnostic claim."
+  }
+ ]
+}

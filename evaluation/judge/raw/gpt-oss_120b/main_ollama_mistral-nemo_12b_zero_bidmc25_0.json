@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. Elevated (>60). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 140.00\u00b0. Within normal range (120\u00b0 - 180\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrium systole phase is given in ms (reference 100\u2011150\u202fms); the report uses degrees and an incorrect normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 252.00\u00b0. Prolonged (>270\u00b0). Right bundle branch block suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase 252\u202fms lies within the 250\u2011350\u202fms reference; the report incorrectly calls it prolonged and suggests RBBB."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 58.00 ms. Within normal range (40 ms - 60 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 58\u202fms is below the 80\u2011120\u202fms reference (short), not within normal as stated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 100.00 ms. Prolonged (>90 ms). Left ventricular hypertrophy suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 100\u202fms is shorter than the 160\u2011200\u202fms reference; the report incorrectly labels it prolonged and links to LVH."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 95.00 ms. Elevated (>120 ms). First-degree atrioventricular block suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 95\u202fms is short (reference 120\u2011200\u202fms); the report wrongly calls it elevated and suggests first\u2011degree AV block."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 197.00 ms. Within normal range (140 ms - 220 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 197\u202fms is below the 300\u2011400\u202fms reference; the report uses an unrelated normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 93.00 ms. Within normal range (<60 ms). No significant ST-segment elevation or depression.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 93\u202fms falls within the 80\u2011120\u202fms reference, but the report cites an incorrect <60\u202fms normal limit."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331.00 ms. Prolonged (>450 ms). Long QT syndrome suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 331\u202fms is shorter than the 350\u2011450\u202fms reference; the report incorrectly calls it prolonged and suggests LQTS."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. Elevated (>450 ms). Long QT syndrome suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65\u202fms lies within the normal 350\u2011450\u202fms range; labeling it elevated (>450) and suspecting LQTS is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.20 bpm. Within normal range (10 - 30 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.2\u202fbpm is within the 12\u201120\u202fbpm reference (also within the broader 10\u201130\u202fbpm range cited)."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 bpm. Decreased (<18). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it decreased/bradypnea is not supported."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.61 s. Within normal range (1 - 2 s).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.61\u202fs falls inside plausible limits and matches the descriptive normal window given."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.12 s. Within normal range (1 - 3 s).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.12\u202fs is within plausible limits and aligns with the reported normal range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** are unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); stating they are unreliable is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 124.74 bpm, which may indicate an underlying cardiac issue.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia insight correctly reflects the elevated HR without making a diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long QT Syndrome Suspected**: Prolonged QTc interval (422.65 ms) suggests a risk of ventricular arrhythmias and sudden cardiac death.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65\u202fms is not prolonged; suggesting Long QT Syndrome is unsupported and overreaches."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **No Significant ST-Segment Abnormalities**: Normal ST-segment measurements indicate no acute ischemia or infarction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST\u2011segment measurement is within normal limits, so stating no significant ST abnormalities is correct."
+  }
+ ]
+}

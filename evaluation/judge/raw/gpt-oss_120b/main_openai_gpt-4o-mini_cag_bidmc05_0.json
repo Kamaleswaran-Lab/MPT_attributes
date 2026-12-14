@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Above range (60-100 bpm). Indicates tachycardia, which may reflect physiological stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Above range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 166\u202fms exceeds the 100\u2011150\u202fms heuristic range, correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below range (250-350 ms). Indicates shortened ventricular systole, often rate-related due to tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 151\u202fms is below the 250\u2011350\u202fms range; interpretation as shortened and rate\u2011related is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Below range (80-120 ms). Suggests a short P-wave duration, which is rarely clinically meaningful in isolation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms lies within the 80\u2011120\u202fms reference; stating it is below range is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms is well below the 160\u2011200\u202fms range; interpretation as likely delineation artifact matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms falls within the 120\u2011200\u202fms normal range; statement is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Above range (300-400 ms). Suggests a long ST interval, which may contribute to QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 124\u202fms is below, not above, the 300\u2011400\u202fms reference; claim of being long is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Below range (350-450 ms). Indicates a short QT interval, which may be due to faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 196\u202fms is below the 350\u2011450\u202fms range; short QT explanation is consistent with knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Below range (350-450 ms). Indicates a markedly prolonged QTc, which is a high-risk threshold for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 230.85\u202fms is well below the normal 350\u2011450\u202fms range; describing it as markedly prolonged and high\u2011risk is false."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 breaths/min. Below range (12-20 breaths/min). Indicates bradypnoea, which may suggest sedation, opioids, or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbreaths/min is below the 12\u201120\u202frange; bradypnoea comment aligns with guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Above range (60-100 bpm). Indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 98.2\u202fbpm is within the 60\u2011100\u202fbpm range; labeling it above range/tachycardia is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Above range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation, which may reflect arterial compliance (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 484\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as longer PAT with uncertain significance matches rules."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of a dicrotic notch is non-specific and may indicate arterial stiffness or other factors (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent (False) is reported correctly; statement about non\u2011specificity follows knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate of 98.20 bpm indicates tachycardia, warranting further investigation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate of 98.2\u202fbpm does not meet tachycardia criteria (>100\u202fbpm); claiming tachycardia is unsupported and a diagnostic overreach."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Markedly Prolonged QTc**: QTc of 230.85 ms is significantly prolonged, posing a risk for torsade de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc of 230.85\u202fms is not prolonged; stating it is markedly prolonged and high\u2011risk contradicts the reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnoea**: Respiratory rate of 11.51 breaths/min indicates bradypnoea, which may require clinical attention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate below normal range correctly identified as bradypnoea without making diagnostic claims."
+  }
+ ]
+}

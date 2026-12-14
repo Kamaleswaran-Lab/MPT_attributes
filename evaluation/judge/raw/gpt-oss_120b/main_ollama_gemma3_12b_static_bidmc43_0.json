@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=89.42 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.42\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=375.29 ms (within typical range ~350-450 ms) \u2705 - Corrected QT interval appears normal, reducing risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms falls inside the 350\u2011450\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=77.5 ms (typical >50 ms) \u2705 - Overall HRV is within a reasonable range, suggesting adequate autonomic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms exceeds the \u226550\u202fms lower limit, indicating acceptable overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=104 ms (typical ~20-50ms) \ud83d\udcc8 - Elevated RMSSD suggests increased parasympathetic activity; may reflect fitness or relaxation state (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is indeed elevated above the typical 20\u201150\u202fms range, but attributing it to increased parasympathetic tone is speculative and contrary to guidance that high RMSSD in ICU often reflects ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.435 (typical ~0.5-3) \u2705 - Sympathovagal balance appears within a normal range, but interpretation is context dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.435 is below the cited typical lower bound (0.5); stating it is within normal range is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.13 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess respiratory distress risk. \ud83d\udccc Consider obtaining this data point for a more complete assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA respiratory component is unavailable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.39 (uncertain) - Arterial stiffness index value is difficult to interpret without context; further evaluation may be needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; stating it is uncertain and may need further evaluation aligns with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=461 ms (typical ~150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests reduced arterial compliance and potentially increased peripheral vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms exceeds the heuristic 150\u2011250\u202fms range, but guidance warns that absolute PAT values are uncertain; interpreting it as reduced compliance is not supported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 - Presence of a dicrotic notch is normal, indicating reflected pressure wave.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch (True) is normal and matches the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated RMSSD:** The significantly elevated RMSSD warrants further investigation to understand the underlying cause (e.g., fitness level, medication effects).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated RMSSD is correct; recommending further investigation is reasonable, but suggesting specific causes like fitness or medication is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended pulse arrival time is a concerning finding suggesting arterial stiffness and potential for increased blood pressure; requires follow-up assessment of BP and vascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Interpretation of prolonged PAT as arterial stiffness and higher BP conflicts with the knowledge base that such values are uncertain due to device delay."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **ECG & Respiratory Rate within Normal Limits:** The ECG and respiratory rate findings are reassuring, indicating no immediate acute cardiac or respiratory distress. **Note:** *The data summary indicates \"n=unknown\" for many features, limiting the reliability of statistical summaries (mean, std). ",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG heart rate and respiratory rate are both within normal limits; no diagnostic claim is made."
+  }
+ ]
+}

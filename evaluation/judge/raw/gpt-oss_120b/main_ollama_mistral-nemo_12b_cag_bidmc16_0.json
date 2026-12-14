@@ -1,0 +1,347 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110 bpm. Above range (tachycardia). Common responses include fever, pain, hypovolemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110 bpm is above the reference range 60-100 and described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158 ms. Above range (prolonged atrial systole phase). May accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the reference 100\u2011150\u202fms; interpretation matches."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280 ms. Above range (prolonged ventricular systole phase). Parallels QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 280\u202fms lies within the reference 250\u2011350\u202fms but is described as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65 ms. Below range (short P-wave duration). Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the 80\u2011120\u202fms range; statement correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 135 ms. Below range (short T-wave duration). Short T wave; usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 135\u202fms is below the 160\u2011200\u202fms reference; description accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81 ms. Below range (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short relative to 120\u2011200\u202fms range; interpretation appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 245 ms. Below range (short ST interval). Short ST interval; rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 245\u202fms is below the 300\u2011400\u202fms reference; description matches."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104 ms. Above range (long ST segment). Long ST segment; may occur with hypocalcaemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms falls within the 80\u2011120\u202fms range but is called long."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395 ms. Above range (prolonged QT interval). Prolonged QT (>450 ms) is associated with increased risk of torsade de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms is inside the 350\u2011450\u202fms reference; reported as prolonged incorrectly."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Above range (prolonged QTc). Markedly prolonged QTc (>500 ms) increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms is above normal but below the >500\u202fms high\u2011risk threshold claimed."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20 bpm. Within normal range (tachypnoea (ECG-derived)). ECG-derived respiratory rate is unreliable here due to disagreement with RESP channel (>5 breaths/min).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20\u202fbpm is at the upper limit of normal and agrees with RESP (19\u202fbpm); statement calls it tachypnoea and unreliable."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553 ms. Above range (long mean NN). Long NN intervals correspond to heart rate below ~60 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 553\u202fms is below the 600\u20111000\u202fms reference; described as long incorrectly."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. Below range (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms exceeds the lower limit of \u226550\u202fms; reported as reduced HRV."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 148 ms. Above range (elevated beat-to-beat variability). High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is above the 20\u201150\u202fms reference; high value noted with appropriate caveat."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0456 NeuroKit2 power units. Not on the ms^2 scale of published norms; interpret only relatively (e.g., via LF/HF).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF power note correctly states units are non\u2011standard and only relative interpretation is possible."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0628 NeuroKit2 power units. Not on the ms^2 scale of published norms; interpret only relatively.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HF power note matches guidance about unit mismatch."
+  },
+  {
+   "bullet": 16,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.726 ratio. Above range (high LF/HF ratio). Relative predominance of LF power suggests sympathetic overdrive or reduced HF power.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.726 lies within the 0.5\u20113.0 reference; described as high."
+  },
+  {
+   "bullet": 17,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 4.66 %. Below range (low pNN50). Low pNN50 (<5%) is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.66\u202f% is below the \u22655\u202f% threshold; interpretation correct."
+  },
+  {
+   "bullet": 18,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_CSI**: 0.988 dimensionless. No established reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CSI has no reference range; statement correctly calls it descriptive only."
+  },
+  {
+   "bullet": 19,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_CVI**: 5.24 dimensionless. No established reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CVI similarly lacks a reference; description appropriate."
+  },
+  {
+   "bullet": 20,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MSEn**: 0.438 dimensionless. Reduced complexity is associated with ageing and disease, but no reference range exists for 5-min recordings; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MSEn described as descriptive only, matching knowledge base."
+  },
+  {
+   "bullet": 21,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 110 bpm. Within normal range (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110\u202fbpm exceeds the 60\u2011100\u202fbpm range; bullet incorrectly says within normal range."
+  },
+  {
+   "bullet": 22,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 446 ms. Above range (long pulse arrival time). Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is above the 150\u2011250\u202fms heuristic and interpretation matches, but guidance notes uncertainty which is not mentioned."
+  },
+  {
+   "bullet": 23,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: 19 bpm. Within normal range (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP rate 19\u202fbpm is within normal 12\u201120\u202fbpm; bullet calls it tachypnoea."
+  },
+  {
+   "bullet": 24,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not available as per data."
+  },
+  {
+   "bullet": 25,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP not available as per data."
+  },
+  {
+   "bullet": 26,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP not available as per data."
+  },
+  {
+   "bullet": 27,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PP_ABP not available as per data."
+  },
+  {
+   "bullet": 28,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19 bpm. Within normal range (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet 24 with same incorrect tachypnoea claim."
+  },
+  {
+   "bullet": 29,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time not available as per data."
+  },
+  {
+   "bullet": 30,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time not available as per data."
+  },
+  {
+   "bullet": 31,
+   "section": "vascular",
+   "text": "**PPG_SI**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index not available as per data."
+  },
+  {
+   "bullet": 32,
+   "section": "vascular",
+   "text": "**PPG_RI**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index not available as per data."
+  },
+  {
+   "bullet": 33,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time not available as per data."
+  },
+  {
+   "bullet": 34,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time not available as per data."
+  },
+  {
+   "bullet": 35,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False (categorical/sample). Dicrotic notch was not detected in the PPG pulse.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent matches categorical value False."
+  },
+  {
+   "bullet": 36,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG A_dn not available as per data."
+  },
+  {
+   "bullet": 37,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG max upslope not available as per data."
+  },
+  {
+   "bullet": 38,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.41 a.u.. Not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude described correctly with appropriate caveats."
+  },
+  {
+   "bullet": 39,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with hypotension**: Tachycardia combined with systolic hypotension suggests haemodynamic instability (possible shock physiology).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Hypotension cannot be assessed (SBP missing); insight asserts tachycardia with hypotension."
+  },
+  {
+   "bullet": 40,
+   "section": "insights",
+   "text": "\u2705 **Markedly prolonged QTc**: QTc exceeds 500 ms, a high-risk threshold for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482\u202fms is below the >500\u202fms high\u2011risk threshold claimed as markedly prolonged."
+  },
+  {
+   "bullet": 41,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV variability suggests possible ectopy/irregular rhythm, but no direct rhythm data; statement is cautious."
+  }
+ ]
+}

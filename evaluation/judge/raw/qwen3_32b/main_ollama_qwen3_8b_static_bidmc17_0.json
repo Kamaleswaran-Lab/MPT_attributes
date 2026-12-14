@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 77.02 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77.02 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 217.60 ms (elevated vs typical resting range) \u26a0\ufe0f (may indicate prolonged QTc, possibly due to medication or electrolyte imbalance)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 217.60 ms, which is above the reference range of 350-450 ms. This indicates a prolonged QTc interval."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Median = 250 ms (elevated vs typical range) \u2705 (suggests increased vagal activity)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 250 ms, which is above the reference range of 20-50 ms. This is not plausible and likely indicates an artifact or incorrect measurement."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Median = 63.3% (elevated vs typical range) \u2705 (suggests increased parasympathetic variability)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 63.3%, which is above the reference range of >=5%. This is not plausible and likely indicates an artifact or incorrect measurement."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 495 ms (prolonged vs typical range) \u26a0\ufe0f (suggests increased pulse arrival time, possibly indicating arterial stiffness or hypotension)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495 ms, which is above the reference range of 150-250 ms. This indicates a prolonged pulse arrival time."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_sbp is not available in the data provided."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.32 bpm (elevated vs typical resting range) \u26a0\ufe0f (tachypnea may indicate distress or metabolic acidosis)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.32 bpm, which is above the reference range of 12-20 bpm. This indicates tachypnea."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.86 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.86 s, which is within the physiological plausibility limits of 0.3-10 s."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.46 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.46 s, which is within the physiological plausibility limits of 0.3-15 s."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available in the data provided."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 78.53 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 78.53 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median = 0.43 (within typical range) \u2705 (suggests moderate peripheral perfusion)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_A_AC is 0.43, which is within the typical range for this parameter."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 495 ms (prolonged vs typical range) \u26a0\ufe0f (suggests increased pulse arrival time, possibly indicating arterial stiffness or hypotension)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495 ms, which is above the reference range of 150-250 ms. This indicates a prolonged pulse arrival time."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: Sample = 'False' (no dicrotic notch) (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'False', but the absence of a dicrotic notch is not a reference range and is non-specific."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (217.60 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc interval (217.60 ms) is consistent with the data and reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (495 ms) may suggest arterial stiffness or hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged pulse arrival time (495 ms) is consistent with the data and reference range."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (18.32 bpm) may indicate early signs of respiratory distress or metabolic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate (18.32 bpm) is consistent with the data and reference range."
+  }
+ ]
+}

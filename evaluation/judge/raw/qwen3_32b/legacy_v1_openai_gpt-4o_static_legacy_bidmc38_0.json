@@ -1,0 +1,139 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc38|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 80.54 bpm, within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median 80.54 bpm is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 176 ms, prolonged compared to typical 100-150 ms. \u26a0\ufe0f Prolonged atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase median 176 ms is above the reference range of 100-150 ms, indicating prolonged atrial systole phase."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 144 ms, shortened compared to typical 250-350 ms. \u26a0\ufe0f Shortened ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase median 144 ms is below the reference range of 250-350 ms, indicating shortened ventricular systole phase."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 45 ms, shortened compared to typical 80-120 ms. \u26a0\ufe0f Shortened P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration median 45 ms is below the reference range of 80-120 ms, indicating shortened P wave duration."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 41 ms, shortened compared to typical 160-200 ms. \u26a0\ufe0f Shortened T wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_T_duration median 41 ms is below the reference range of 160-200 ms, indicating shortened T wave duration."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 230.42 ms, shortened compared to typical 350-450 ms. \u26a0\ufe0f Shortened QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median 230.42 ms is below the reference range of 350-450 ms, indicating shortened QTc interval."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 122 ms, elevated compared to typical >50 ms. \u2705 High HRV, indicating good autonomic variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean 122 ms is within the reference range (>=50 ms), but the interpretation as 'elevated' is incorrect. 122 ms is not elevated, it is within the expected range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 32.5%, higher than typical for middle-aged adults. \u2705 Indicates good parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 mean 32.5% is above the reference range of >=5%, indicating good parasympathetic activity."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.83 breaths/min, within typical resting range of 12-20. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median 16.83 breaths/min is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.24 breaths/min, at upper limit of typical range. \u2705 Normal but on the higher side.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median 20.24 breaths/min is at the upper limit of the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 80.54 bpm, consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median 80.54 bpm is consistent with ECG_HR_bpm median 80.54 bpm, indicating normal pulse rate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 2.13, no typical range provided (uncertain). \ud83d\udccc Monitor for arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median 2.13 has no validated reference range, so the interpretation as 'uncertain' is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 447 ms, longer than typical 150-250 ms. \u26a0\ufe0f Suggests more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median 447 ms is above the reference range of 150-250 ms, indicating longer pulse arrival time."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged atrial systole and shortened ventricular systole phases** may indicate conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is partially supported. Prolonged atrial systole and shortened ventricular systole may suggest conduction abnormalities, but the knowledge base does not confirm this as a direct cause."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QTc interval** could suggest potential electrolyte imbalances or other cardiac issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is partially supported. Shortened QTc may suggest electrolyte imbalances, but the knowledge base does not confirm this as a direct cause."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **High HRV and pNN50** values suggest good autonomic function and parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV and pNN50 values are consistent with good autonomic function and parasympathetic activity."
+  }
+ ]
+}

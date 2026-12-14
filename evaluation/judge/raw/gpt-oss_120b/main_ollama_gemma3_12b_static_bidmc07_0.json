@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90 bpm (typical). \u2705 Heart rate within normal resting range; may warrant further investigation if patient symptomatic.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 90\u202fbpm is within the 60\u2011100\u202fbpm resting range and description matches data."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=483.56 ms (slightly prolonged). \u26a0\ufe0f QTc interval slightly elevated, increasing risk of arrhythmias (uncertain - needs context and repeat measurement).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.6\u202fms exceeds the 350\u2011450\u202fms reference, correctly noted as slightly prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=2.41 ms (very low). \u26a0\ufe0f Significantly reduced overall HRV; suggests autonomic dysfunction or decreased adaptability to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms normal range; interpretation of reduced HRV aligns with knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=2.17 ms (very low). \u26a0\ufe0f Very low RMSSD indicates diminished parasympathetic activity, potentially linked to poor recovery and increased risk of adverse events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 2.17\u202fms is well under the 20\u201150\u202fms reference; statement about low parasympathetic tone is consistent."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_pNN50: mean=0% (extremely low). \u26a0\ufe0f Absence of NN interval variation suggests severely reduced parasympathetic influence on heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% threshold; description of severely reduced vagal influence matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=20.07 bpm (slightly elevated). \u26a0\ufe0f Slightly increased respiratory rate may indicate mild distress or compensatory mechanism; requires further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is just above the 12\u201120\u202fbpm range; wording as \u2018slightly elevated\u2019 is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=19.58 bpm (slightly elevated). \u2705 Respiratory rate estimated from ECG is consistent with observed rate, providing some validation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.58\u202fbpm falls within normal range and matches the RESP value, supporting consistency."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=89.96 bpm (typical). \u2705 Pulse rate aligns with ECG-derived heart rate; supports data validity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate ~90\u202fbpm aligns with ECG HR; statement about concordance is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.69 (uncertain). \ud83d\udccc Arterial stiffness index value requires comparison to age/population norms for proper interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; noting uncertainty and need for norms follows the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=444 ms (prolonged). \u26a0\ufe0f Prolonged pulse arrival time suggests reduced arterial compliance and potentially increased peripheral vasoconstriction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms is above the 150\u2011250\u202fms heuristic, but absolute values are cautioned as uncertain; inference of reduced compliance exceeds the recommended caveat."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Autonomic Dysfunction:** The severely depressed HRV metrics (SDNN, RMSSD, pNN50) are the most concerning findings, suggesting impaired autonomic regulation of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Conclusion that depressed HRV metrics indicate autonomic dysfunction is consistent with knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Arrhythmia Risk:** The slightly prolonged QTc interval warrants monitoring and consideration of potential medication effects or electrolyte imbalances.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Slight QTc prolongation warrants monitoring; aligns with guidance on arrhythmia risk."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rate Consistency:** Agreement between respiratory rates derived from different sources (RESP, ECG, PPG) lends some confidence to the measurement. **Note:** The limited data (n=1 for many HRV features) significantly restricts interpretation. The \"nan\" values indicate missing data whic",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No PPG\u2011derived respiratory rate is present in the data, yet the bullet claims agreement across RESP, ECG, and PPG."
+  }
+ ]
+}

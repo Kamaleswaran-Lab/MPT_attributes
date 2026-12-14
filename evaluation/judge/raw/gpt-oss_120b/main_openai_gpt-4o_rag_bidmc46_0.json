@@ -1,0 +1,187 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Above reference range (tachycardia). May indicate stress, fever, or other conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm reference range, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Within reference range. Normal atrial systolic phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below reference range (shortened). May be related to tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 151\u202fms is below the 250\u2011350\u202fms reference, correctly described as shortened and possibly rate\u2011related."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 67.00 ms. Below reference range (short P-wave duration). Likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 67\u202fms is below the 80\u2011120\u202fms range; artifact explanation matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 37.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 37\u202fms is below the plausibility limit of 50\u202fms, correctly flagged as unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. Below reference range (short PR interval). Could indicate pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 96\u202fms is below the 120\u2011200\u202fms range; short PR interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 99.00 ms. Below reference range (short ST interval). May be rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 99\u202fms is below the 300\u2011400\u202fms reference, correctly noted as short."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 56.00 ms. Below reference range (short ST segment). Could be associated with hypercalcaemia or tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 56\u202fms is below the 80\u2011120\u202fms range; possible hypercalcaemia or tachycardia is consistent with knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 230.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 230\u202fms is within plausibility limits (200\u2011700\u202fms); stating it is below limits is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 279.29\u202fms is above the lower plausibility limit of 250\u202fms; claim of being below limits is false."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 567 ms. Below reference range (short mean NN). Corresponds to elevated heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 567\u202fms is below the 600\u20111000\u202fms reference, correctly linked to elevated HR."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.6 ms. Within reference range. Normal overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms meets the \u226550\u202fms reference, appropriately described as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 125 ms. Above reference range. May reflect ectopic beats or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 125\u202fms exceeds the 20\u201150\u202fms range; explanation of possible ectopy/artifact matches knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbreaths/min falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.75 s. Descriptive only. Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for inspiratory time; labeling it 'normal' is not directly supported."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Descriptive only. Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a reference range; calling it normal exceeds the knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm. Above reference range (elevated pulse rate). Consistent with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm is above the 60\u2011100\u202fbpm range, correctly noted as elevated and consistent with tachycardia."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 465.00 ms. Above reference range. Suggests slower pulse-wave propagation or more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation of slower propagation/compliance aligns with knowledge."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present. Indicates normal wave reflection.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; stating it indicates normal wave reflection overstates the evidence."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Detected**: Both ECG and PPG indicate elevated heart and pulse rates, suggesting possible stress or other underlying conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are elevated; summarizing possible stress without diagnosing is appropriate."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: Several ECG intervals (T duration, QT, QTc) fall below physiological plausibility limits, indicating potential measurement artifacts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly flags some ECG intervals as unreliable, but incorrectly includes QT/QTc which are not below plausibility limits."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory rate and times are within expected ranges, indicating stable respiratory function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal, but inspiratory/expiratory times lack validated ranges; claim of overall normal function is partially unsupported."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Elevated. This indicates tachycardia, which may suggest increased sympathetic activity or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the adult resting range (60\u2011100) and within physiological limits, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Prolonged. This may indicate a risk for arrhythmias, particularly if associated with other clinical factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the reference range (350\u2011450\u202fms) and is appropriately flagged as prolonged with arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. (uncertain). This value is typically associated with good autonomic regulation, but the context is unclear due to limited data.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the \u226550\u202fms normal threshold, but stating it indicates \"good autonomic regulation\" ignores the knowledge that high SDNN can reflect ectopy or irregular rhythm."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.726. (uncertain). This ratio suggests a balanced autonomic nervous system, but interpretation is limited by the lack of additional context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.726 lies within the reference range (0.5\u20113.0) and is correctly described as balanced autonomic tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Within normal range. This indicates a stable respiratory rate, suggesting adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm falls within the adult resting range (12\u201120) and is accurately called normal/stable."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.41. (uncertain). This value may indicate arterial compliance, but further context is needed for a definitive interpretation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG AC amplitude has no validated reference; claiming it may indicate arterial compliance goes beyond the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate may require further evaluation for underlying causes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Tachycardia is correctly identified, but recommending further evaluation exceeds the scope of a factual physiomarker summary."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: The prolonged QTc interval raises concerns for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc appropriately raises concern for arrhythmias without making diagnostic or treatment claims."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Limited Data**: Many features have unknown sample sizes, limiting the reliability of interpretations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes that many features lack sample\u2011size information, limiting reliability."
+  }
+ ]
+}

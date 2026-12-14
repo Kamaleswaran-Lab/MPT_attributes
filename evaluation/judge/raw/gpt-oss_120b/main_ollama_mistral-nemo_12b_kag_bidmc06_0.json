@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 ms. Above reference range. Prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the 100\u2011150\u202fms heuristic range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 ms. Below reference range. Shortened ventricular systole phase, often rate-related (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 185\u202fms is below the 250\u2011350\u202fms range, but linking it to tachycardia is inaccurate because HR is normal (\u224882\u202fbpm)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below reference range. Short PR interval can indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above reference range. Prolonged QT interval; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms range; recommendation to assess QTc follows guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below reference range. Low diastolic pressure suggests vasodilation or aortic run-off, compromising coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; interpretation consistent with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Below reference range. Mean arterial pressure below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.80\u202fmmHg is slightly below the 70\u2011105\u202fmmHg heuristic range; statement about ICU threshold is factual, not a claim about this patient being <65\u202fmmHg."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESPPulse arrival time (PAT)**: 585.00 ms. Above reference range. Long PAT suggests slower propagation and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation aligns with knowledge base caution."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31 a.u. No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; description as \u201cdescriptive only\u201d matches knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.0937 ratio. No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated reference; description is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: High beat-to-beat variability likely reflects ectopic beats, atrial fibrillation or detection artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV variability (RMSSD\u202f185\u202fms, pNN50\u202f64.6\u202f%) fits rule R_IRREGULAR_RHYTHM suggesting ectopy or AF."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caution**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range triggers the absolute PAT caution per rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR are identical; concordance within 5\u202fbpm follows rule R_HR_PR_CONCORDANCE."
+  }
+ ]
+}

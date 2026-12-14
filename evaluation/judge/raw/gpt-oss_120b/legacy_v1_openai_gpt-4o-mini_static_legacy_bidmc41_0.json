@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc41|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.19\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval, potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation and potential arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 144 ms (typical: >50 ms) \u2014 Elevated overall heart rate variability, indicating good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 144\u202fms is above the >50\u202fms reference but high values in ICU often reflect ectopy rather than good autonomic tone; the positive interpretation is not fully justified."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 121.18\u202fmmHg lies within the normal range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure, may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 37.44\u202fmmHg is below the reference 60\u201190\u202fmmHg and may indicate hemodynamic instability per knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.99\u202fbpm falls within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.95 s (uncertain) \u2014 Normal inspiratory time, further context needed for clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; labeling it as \u2018normal\u2019 is uncertain."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.21 (uncertain) \u2014 Arterial stiffness index; further context needed for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 508.00 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time, indicating potential arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 508\u202fms exceeds the heuristic 150\u2011250\u202fms range; knowledge base cautions that such values are uncertain and should not be interpreted as arterial stiffness."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QTc interval (489.73 ms) may increase the risk of arrhythmias; consider further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc risk, consistent with bullet\u00a02 and knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased diastolic blood pressure (37.44 mmHg) may indicate hemodynamic instability; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates low DBP concern, matching the data and knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Overall heart rate variability (SDNN: 144 ms) is elevated, suggesting good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Claims elevated SDNN indicates good autonomic function, which is not fully supported given possible ectopy in critically ill patients."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.57 bpm is within the 60-100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms. Below normal range. Suggests shortened QT interval (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 296.67\u202fms is below the 350\u2011450\u202fms normal range; short QT noted as uncertain."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 34.9 ms. Within normal range. Reflects normal heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 34.9\u202fms is below the \u226550\u202fms normal threshold but bullet says within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 49.7 ms. Within normal range. Indicates normal parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 49.7\u202fms falls inside the 20\u201150\u202fms reference range; interpretation as normal parasympathetic activity is acceptable."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.536. Below normal range. Suggests reduced sympathetic activity (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.536 lies within the 0.5\u20113.0 normal range, yet bullet claims it is below normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm. Slightly elevated. May indicate increased respiratory demand or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbpm is slightly above the 12\u201120\u202fbpm resting range; description is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 108.23 mmHg. Within normal range. Suggests normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 108.23\u202fmmHg is within the 90\u2011140\u202fmmHg normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 56.65 mmHg. Below normal range. Indicates low diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 56.65\u202fmmHg is below the 60\u201190\u202fmmHg reference; statement correctly notes low diastolic pressure."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 73.83 mmHg. Within normal range. Suggests adequate mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 73.83\u202fmmHg falls inside the 70\u2011105\u202fmmHg normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 105.00 ms. No reference range provided. Interpretation uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "A reference range for PAT (150\u2011250\u202fms) exists in the knowledge base; bullet incorrectly says none and does not note that 105\u202fms is below normal."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: ABP_DBP is below normal range, which may indicate hypotension or reduced vascular resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP may suggest reduced vascular resistance, but linking it directly to hypotension is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: ECG_qtc_interval_ms is below normal range, suggesting potential electrolyte imbalance or other cardiac conditions (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Suggesting electrolyte imbalance or cardiac disease as cause of short QTc goes beyond the data; only a measurement observation is supported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Variability**: ECG_HR_bpm and HRV metrics indicate normal cardiovascular function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN is low, contradicting the claim of normal variability and overall normal cardiovascular function."
+  }
+ ]
+}

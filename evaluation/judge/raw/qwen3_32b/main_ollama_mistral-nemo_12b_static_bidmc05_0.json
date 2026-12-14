@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=98.20 bpm; typical resting range: ~60-100 bpm \u2192 **elevated**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=98.20 bpm is above the reference range of 60-100 bpm, correctly labeled as elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Tachycardia may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation is plausible but lacks specificity. The knowledge base does not support 'cardiac pathology' as a direct cause without further context."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=230.85 ms; typical: ~350-450 ms \u2192 **prolonged**.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=230.85 ms is below the reference range of 350-450 ms, but the bullet incorrectly labels it as 'prolonged'. Prolonged QTc is defined as >450 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Prolonged QTc interval increases risk of ventricular arrhythmias (uncertain, as exact range varies with HR).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation is speculative and contradicts the data. A QTc of 230.85 ms is short, not prolonged, and does not increase arrhythmia risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=9.03 ms; typical >50 ms \u2192 **decreased**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=9.03 ms is below the reference range of >=50 ms, correctly labeled as decreased."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Lower HRV may indicate reduced autonomic variability and increased risk of adverse cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation aligns with the knowledge base: reduced HRV is associated with increased risk of adverse cardiac events."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "Systolic Blood Pressure (ABP_SBP): median=nan mmHg; typical resting range: ~90-140 mmHg \u2192 **not available**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is not available (median=nan), correctly labeled as 'not available'."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Not available, but qSOFA_sbp score indicates hemodynamic instability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The bullet mentions a 'qSOFA_sbp score' which is not in the data. It also asserts hemodynamic instability without SBP data."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=11.51 breaths/min; typical resting range: ~12-20 breaths/min \u2192 **decreased**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=11.51 breaths/min is below the reference range of 12-20 breaths/min, correctly labeled as decreased."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Clinical Significance: Bradypnea may indicate respiratory distress or neurological dysfunction, as indicated by qSOFA_rr score.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The bullet mentions a 'qSOFA_rr score' which is not in the data. It also speculates about 'neurological dysfunction' without evidence."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=484.00 ms; typical range: ~150-250 ms \u2192 **prolonged**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=484.00 ms is above the reference range of 150-250 ms, correctly labeled as prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical Significance: Longer pulse arrival time may indicate increased arterial stiffness or decreased vascular compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation aligns with the knowledge base: prolonged PAT may indicate increased arterial stiffness or decreased vascular compliance."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Elevated heart rate and prolonged QTc interval warrant further investigation for potential cardiac pathology.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The concern is speculative. The QTc is short, not prolonged, and the heart rate is elevated but not diagnostic of cardiac pathology without further context."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Decreased HRV suggests reduced autonomic variability, which may increase risk of adverse cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern is supported by the data and knowledge base: decreased HRV is associated with increased risk of adverse cardiac events."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate is within typical range despite being at the lower end.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The respiratory rate is below the reference range (11.51 vs. 12-20), so it is not 'within typical range'."
+  }
+ ]
+}

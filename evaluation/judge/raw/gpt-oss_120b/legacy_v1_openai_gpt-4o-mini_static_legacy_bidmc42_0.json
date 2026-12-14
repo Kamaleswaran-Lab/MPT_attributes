@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc42|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm (normal range: 60-100 bpm) - Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms (normal range: 350-450 ms) - QTc interval is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value is within the normal reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 7.69 ms (typical: >50 ms) - Significantly decreased HRV, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is far below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (typical: ~10-20% in middle-aged) - Very low parasympathetic activity, suggesting potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0% is below the typical \u22655% threshold, consistent with low vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 bpm (normal range: 12-20 bpm) - Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate lies within the normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s (uncertain) - Inspiratory time appears within expected limits but lacks comparative data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; statement correctly notes uncertainty."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.68 bpm (normal range: 60-100 bpm) - Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate is within normal limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.09 (uncertain) - Arterial stiffness index is elevated, indicating potential arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference for PPG_SI; cannot label it as elevated or imply stiffness."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 428.00 ms (typical: 150-250 ms) - Prolonged pulse arrival time suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT value exceeds heuristic range and guidance says absolute values are uncertain; interpreting it as increased stiffness contradicts the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased HRV**: Significantly low HRV (SDNN) indicates potential autonomic dysfunction, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly reflects low SDNN indicating possible autonomic dysfunction."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low parasympathetic activity**: Very low pNN50 suggests reduced vagal tone, which may impact cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight aligns with low pNN50 and its interpretation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness**: Prolonged pulse arrival time and elevated stiffness index may indicate vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Conclusion of increased arterial stiffness is not supported given the uncertain SI and PAT measurements."
+  }
+ ]
+}

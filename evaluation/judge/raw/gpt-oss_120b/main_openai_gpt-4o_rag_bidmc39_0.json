@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.89 bpm. Within reference range. Indicates normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.89\u202fbpm is within the 60\u2011100\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.50 ms. Above reference range. Suggests delayed atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183.5\u202fms exceeds the 100\u2011150\u202fms reference range, indicating delayed AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 272.00 ms. Within reference range. Normal ventricular systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 272\u202fms falls within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 61.00 ms. Below reference range. Likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 61\u202fms is below the 80\u2011120\u202fms reference; likely a delineation artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 47.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 47\u202fms is below both the reference (160\u2011200\u202fms) and plausibility lower limit (50\u202fms), making it unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 162.00 ms. Within reference range. Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 162\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 232.00 ms. Below reference range. May be rate-related or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 232\u202fms is below the 300\u2011400\u202fms reference; may be rate\u2011related or artifact."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 278.42 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 278.42\u202fms is below the reference range but above the plausibility lower limit (250\u202fms); claim of being below plausibility limits is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.91 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 16.91\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.91 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 16.91\u202fbreaths/min is within the normal reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 74.26 bpm. Within reference range. Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 74.26\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 463.00 ms. Above reference range. Suggests slower pulse-wave propagation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the 150\u2011250\u202fms reference; interpretation as slower wave propagation is uncertain but consistent with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Delayed Atrioventricular Conduction**: Prolonged atrial systole phase suggests delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly links prolonged atrial systole phase to delayed AV conduction."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: ECG T duration and QTc interval are below physiological plausibility limits, indicating potential measurement artifacts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration is indeed below plausibility limits; QTc is not\u2014so the statement is only partly correct."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=107.91 bpm; elevated vs typical resting range of 60-100 bpm \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the resting reference 60\u2011100\u202fbpm, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): median=142 ms; prolonged vs typical range of 100-150 ms \u26a0\ufe0f *Abnormal atrial contraction timing*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 142\u202fms lies within the reference 100\u2011150\u202fms; calling it prolonged is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "P wave duration (ECG_P_duration): median=87 ms; elevated vs typical range of 80-120 ms \u26a0\ufe0f *Prolonged P wave*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is inside the normal range (80\u2011120\u202fms); labeling it elevated/prolonged is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "T wave duration (ECG_T_duration): median=89 ms; prolonged vs typical range of 160-200 ms \u26a0\ufe0f *Abnormal T wave duration*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 89\u202fms is far below the reference 160\u2011200\u202fms; describing it as prolonged is opposite of reality."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=557 ms; decreased vs typical range >50 ms \u26a0\ufe0f *Reduced overall heart rate variability*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "MeanNN reference is 600\u20111000\u202fms; value 557\u202fms is low, but the bullet misstates the reference (>50\u202fms) and interprets it as reduced HRV, which is not a variability metric."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=7.19 ms; decreased vs typical range of 20-50 ms \u26a0\ufe0f *Decreased short-term vagal activity*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the reference 20\u201150\u202fms, correctly described as decreased short\u2011term vagal activity."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=15.19 breaths/min; normal within typical resting range of 12-20 breaths/min \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min falls within the normal resting range 12\u201120."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=107.72 bpm; elevated vs ECG_HR_bpm \u26a0\ufe0f *Differential pulse rate*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (107.72) is essentially identical to ECG HR (107.91); stating it is elevated versus ECG HR is false."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=2.47; elevated vs typical range \u26a0\ufe0f *Increased arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference range; claiming it is elevated is unfounded."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=375 ms; prolonged vs typical range of 150-250 ms \u26a0\ufe0f *Slower pulse wave propagation*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms exceeds the heuristic 150\u2011250\u202fms, so \u2018prolonged\u2019 is factual, but interpreting this as slower pulse\u2011wave propagation ignores the caveat that absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Patient exhibits signs of tachycardia, abnormal ECG waveforms, and reduced HRV. Consider further cardiac evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Combines partly inaccurate statements about ECG waveform abnormalities and suggests further cardiac evaluation, which is a diagnostic recommendation beyond the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal**: Respiratory rate within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate correctly identified as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation**: Monitor heart rate and rhythm closely; consider interventions to manage tachycardia if persistent.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommends interventions for tachycardia; treatment advice exceeds the scope of the available data."
+  }
+ ]
+}

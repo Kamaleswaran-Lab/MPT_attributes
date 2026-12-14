@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc17|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77.02 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval, potential risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 217.60 ms, which is below the reference range of 350-450 ms. The bullet incorrectly states it as 'prolonged' when it is actually shortened."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 157 ms (typical: >50 ms) \u2014 Elevated overall heart rate variability, indicating good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 157 ms, which is above the reference range of >=50 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 63.3% (typical: ~10-20% in middle-aged) \u2014 Increased parasympathetic activity, suggesting good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 63.3%, which is well above the reference range of ~10-20% in middle-aged adults. The bullet incorrectly states it as 'increased parasympathetic activity' when it is abnormally high and likely reflects artifact or irregular rhythm."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Data unavailable (uncertain) \u2014 Blood pressure status cannot be assessed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP/DBP data is unavailable, and the bullet correctly states that blood pressure status cannot be assessed."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.32 bpm, which is within the reference range of 12-20 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 s (uncertain) \u2014 Inspiratory time within expected range (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.86 s, but the bullet states 'within expected range (uncertain)' without a reference range. The value is plausible, but the interpretation is imprecise."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 78.53 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 78.53 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time, indicating potential arterial stiffness (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495.00 ms, which is well above the reference range of 150-250 ms. The bullet incorrectly states it as 'prolonged' and suggests arterial stiffness, but the value is outside the physiological plausibility limits and likely reflects artifact or device delay."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.43 (uncertain) \u2014 Amplitude of AC component; significance unclear without typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_A_AC is 0.43, and the bullet correctly states that its significance is unclear without a reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (217.60 ms) may increase the risk of arrhythmias; consider further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet states the QTc is 'prolonged' and increases arrhythmia risk, but the value is 217.60 ms, which is below the reference range and not prolonged. The interpretation is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate** (77.02 bpm) and **elevated HRV** (SDNN 157 ms) suggest good cardiovascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly states the heart rate is normal, but the interpretation of 'elevated HRV' is misleading. While SDNN is elevated, pNN50 is abnormally high, suggesting artifact or irregular rhythm rather than good autonomic function."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (495.00 ms) may indicate arterial stiffness; further assessment recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495.00 ms, which is outside the physiological plausibility limits. The bullet incorrectly interprets it as 'prolonged pulse arrival time' and suggests arterial stiffness, but the value is likely an artifact."
+  }
+ ]
+}

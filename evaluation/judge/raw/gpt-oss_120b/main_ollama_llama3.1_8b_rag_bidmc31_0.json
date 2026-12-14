@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc31|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.03 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.03\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.94 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.94\u202fms falls inside the reference range 350\u2011450\u202fms; interpretation as normal is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.68 breaths/min. Below reference range (12-20 breaths/min). Low respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.68\u202fbreaths/min is within the reference range 12\u201120, not below it; the bullet misstates the direction."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.87 breaths/min. Above reference range (12-20 breaths/min). Elevated ECG-derived respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.87\u202fbreaths/min is within the reference range 12\u201120, not above it; the bullet incorrectly labels it elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.92 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.92\u202fbpm lies within the reference range 60\u2011100\u202fbpm and is correctly described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Not available due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP is missing (nan) in the data; stating it is not available is accurate."
+  }
+ ]
+}

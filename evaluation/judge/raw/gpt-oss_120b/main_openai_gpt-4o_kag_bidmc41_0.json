@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 81.19\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 98.00 ms. Below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads. Confirm on 12-lead ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 98\u202fms is below the 120\u2011200\u202fms reference; interpretation matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the 350\u2011450\u202fms range; comment about >500\u202fms risk is accurate context."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Below reference range. Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 37.44\u202fmmHg is below the 60\u201190\u202fmmHg reference and interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 63.03 mmHg. Below reference range. MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 63.03\u202fmmHg is below the 70\u2011105\u202fmmHg range; ICU threshold comment matches rule R_MAP_BELOW_65."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 86.70 mmHg. Above reference range. Wide pulse pressure is common with arterial stiffness in older adults, and with vasodilation or aortic regurgitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 86.70\u202fmmHg exceeds the 30\u201150\u202fmmHg reference; interpretation is consistent with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 144.33 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 144\u202fms meets the \u226550\u202fms reference; statement correctly says within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 224.97 ms. Above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 224.97\u202fms is above the 20\u201150\u202fms range; interpretation matches knowledge about ectopy/artifact."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.99\u202fbreaths/min falls within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 508.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. Interpret absolute values as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 508\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation follows knowledge and caveat."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **MAP below ICU perfusion target**: MAP is below 65 mmHg, the usual ICU threshold for adequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP below 65\u202fmmHg triggers rule R_MAP_BELOW_65; insight is accurate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Very high HRV values (RMSSD, SDNN) invoke rule R_IRREGULAR_RHYTHM; statement aligns with knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by ~1\u202fbpm (<5), satisfying concordance rule."
+  }
+ ]
+}

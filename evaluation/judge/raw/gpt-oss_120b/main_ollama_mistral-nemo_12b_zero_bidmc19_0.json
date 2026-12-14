@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=73.53 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.53\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=208.00 ms. Above normal range (<140 ms). Prolonged atrial systole phase, suggesting possible atrial enlargement or dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 208\u202fms is above the reference range (100\u2011150\u202fms); wording of normal upper limit (<140\u202fms) is slightly inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=174.00 ms. Within normal range (120-160 ms). Normal ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 174\u202fms is below the reference range 250\u2011350\u202fms, not within it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=43.00 ms. Within normal range (35-55 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is below the reference range 80\u2011120\u202fms; claim of normality uses an incorrect range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=33.00 ms. Below normal range (>40 ms). Shortened T wave duration, which could indicate hyperkalemia or other electrolyte imbalances.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 33\u202fms is outside physiological plausibility (<50\u202fms) and likely artifact; attributing hyperkalemia is speculative."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=136.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 136\u202fms lies within the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=171.00 ms. Above normal range (<140 ms). Prolonged ST segment, suggesting possible ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 171\u202fms is below the reference range 300\u2011400\u202fms; described as prolonged is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: median=142.00 ms. Within normal range (120-160 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 142\u202fms exceeds the normal upper limit (80\u2011120\u202fms); stating it is within normal range is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=294.50 ms. Above normal range (<380 ms). Prolonged QT interval, indicating possible risk of arrhythmias or sudden cardiac death.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 294.5\u202fms is below the reference range 350\u2011450\u202fms; described as prolonged is opposite."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=312.67 ms. Above normal range (<450 ms for males). Prolonged QTc interval, suggesting increased risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 312.67\u202fms is below the normal range 350\u2011450\u202fms; claim of prolongation is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.99 bpm. Below normal range (>12 breaths/min). Bradycardia respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.99\u202fbpm falls within the reference range 12\u201120\u202fbpm; calling it below normal is wrong."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=2.27 s. Within normal range (1-3 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.27\u202fs is within plausible limits and matches typical values."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.41 s. Within normal range (1-2 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.41\u202fs is within plausible limits and aligns with common ranges."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** are all unavailable or unreliable measurements, as no values were provided.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are reported as NaN; stating they are unavailable is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiac Conduction Abnormalities**: Prolonged atrial systole phase, prolonged QT and QTc intervals suggest possible cardiac conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase is correct, but QT/QTc are actually short, so the overall claim of prolonged intervals is partly inaccurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Bradycardia**: Low respiratory rate indicates potential respiratory insufficiency or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal; labeling it as bradycardic respiratory rate and implying insufficiency is unsupported."
+  }
+ ]
+}

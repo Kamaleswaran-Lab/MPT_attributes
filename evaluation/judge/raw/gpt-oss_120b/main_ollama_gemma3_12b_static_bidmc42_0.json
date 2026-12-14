@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=83.80 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=433.51 ms (within typical resting range ~350-450 ms) \u2705 - Corrected QT interval appears normal, reducing risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 433.5\u202fms falls inside the 350\u2011450\u202fms normal heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=7.69 ms (significantly decreased; typical >50ms) \u26a0\ufe0f - Severely reduced overall HRV suggests autonomic dysfunction or reduced adaptability to stress (uncertain). *Further investigation warranted.*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 7.69\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=7.33 ms (severely decreased; typical ~20-50ms) \u26a0\ufe0f - Very low RMSSD indicates diminished parasympathetic activity, potentially linked to poor recovery and increased vulnerability. *Requires follow up.*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.33\u202fms is well under the 20\u201150\u202fms range, consistent with low parasympathetic modulation."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=0% (significantly decreased; typical >10%) \u26a0\ufe0f - Absence of NN interval variation suggests severely reduced parasympathetic influence on heart rate. *Significant concern for autonomic imbalance.*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0\u202f% is below the \u22655\u202f% reference; the bullet incorrectly cites >10\u202f% as typical."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.38 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.38\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=17.32 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Estimated respiratory rate from ECG aligns with direct measurement, supporting accuracy.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.32\u202fbpm is also within the normal range and matches the RESP value."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=6.09 (elevated; typical ranges vary significantly by age and condition) \u26a0\ufe0f - Elevated stiffness index suggests increased arterial rigidity (uncertain). *Consider assessing for hypertension or vascular aging.*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; labeling it \u2018elevated\u2019 cannot be derived from the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=428.00 ms (prolonged; typical ~150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time indicates slower pulse wave velocity, consistent with arterial stiffness and potentially increased peripheral resistance. *Further evaluation of vascular health is recommended.*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 428\u202fms exceeds the 150\u2011250\u202fms heuristic, but the knowledge base cautions that absolute values are uncertain for stiffness interpretation."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' \u2705 - Presence of a dicrotic notch suggests normal arterial function (though interpretation depends on other PPG features).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, yet the knowledge base states it is non\u2011specific and does not imply normal arterial function."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Autonomic Dysfunction:** The severely reduced HRV metrics (SDNN, RMSSD, pNN50) are the most concerning findings and warrant immediate investigation to identify underlying causes (e.g., medication effects, autonomic neuropathy, cardiac disease).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics (SDNN, RMSSD, pNN50) are consistent with autonomic dysfunction per the reference."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness Concerns:** Elevated stiffness index and prolonged pulse arrival time suggest arterial stiffening, potentially contributing to increased blood pressure or cardiovascular risk. \ud83d\udccc *Consider ambulatory BP monitoring and vascular assessment.*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may suggest stiffness, but SI lacks a validated range; the overall arterial\u2011stiffness claim is only partially supported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 ECG parameters (HR, QTc) appear generally normal, reducing immediate arrhythmia risk. **Note:** The limited data (n=1 for many HRV features) significantly restricts the reliability of these interpretations. ABP data is missing, limiting a full cardiovascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and QTc are within normal limits; note of limited data and missing ABP is accurate."
+  }
+ ]
+}

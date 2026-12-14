@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within normal range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 735 ms. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 735\u202fms lies within the plausible range (600\u20111000\u202fms); labeling it unreliable is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 112 ms. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 112\u202fms exceeds the minimum 50\u202fms threshold and is physiologically plausible; claim of unreliability is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 degrees. Within normal range. Normal atrial systolic phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the normal heuristic range 100\u2011150\u202fms and the unit should be ms, not degrees."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 degrees. Within normal range. Normal ventricular systolic phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 185\u202fms is below the normal range 250\u2011350\u202fms; stating it is within normal is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Below normal range (normal range: 12-20). Decreased respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm falls inside the normal range 12\u201120\u202fbpm, not below it."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 seconds. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.44\u202fs is within physiological plausibility limits (0.3\u201110\u202fs); calling it unreliable is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 seconds. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is also within plausible limits; the claim of unreliability is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Within normal range. Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.40\u202fmmHg lies within the reference range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below normal range (normal range: 60-80). Decreased diastolic blood pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the normal range (60\u201190\u202fmmHg); the bullet\u2019s stated normal range (60\u201180) is slightly inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms (typical range: 350-450 ms) \u2014 QTc interval is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 433.5\u202fms falls inside the 350\u2011450\u202fms heuristic range; interpretation as normal is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 7.69 ms (typical: >50 ms) \u2014 Significantly decreased HRV, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 7.69\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (typical: ~10-20% in middle-aged) \u2014 Very low parasympathetic activity, suggesting autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the typical \u22655\u202f% (\u224810\u201120\u202f% middle\u2011aged) range, supporting the claim of low parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.38\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s (uncertain) \u2014 Inspiratory time appears within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.70\u202fs is within physiological plausibility limits (0.3\u201110\u202fs) and thus reasonable."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.68 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.68\u202fbpm is inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.09 (uncertain) \u2014 Elevated stiffness index may indicate increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling it \u2018elevated\u2019 and linking to arterial stiffness is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 428.00 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time suggests decreased arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 428\u202fms exceeds the heuristic 150\u2011250\u202fms range suggesting reduced compliance, but the knowledge base cautions that absolute PAT values are uncertain and should be interpreted with caveats."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased HRV** and **low pNN50** indicate potential autonomic dysfunction, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics (SDNN, pNN50) legitimately indicate possible autonomic dysfunction and merit further evaluation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** suggests vascular stiffness, which may increase cardiovascular risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may hint at vascular stiffness, but the statement should note measurement uncertainty; risk implication is plausible but not definitive."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate** indicate stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges, supporting a description of stable function."
+  }
+ ]
+}

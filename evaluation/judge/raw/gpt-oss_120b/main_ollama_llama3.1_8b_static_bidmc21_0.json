@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=123.20 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123 bpm is above the resting reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=3984.50 (prolonged vs typical range of 250-350 ms) - **Prolonged ventricular systole**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984\u202fms exceeds physiological plausibility limits (150\u2011700\u202fms); cannot be interpreted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=489 (decreased vs typical range of >50 ms often seen in healthy adults) - **Reduced heart rate variability**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN reference is 600\u20111000\u202fms; the bullet uses an incorrect reference and mislabels the metric as HRV variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Unable to determine blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is missing (nan), so inability to determine BP is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.43 (elevated vs typical resting range of 12-20 breaths/min) - **Tachypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm lies within the normal range 12\u201120; bullet incorrectly calls it elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.66 (uncertain) - **Unable to determine respiratory pattern**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=123.20 (elevated vs typical resting range of 60-100 bpm) - **Increased pulse rate**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123\u202fbpm exceeds the resting range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.25 (increased vs typical range of <1) - **Increased arterial stiffness**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; claiming it is increased is unfounded."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=296.50 (prolonged vs typical range of 150-250 ms) - **Prolonged pulse arrival time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 296\u202fms is above the heuristic range 150\u2011250\u202fms and within plausibility limits, so \u201cprolonged\u201d is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Tachycardia and prolonged ventricular systole may indicate underlying cardiovascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Links tachycardia and an artifactually prolonged ventricular systole to disease; the latter value is unreliable and the statement implies a diagnosis."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Respiratory rate is within normal limits, but respiratory pattern is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits and pattern uncertainty matches available data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Increased arterial stiffness and prolonged pulse arrival time may indicate vascular dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged PAT is supported, but the claim of increased arterial stiffness lacks a reference; overall statement suggests vascular dysfunction, which is speculative."
+  }
+ ]
+}

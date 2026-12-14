@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc34|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc34",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.86 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm value 80.86\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 400.28 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 400.28\u202fms falls inside the normal heuristic range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.2 ms. Normal range is typically 50-150 ms. Indicates good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.2\u202fms meets the knowledge\u2011base guideline of \u226550\u202fms (typical 50\u2011150\u202fms)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 106 ms. Normal range is typically 20-100 ms. Elevated; may suggest high parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reference range for RMSSD is given as 20\u201150\u202fms; stating a normal range up to 100\u202fms is inaccurate, though noting it is elevated is acceptable."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.89 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.89\u202fbpm lies within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 seconds. No reference range provided. Normal inspiratory time (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; claiming it is normal cannot be derived from the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.86 bpm. Within normal range. Consistent with normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.86\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.52. No reference range provided. Suggests normal stiffness index (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it suggests normal is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.51. No reference range provided. Indicates normal reflection index (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; claiming it is normal is not supported."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular Function**: ECG and PPG features suggest normal heart rate and pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises the already\u2011supported normal heart and pulse rates without making diagnostic claims."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV_RMSSD**: High RMSSD may indicate increased parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "High RMSSD may reflect ectopy rather than parasympathetic tone; the statement is uncertain but partly aligns with possible interpretation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Incomplete Blood Pressure Data**: ABP features are missing, limiting comprehensive cardiovascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes that ABP measurements are missing, limiting assessment."
+  }
+ ]
+}

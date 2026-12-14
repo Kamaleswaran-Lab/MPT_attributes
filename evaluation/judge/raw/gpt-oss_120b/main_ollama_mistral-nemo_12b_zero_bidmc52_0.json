@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. Elevated (>60 bpm). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72 bpm is above the reference range 60-100 bpm, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00\u00b0. Within normal range (135\u00b0 - 180\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is given in ms (141\u202fms) and normal range is 100\u2011150\u202fms; bullet uses degrees and incorrect range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 153.00\u00b0. Within normal range (120\u00b0 - 160\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase is measured in ms (153\u202fms) with reference 250\u2011350\u202fms; bullet incorrectly uses degrees and wrong normal limits."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 95.50 ms. Prolonged (>70 ms). Right bundle branch block suggested.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration 95.5\u202fms is within normal 80\u2011120\u202fms; stating it is prolonged and implying right bundle branch block is unfounded."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 42.00 ms. Within normal range (38 ms - 55 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 42\u202fms is far below the reference 160\u2011200\u202fms; bullet incorrectly claims it is normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 128.00 ms. Elevated (>120 ms). First-degree atrioventricular block suggested.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PR interval 128\u202fms is just above the lower limit (120\u202fms) \u2013 value correct, but labeling it as first\u2011degree AV block is overinterpretation."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 96.00 ms. Within normal range (70 ms - 110 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 96\u202fms is well below reference 300\u2011400\u202fms; bullet gives an incorrect normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 53.00 ms. Within normal range (40 ms - 60 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 53\u202fms is below the reference 80\u2011120\u202fms; bullet incorrectly states it is within normal limits."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 201.00 ms. Elevated (>180 ms). Long QT syndrome suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 201\u202fms is shorter than the reference 350\u2011450\u202fms; bullet wrongly calls it elevated and suggests long QT syndrome."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 249.16 ms. Elevated (>450 ms in males). Long QT syndrome suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 249.16\u202fms is below the normal 350\u2011450\u202fms range; bullet incorrectly labels it as elevated and diagnoses long QT syndrome."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 bpm. Elevated (>10 bpm). Increased ectopic depolarization rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 18.55\u202fbpm lies within the normal 12\u201120\u202fbpm range; bullet incorrectly calls it elevated and attributes ectopic activity."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Within normal range (12 - 20 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm matches the reference adult resting range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 s. Within normal range (1.5 s - 2.5 s).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time is provided in the knowledge base; stating a normal range is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Within normal range (1.5 s - 3 s).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for expiratory time exists in the knowledge base; claiming a normal range is unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing (nan), so stating they are unavailable is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 114.72 bpm, suggesting possible cardiac disease or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated heart rate is correctly noted; the suggestion of possible cardiac stress is a reasonable non\u2011diagnostic insight."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long QT Syndrome**: Prolonged QT interval (249.16 ms) and corrected QT interval (201.00 ms) suggest risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT and QTc values are not prolonged; diagnosing long QT syndrome is incorrect and unsupported."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory rate is within normal range at 18.32 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate falls within the normal adult range as stated."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. High. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39 bpm is above the reference range (60-100) and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00\u00b0. Within normal range (140\u00b0 - 220\u00b0). Normal atrial activation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range for atrial systole phase is 100\u2011150\u202fms; report uses incorrect degree units and wrong normal limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 292.00\u00b0. Elevated (>270\u00b0). Delayed ventricular depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 292\u202fms lies within the reference range (250\u2011350\u202fms); report incorrectly calls it elevated and delayed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Within normal range (50 ms - 120 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the normal range (80\u2011120\u202fms); report states it is normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 82.00 ms. Elevated (>45 ms). Prolonged QRS complex.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 82\u202fms is far below the reference (160\u2011200\u202fms) and the bullet mislabels it as a prolonged QRS complex."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 154.00 ms. Within normal range (120 ms - 200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 154\u202fms falls within the normal range (120\u2011200\u202fms)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 270.00 ms. Elevated (>240 ms). Prolonged ST segment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 270\u202fms is below the reference range (300\u2011400\u202fms); report incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 335.00 ms. Elevated (>300 ms). Prolonged QT interval (uncertain due to missing heart rate correction).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 335\u202fms is slightly short of the normal range (350\u2011450\u202fms); reporting it as elevated/prolonged is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 401.64 ms. Elevated (>450 ms). Prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 401.64\u202fms lies within the normal reference (350\u2011450\u202fms); report incorrectly labels it prolonged (>450\u202fms)."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.43 bpm. Low (<25 bpm). Decreased heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.43\u202fbpm is within the normal range (12\u201120) and not indicative of decreased HRV."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 bpm. Low (<18 bpm). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm is within the normal adult resting range; calling it bradypnea (<18) is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.64 s. Within normal range (1 - 2 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.64\u202fs falls within physiological plausibility limits and reasonable descriptive range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range (1 - 2 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is within plausible limits; description is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are missing. Unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic/diastolic/MAP values are missing (nan); statement of unreliability matches data."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: Not available due to missing systolic and diastolic blood pressure values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure cannot be computed without SBP/DBP; claim is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_CO**: Not available due to missing systolic and diastolic blood pressure values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Cardiac output surrogate unavailable due to missing BP values; statement matches data."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 102.39 bpm, indicating possible cardiac stress or disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia insight correctly notes elevated HR without making a diagnosis."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval**: QTc interval of 401.64 ms suggests potential risk for ventricular arrhythmias (uncertain due to missing heart rate correction).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 401.64\u202fms is not prolonged; the bullet incorrectly suggests increased arrhythmia risk."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Normal atrial activation**: Atrial depolarization phase is within normal range at 161.00\u00b0.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase value (161\u202fms) exceeds the normal range and the report uses wrong units/limits, so claim of normal activation is inaccurate."
+  }
+ ]
+}

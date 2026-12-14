@@ -1,0 +1,267 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2 bpm is above the reference range 60-100 and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. **Below range** (shortened atrial systole phase). Short P-to-R timing; may accompany short PR interval or delineation error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within the reference range 100\u2011150\u202fms, not below it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. **Above range** (prolonged ventricular systole phase). Long electrical systole; parallels QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984.5\u202fms exceeds physiological plausibility (150\u2011700\u202fms); cannot be interpreted as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. **Above range** (prolonged P-wave duration). Prolonged P wave (>120 ms) suggests interatrial conduction delay or left atrial abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is far below the reference range (80\u2011120\u202fms), not above it."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. **Below range** (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the reference range 120\u2011200\u202fms, correctly described as short."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. **Above range** (long ST interval). Long ST interval; contributes to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is below the reference range 300\u2011400\u202fms, not above it."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 100.00 ms. **Below range** (short ST segment). Short ST segment; may occur with hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 100\u202fms falls within the reference range 80\u2011120\u202fms; labeling as below range is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. **Within range** (normal). Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 16.71 breaths/min is within the normal range 12\u201120."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. **Below range** (short mean NN (fast rate)). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below the reference 600\u20111000\u202fms, correctly noted as fast rate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. **Below range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is below the \u226550\u202fms reference, correctly described as reduced HRV."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73 ms. **Below range** (reduced short-term (vagal) HRV). Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is below the 20\u201150\u202fms reference, correctly noted as low vagal HRV."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 11.2 ratio. **Above range** (high LF/HF ratio). Relative predominance of LF power.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the 0.5\u20113.0 reference, correctly described as high."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0%. **Below range** (low pNN50 (reduced vagal modulation)). pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference, correctly noted as low."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 123.20 bpm. **Above range** (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2 bpm exceeds the 60\u2011100\u202fbpm range, correctly labeled elevated."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. **Within range** (normal). Delay from the ECG R peak to the PPG pulse onset; long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms is above the heuristic normal range 150\u2011250\u202fms; stating it is within range is wrong."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. **Uncertain**. Rate dependent; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time has no reference; marked as uncertain descriptive only is appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "cardiovascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. **Uncertain**. Shortens markedly with tachycardia; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time has no reference; uncertainty label is appropriate."
+  },
+  {
+   "bullet": 17,
+   "section": "cardiovascular",
+   "text": "**PPG_DN_exists**: True. **Uncertain**. Notch visibility decreases with age, arterial stiffness and vasoconstriction; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a binary observation; uncertainty note matches knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "cardiovascular",
+   "text": "**PPG_RI**: -0.44 ratio. **Uncertain**. Negative values indicate fiducial-point errors; sensitive to vasomotor tone, probe site and filtering.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial error; uncertainty wording aligns with guidance."
+  },
+  {
+   "bullet": 19,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. **Within range** (normal). Breaths per minute from the impedance-pneumography (RESP) channel.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43 breaths/min is within normal range 12\u201120."
+  },
+  {
+   "bullet": 20,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. **Within range** (normal). Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet\u202f8; correctly described as normal."
+  },
+  {
+   "bullet": 21,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. **Within range** (normal). Breaths per minute from the impedance-pneumography (RESP) channel.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet\u202f20; correctly described as normal."
+  },
+  {
+   "bullet": 22,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s. **Uncertain**. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference; uncertainty label is appropriate."
+  },
+  {
+   "bullet": 23,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. **Uncertain**. Descriptive; prolonged expiration can accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no reference; uncertainty label is appropriate."
+  },
+  {
+   "bullet": 24,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25 a.u.. **Uncertain**. Not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index lacks a validated range; uncertainty wording matches guidance."
+  },
+  {
+   "bullet": 25,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44 ratio. **Uncertain**. Negative values indicate fiducial-point errors; sensitive to vasomotor tone, probe site and filtering.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated RI entry with appropriate uncertainty note."
+  },
+  {
+   "bullet": 26,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. **Within range** (normal). Delay from the ECG R peak to the PPG pulse onset; long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms is above the normal heuristic range; labeling it as within range is incorrect."
+  },
+  {
+   "bullet": 27,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. **Uncertain**. Rate dependent; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated systolic time entry; uncertainty appropriate."
+  },
+  {
+   "bullet": 28,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. **Uncertain**. Shortens markedly with tachycardia; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated diastolic time entry; uncertainty appropriate."
+  },
+  {
+   "bullet": 29,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. **Uncertain**. Notch visibility decreases with age, arterial stiffness and vasoconstriction; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated dicrotic notch presence; uncertainty appropriate."
+  },
+  {
+   "bullet": 30,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Prolonged Ventricular Systole**: ECG_HR_bpm is above range (tachycardia), and ECG_ventSys_phase is above range (prolonged ventricular systole phase). This combination may suggest electrical systolic overload or conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular systole phase value is implausible; suggesting physiological overload exceeds data and constitutes overreach."
+  },
+  {
+   "bullet": 31,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV and Shortened P-Wave Duration**: HRV_HRV_SDNN and HRV_HRV_RMSSD are below range, indicating reduced overall HRV. ECG_P_duration is above range (prolonged P-wave duration), which may suggest interatrial conduction delay or left atrial abnormality. These findings may reflect autonomic",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration is shortened, not prolonged; linking reduced HRV with interatrial delay is unsupported and diagnostic."
+  }
+ ]
+}

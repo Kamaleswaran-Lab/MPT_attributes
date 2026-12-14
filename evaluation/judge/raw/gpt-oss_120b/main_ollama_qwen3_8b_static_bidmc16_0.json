@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 110.09 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm resting range; description matches data."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 482.99 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged QTc may increase risk of arrhythmias; requires further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference; risk comment is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 104 ms (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the \u226550\u202fms normal threshold, not low as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Median = 148 ms (elevated vs typical resting range) \u2013 Increased short-term variability may reflect enhanced vagal tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is indeed elevated, but attributing it to enhanced vagal tone ignores knowledge\u2011base note that high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: Median = 19.33 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm lies within the 12\u201120\u202fbpm resting range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 446 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may suggest increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 19.33 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Same as bullet\u202f5 \u2013 rate is within normal range, not elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.59 s (normal range) \u2705 \u2013 Inspiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.59\u202fs falls inside plausibility limits; statement of normality is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.58 s (normal range) \u2705 \u2013 Expiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.58\u202fs is within plausibility limits; normal claim is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 110.29 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Pulse rate higher than ECG HR may indicate arrhythmia or measurement artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds 60\u2011100\u202fbpm range and note about possible arrhythmia/artifact matches guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median = 0.41 (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced pulsatile amplitude may suggest poor peripheral perfusion or hypovolemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference for AC amplitude; calling it low vs typical range is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 446 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may suggest increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet\u202f6 \u2013 interpretation remains correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (482.99 ms) and **elevated heart rate** (110.09 bpm) suggest potential arrhythmia risk or underlying cardiac pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines correctly identified prolonged QTc and tachycardia; risk statement is within scope."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV_SDNN** (104 ms) and **elevated respiratory rate** (19.33 bpm) may indicate autonomic imbalance or early signs of respiratory distress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN is not reduced (104\u202fms); insight based on wrong premise, making claim unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal inspiratory and expiratory times** suggest no immediate respiratory compromise.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory times are normal; conclusion of no immediate compromise is appropriate."
+  }
+ ]
+}

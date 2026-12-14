@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 107.91 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9 bpm is above the resting range 60-100 and described as elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 6.74 ms (low vs typical >50 ms) \u26a0\ufe0f \u2013 Reduced overall HRV suggests diminished autonomic variability, possibly due to sympathetic overactivity or autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is clearly below the \u226550\u202fms reference; adding possible sympathetic overactivity is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 7.19 ms (low vs typical ~20-50 ms) \u26a0\ufe0f \u2013 Low short-term vagal activity may indicate reduced parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms range and correctly linked to reduced vagal tone."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: Median = 107.72 bpm (matches ECG_HR_bpm) \u2705 \u2013 Consistent pulse rate with ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate within <1\u202fbpm; statement accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 375 ms (elevated vs typical 150-250 ms) \u26a0\ufe0f \u2013 Prolonged pulse arrival time suggests increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms exceeds the 150\u2011250\u202fms heuristic and is interpreted per knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain) \u2013 Unable to assess hemodynamic stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not available; statement correctly notes uncertainty."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 15.19 bpm (within normal range) \u2705 \u2013 Respiratory rate is within typical resting range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 2.02 s (normal) \u2705 \u2013 Inspiratory time is within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.02\u202fs is within plausibility limits; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.91 s (normal) \u2705 \u2013 Expiratory time is within expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.91\u202fs is within plausibility limits; described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 15.84 bpm (matches respiratory rate) \u2705 \u2013 Consistent with normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 15.84\u202fbpm matches respiratory rate and is within normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 2.47 (elevated vs typical) \u26a0\ufe0f \u2013 Increased stiffness index suggests arterial stiffness, possibly due to aging, hypertension, or vascular disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; claiming it is elevated is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.47 (normal) \u2705 \u2013 Reflection index within normal range, suggesting moderate peripheral resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RI lacks a normal reference; stating it is normal is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 305 ms (elevated vs typical 250-350 ms) \u26a0\ufe0f \u2013 Prolonged systolic duration may indicate increased vascular resistance or altered pulse wave morphology.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Systolic time has no validated range; labeling it elevated is unfounded."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd**: Not available (uncertain) \u2013 Unable to assess vascular stiffness or pulse wave velocity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Feature not available; statement correctly notes uncertainty."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated heart rate (107.91 bpm)** and **reduced HRV** suggest potential autonomic imbalance or stress response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines observed tachycardia and low HRV to suggest autonomic imbalance, which is a reasonable inference."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time (375 ms)** and **elevated arterial stiffness (SI = 2.47)** indicate possible vascular dysfunction or hypertension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT interpretation is valid, but SI claim rests on an unsupported elevation; overall insight is only partly supported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Respiratory rate and coupling are normal**, suggesting no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate and coupling are normal, supporting the statement of no immediate distress."
+  }
+ ]
+}

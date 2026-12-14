@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms falls inside the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Below reference range (250-350 ms). Indicates a shortened ventricular systolic phase, possibly rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 211\u202fms is below the 250\u2011350\u202fms reference range, indicating shortening."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the 80\u2011120\u202fms reference; artifact is a reasonable comment."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below reference range (120-200 ms). Indicates a short PR interval, potentially a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms range; short PR may be an artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Below reference range (300-400 ms). Suggests a short ST interval, possibly rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is below the 300\u2011400\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 125.00 ms. Above reference range (80-120 ms). Indicates a prolonged ST segment, which may suggest hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 125\u202fms exceeds the 80\u2011120\u202fms range; hypocalcaemia is a possible but not definitive cause."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 breaths/min. Below reference range (12-20 breaths/min). Indicates bradypnoea (ECG-derived), possibly due to sedation or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 20.37\u202fbpm is slightly above the upper limit of 20\u202fbpm, not below; bradypnoea claim is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.37\u202fbpm lies within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. No validated reference range. Descriptive of the inspiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. No validated reference range. Descriptive of the expiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no validated reference; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.60\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower pulse-wave propagation or more compliant arteries.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms exceeds the 150\u2011250\u202fms heuristic; the statement about slower propagation is speculative because absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is typically a sign of normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, but describing it as a sign of normal arterial function overstates its specificity."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole**: ECG_ventSys_phase is below the normal range, indicating a potential concern for rate-related issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly restates the shortened ventricular systole finding and possible rate\u2011related relevance."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: ECG_pr_interval_ms is below the normal range, suggesting a possible delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight accurately notes short PR interval and potential artifact."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia (ECG-derived)**: ECG_edr_rate_Bpm is below the normal range, indicating potential respiratory depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate is not below normal; the claim of bradypnoea and respiratory depression is incorrect."
+  }
+ ]
+}

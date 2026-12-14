@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 92.59 bpm. Elevated compared to typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates mild tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 92.59 bpm, which is above the reference range of 60-100 bpm and within the tachycardia range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 293 ms. Within typical range (~250-350 ms). \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 293 ms, which is within the reference range of 250-350 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 52.50 ms. Shortened compared to typical (~80-120 ms). \u26a0\ufe0f May suggest atrial conduction issues (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 52.50 ms, which is below the reference range of 80-120 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 108 ms. Shortened compared to typical (~120-200 ms). \u26a0\ufe0f Possible pre-excitation or conduction abnormality (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 108 ms, which is below the reference range of 120-200 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 334 ms. Shortened compared to typical (~350-450 ms). \u26a0\ufe0f May indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 334 ms, which is below the reference range of 350-450 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 20.2 ms. Lower than typical (>50 ms). \u26a0\ufe0f Suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 20.2 ms, which is below the reference range of >=50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 12.6 ms. Below typical range (~20-50 ms). \u26a0\ufe0f Indicates reduced vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 12.6 ms, which is below the reference range of 20-50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 14.77 breaths/min. Within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 14.77 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 92.59 bpm. Matches ECG heart rate, confirming tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 92.59 bpm, which matches the ECG_HR_bpm. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 494 ms. Prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Suggests decreased arterial compliance or increased vascular resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 494 ms, which is well above the reference range of 150-250 ms. However, the knowledge base explicitly states that absolute PAT values from bedside monitors are not reliable and should be interpreted with caution. The interpretation of 'vascular stiffness or resistance' is speculative a"
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate observed in both ECG and PPG, indicating potential cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia is supported by the elevated heart rate in both ECG and PPG. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN and RMSSD suggest decreased autonomic regulation, possibly due to stress or underlying condition.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about reduced HRV is supported by the low SDNN and RMSSD values. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Indicates potential vascular stiffness or resistance, warranting further vascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight about prolonged pulse arrival time is correct, but the interpretation of 'vascular stiffness or resistance' is speculative and unsupported by the knowledge base, which states that absolute PAT values are not reliable and should be interpreted with caution."
+  }
+ ]
+}

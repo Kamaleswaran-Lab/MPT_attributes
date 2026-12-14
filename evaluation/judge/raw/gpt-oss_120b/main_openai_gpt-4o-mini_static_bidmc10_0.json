@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc10|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc10",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 82.19 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 82.19\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66 ms (typical range: 80-120 ms) \u2014 Decreased P wave duration; may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the 80\u2011120\u202fms range; stating it may indicate atrial conduction issues is plausible but should note single\u2011lead uncertainty."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331 ms (typical range: 350-450 ms) \u2014 Shortened QT interval; potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 331\u202fms is below the 350\u2011450\u202fms reference; interpretation as shortened QT with uncertain risk aligns with knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 45.1 ms (typical: >50 ms) \u2014 Decreased overall HRV; may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 45.1\u202fms is <50\u202fms threshold, correctly described as decreased overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.96% (typical: ~10-20% in middle-aged) \u2014 Low parasympathetic activity; suggests autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.96% is below typical \u22655% (or ~10\u201120% middle age) and the low parasympathetic inference is consistent."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.79 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.79\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.48 s (uncertain) \u2014 Inspiratory time within expected range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.48\u202fs lies within plausibility limits (0.3\u201110\u202fs); stating it is uncertain but expected is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 82.19 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 82.19\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time; suggests arterial stiffness (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2011250\u202fms heuristic; knowledge cautions against interpreting absolute PAT as stiffness, only noting uncertainty."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased P wave duration** and **shortened QT interval** may indicate potential cardiac conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Combining short P\u2011wave and QT suggests possible conduction issues, but single\u2011lead artifacts make the claim speculative."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV** and **low pNN50** suggest reduced autonomic function, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV (SDNN) and low pNN50 correctly imply reduced autonomic function; recommendation for further evaluation is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate** and **respiratory rate** indicate stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges, supporting a statement of stable function."
+  }
+ ]
+}

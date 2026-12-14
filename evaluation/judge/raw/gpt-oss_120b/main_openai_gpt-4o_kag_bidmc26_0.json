@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.09 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.09\u202fbpm is within the 60\u2011100\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 121\u202fms falls inside the 120\u2011200\u202fms reference range and plausibility limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 201.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 201\u202fms exceeds the \u226550\u202fms lower reference and is within plausibility (1\u2011250\u202fms)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 306.40 ms. Unreliable measurement (outside plausibility limits; not interpreted).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 306\u202fms exceeds plausibility limit (\u2264250\u202fms); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.54 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.54\u202fbreaths/min is within the 12\u201120\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.30 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.30\u202fbreaths/min lies within the 12\u201120\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.89 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.89\u202fbpm is within the 60\u2011100\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 503.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 503\u202fms is above the 150\u2011250\u202fms heuristic; interpretation as slower propagation is plausible but the knowledge base cautions that absolute PAT values are uncertain due to device delay."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u2705 **Normal ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <5\u202fbpm, satisfying the concordance rule."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-Rate Concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and ECG\u2011derived respiratory rates differ by <2\u202fbreaths/min, meeting the concordance criterion."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular Rhythm or Ectopy Suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health. ```",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High SDNN/RMSSD suggests irregular rhythm/ectopy; aligns with the rule advising against autonomic interpretation."
+  }
+ ]
+}

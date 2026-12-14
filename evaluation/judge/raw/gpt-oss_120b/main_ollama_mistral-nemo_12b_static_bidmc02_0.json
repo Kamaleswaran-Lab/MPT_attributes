@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc02|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc02",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=90.77 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated, possible tachycardia.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 90.77\u202fbpm is within the reference range (60\u2011100) yet the bullet labels it elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=427.26 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, potential risk of arrhythmias.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 427.26\u202fms falls inside the normal range (350\u2011450\u202fms); calling it prolonged is incorrect and suggests pathology."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=34.4 ms; typical: >50 ms. **\u2705 Within normal range, indicating adequate HRV.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 34.4\u202fms is below the reference (>50\u202fms) but the bullet states it is within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=15.28 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.28\u202fbreaths/min lies well within the normal range (12\u201120); labeling it borderline tachypnea is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=16.13 breaths/min. **\u2705 Consistent with RESP_resp_rate_Bpm.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate (16.13) agrees with RESP rate (15.28) within the concordance rule (<2\u202fbreaths/min difference)."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=91.19 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Slight discrepancy between PPG and ECG heart rates.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.19\u202fbpm and ECG heart rate 90.77\u202fbpm differ by only ~0.4\u202fbpm, which is not a discrepancy."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.87; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated, indicating increased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG stiffness index; stating it is elevated and indicates increased arterial stiffness is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged QTc interval and elevated heart rate may indicate underlying cardiac pathology or electrolyte imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged and heart rate is not elevated; the bullet speculates about cardiac pathology without basis."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Borderline tachypnea and elevated respiratory rate estimated from ECG warrant further investigation for potential respiratory distress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal, yet the bullet claims borderline tachypnea and suggests respiratory distress without evidence."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate variability within normal range suggests adequate autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HRV SDNN is below the normal threshold, contradicting the claim of normal HRV and adequate autonomic function."
+  }
+ ]
+}

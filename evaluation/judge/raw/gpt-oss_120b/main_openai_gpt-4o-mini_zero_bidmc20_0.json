@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 87.98 bpm. Elevated compared to typical resting heart rate ranges (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 87.98\u202fbpm is within normal range (60\u2011100) but described as elevated and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Within normal limits (120-200 ms). Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 121\u202fms falls inside the reference 120\u2011200\u202fms; statement correctly says normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 188.50 ms. Shortened compared to normal QT interval ranges (typically 350-450 ms). May indicate increased risk for arrhythmias (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT 188.5\u202fms is indeed shortened relative to 350\u2011450\u202fms, but the claim of increased arrhythmia risk is not in the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 214.61 ms. Prolonged compared to normal QTc ranges (typically <450 ms). Suggests potential risk for torsades de pointes (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 214.6\u202fms is far below the normal 350\u2011450\u202fms; described as prolonged and risky, which is opposite of the data."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 682 ms. Indicates good overall heart rate variability, suggesting a healthy autonomic nervous system.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 682\u202fms lies within the normal range, but the inference that this indicates a healthy autonomic system is not explicitly in the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 14.8 ms. Low variability; typically, higher values indicate better cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 14.8\u202fms is below the \u226550\u202fms reference; statement correctly notes low variability."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.37. Elevated ratio; suggests a dominance of sympathetic over parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.37 is within the normal 0.5\u20113.0 range, yet described as elevated and sympathetic dominant."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. Within normal limits (12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm falls inside the 12\u201120\u202fbpm reference; statement correctly says normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.80 s. Within normal limits (typically 1-2 s). Suggests adequate inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.80\u202fs is plausible but no formal reference range exists; claim of \u2018normal\u2019 is reasonable but not directly sourced."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.10 s. Within normal limits (typically 2-3 s). Indicates normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.10\u202fs is plausible; similar to inspiratory comment, normality not formally defined in KB."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 87.85. Elevated compared to typical resting pulse rates (60-100 bpm). Suggests increased vascular tone or sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 87.85\u202fbpm is within the 60\u2011100\u202fbpm range but labeled as elevated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.23. Within normal limits (typically >1). Indicates adequate peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; stating it is \u2018within normal limits (>1)\u2019 is not supported by KB."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 1.04. Within normal limits (typically >1). Suggests normal arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index also lacks a reference range; claim of normality (>1) is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Arrhythmia Risk**: Prolonged QTc interval may indicate increased risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is low, not prolonged; the warning about arrhythmia risk contradicts data and adds an unwarranted clinical implication."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Function**: Normal respiratory rates and times suggest adequate respiratory health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory parameters are within typical ranges, so \u2018stable respiratory function\u2019 is reasonable though not explicitly stated in KB."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: Increased heart rate may indicate underlying stress or cardiovascular strain.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 87.98\u202fbpm is not elevated; labeling it as such and implying stress overreaches the data."
+  }
+ ]
+}

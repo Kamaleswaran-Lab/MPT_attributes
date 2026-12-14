@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 73.89 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within the normal resting reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 278.42 ms \u2705 (within normal range)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 278\u202fms is below the reference 350\u2011450\u202fms; bullet incorrectly states it is normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 348 ms \u2705 (suggests moderate autonomic variability)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is correct and above the minimal threshold, but interpretation as \u201cmoderate autonomic variability\u201d ignores ICU context where high SDNN may reflect ectopy."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 492 ms \u26a0\ufe0f (elevated; may indicate increased vagal activity or artifact)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD of 492\u202fms exceeds physiological plausibility limits (1\u2011250\u202fms); the bullet\u2019s suggestion of vagal activity is not supported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Mean = 41.4% \u26a0\ufe0f (elevated; may suggest increased parasympathetic activity or arrhythmia)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 value is correct and high; possible explanations given align with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 463 ms \u26a0\ufe0f (prolonged; may indicate increased arterial stiffness or reduced pulse wave velocity)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is above the heuristic normal range, but bullet omits the caveat that absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 16.91 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate matches data and lies within the normal resting reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 16.91 bpm \u2705 (matches respiratory rate; no discrepancy)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate equals RESP rate and is within normal limits; statement is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 2.04 \u26a0\ufe0f (elevated; may indicate increased arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range; labeling it \u201celevated\u201d is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.45 \u2705 (within normal range; suggests moderate peripheral resistance)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a normal reference; claiming it is within normal is unfounded."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 393 ms \u26a0\ufe0f (prolonged; may indicate increased vascular stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated normal range for PPG_Tsys_ms; calling it \u201cprolonged\u201d is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_SI and prolonged PPG_Tsys_ms** suggest increased arterial stiffness, which may be associated with cardiovascular risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Insight links unsupported SI and Tsys findings to arterial stiffness risk without reliable measurements; constitutes over\u2011interpretation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV_RMSSD and pNN50** may indicate increased parasympathetic activity or potential arrhythmia; further evaluation is recommended.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD value is implausible; suggesting physiological meaning and recommending further evaluation exceeds what the data justify."
+  }
+ ]
+}

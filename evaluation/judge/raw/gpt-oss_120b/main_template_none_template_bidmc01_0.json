@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_SDNN**: 23.83 ms, below reference range (>= 50 ms); reduced overall HRV. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is below the reference >=50\u202fms and interpretation matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_P_duration**: 57.00 ms, below reference range (80-120 ms); short P-wave duration. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 57\u202fms is below the 80\u2013120\u202fms range; note about artifact aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 340.00 ms, below reference range (350-450 ms); short QT interval. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 340\u202fms is below the 350\u2013450\u202fms reference; comment on rate\u2011dependence and QTc is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_LFHF**: 0.12 ratio, below reference range (0.5-3.0 ratio); low LF/HF ratio. Relative predominance of HF power (often respiratory-linked). (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.12 is below the 0.5\u20133.0 range; interpretation matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_pNN50**: 3.08 %, below reference range (>= 5 %); low pNN50 (reduced vagal modulation). pNN50 below ~5% is common in older adults and in autonomic dysfunction. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08\u202f% is below the >=5\u202f% reference; description of reduced vagal modulation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **RESP_resp_rate_Bpm**: 21.19 breaths/min, above reference range (12-20 breaths/min); tachypnoea. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbpm exceeds the 12\u201320\u202fbpm range; tachypnoea statement is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **ECG_edr_rate_Bpm**: 21.05 breaths/min, above reference range (12-20 breaths/min); tachypnoea (ECG-derived). High surrogate respiratory rate. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.05\u202fbpm is above the reference range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 479.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2013250\u202fms heuristic; explanation of longer PAT and caveat are consistent with knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 91.32 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.32\u202fbpm falls within the 60\u2013100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **SIRS heart-rate and respiratory-rate criteria**: Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria (temperature and white-cell count are not available).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90\u202fbpm and RR >20\u202fbpm satisfy two SIRS criteria per rule; statement is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range triggers the absolute PAT caveat rule; bullet correctly cites it."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by 0\u202fbpm (<5), meeting concordance rule."
+  }
+ ]
+}

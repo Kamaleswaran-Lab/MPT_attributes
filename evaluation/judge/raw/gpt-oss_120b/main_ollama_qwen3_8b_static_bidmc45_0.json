@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=63.46 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "63.46\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=451.50 ms (slightly prolonged; >450 ms) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval of 451.5\u202fms exceeds the upper limit (450\u202fms) of the reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=466.83 ms (prolonged; >450 ms) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 466.83\u202fms is above the 350\u2011450\u202fms heuristic range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=186 ms (low; <50 ms often seen in healthy adults) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN = 186\u202fms is well above the low\u2011value threshold; the bullet incorrectly calls it low."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=201 ms (elevated; may indicate increased vagal activity) \ud83d\udcc8",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD = 201\u202fms far exceeds the normal range (20\u201150\u202fms); labeling it as vagal activity is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_LFHF**: mean=2.39 (elevated; may suggest sympathetic dominance) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 2.39 lies within the reference 0.5\u20113.0; calling it elevated is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP data are missing, so qSOFA SBP component is unavailable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.85 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.92 s (normal for resting state) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time of ~1.9\u202fs is typical for resting breathing; no reference conflict."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.85 s (normal for resting state) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time of ~1.85\u202fs is typical for resting breathing; no reference conflict."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: not available (uncertain)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is available, so stating qSOFA_rr unavailable is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=66.82 bpm (slightly lower than ECG_HR_bpm; possible discrepancy) \ud83d\udccc",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (66.8\u202fbpm) is higher, not lower, than ECG HR (63.5\u202fbpm)."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=6.07 (elevated; suggests increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; calling it elevated is unfounded."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=527 ms (elevated; longer pulse arrival time suggests more compliant arteries) \ud83d\udcc8",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 527\u202fms exceeds the heuristic 150\u2011250\u202fms range, indicating longer arrival time."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.37 (normal; suggests moderate peripheral resistance) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a reference range; labeling it normal is not supported."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=432 ms (normal) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG_Tsys_ms; cannot assert normality."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=472 ms (normal) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG_Tdias_ms; cannot assert normality."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (466.83 ms) may indicate risk for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is prolonged but below the high\u2011risk >500\u202fms threshold; risk comment is cautious."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV_SDNN** (186 ms) suggests reduced autonomic variability; may indicate stress or autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN of 186\u202fms is not low; the bullet misinterprets the value."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_SI** (6.07) suggests increased arterial stiffness; may indicate vascular aging or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI lacks a validated reference; stating increased stiffness is unsupported."
+  }
+ ]
+}

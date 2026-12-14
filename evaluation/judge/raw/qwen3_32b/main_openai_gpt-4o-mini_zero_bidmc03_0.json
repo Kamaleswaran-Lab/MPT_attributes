@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 75.95 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.50 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 314.50 ms, which is within the reference range of 350-450 ms for uncorrected QT."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 339.49 ms. Within normal range. Indicates no significant risk for prolonged QT syndrome.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 339.49 ms, which is above the reference range of 350-450 ms. The bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 801 ms. (n=1). Uncertain due to limited data. Suggests potential for normal autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_MeanNN is 801 ms, which is within the reference range of 600-1000 ms. However, the bullet mentions 'uncertain due to limited data' which is accurate, but the interpretation 'suggests potential for normal autonomic function' is speculative."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 125 ms. (n=1). Uncertain due to limited data. Indicates variability in heart rate, which may reflect autonomic nervous system health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 125 ms, which is within the reference range of >=50 ms. However, the interpretation 'indicates variability in heart rate, which may reflect autonomic nervous system health' is speculative given the limited data."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 174 ms. (n=1). Uncertain due to limited data. High value may indicate good parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 174 ms, which is above the reference range of 20-50 ms. The bullet correctly notes the value is high but the interpretation 'may indicate good parasympathetic activity' is speculative given the limited data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.09 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 s. Within normal range. Suggests adequate inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.71 s, which is within the physiological plausibility limits of 0.3-10 s. However, the reference range is not validated, so the 'within normal range' claim is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.61 s. Within normal range. Indicates normal expiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.61 s, which is within the physiological plausibility limits of 0.3-15 s. However, the reference range is not validated, so the 'within normal range' claim is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm. Within normal range. Reflects consistent peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 76.05 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.51. Within normal range. Suggests adequate peripheral circulation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 2.51, but the reference range is not validated. The bullet states it is 'within normal range,' which is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.46. Within normal range. Indicates normal vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.46, but the reference range is not validated. The bullet states it is 'within normal range,' which is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Cardiovascular Function**: Heart rate and ECG intervals are within normal ranges, indicating stable cardiovascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is generally supported by the data, but the conclusion 'indicating stable cardiovascular health' is speculative and goes beyond the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory metrics suggest adequate respiratory function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is generally supported by the data, but the conclusion 'suggests adequate respiratory function' is speculative and goes beyond the data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Limited Data Reliability**: Several HRV metrics are based on a single measurement, making interpretations uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is accurate and supported by the data, as several HRV metrics are based on a single measurement."
+  }
+ ]
+}

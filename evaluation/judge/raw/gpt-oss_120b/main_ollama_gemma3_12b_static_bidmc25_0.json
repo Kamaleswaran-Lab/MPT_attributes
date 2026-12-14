@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=124.74 bpm (elevated; typical range ~60-100 bpm) \u26a0\ufe0f - Tachycardia suggests increased sympathetic drive or underlying cardiac issue.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the 60\u2011100\u202fbpm reference range; description of tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=58.00 ms (shortened; typical range ~80-120ms) (uncertain) \u2013 May indicate altered atrial function, further investigation needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 58\u202fms is below the 80\u2011120\u202fms range; noting uncertainty is correct, but attributing altered atrial function is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=422.65 ms (within typical range 350-450ms) \u2705 - QTc interval appears normal at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.65\u202fms lies within the 350\u2011450\u202fms reference; statement of normality is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=33.4 ms (decreased; typical >50ms) \u26a0\ufe0f \u2013 Reduced overall HRV suggests autonomic dysfunction or reduced adaptability to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms guideline; reduced HRV interpretation matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=56.3 ms (within range, but lower end; typical ~20-50ms) - Suggests potentially diminished parasympathetic influence.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 56.3\u202fms exceeds the typical 20\u201150\u202fms range, yet the bullet calls it lower\u2011end and normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.0506 (within approximate range 0.5-3) \u2705 \u2013 Sympathovagal balance appears relatively normal, but context dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0506 is far below the 0.5\u20113 reference; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.96 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is currently within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm falls within the 12\u201120\u202fbpm resting range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=125.52 bpm (consistent with ECG HR, elevated) \u26a0\ufe0f \u2013 Confirms tachycardia and may indicate increased peripheral drive.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 125.52\u202fbpm matches ECG HR and is elevated relative to normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=9.00 ms (shortened; typical ~150-250ms) \u26a0\ufe0f - Short pulse arrival time suggests arterial stiffness and potentially faster pulse wave velocity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 9\u202fms is far below the physiological plausibility limits (80\u2011600\u202fms); interpreting it as arterial stiffness is invalid."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=0.76 (within range, but higher end; typical unknown) \u2013 Arterial stiffness index is elevated, supporting the finding of increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for SI; claiming it is elevated lacks support."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia & Arterial Stiffness:** The combination of elevated heart rate and shortened pulse arrival time warrants investigation for underlying cardiovascular issues or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Combines a valid tachycardia finding with an invalid PAT interpretation and recommends investigation, exceeding data justification."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV:** Significantly decreased SDNN and RMSSD suggest autonomic dysfunction, potentially impacting overall health and resilience.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are reduced; linking this to autonomic dysfunction aligns with knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rate Normal:** Respiratory function appears stable at this point in time. \ud83d\udccc **Recommendation:** Further evaluation including a comprehensive cardiac assessment (e.g., echocardiogram) and blood pressure monitoring is recommended to investigate the tachycardia, arterial stiffness, and ",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Provides a clinical recommendation (echocardiogram, BP monitoring) that goes beyond descriptive reporting."
+  }
+ ]
+}

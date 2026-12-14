@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.69 bpm. Elevated compared to normal resting heart rate (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 89.69\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353.00 ms. Within normal range (typically < 450 ms for males, < 460 ms for females). Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 353\u202fms falls inside the reference 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 403.55 ms. Within normal range (typically < 450 ms). Indicates normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 403.55\u202fms is within the normal 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 669 ms. Normal value, indicating good overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 669\u202fms lies in the normal 600\u20111000\u202fms interval."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.6 ms. Low value; typically, higher values indicate better autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.6\u202fms is below the \u226550\u202fms reference, correctly described as low."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.674. Low ratio; suggests a predominance of parasympathetic activity or reduced sympathetic influence.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.674 is within the normal 0.5\u20113.0 range; calling it \u2018low\u2019 is imprecise."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.13 bpm. Within normal range (12-20 bpm). Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.13\u202fbpm is inside the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s. Normal inspiratory time, suggesting adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; describing it as normal is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.63 s. Normal expiratory time, indicating effective expiration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; stating it is normal is reasonable."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.89 bpm. Elevated compared to normal resting pulse rate (60-100 bpm). Suggests increased peripheral blood flow or sympathetic activation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.89\u202fbpm is within the 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.92. Elevated; indicates increased systemic vascular resistance or arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference for PPG_SI; labeling it \u2018elevated\u2019 and attributing physiological meaning is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.34. Within normal range; suggests normal peripheral resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a reference range; stating it is within normal range is uncertain."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The heart rate is elevated, which may indicate stress or underlying cardiovascular issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is not elevated; the insight mischaracterises the value."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV SDNN**: The low SDNN suggests reduced autonomic regulation, which may be a risk factor for cardiovascular events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly identified as reduced autonomic regulation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Normal QT Intervals**: Both QT and corrected QT intervals are within normal limits, indicating no immediate concerns regarding ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT and QTc are within normal limits, matching the data."
+  }
+ ]
+}

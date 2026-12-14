@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc02|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc02",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90.77 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 90.77\u202fbpm lies within the reference range 60\u2011100\u202fbpm; stating it is normal is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=372.00 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 372\u202fms is within the reference range (350\u2011450\u202fms); the bullet incorrectly labels it as prolonged and infers arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=34.4 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: possible decreased parasympathetic activity",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 34.4\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV; however attributing this specifically to decreased parasympathetic activity is not supported by the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: uncertain blood pressure status",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); the bullet correctly notes that blood\u2011pressure status cannot be determined."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.28 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.28\u202fbreaths/min falls within the reference range 12\u201120\u202fbreaths/min; describing it as normal is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.20 (uncertain) - uncertain comparison to typical ranges + Clinical significance: uncertain respiratory pattern",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.20\u202fs lies within plausibility limits (0.3\u201110\u202fs) and no reference range exists; stating uncertainty is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=91.19 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.19\u202fbpm is within the 60\u2011100\u202fbpm reference range; calling it normal aligns with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.87 (uncertain) - higher values often seen in better peripheral perfusion + Clinical significance: possible increased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; the claim that higher values indicate better peripheral perfusion is not supported and conflicts with the knowledge base (higher SI suggests increased arterial stiffness)."
+  }
+ ]
+}

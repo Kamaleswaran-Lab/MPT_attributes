@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=94 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f May indicate mild tachycardia; further investigation warranted if symptomatic.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "94\u202fbpm is within the 60\u2011100\u202fbpm reference range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=61 ms (shortened vs typical 80-120ms) (uncertain). Could suggest altered atrial function, requires correlation with other findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "61\u202fms is below the 80\u2011120\u202fms P\u2011wave duration range; interpretation is cautious."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=459 ms (near upper limit of typical range ~350-450ms) (uncertain). Monitor for potential drug interactions or electrolyte imbalances.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "459\u202fms exceeds the upper limit of the 350\u2011450\u202fms QTc range; described as only \u201cnear\u201d the limit."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=97.3 ms (within a reasonable range, but limited data - n=1). Reflects overall HRV; low sample size limits interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms is above the \u226550\u202fms lower bound and correctly noted as within a reasonable range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=142 ms (elevated vs typical 20-50ms) \u2705 Suggests good vagal tone, but limited by small sample size.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 142\u202fms is indeed elevated, but attributing it to good vagal tone ignores the knowledge\u2011base caveat about ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=75 mmHg (decreased vs typical 90-140 mmHg) \u26a0\ufe0f Significantly low systolic blood pressure; potential for hypotension and reduced perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75\u202fmmHg is below the 90\u2011140\u202fmmHg reference range; statement matches data."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "ABP_DBP: median=36 mmHg (decreased vs typical 60-90 mmHg) \u26a0\ufe0f Low diastolic pressure, contributing to overall hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36\u202fmmHg is below the 60\u201190\u202fmmHg reference range; correctly described."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "ABP_CO: median=3.63 L/min (low vs typical 4-8 L/min) \u26a0\ufe0f Reduced cardiac output; may indicate impaired heart function or hypovolemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO 3.63\u202fL/min is below the 4\u20118\u202fL/min surrogate range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17 bpm (within normal range ~12-20 breaths/min) \u2705 Respiratory rate appears stable, but limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17\u202fbpm falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "qSOFA_sbp: (Not provided in summary - requires assessment). Potential indicator of hemodynamic instability; assess for sepsis risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Bullet correctly notes that SBP for qSOFA is not provided and recommends assessment."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.35 (within typical range) \u2705 Arterial stiffness appears normal, but limited data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range; stating it is within a typical range is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=537 ms (prolonged vs typical ~150-250ms) \u26a0\ufe0f Suggests slower pulse wave velocity and potentially increased arterial compliance; age-dependent interpretation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the 150\u2011250\u202fms heuristic range and interpretation follows knowledge base caveats."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension & Reduced Cardiac Output:** The significantly low systolic blood pressure, diastolic pressure, and cardiac output are the most concerning findings and require immediate investigation to determine underlying cause (e.g., hypovolemia, medication effect, heart failure).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises low SBP/DBP/CO as concerning; factual based on data without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Generally Acceptable HRV:** While limited by small sample size, initial HRV metrics suggest reasonable autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV appears reasonable but high RMSSD may not reflect good vagal tone per knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc **Further Data Needed:** The \"n=unknown\" or \"n=1\" for many features severely limits the reliability of these findings; a larger dataset is crucial for accurate assessment. **Disclaimer:** This interpretation is based solely on the provided data and context. A comprehensive clinical evaluation, inc",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes limited sample size and need for more data; no overreach."
+  }
+ ]
+}

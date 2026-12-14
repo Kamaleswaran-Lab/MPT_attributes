@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 63.46 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 63.46\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms falls inside the 120\u2011200\u202fms adult resting range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.83 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms is above the 350\u2011450\u202fms reference; statement about increased torsade risk >500\u202fms matches knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 185.63 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN \u2248186\u202fms exceeds the \u226550\u202fms lower limit, thus within reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 200.87 ms. Above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD \u2248201\u202fms is above the 20\u201150\u202fms range; interpretation about ectopy/artifact aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.85 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.67 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.67\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.82 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.82\u202fbpm falls inside the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 527.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 527\u202fms is above the 150\u2011250\u202fms heuristic; statement about slower propagation matches knowledge but lacks the required caution that absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by ~3\u202fbpm (<5\u202fbpm), satisfying concordance rule."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-Rate Concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and EDR rates differ by <2\u202fbreaths/min, meeting concordance criteria."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular Rhythm or Ectopy Suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health. ```",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV variability triggers the irregular\u2011rhythm warning per knowledge base; no contradictory data."
+  }
+ ]
+}

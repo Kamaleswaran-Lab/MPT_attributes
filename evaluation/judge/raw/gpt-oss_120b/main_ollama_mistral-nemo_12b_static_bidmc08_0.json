@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=99.83 bpm; typical resting range: ~60-100 bpm \u2192 **elevated**. \u26a0\ufe0f *Tachycardia*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 99.83\u202fbpm is within the reference range 60\u2011100\u202fbpm, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=470.03 ms; typical: ~350-450 ms \u2192 **prolonged**. \u26a0\ufe0f *Potential risk of arrhythmia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the 350\u2011450\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=13.3 ms; typical >50 ms often seen in healthy adults \u2192 **decreased**. \u26a0\ufe0f *Reduced autonomic variability*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.3\u202fms is far below the \u226550\u202fms heuristic for healthy adults, so decreased variability is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=0.792; no typical range provided \u2192 **(uncertain)**. \ud83d\udccc *Monitor for signs of sympathetic overactivity*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "No reference range exists for CSI, so stating uncertainty is correct; the recommendation to monitor sympathetic overactivity adds unsupported clinical advice."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=21.31 breaths/min; typical resting: ~12-20 breaths/min \u2192 **elevated**. \u26a0\ufe0f *Tachypnea may indicate distress*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbreaths/min is above the 12\u201120\u202fbpm resting range, thus elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "qSOFA respiratory rate (qSOFA_rr): not available \u2192 **(uncertain)**. \ud83d\udccc *Consider assessing respiratory status*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory rate not available; reporting uncertainty matches data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse pressure (ABP_PP_ABP): median=nan mmHg; typical: ~30-50 mmHg \u2192 **(uncertain)**. \u26a0\ufe0f *Incomplete data*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure is missing (nan); marking as uncertain is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.70; higher \u2192 stiffer arteries \u2192 **elevated**. \u26a0\ufe0f *Potential increased arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG stiffness index; labeling it 'elevated' is not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**Concern**: Elevated heart rate and prolonged corrected QT interval warrant close monitoring for potential arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR is not elevated (within normal range) yet the bullet treats it as a risk factor and urges monitoring for arrhythmia."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Normal**: Respiratory rate within normal range (though elevated, not critically high).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is elevated; stating it is within normal range contradicts the data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Recommendation**: Further investigation into incomplete blood pressure data and decreased HRV is warranted. Consider assessing respiratory status more closely. **\ud83d\udcc8 Trend**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Missing BP data and low HRV are present; recommending further investigation and respiratory assessment aligns with the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Monitor heart rate trends to assess stability; consider interventions for persistent tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Monitoring heart\u2011rate trends is reasonable, but suggesting interventions for tachycardia assumes a condition not shown in the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Continue monitoring QT interval trends to reassess risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is prolonged; continued monitoring of QT trend is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "Investigate incomplete blood pressure data and assess respiratory status more closely if symptoms persist or worsen.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Calls for investigating missing BP data and reassessing respiratory status if symptoms worsen, which matches the available information."
+  }
+ ]
+}

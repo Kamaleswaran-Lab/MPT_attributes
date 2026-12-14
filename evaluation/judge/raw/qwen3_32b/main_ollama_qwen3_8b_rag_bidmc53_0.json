@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.74 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The value 92.74 bpm is above the reference range of 60-100 bpm. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 124 ms is within the reference range of 120-200 ms for PR interval."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.09 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may reflect drug or electrolyte effect).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 409.09 ms is above the reference range of 350-450 ms for QTc. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 118 ms. Below reference range (\u226550 ms). Reduced overall HRV (uncertain, may reflect illness or autonomic dysfunction).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 118 ms is above the reference range of \u226550 ms for SDNN. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 166 ms. Above reference range (20-50 ms). Elevated short-term HRV (uncertain, may reflect ectopy or irregular rhythm).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The value 166 ms is above the reference range of 20-50 ms for RMSSD. The bullet correctly identifies this but incorrectly states it as 'elevated short-term HRV' without noting the caveat that high RMSSD in critically ill patients may reflect ectopy or irregular rhythm."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.295. Below reference range (0.5-3.0). Low LF/HF ratio (uncertain, may reflect increased parasympathetic dominance).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 0.295 is below the reference range of 0.5-3.0 for LF/HF ratio. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.52 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 19.52 breaths/min is within the reference range of 12-20 breaths/min for respiratory rate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.61 bpm. Below reference range (12-20 breaths/min). Bradypnoea (ECG-derived) (uncertain, may reflect artifact or true respiratory depression).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 18.61 bpm is below the reference range of 12-20 breaths/min for ECG-derived respiratory rate. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 93.17 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The value 93.17 bpm is above the reference range of 60-100 bpm for PPG pulse rate. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 494 ms. Within reference range (150-250 ms). Normal pulse arrival time (uncertain, may reflect device delay).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The value 494 ms is above the reference range of 150-250 ms for pulse arrival time. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.45. No reference range. Descriptive value (uncertain, may reflect vascular tone or probe site).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 0.45 has no reference range, and the interpretation is correct as descriptive with uncertainty."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: 409.09 ms (above reference range). Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 409.09 ms is above the reference range of 350-450 ms for QTc. The interpretation is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: 19.52 breaths/min (within reference range). No immediate concern for respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 19.52 breaths/min is within the reference range of 12-20 breaths/min for respiratory rate. The interpretation is correct."
+  }
+ ]
+}

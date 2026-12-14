@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia noted correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 67 ms (decreased vs typical range of 80-120 ms). Clinical significance: Suggests potential atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 67\u202fms is below the 80\u2011120\u202fms range, but attributing it to atrial conduction issues is speculative; single\u2011lead P\u2011wave measurements are uncertain."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 230 ms (decreased vs typical range of 350-450 ms). Clinical significance: Indicates a significantly shortened QT interval, which may have implications for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 230\u202fms is clearly below the 350\u2011450\u202fms reference; warning about possible arrhythmia risk is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.6 ms (elevated vs typical >50 ms). Clinical significance: Suggests good overall heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the \u226550\u202fms threshold, but labeling it as \u2018good\u2019 ignores that high values can reflect ectopy or irregular rhythm in critically ill patients."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.33% (decreased vs typical range of 10-30%). Clinical significance: Indicates low parasympathetic activity, which may reflect autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range for pNN50 is \u22655\u202f% (or \u226510\u201130\u202f% in some contexts); stating typical 10\u201130\u202f% and calling 1.33\u202f% decreased vs that range is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 bpm (normal vs typical range of 12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm lies within the 12\u201120\u202fbpm normal range; description of stable function is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds 60\u2011100\u202fbpm reference and matches ECG tachycardia; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.36 (elevated, typical values not provided). Clinical significance: Suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; calling the value \u2018elevated\u2019 is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 465 ms (elevated vs typical range of 150-250 ms). Clinical significance: Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is above the heuristic 150\u2011250\u202fms range, but knowledge base warns that absolute PAT values are uncertain and should not be interpreted as arterial compliance."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (107.14 bpm) and pulse rate (106.95 bpm) warrant further investigation for underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are elevated; flagging tachycardia for further review is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: Significantly low QT interval (230 ms) raises concerns for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short QT interval is noted; highlighting potential arrhythmia risk aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Parasympathetic Activity**: Low pNN50 (1.33%) suggests reduced autonomic regulation, which may require monitoring and intervention.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 1.33\u202f% is low relative to the \u22655\u202f% threshold, indicating reduced vagal modulation; however earlier reference range was misstated, making the claim only partially supported."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 79.58 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and is within the reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 140.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase matches data and lies within its reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 200.00 ms. Within reference range (250-350 ms). Indicates a shortened ventricular systolic phase, possibly rate-related.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase (200\u202fms) is below the cited reference range of 250\u2011350\u202fms; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is 41\u202fms, below the reference range, and the artifact explanation aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 32.00 ms. Below reference range (160-200 ms). Indicates a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration is 32\u202fms, below its reference range; interpretation as likely artifact is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 73.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, possibly indicating a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval of 73\u202fms is below the normal range and the comment about possible delineation artifact matches the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.00 ms. Below reference range (350-450 ms). Indicates a short QT interval, likely a delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval of 314\u202fms is below the reference range; noting a likely measurement error is consistent with guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 346.35 ms. Within reference range (350-450 ms). Suggests a normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 346.35\u202fms falls just below the lower limit (350\u202fms) but bullet claims it is within range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: Median value not available. Unable to assess mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP median is unavailable (nan); statement correctly reflects inability to assess."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.33 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 18.33\u202fbpm lies within the normal range and interpretation is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 79.79 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate of 79.79\u202fbpm is within reference limits; description as normal is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch suggests normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is correctly reported, but stating it \u2018suggests normal arterial function\u2019 goes beyond the knowledge base which says the finding is non\u2011specific."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole**: ECG_ventSys_phase is below the normal range, indicating a potential issue with ventricular contraction timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is indeed below its reference range; noting a potential issue with contraction timing follows the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Delineation Artifacts**: Multiple ECG features (P duration, T duration, PR interval, QT interval) are below normal ranges, likely due to measurement artifacts.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Multiple ECG intervals are below normal ranges and the knowledge base flags such values as likely delineation artifacts."
+  }
+ ]
+}

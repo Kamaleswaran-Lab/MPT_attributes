@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=110.09 bpm. Elevated. Tachycardia may be present.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the reference range (60\u2011100) indicating tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=158.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value 158\u202fms is within plausibility limits and only slightly above the reference; not implausible."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=280.00 ms. Prolonged. Ventricular conduction delay or bundle branch block possible.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 280\u202fms lies inside the normal reference (250\u2011350\u202fms); it is not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=65.00 ms. Shortened. P wave duration may be indicative of atrial fibrillation or flutter.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration 65\u202fms is indeed shortened, but linking it to atrial fibrillation/flutter is speculative and beyond the data."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=135.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 135\u202fms is plausible (50\u2011400\u202fms) and merely short of reference; not an unreliable measurement."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=81.00 ms. Prolonged. PR interval may indicate first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short, not prolonged as stated."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=245.00 ms. Prolonged. ST segment elevation or depression possible.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 245\u202fms is below the reference (300\u2011400\u202fms); describing it as prolonged is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=395.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms falls within normal range; calling it implausible is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=482.99 ms. Elevated. QT interval prolongation may be associated with cardiac arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the reference upper limit (450\u202fms), indicating prolongation."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.33 bpm. Low. Decreased respiratory rate may indicate respiratory depression or failure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm is within normal range; labeling it low is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.59 s. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.59\u202fs is physiologically plausible; not unreliable."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.58 s. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.58\u202fs is within plausibility limits; not unreliable."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan mmHg. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan), so the statement of unreliability is correct."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=nan mmHg. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is missing (nan), thus labeling it unreliable is appropriate."
+  }
+ ]
+}

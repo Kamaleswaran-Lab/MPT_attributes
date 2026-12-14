@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm value (81.19) lies within the reference range 60\u2011100\u202fbpm and description of a normal heart rate is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 414.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 414\u202fms is inside the reference range 350\u2011450\u202fms, yet bullet claims it is above the range and prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 459.07 ms. Above reference range (350-450 ms) and plausibility limit (250-700 ms). Markedly prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 459.07\u202fms exceeds the reference range (350\u2011450\u202fms) but is below the \u2018markedly prolonged\u2019 threshold of 500\u202fms and within plausibility limits; bullet incorrectly states both."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 129.02 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129.02\u202fmmHg is within the reference range 90\u2011140\u202fmmHg; description of normal systolic pressure is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 51.72 mmHg. Below reference range (60-90 mmHg). Low diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 51.72\u202fmmHg falls below the reference range 60\u201190\u202fmmHg, correctly identified as low diastolic pressure."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 bpm. Within reference range (12-20 breaths/min) and plausibility limit (4-60 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.83\u202fbpm is slightly above the reference upper limit (20\u202fbpm); bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.28 bpm. Below reference range (12-20 breaths/min). Low respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.28\u202fbpm lies within the reference range 12\u201120\u202fbpm, but bullet claims it is below the range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.97 bpm. Within reference range (60-100 bpm) and plausibility limit (25-250 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.97\u202fbpm is within the reference range 60\u2011100\u202fbpm; description of a normal pulse rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 77.51 mmHg. Below reference range (70-105 mmHg). Low mean arterial pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 77.51\u202fmmHg falls within the reference range 70\u2011105\u202fmmHg, yet bullet states it is below the range."
+  }
+ ]
+}

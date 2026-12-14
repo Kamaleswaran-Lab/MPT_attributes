@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms. Prolonged. May suggest risk of arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 433.5\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it prolonged is incorrect and the risk comment is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 7.69 ms. Low. Suggests reduced heart rate variability, potentially indicating autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 7.69\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.33 ms. Low. Indicates reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.33\u202fms is below the 20\u201150\u202fms normal range, consistent with reduced parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.274. Low. Suggests dominance of parasympathetic activity over sympathetic (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.274 is below the 0.5\u20113.0 reference, suggesting HF dominance (parasympathetic)."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.38\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is within plausibility limits but no validated normal range exists; stating \u2018normal\u2019 is imprecise."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is plausible yet lacks a defined normal range; claim of normality is not evidence\u2011based."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.68 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.68\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.09. Within normal range. Suggests normal stiffness index.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; asserting it is \u2018within normal\u2019 cannot be derived from knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.15. Within normal range. Indicates normal reflection index.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; the statement of normality is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 373.00 ms. Within normal range. Suggests normal systolic time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Systolic time has no established normal range; claiming it is \u2018within normal\u2019 is not justified."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: ECG_qtc_interval_ms is prolonged, which may suggest a risk of arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats the incorrect claim that QTc is prolonged; QTc is actually within normal limits."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Heart Rate Variability**: Low HRV_HRV_SDNN and HRV_HRV_RMSSD indicate reduced autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and RMSSD together indicate reduced HRV, matching knowledge base guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory and Vascular Function**: RESP_resp_rate_Bpm and PPG features are within normal ranges, indicating stable respiratory and vascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory metrics are normal, but vascular claims lack reference ranges; overall statement is only partly justified."
+  }
+ ]
+}

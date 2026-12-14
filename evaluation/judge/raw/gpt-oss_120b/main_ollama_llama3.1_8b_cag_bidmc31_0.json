@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc31|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.03 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.03\u202fbpm is within the reference range 60\u2011100\u202fbpm; description matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.94 ms. Above reference range (350-450 ms) and plausibility limits (250-700 ms). Unreliable measurement due to physiological implausibility.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 357.94\u202fms lies inside both the reference range (350\u2011450\u202fms) and plausibility limits (250\u2011700\u202fms); bullet incorrectly states it is above range and unreliable."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.87 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.87\u202fbpm falls within the reference range 12\u201120\u202fbpm; interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.68 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.68\u202fbpm is within the reference range 12\u201120\u202fbpm; statement is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.92 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.92\u202fbpm is within the reference range 60\u2011100\u202fbpm; description matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unavailable. No data provided.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic pressure is missing (nan) in patient data; stating it is unavailable is correct."
+  }
+ ]
+}

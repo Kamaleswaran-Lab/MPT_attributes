@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|kag|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "kag",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 75.95\u202fbpm is within the 60\u2011100\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00 ms. above reference range. Prolonged atrial systole phase; may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 161\u202fms exceeds the 100\u2011150\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 191.00 ms. below reference range. Shortened ventricular systole phase; often rate-related (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 191\u202fms is below the 250\u2011350\u202fms range, but linking it to tachycardia is speculative given HR ~76\u202fbpm."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 72.00 ms. below reference range. Short PR interval; may indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 72\u202fms is below 120\u2011200\u202fms; possible pre\u2011excitation explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 153.00 ms. below reference range. Short ST interval; rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 153\u202fms is below the 300\u2011400\u202fms range; rate\u2011related or delineation comment matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.50 ms. below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 314.5\u202fms is below 350\u2011450\u202fms; note about rate dependence and using QTc follows the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 339.49 ms. below reference range. Short QTc; likely delineation error on monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 339.49\u202fms is below 350\u2011450\u202fms; short QTc likely a delineation error per reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 174.13 ms. above reference range. Elevated beat-to-beat variability; more likely reflects ectopic beats or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 174\u202fms exceeds the 20\u201150\u202fms range; interpretation as ectopy/artifact matches rule R_IRREGULAR_RHYTHM."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.11 ratio. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.11 lies within the 0.5\u20113.0 reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.98 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 18.98\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.09\u202fbreaths/min falls inside the reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.05\u202fbpm is within the 60\u2011100\u202fbpm adult resting range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 637.00 ms. unreliable measurement (outside plausibility limits; not interpreted). Outside physiological plausibility limits; likely measurement artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 637\u202fms exceeds plausibility limits (150\u2011250\u202fms); flagged as unreliable per rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular Rhythm or Ectopy Suspected**: Very high RMSSD in a critically ill adult more likely reflects ectopic beats or artifact .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Very high RMSSD aligns with rule R_IRREGULAR_RHYTHM indicating possible ectopy or artifact."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <0.1\u202fbpm (<5\u202fbpm), satisfying concordance rule R_HR_PR_CONCORDANCE."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short QTc Interval**: QTc <350 ms is short; likely delineation error on monitoring ECG .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc <350\u202fms is classified as short; guidance notes likely delineation error."
+  }
+ ]
+}

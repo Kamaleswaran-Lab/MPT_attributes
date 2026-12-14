@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=91.74 bpm (uncertain) - **elevated vs typical resting range**; clinical significance: tachycardia",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG heart rate 91.74\u202fbpm is within the normal resting range (60\u2011100), not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=648 ms (n=1) - **increased**; clinical significance: reduced autonomic variability",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Mean NN of 648\u202fms lies within the normal range (600\u20111000\u202fms); describing it as increased and implying reduced autonomic variability is opposite to the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=20.4 ms (n=1) - **decreased**; clinical significance: reduced HRV",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.4\u202fms is below the reference (\u226550\u202fms) indicating decreased HRV, matching the stated interpretation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "PPG_PR: median=91.60 bpm (uncertain) - **elevated vs typical resting range**; clinical significance: tachycardia",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 91.6\u202fbpm is within normal resting limits; calling it elevated/tachycardia is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.37 bpm (uncertain) - **increased vs typical resting range**; clinical significance: tachypnea",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.37\u202fbpm falls inside the normal range (12\u201120); describing it as increased/tachypnea is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.59 s (uncertain) - **decreased**; clinical significance: rapid breathing pattern",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time is provided; stating it is decreased and implies a rapid breathing pattern is not supported by the data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=451.00 ms (uncertain) - **increased vs typical range**; clinical significance: increased arterial stiffness",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 451\u202fms exceeds the heuristic normal range (150\u2011250\u202fms), so \u2018increased\u2019 is correct; however, the claim of increased arterial stiffness omits the knowledge\u2011base caveat about uncertainty of absolute PAT values."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_RI: median=nan (n=unknown) - **uncertain**; clinical significance: uncertain",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value is missing (nan); stating it is uncertain with no clinical significance is accurate."
+  }
+ ]
+}

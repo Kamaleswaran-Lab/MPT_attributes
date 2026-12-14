@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 85.11\u202fbpm lies within the reference range 60\u2011100\u202fbpm and is correctly described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 430.00 ms. Above reference range (350-450 ms). Prolonged QT interval, may indicate repolarization abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_qt_interval_ms 430\u202fms is within the reference range 350\u2011450\u202fms, not above it; labeling it as prolonged QT is incorrect and speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm 16.86\u202fbpm falls within the reference range 12\u201120\u202fbreaths/min and is correctly called normal."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm 16.71\u202fbpm is within the reference range 12\u201120\u202fbreaths/min and appropriately described as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 84.99\u202fbpm lies inside the reference range 60\u2011100\u202fbpm and is correctly labeled normal."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Not available, as median is NaN.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP median is NaN, so reporting it as not available is accurate."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=98.20 bpm. Above range (>100 bpm). Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, or hypoxaemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 98.2\u202fbpm, which lies within the 60\u2011100\u202fbpm reference range; the bullet incorrectly states it is above 100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=196.00 ms. Below range (<350 ms). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms = 196\u202fms is below the 350\u2011450\u202fms reference range, and the comment about using QTc instead is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=11.51 bpm. Above range (>20 bpm). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm = 11.51\u202fbpm is below the normal 12\u201120\u202fbpm range, yet the bullet claims it is above >20\u202fbpm."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=484.00 ms. Below range (<150 ms). Short pulse arrival time suggests faster pulse-wave propagation (stiffer arteries or higher blood pressure) and/or short pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms = 484\u202fms exceeds the 150\u2011250\u202fms reference range; the bullet incorrectly labels it as below <150\u202fms and interprets it as short PAT."
+  }
+ ]
+}

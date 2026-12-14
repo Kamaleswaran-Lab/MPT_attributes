@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=94.94 bpm; typical resting range: ~60-100 bpm \u2192 **elevated** (tachycardia).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 94.94\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Increased heart rate may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation assumes increased HR, which is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=502.93 ms; typical range: ~350-450 ms \u2192 **prolonged**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms reference range; correctly labeled prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Prolonged QTc interval may indicate risk of arrhythmias or electrolyte imbalances.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc is linked to arrhythmia risk per knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=10.3 ms; typical range: >50 ms \u2192 **decreased** (reduced autonomic variability).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is below the >50\u202fms reference, correctly described as decreased."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Lower HRV may suggest reduced vagal tone, increased sympathetic activity, or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV interpretation aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=13.26 breaths/min; typical resting range: ~12-20 \u2192 **normal**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "Clinical Significance: Normal respiratory rate indicates adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal respiratory rate reasonably indicates adequate ventilation."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "Estimated Respiratory Rate from ECG (ECG_edr_rate_Bpm): median=15.78 breaths/min; typical resting range: ~12-20 \u2192 **normal**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiration 15.78\u202fbpm is within the normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Clinical Significance: Consistent with RESP_resp_rate_Bpm, indicating adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Consistency between RESP and EDR supports adequate ventilation."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=526.00 ms; typical range: ~150-250 ms \u2192 **prolonged**.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Value correctly identified as prolonged, but clinical significance (stiffness) exceeds guidance that PAT >250\u202fms is uncertain due to device delay."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical Significance: Prolonged PAT may indicate increased arterial stiffness or decreased vascular compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Interpretation of prolonged PAT as increased arterial stiffness is not justified by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=nan, n=unknown \u2192 **not available** for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index is missing; statement correctly notes lack of data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "Reflection Index (PPG_RI): median=nan, n=unknown \u2192 **not available** for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection Index is missing; statement correctly notes lack of data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Elevated heart rate and prolonged QTc interval warrant further investigation to rule out arrhythmia risk or underlying cardiac pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Claims elevated HR which is incorrect; only QTc prolongation is present."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate within normal limits indicates adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal respiratory rate appropriately described as adequate ventilation."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\ud83d\udccc Recommendation: Monitor ECG for rhythm abnormalities, and consider electrolyte assessment given prolonged QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Recommendation to monitor ECG and check electrolytes aligns with guidance for prolonged QTc."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=110.09 bpm (elevated vs typical resting range). \u26a0\ufe0f Tachycardia may indicate stress, underlying arrhythmia, or other physiological response; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110\u202fbpm is above the resting reference (60\u2011100) and described as tachycardia, which matches the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=65.00 ms (shortened vs typical). (uncertain) May suggest altered atrial function; clinical significance unclear without additional context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the reference range (80\u2011120) and noted as shortened with uncertain significance."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=482.99 ms (slightly prolonged vs typical). (uncertain) Borderline prolongation warrants monitoring and consideration of medication effects or electrolyte imbalances.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the reference upper limit (450\u202fms); described as borderline prolonged, consistent with guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=104 ms. While seemingly elevated, the n=1 sample size makes interpretation unreliable. \ud83d\udccc Requires repeat measurement with adequate data points for meaningful analysis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the \u226550\u202fms threshold; comment about limited n=1 data is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=148 ms. Similar to SDNN, limited by n=1; may reflect autonomic activity but cannot be reliably assessed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is high but the bullet correctly notes limited sample size and uncertainty."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.33 bpm (slightly elevated vs typical). \u26a0\ufe0f Mild tachypnea could indicate early respiratory distress or anxiety, requires further assessment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm lies within the normal range (12\u201120); describing it as slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=20.18 bpm (slightly elevated vs typical). Consistent with RESP_resp_rate_Bpm; reinforces potential for mild respiratory compromise.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbpm is just above the upper normal limit (20) and correctly called slightly elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=110.29 bpm (consistent with ECG HR). Confirms tachycardia via alternative measurement method.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (~110\u202fbpm) and confirms tachycardia; statement is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=446.00 ms (prolonged vs typical). \u26a0\ufe0f Suggests reduced arterial stiffness and slower pulse wave propagation; may be age-related or indicative of vascular changes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is above the heuristic range (150\u2011250) and flagged as prolonged, but the knowledge base cautions that absolute PAT values are uncertain; the bullet omits this caveat."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.41 (within a reasonable range, but comparison to typical is unavailable). Reflects peripheral perfusion; clinical significance unclear without reference data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; stating it is reasonable and of unclear significance matches guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia & Tachypnea:** The elevated heart rate and respiratory rate are the most concerning findings, suggesting potential physiological stress or underlying condition requiring investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "While tachycardia is present, the respiratory rate is not tachypneic (>20\u202fbpm); labeling both as tachycardia & tachypnea is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **HRV Metrics (limited by sample size):** While HRV metrics appear within ranges based on limited data, their clinical significance is currently unreliable due to n=1 samples. Repeat measurements with adequate sample sizes are crucial.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes HRV metrics are limited by single\u2011sample size and need repeat measurement."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "(uncertain) **QTc Prolongation:** The slightly prolonged QTc interval warrants monitoring and consideration of contributing factors. **Note:** The \"n=unknown\" or \"n=1\" values for many features severely limit the reliability of these interpretations. A larger, more representative dataset is essential",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc prolongation is accurately described as borderline and monitoring advised; mention of missing ABP data is factual."
+  }
+ ]
+}

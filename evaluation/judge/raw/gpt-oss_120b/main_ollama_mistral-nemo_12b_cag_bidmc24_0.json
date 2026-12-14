@@ -1,0 +1,203 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Above range (tachycardia). Possible fever, pain, hypovolaemia, sepsis or anaemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.56 is within normal range (60-100) but reported as tachycardia"
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00 ms. Within range. Normal atrial systole phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 133\u202fms falls inside reference 100\u2011150\u202fms"
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Above range (prolonged ventricular systole phase). May accompany long QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular systole phase 293\u202fms is within 250\u2011350\u202fms; reported as prolonged with speculative QT link"
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below range (short P-wave duration). Unlikely to be clinically meaningful in isolation and likely a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below reference 80\u2011120\u202fms and artifact note matches guidance"
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 127.00 ms. Within range. Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 127\u202fms is below reference 160\u2011200\u202fms but reported as within range"
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below range (short PR interval). May indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below reference 120\u2011200\u202fms and artifact note aligns with guidance"
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 241.00 ms. Within range. Normal ST interval duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 241\u202fms is below reference 300\u2011400\u202fms yet described as within range"
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 113.00 ms. Within range. Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 113\u202fms lies inside reference 80\u2011120\u202fms"
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Not available (NaN). Cannot be interpreted without QTc correction for heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval unavailable; statement correctly notes inability to interpret"
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Not available (NaN). Cannot be interpreted without QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc unavailable; statement correctly notes inability to interpret"
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 bpm. Within range (normal respiratory rate).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.03\u202fbpm is within plausibility limits and reference 12\u201120\u202fbpm"
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 bpm. Above range (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.60\u202fbpm exceeds reference 12\u201120\u202fbpm (tachypnoea)"
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within range (normal pulse rate).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm is within reference 60\u2011100\u202fbpm"
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20 a.u.. Not height-normalised and amplitude-dependent; no validated reference range for bedside PPG. Higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; description matches knowledge base"
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43 ratio. Not height-normalised and amplitude-dependent; no validated reference range for bedside PPG. Sensitive to vasomotor tone, probe site and filtering.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated range; description matches knowledge base"
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 269.00 ms. Within range (normal systolic time).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for systolic time; claiming \u2018within range\u2019 is not supported"
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 352.00 ms. Above range (prolonged diastolic time). Shortens markedly with tachycardia; descriptive only.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for diastolic time; labeling as \u2018prolonged\u2019 is unsupported"
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 453.00 ms. Above range (long pulse arrival time). Long PAT suggests slower propagation or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms exceeds heuristic 150\u2011250\u202fms; interpretation aligns with knowledge"
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (present dicrotic notch).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is factual"
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.13 a.u.. Device-dependent arbitrary units; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude\u2011dependent value described as descriptive only"
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.61 a.u.. Amplitude-dependent arbitrary units; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope described as descriptive only"
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.23 a.u.. Depends on monitor gain and probe placement; compare only within a patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude described as descriptive only"
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with hypotension**: Tachycardia combined with systolic hypotension suggests haemodynamic instability (possible shock physiology).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Patient does not have hypotension (SBP 117\u202fmmHg) nor clear tachycardia >100\u202fbpm; insight is unfounded"
+  },
+  {
+   "bullet": 23,
+   "section": "insights",
+   "text": "\u2705 **Combined tachycardia and tachypnoea**: Concurrent tachycardia and tachypnoea indicate increased cardiorespiratory demand and warrant clinical review.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90\u202fbpm and RR >20\u202fbpm meet rule for combined tachy\u2011cardio\u2011respiratory demand"
+  }
+ ]
+}

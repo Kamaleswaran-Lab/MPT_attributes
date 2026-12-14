@@ -1,0 +1,219 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123 bpm. Above range (tachycardia). Common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and is above resting range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase within reference range and matches patient median."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984 ms. Above range (prolonged ventricular systole phase). Parallels QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value far exceeds physiological plausibility limits (150\u2011700\u202fms); should be flagged as artifact, not a true prolongation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43 ms. Within reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration of 43\u202fms is below the reference range (80\u2011120\u202fms) and not within it."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27 ms. Below range (short T-wave duration). Usually reflects delineation limits rather than disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration of 27\u202fms is outside plausibility limits (<50\u202fms); cannot be interpreted as a short physiological value."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94 ms. Within reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval of 94\u202fms is below the reference range (120\u2011200\u202fms), not within it."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133 ms. Within reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval of 133\u202fms is below the reference range (300\u2011400\u202fms); statement of being within range is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 100 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 100\u202fms lies inside its reference range (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Not available (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval not available; statement is factual."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Not available (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc not available; statement is factual."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.7 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 16.7\u202fbpm within resting range (12\u201120\u202fbpm)."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm within reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s. Not available (no validated reference range).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; statement correctly notes lack of range."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Not available (no validated reference range).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no validated reference; statement correctly notes lack of range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123 bpm. Above range (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is above resting range as described."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25 a.u.. Not available (no validated reference range).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; statement correctly reflects that."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44 ratio. Not available (no validated reference range for bedside PPG).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates fiducial error; lack of reference noted appropriately."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369 ms. Within physiological plausibility limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time within physiological plausibility limits."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169 ms. Within physiological plausibility limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time within physiological plausibility limits."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.5 ms. Within reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 296.5\u202fms exceeds the heuristic reference range (150\u2011250\u202fms); statement of being within range is wrong."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (dicrotic notch present).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence matches data."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.02 a.u.. Not available (device-dependent arbitrary units).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude value reported; no reference range needed."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.72 a.u.. Not available (amplitude-dependent arbitrary units).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope reported; no reference range needed."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.22 a.u.. Not available (depends on monitor gain and probe placement).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude reported; no reference range needed."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate of 123 bpm suggests fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General tachycardia causes align with knowledge base and do not constitute a diagnosis."
+  },
+  {
+   "bullet": 25,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged ventricular systole phase**: Ventricular systole phase of 3984 ms may indicate QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase value is implausible; linking it to QT prolongation is inaccurate."
+  }
+ ]
+}

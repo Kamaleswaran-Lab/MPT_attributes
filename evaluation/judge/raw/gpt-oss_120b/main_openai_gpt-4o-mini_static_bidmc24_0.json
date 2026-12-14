@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.56\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41 ms (decreased vs typical range of 80-120 ms). Suggests potential atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration 41\u202fms is below the reference 80\u2011120\u202fms, but attributing atrial conduction pathology exceeds what single\u2011lead data can confirm."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.1 ms (elevated vs typical >50 ms). Indicates good overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.1\u202fms exceeds the \u226550\u202fms heuristic and reasonably indicates good overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 117.25 mmHg (normal vs typical range of 90-140 mmHg). Indicates stable systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.25\u202fmmHg lies within the normal 90\u2011140\u202fmmHg range; description of stability is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 62.17 mmHg (decreased vs typical range of 60-90 mmHg). Suggests potential hypotension.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "DBP 62.17\u202fmmHg is within the normal 60\u201190\u202fmmHg range; calling it decreased/hypotension is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 bpm (elevated vs typical range of 12-20 breaths/min). Indicates mild tachypnea, which may suggest respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm exceeds the 12\u201120\u202fbpm resting range, correctly described as elevated/tachypnea."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm (elevated vs typical range of 60-100 bpm). Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 97.64\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20 (normal, but specific range not provided). Suggests normal arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for SI; stating \u2018normal\u2019 lacks a basis, though no contradictory data are present."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 453 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, suggesting more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms is above the 150\u2011250\u202fms heuristic, correctly interpreted as slower wave propagation/compliance."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (97.56 bpm) and respiratory rate (22.60 bpm) may indicate underlying stress or pathology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "HR is not truly elevated (within normal), though RR is high; linking both to stress/pathology overstates the evidence."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction**: Decreased P wave duration (41 ms) warrants further investigation for potential atrial issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Short P\u2011wave duration is factual, but suggesting atrial issues goes beyond single\u2011lead certainty."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Stable Blood Pressure**: Systolic blood pressure is within normal limits, indicating no immediate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP within normal range appropriately described as stable with no immediate hemodynamic instability."
+  }
+ ]
+}

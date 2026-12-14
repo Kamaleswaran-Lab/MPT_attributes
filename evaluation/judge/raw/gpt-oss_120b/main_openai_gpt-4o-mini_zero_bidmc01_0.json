@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Elevated compared to typical resting heart rate ranges (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; claiming tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within normal limits (120-200 ms). Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms lies within the reference 120\u2011200\u202fms and indicates normal AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340.00 ms. Within normal limits (typically < 450 ms for males, < 460 ms for females). Indicates normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 340\u202fms is below the 350\u2011450\u202fms heuristic range, consistent with normal repolarisation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 390.93 ms. Within normal limits (typically < 450 ms). Suggests no significant risk for prolonged QT syndrome.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 390.93\u202fms falls within the 350\u2011450\u202fms normal range; no prolonged QT risk indicated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 655 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 655\u202fms is within the 600\u20111000\u202fms reference; note about single measurement is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 23.8 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is reported without interpretation beyond uncertainty, which aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 38.4 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 38.4\u202fms lies within the 20\u201150\u202fms range; statement of uncertainty is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 bpm. Elevated compared to normal resting respiratory rates (12-20 bpm). May indicate respiratory distress or increased metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbpm exceeds the 12\u201120\u202fbpm resting range, justifying \u201celevated\u201d description."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.38 s. (uncertain) Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; noting uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. (uncertain) Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; uncertainty note is valid."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32. Elevated compared to typical ranges (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and implying tachycardia is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.03. (uncertain) Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.32. (uncertain) Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; uncertainty note is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (ECG_HR_bpm) and PPG_PR suggest potential cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both ECG HR and PPG PR are within normal limits, so claiming elevated heart rate and tachycardia is inaccurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate**: Elevated RESP_resp_rate_Bpm indicates possible respiratory distress or increased demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is slightly above normal, justifying a possible respiratory distress comment without definitive diagnosis."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Uncertain Measurements**: Several HRV and RESP features are based on single measurements, limiting interpretative reliability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that many HRV and RESP values are based on single measurements, limiting reliability."
+  }
+ ]
+}

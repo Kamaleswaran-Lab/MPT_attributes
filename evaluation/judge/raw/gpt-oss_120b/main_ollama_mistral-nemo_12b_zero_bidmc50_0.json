@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.53\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 179\u00b0. Within normal range (120\u00b0-180\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Feature is in ms (reference 100\u2011150\u202fms); report uses degrees and wrong normal limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 325\u00b0. Above normal range (300\u00b0-360\u00b0). Prolonged ventricular systole phase, suggesting possible right bundle branch block (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase is measured in ms; value 325\u202fms is within reference 250\u2011350\u202fms, not above normal, and degrees are incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52 ms. Within normal range (40-70 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52\u202fms is below the reference range 80\u2011120\u202fms; report calls it normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 128 ms. Above normal range (60-110 ms). Prolonged QRS complex, suggesting possible bundle branch block or ventricular hypertrophy (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 128\u202fms is below its reference 160\u2011200\u202fms and the report mistakenly links it to QRS width."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94 ms. Within normal range (70-120 ms). Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is shorter than the reference 120\u2011200\u202fms; report states it is normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 306 ms. Above normal range (200-280 ms). Prolonged ST segment, suggesting possible ischemia or injury (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 306\u202fms lies within its reference 300\u2011400\u202fms; report uses an incorrect normal range and calls it prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 434 ms. Within normal range (350-450 ms). Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 434\u202fms is within the reference 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above normal range (350-450 ms). Prolonged QTc interval, suggesting possible risk of arrhythmias or sudden cardiac death.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the upper reference limit (450\u202fms); prolonged QTc is correctly noted."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 bpm. Within normal range (10-25 bpm). Normal EDR rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 19.45\u202fbpm falls within the plausibility range 12\u201120\u202fbpm and is therefore normal."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm. Below normal range (12-20 bpm). Decreased respiratory rate, suggesting possible hypoventilation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbpm is within the reference 12\u201120\u202fbpm; report incorrectly labels it decreased."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s. Within normal range (1.5-3 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.08\u202fs is within physiological plausibility limits and described as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. Within normal range (1.5-2.5 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.73\u202fs is within plausibility limits and reasonably described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO**: Unavailable data. Unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing (NaN); stating they are unavailable is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Ventricular Conduction Abnormality**: Prolonged ventricular systole phase and QRS complex duration suggest possible bundle branch block or ventricular hypertrophy.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The claim of bundle\u2011branch block is based on misinterpreted/invalid ventricular phase data and absent QRS measurement."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: Prolonged QTc interval suggests possible risk of arrhythmias or sudden cardiac death.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc is present; noting increased arrhythmia risk aligns with knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypoventilation**: Decreased respiratory rate suggests possible hypoventilation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal, so the hypoventilation suggestion is unfounded."
+  }
+ ]
+}

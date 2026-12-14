@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o|cag|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "cag",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.59 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 92.59\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 121.00 ms. Within reference range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 121\u202fms falls inside the reference range 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within reference range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.50 ms. Below physiological plausibility limits (40-200 ms); unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value 52.5\u202fms is above the plausibility lower limit (40\u202fms); the bullet incorrectly says it is below plausibility limits."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 108.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is below the reference range 120\u2011200\u202fms; short PR may indicate pre\u2011excitation or artifact as noted."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 386.61 ms. Within reference range (350-450 ms). Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 386.61\u202fms lies within the reference range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 645 ms. Below reference range (600-1000 ms). Corresponds to heart rate above ~100 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 645\u202fms is inside the reference range 600\u20111000\u202fms; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 20.2 ms. Below reference range (>= 50 ms). Reduced overall HRV; indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.2\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 12.6 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 12.6\u202fms is below the 20\u201150\u202fms reference, indicating reduced short\u2011term vagal HRV."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.35 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.35\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.77 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 14.77\u202fbreaths/min falls within the reference range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 92.59 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 92.59\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 494.00 ms. Above reference range (150-250 ms); absolute PAT includes device delays, uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms exceeds the heuristic 150\u2011250\u202fms range; note about device delay uncertainty is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch detected; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True matches the data; interpretation is descriptive only."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are reduced, matching the rule for globally depressed HRV linked to illness severity."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: PR interval is below the reference range, suggesting possible pre-excitation or artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short PR interval noted again; consistent with earlier bullet and knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart and Pulse Rate**: Both ECG and PPG rates are within normal resting ranges, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates are within normal resting ranges; statement about stable cardiovascular function does not exceed the data."
+  }
+ ]
+}

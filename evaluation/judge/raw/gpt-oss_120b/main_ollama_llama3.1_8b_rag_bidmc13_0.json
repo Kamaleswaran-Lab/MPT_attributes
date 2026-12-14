@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=66.82 bpm. Below range. Bradycardia may reflect high vagal tone, conduction block, drugs (e.g., beta-blockers) or hypothermia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm = 66.82\u202fbpm is within the normal 60\u2011100\u202fbpm range, not below it; labeling it bradycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: median=66.74 bpm. Below range. Slow peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG_PR = 66.74\u202fbpm falls within the normal 60\u2011100\u202fbpm range; calling it \u201cbelow range\u201d is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.83 breaths/min. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm = 19.83 breaths/min lies inside the reference 12\u201120\u202fbreaths/min; it is not below range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.43 breaths/min. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP_resp_rate_Bpm = 19.43 breaths/min is within the normal 12\u201120\u202fbreaths/min range; describing it as low is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg (unreliable measurement). MAP outside physiological plausibility limits is unreliable and must not be interpreted clinically.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan); the statement that it is \u201coutside physiological plausibility limits\u201d cannot be derived from the data."
+  }
+ ]
+}

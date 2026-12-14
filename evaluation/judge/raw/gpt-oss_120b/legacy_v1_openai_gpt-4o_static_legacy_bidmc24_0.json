@@ -1,0 +1,139 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc24|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 97.56 bpm. Slightly elevated compared to typical resting range (60-100 bpm). May indicate mild tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HR value is within normal range; describing it as slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 133 ms. Within typical range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value falls within reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 293 ms. Within typical range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value is within the normal ventricular systole phase range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 41 ms. Shortened compared to typical (80-120 ms). May suggest atrial conduction issues (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is markedly below reference; interpretation aligns with knowledge (possible artifact or conduction issue)."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 92 ms. Shortened compared to typical (120-200 ms). May indicate pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval short; explanation matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 89.1 ms. Elevated, indicating good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN above the lower limit; described as good variability which is consistent with reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 127 ms. Elevated, suggesting strong short-term vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is very high; knowledge states this may reflect ectopy/artifact rather than strong vagal tone."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Median SBP 117.25 mmHg, DBP 62.17 mmHg. Within normal ranges. Stable blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP and DBP are within adult resting ranges; statement is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 22.60 breaths/min. Elevated compared to typical resting rate (12-20 breaths/min). Indicates tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate exceeds the typical range, correctly labeled tachypnea."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.03 breaths/min. At upper limit of normal range. Consistent with elevated respiratory rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate is at the upper normal limit, not elevated; description mixes normal with elevated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 97.64 bpm. Consistent with ECG heart rate, indicating reliable pulse rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within <5\u202fbpm, indicating reliable measurement."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.20. Elevated, suggesting increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; claiming it is elevated is not supported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 453 ms. Prolonged compared to typical (150-250 ms). Suggests more compliant arteries (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PAT value exceeds heuristic range and knowledge cautions against physiological interpretation; suggesting compliance is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea and Mild Tachycardia**: Elevated respiratory and heart rates may indicate stress or underlying conditions requiring further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is high but heart rate is not truly tachycardic; overall suggestion of stress is reasonable but partly inaccurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ECG Intervals**: Shortened P duration and PR interval may suggest conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened P\u2011wave and PR interval may indicate conduction issues; aligns with knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Stable Blood Pressure and Strong HRV**: Normal blood pressure and elevated HRV metrics suggest good cardiovascular stability and autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "BP is stable, but high HRV (especially RMSSD) may reflect artifact rather than good autonomic health; interpretation is only partially justified."
+  }
+ ]
+}

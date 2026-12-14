@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=92.59 bpm. Above range. Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 92.59\u202fbpm is within the reference range (60\u2011100\u202fbpm), not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=386.61 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms of 386.61\u202fms falls within the reference range (350\u2011450\u202fms); it is not below range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=14.77 breaths/min. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm of 14.77 breaths/min is within the normal range (12\u201120\u202fbreaths/min), not above it."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=92.59 bpm. Above range. Elevated pulse rate may reflect increased sympathetic tone or peripheral vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_PR of 92.59\u202fbpm lies inside the reference range (60\u2011100\u202fbpm); labeling it as above range is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg (unreliable measurement). MAP outside physiological plausibility limits is far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (NaN); the statement that it is \u201coutside physiological plausibility limits\u201d cannot be verified and thus is not supported by the data."
+  }
+ ]
+}

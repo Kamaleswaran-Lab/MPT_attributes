@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Within normal range. Normal heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 107.91\u202fbpm is above the reference range (60\u2011100\u202fbpm); bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. Within normal range. Normal pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_PR of 107.72\u202fbpm exceeds the normal reference (60\u2011100\u202fbpm); bullet wrongly claims it is within normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. Below normal range (normal: 12-20 bpm). Decreased respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm of 15.19\u202fbpm lies inside the normal range (12\u201120\u202fbpm); bullet incorrectly labels it as below normal."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**ABP_SBP** and **ABP_DBP**: Unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP and ABP_DBP are missing (nan), so stating they are unreliable due to missing values is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 bpm. Within normal range. Normal heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm of 15.84\u202fbpm is within the normal respiratory\u2011rate range, but describing it as \"Normal heart rate variability\" mischaracterizes the metric."
+  }
+ ]
+}

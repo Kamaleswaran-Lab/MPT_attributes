@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=92.74 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 92.74\u202fbpm lies within the reference range 60\u2011100\u202fbpm; description matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=353 ms. Within reference range (350-450 ms). Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 353\u202fms is inside the reference range 350\u2011450\u202fms; statement of normality is consistent."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.52 breaths/min. Above reference range (12-20 breaths/min). Elevated respiratory rate, may indicate respiratory distress or sepsis.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 19.52\u202fbreaths/min is within the 12\u201120\u202frange, not above; labeling it elevated and implying distress is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=18.61 breaths/min. Below reference range (12-20 breaths/min). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.61\u202fbreaths/min falls within the 12\u201120\u202frange, not below it."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=93.17 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 93.17\u202fbpm is within the reference range 60\u2011100\u202fbpm; statement is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP value is missing (nan); noting it as unreliable due to missing data aligns with knowledge base."
+  }
+ ]
+}

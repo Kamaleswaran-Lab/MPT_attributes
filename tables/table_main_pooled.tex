@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Pooled performance of grounding strategies across six LLMs on 53 BIDMC records (mean [95% bootstrap CI]).}
+\label{tab:table_main_pooled}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrllllllllllll}
+\toprule
+Strategy & Reports & Hallucination rate (\%) & Status accuracy (\%) & Value accuracy (\%) & Error-free reports (\%) & Abnormality recall (\%) & Key-vital abnormality recall (\%) & Artifact flag rate (\%) & Unsupported labels / report & Fabricated / report & Words & Prompt tokens & Latency (s) \\
+\midrule
+No context & 318 & 30.5 [29.4, 31.5] & 48.8 [46.2, 51.5] & 99.9 [99.8, 100.0] & 0.9 [0.0, 2.2] & 16.9 [14.9, 19.0] & 40.1 [35.5, 44.8] & 7.1 [3.7, 10.7] & 2.93 & 0.00 & 271 & 1218 & 17.8 \\
+Static prompt (v1) & 318 & 20.1 [18.8, 21.3] & 72.2 [69.8, 74.4] & 99.6 [99.4, 99.8] & 3.1 [1.3, 5.3] & 43.3 [40.7, 45.8] & 58.4 [53.9, 62.7] & 0.0 [0.0, 0.0] & 1.80 & 0.00 & 242 & 2955 & 13.4 \\
+RAG & 318 & 16.5 [15.5, 17.6] & 70.0 [67.9, 72.2] & 99.9 [99.8, 100.0] & 3.8 [1.9, 6.0] & 40.3 [37.3, 43.0] & 53.7 [48.5, 58.1] & 20.2 [14.5, 26.2] & 1.11 & 0.00 & 302 & 7400 & 19.1 \\
+CAG & 318 & 18.2 [17.0, 19.4] & 64.5 [62.2, 66.9] & 99.9 [99.8, 100.0] & 2.5 [0.9, 4.4] & 42.2 [39.5, 44.9] & 59.3 [54.8, 63.9] & 21.1 [15.0, 27.8] & 0.88 & 0.01 & 321 & 9175 & 16.1 \\
+KAG & 318 & 1.6 [1.3, 1.9] & 97.5 [97.0, 98.1] & 99.9 [99.8, 100.0] & 68.2 [63.2, 73.3] & 81.9 [79.7, 84.2] & 94.5 [92.2, 96.5] & 36.1 [28.1, 43.9] & 0.11 & 0.00 & 308 & 3758 & 17.4 \\
+Template (no LLM) & 53 & 0.0 [0.0, 0.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 93.8 [91.5, 96.1] & 100.0 [100.0, 100.0] & 37.4 [20.0, 55.6] & 0.00 & 0.00 & 298 & 0 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

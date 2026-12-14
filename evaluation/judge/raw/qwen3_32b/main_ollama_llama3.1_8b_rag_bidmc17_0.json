@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=77.02 bpm. Below range. Bradycardia may reflect high vagal tone, conduction block, drugs (e.g., beta-blockers) or hypothermia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=77.02 bpm is below the reference range of 60-100 bpm. The interpretation of bradycardia and possible causes is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=193.00 ms. Above range. Prolonged QT interval; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms median=193.00 ms is below the reference range of 350-450 ms. The interpretation of prolonged QT interval and the recommendation to assess QTc is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.32 bpm. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=18.32 bpm is below the reference range of 12-20 bpm. The interpretation of low respiratory rate and possible causes is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=18.99 bpm. Below range. Surrogate estimate of low respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median=18.99 bpm is below the reference range of 12-20 bpm. The interpretation of low surrogate respiratory rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=495.00 ms. Above range. Long pulse arrival time; suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=495.00 ms is above the reference range of 150-250 ms. However, the knowledge base explicitly states that absolute PAT values should be interpreted as uncertain due to device/filter delays. The bullet incorrectly interprets the value as a physiological finding."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing value.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan), so it cannot be interpreted. The bullet correctly identifies the value as missing, but the statement 'unreliable measurement due to missing value' is not a direct conclusion from the knowledge base."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74 bpm is above the 60-100 reference range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 95.00 ms. **Below range** (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 95\u202fms is below the 120\u2011200\u202fms range; description aligns with KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. **Above range** (prolonged QTc). Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.65\u202fms lies within the 350\u2011450\u202fms reference; bullet incorrectly labels it as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 480 ms. **Below range** (short mean NN (fast rate)). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 480\u202fms is below the 600\u20111000\u202fms range; interpretation correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 33.4 ms. **Below range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms guideline; statement matches KB."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 56.3 ms. **Above range** (elevated beat-to-beat variability). High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 56.3\u202fms exceeds the 20\u201150\u202fms range; interpretation consistent with KB warning about ectopy."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 14.3%. **Below range** (low pNN50 (reduced vagal modulation)). pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 14.3\u202f% is above the \u22655\u202f% lower limit; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 125.52 bpm. **Above range** (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 125.52\u202fbpm exceeds 60\u2011100\u202fbpm reference; description appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 9.00 ms. **Below range** (short pulse arrival time). Short PAT suggests faster pulse-wave propagation (stiffer arteries or higher blood pressure) and/or short pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 9\u202fms is far below physiological plausibility (80\u2011600\u202fms); KB states such values are unreliable and should not be interpreted physiologically."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 breaths/min. **Above range** (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm is within the 12\u201120\u202fbpm range; bullet incorrectly labels it as tachypnoea."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.20 breaths/min. **Within range** (normal). Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.20\u202fbpm falls inside 12\u201120\u202fbpm reference; statement correct."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. No data available for PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG-derived respiratory rate provided; bullet accurately reports missing data."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.76 a.u. (uncertain). Not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value reported with appropriate uncertainty disclaimer per KB."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.14 ratio (uncertain). Sensitive to vasomotor tone, probe site and filtering; no validated reference range for bedside PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value reported with correct caveat about lack of reference range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (present). Notch visibility decreases with age, arterial stiffness and vasoconstriction; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence noted; description matches KB."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 267.50 ms (uncertain). Rate dependent; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time given with descriptive note as per KB."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 210.00 ms (uncertain). Shortens markedly with tachycardia; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time reported descriptively; aligns with KB."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Elevated Respiratory Rate**: ECG_HR_bpm (124.74 bpm) and RESP_resp_rate_Bpm (15.96 breaths/min) are both above range, indicating increased cardiorespiratory demand and warranting clinical review.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is not elevated; insight incorrectly states both HR and RR are above range."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc and Reduced HRV**: ECG_qtc_interval_ms (422.65 ms) is above range (prolonged QTc), and HRV_HRV_SDNN (33.4 ms) is below range (reduced overall HRV), suggesting potential risk for arrhythmia and reduced autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc is within normal range, yet bullet calls it prolonged; only SDNN reduction is correct."
+  }
+ ]
+}

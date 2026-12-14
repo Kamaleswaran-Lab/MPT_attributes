@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. **Above range (tachycardia)**. Fast ventricular rate; may reflect fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range and described as tachycardia, matching knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. **Below range (short PR interval)**. May indicate pre-excitation or junctional rhythm; frequently a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms range; short PR interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. **Above range (prolonged ventricular systole phase)**. Long electrical systole; parallels QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "VentSys phase 3984.5\u202fms exceeds physiological plausibility limits (150\u2011700\u202fms); should be flagged as unreliable, not a true prolonged systole."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. **Below range (short mean NN)**. Corresponds to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below the 600\u20111000\u202fms range, correctly linked to >100\u202fbpm heart rate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. **Below range (reduced overall HRV)**. Low SDNN indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73 ms. **Below range (reduced short-term HRV)**. Suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is below the 20\u201150\u202fms range, correctly described as reduced short\u2011term HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 11.2 ratio. **Above range (high LF/HF ratio)**. Relative predominance of LF power.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the 0.5\u20113.0 reference, appropriately noted as high LF predominance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 123.20 bpm. **Above range (elevated pulse rate)**. Fast peripheral pulse rate; may reflect tachycardia or peripheral vascular changes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2\u202fbpm is above the 60\u2011100\u202fbpm range; description of elevated rate matches knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. **Descriptive only**. Rate-dependent; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms has no validated reference; stating it is descriptive only follows guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. **Within range**. Suggests moderate pulse-wave propagation; may reflect normal arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms lies above the heuristic normal range (150\u2011250\u202fms); claiming it is within range is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. **Within range (normal)**. Respiratory rate consistent with adult resting heuristic.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbreaths/min falls within the 12\u201120\u202fbpm reference; description is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. **Below range (bradypnoea)**. Low surrogate respiratory rate; may reflect sedation or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 16.71\u202fbreaths/min is within the 12\u201120\u202frange, not below it as stated."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported. **Unreliable**. No data available for PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate not reported; noting it as unavailable/unreliable matches data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25 a.u. **Descriptive only**. Not height-normalised; higher values loosely suggest stiffer arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is presented as descriptive only, consistent with lack of validated reference."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44 ratio. **Negative value**. Indicates fiducial-point errors in PPG signal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial\u2011point errors per knowledge base; statement is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. **Present**. Dicrotic notch detected; may be affected by age or vascular stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True matches patient data and knowledge."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. **Descriptive only**. Shortens with tachycardia; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tdias_ms is described as rate\u2011dependent with no reference; aligns with guidance."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd**: Not reported. **Unreliable**. No data available for systolic-diastolic peak time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Delta_T_sd not reported and labeled unreliable matches available data."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with HRV Reduction**: ECG_HR_bpm is above range, and HRV_HRV_SDNN and HRV_HRV_RMSSD are below range. Suggests potential hemodynamic instability or autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Linking tachycardia and low HRV to possible hemodynamic instability is plausible but speculative; no definitive diagnosis made."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **PPG Dicrotic Notch Present**: PPG_DN_exists is True, indicating normal waveform morphology, though absence may be non-specific in certain contexts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch suggests normal morphology but does not guarantee it; wording is slightly over\u2011interpreted."
+  }
+ ]
+}

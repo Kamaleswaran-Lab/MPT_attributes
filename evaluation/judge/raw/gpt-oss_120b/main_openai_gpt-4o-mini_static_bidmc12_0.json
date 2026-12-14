@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91.74\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms (decreased vs typical range of 100-150 ms). Suggests potential atrial conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 106\u202fms lies inside the reference 100\u2011150\u202fms; not decreased."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms (decreased vs typical range of 80-120 ms). Indicates possible atrial enlargement or conduction delay.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011duration 63\u202fms is below the normal range, but linking it to atrial enlargement is speculative and exceeds single\u2011lead reliability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 20.4 ms (decreased vs typical >50 ms). Suggests reduced autonomic variability, indicating potential stress or health issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.4\u202fms is below the \u226550\u202fms reference, correctly interpreted as reduced autonomic variability."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (decreased vs typical 10-30%). Indicates low parasympathetic activity, which may reflect autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% guideline; the bullet cites a slightly wrong typical range (10\u201130\u202f%) but overall interpretation is acceptable."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s (uncertain). Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating it is uncertain is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s (uncertain). Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; uncertainty note is fine."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60 bpm (elevated vs typical range of 60-100 bpm). Indicates potential tachycardia, consistent with ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 91.6\u202fbpm is within the normal range, not elevated/tachycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms (elevated vs typical range of 150-250 ms). Suggests increased arterial stiffness or reduced compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 451\u202fms exceeds the 150\u2011250\u202fms heuristic (correctly flagged as elevated), but longer PAT suggests greater compliance, not increased stiffness as stated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of dicrotic notch indicates normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Presence of a dicrotic notch is noted, but claiming it indicates normal arterial function overstates the finding; absence is non\u2011specific."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (91.74 bpm) and pulse rate (91.60 bpm) warrant further investigation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Calls the heart rate tachycardia despite being within normal limits and provides a diagnostic label without justification."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction Issues**: Decreased atrial systole phase and P wave duration may indicate potential atrial enlargement or conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Atrial systole phase is not decreased; linking the measurements to atrial enlargement or conduction delay is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Autonomic Variability**: Low HRV metrics suggest possible stress or autonomic dysfunction, necessitating further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics correctly suggest reduced autonomic variability and possible stress."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc16|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm resting range; description of tachycardia is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms (prolonged vs typical range of 350-450 ms). Clinical significance: Prolonged QTc may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference, correctly labeled prolonged with arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms (elevated vs typical >50 ms). Clinical significance: Suggests good overall heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 104\u202fms is above the >50\u202fms normal threshold, but stating it indicates \"good\" HRV ignores guidance that high SDNN in critically ill may reflect ectopy."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 4.66% (decreased vs typical 10-20% in middle-aged adults). Clinical significance: Low parasympathetic activity may indicate reduced autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.66\u202f% is below the \u22655\u202f% typical range; interpretation of reduced parasympathetic activity matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm (within typical range of 12-20 breaths/min). Clinical significance: Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm lies within the 12\u201120\u202fbpm resting range; described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s (uncertain). Clinical significance: Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference range; noting uncertainty and need for context is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm range and matches ECG tachycardia."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is above the 150\u2011250\u202fms heuristic, but knowledge cautions that absolute values are uncertain; claiming increased stiffness overstates certainty."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (110.09 bpm) and pulse rate (110.29 bpm) warrant further investigation for underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly flags elevated HR and PR as requiring further investigation without making a diagnosis."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc interval of 482.99 ms poses a risk for arrhythmias; consider monitoring and potential intervention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes prolonged QTc and associated arrhythmia risk; no treatment recommendation given."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Good HRV**: Elevated SDNN indicates favorable heart rate variability, suggesting a well-functioning autonomic nervous system.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High SDNN does not necessarily indicate \"good\" HRV in critically ill patients; guidance warns it may reflect ectopy, so the claim is contradicted by the knowledge base."
+  }
+ ]
+}

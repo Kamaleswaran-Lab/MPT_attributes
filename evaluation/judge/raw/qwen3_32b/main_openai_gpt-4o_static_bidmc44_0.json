@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 91.05 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median 91.05 bpm is within the reference range of 60-100 bpm for adult resting heart rate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 171 ms. Prolonged compared to typical 100-150 ms. \u26a0\ufe0f Possible atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase median 171 ms is above the reference range of 100-150 ms, indicating a prolonged atrial systole phase."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 121 ms. Shortened compared to typical 250-350 ms. \u26a0\ufe0f Possible ventricular conduction abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase median 121 ms is below the reference range of 250-350 ms, indicating a shortened ventricular systole phase."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 40 ms. Shortened compared to typical 80-120 ms. \u26a0\ufe0f Possible atrial conduction issue.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration median 40 ms is below the reference range of 80-120 ms, indicating a shortened P-wave duration."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 39 ms. Shortened compared to typical 160-200 ms. \u26a0\ufe0f Possible repolarization abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_T_duration median 39 ms is below the reference range of 160-200 ms, indicating a shortened T-wave duration."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 183.67 ms. Shortened compared to typical 350-450 ms. \u26a0\ufe0f Possible risk of arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median 183.67 ms is below the reference range of 350-450 ms, but the bullet incorrectly states it is 'shortened'. A QTc of 183.67 ms is well within the lower physiological plausibility limit and is not considered prolonged."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 132 ms. Elevated, indicating high heart rate variability. \u2705 Good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean 132 ms is within the reference range of >=50 ms and is elevated, indicating high heart rate variability."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.58 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median 16.58 breaths/min is within the reference range of 12-20 breaths/min for adult resting respiratory rate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.73 breaths/min. Consistent with RESP rate. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median 17.73 breaths/min is consistent with the RESP_resp_rate_Bpm median 16.58 breaths/min, within the expected range of agreement."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 90.77 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median 90.77 bpm is consistent with the ECG_HR_bpm median 91.05 bpm, within the expected range of agreement."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 7.44. Elevated, indicating increased arterial stiffness. \u26a0\ufe0f Potential vascular health concern.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median 7.44 has no validated reference range, and the interpretation of 'elevated' and 'increased arterial stiffness' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 455 ms. Prolonged compared to typical 150-250 ms. \u26a0\ufe0f Suggests compliant arteries or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median 455 ms is above the reference range of 150-250 ms, indicating a prolonged pulse arrival time."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Conduction Abnormalities**: Shortened ECG phases and intervals suggest potential conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is supported by the findings of prolonged atrial systole phase, shortened ventricular systole phase, and other shortened intervals, which may suggest conduction issues."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness**: Elevated PPG stiffness index indicates potential vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range, and the interpretation of 'elevated' and 'potential vascular health concerns' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Heart Rate and Variability**: Normal heart rate and elevated HRV suggest good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is supported by the normal heart rate and elevated HRV, which are consistent with good autonomic function."
+  }
+ ]
+}

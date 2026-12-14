@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 77.02\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 131\u202fms is inside the normal range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 193.00 ms. Below range (prolonged QT interval is typically >450 ms in males). May indicate a potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 193\u202fms is below the normal range (350\u2011450\u202fms); the bullet incorrectly labels it as prolonged and suggests arrhythmia risk."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Below range (prolonged QTc interval is typically >450 ms in males). May indicate a potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217.6\u202fms is well below the normal range (350\u2011450\u202fms); the bullet mischaracterises it as prolonged and implies risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 737 ms. Within normal range. Reflects good autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 737\u202fms lies within the reference 600\u20111000\u202fms; interpretation as normal autonomic regulation is consistent with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 157 ms. Within normal range. Indicates healthy variability in heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 157\u202fms exceeds the \u226550\u202fms lower limit, indicating adequate overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 250 ms. Within normal range. Suggests good parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 250\u202fms is far above the normal range (20\u201150\u202fms); the bullet incorrectly calls it normal and attributes good parasympathetic tone."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.221. Below range. Indicates a potential imbalance in autonomic regulation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.221 is below the reference 0.5\u20113.0; stating a possible autonomic imbalance matches the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Within normal range. Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm is within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 s. Within normal range. Suggests adequate inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for inspiratory time; claiming it is \u2018within normal range\u2019 is not grounded in the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Within normal range. Indicates normal expiratory function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Similarly, expiratory time lacks a reference range; stating it is normal is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms. Within normal range. Suggests normal peripheral perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 495\u202fms exceeds the heuristic normal range 150\u2011250\u202fms; bullet incorrectly says it is within normal range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.43. Within normal range. Indicates adequate arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG AC amplitude; asserting \u2018within normal range\u2019 cannot be verified."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Intervals**: Both **ECG_qt_interval_ms** and **ECG_qtc_interval_ms** are below normal range, indicating potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both QT and QTc are short, not prolonged; the insight incorrectly labels them as prolonged and suggests arrhythmia risk."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate**: **ECG_HR_bpm** is within normal range, reflecting cardiovascular stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Consistent with bullet\u202f1: heart rate is normal, indicating stability."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Good Autonomic Regulation**: **HRV_HRV_MeanNN**, **HRV_HRV_SDNN**, and **HRV_HRV_RMSSD** are within normal ranges, indicating healthy heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "HRV summary mixes correct (MeanNN, SDNN) and incorrect (RMSSD) interpretations; overall claim of \u2018good autonomic regulation\u2019 overstates the data."
+  }
+ ]
+}

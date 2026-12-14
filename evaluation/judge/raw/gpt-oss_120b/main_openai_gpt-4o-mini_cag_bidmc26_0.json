@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.09 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.09\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 131.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 131\u202fms falls inside the 100\u2011150\u202fms heuristic range; description is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 315.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systolic phase, which may parallel QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 315\u202fms is within the 250\u2011350\u202fms reference, not above it; claim of prolongation is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 81.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, which is often a delineation artifact (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 81\u202fms lies inside the 80\u2011120\u202fms range; stating it is below reference is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Above reference range (120-200 ms). Indicates a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 121\u202fms is within the 120\u2011200\u202fms range; labeling it as prolonged and a first\u2011degree block is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 370.00 ms. Within reference range (350-450 ms). Suggests a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 370\u202fms is within the 350\u2011450\u202fms reference range; interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 417.85 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 417.85\u202fms falls inside the 350\u2011450\u202fms normal range; description is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.30 breaths/min. Below reference range (12-20 breaths/min). Suggests bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.30\u202fbreaths/min is within the 12\u201120\u202frange; stating it is below reference and bradypnoea is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.54 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.54\u202fbreaths/min lies in the normal 12\u201120\u202frange; statement is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.42 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented descriptively with no reference range required."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.98 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is described appropriately without implying a reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.89 bpm. Within reference range (60-100 bpm). Indicates a normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.89\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.97 a.u.. Descriptive; no validated reference range. Suggests arterial stiffness but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; stating it is descriptive and uncertain matches guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.23 ratio. Descriptive; no validated reference range. Reflects wave reflection and peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index is presented descriptively, consistent with knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 503.00 ms. Above physiological plausibility limits (150-250 ms). Indicates an unreliable measurement due to potential device delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 503\u202fms exceeds plausibility limits (150\u2011250\u202fms); labeling it unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: ECG_ventSys_phase is prolonged, which may indicate underlying cardiac issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Venticular systole phase is not prolonged; the insight infers a cardiac issue without data support."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **First-Degree AV Block**: ECG_pr_interval_ms is prolonged, suggesting first-degree AV block.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PR interval is not prolonged; claiming first\u2011degree AV block is unfounded."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia (ECG-derived)**: ECG_edr_rate_Bpm indicates bradypnoea, warranting further evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The bullet mislabels normal ECG\u2011derived respiration as bradycardia and suggests a diagnosis not supported by the data."
+  }
+ ]
+}

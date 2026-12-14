@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Above range. This indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia statement matches."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Below range. This suggests a shortened atrial systole phase, potentially indicating a delineation error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms falls within the 100\u2011150\u202fms reference range, not below it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. Above physiological plausibility limits. This value is likely an unreliable measurement and should not be interpreted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984.5\u202fms exceeds plausibility limits (150\u2011700\u202fms); flagged as unreliable correctly."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Below range. This indicates a short P-wave duration, which is often a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is below the 80\u2011120\u202fms range; short duration noted appropriately."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below range. This suggests a short PR interval, which can indicate pre-excitation or a junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms range; possible pre\u2011excitation comment is permissible speculation."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. Below range. This indicates a fast heart rate, consistent with the tachycardia observed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below the 600\u20111000\u202fms range, indicating fast heart rate consistent with tachycardia."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. Below range. This suggests reduced overall heart rate variability, which may be associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is below the \u226550\u202fms reference; reduced HRV interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73 ms. Below range. This indicates reduced vagal modulation, suggesting decreased parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is below the 20\u201150\u202fms range; reduced vagal modulation statement matches."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. Within range. This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbreaths/min lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s. Descriptive only. This duration is dependent on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is described as dependent on RR and settings; matches guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Descriptive only. Prolonged expiration can accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time descriptive note is acceptable; statement about obstruction is a generic possibility."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20 bpm. Above range. This indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2\u202fbpm exceeds the 60\u2011100\u202fbpm range and agrees with ECG."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44. Negative values indicate fiducial-point errors and should be interpreted with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI (-0.44) indicates fiducial\u2011point error per knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. Within physiological plausibility limits. This suggests a normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms exceeds the physiological plausibility limits (150\u2011250\u202fms); claim of normal is incorrect."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The patient exhibits tachycardia with an ECG heart rate of 123.20 bpm, which may indicate underlying physiological stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly restates tachycardia without making diagnostic claims."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Both SDNN and RMSSD are significantly low, indicating globally reduced heart rate variability, which is associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are low; reduced HRV insight aligns with knowledge."
+  }
+ ]
+}

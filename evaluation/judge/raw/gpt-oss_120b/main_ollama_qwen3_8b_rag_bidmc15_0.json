@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. **Above range (tachycardia)**. Elevated heart rate may reflect stress, fever, or arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HR value correctly identified as above resting range, but suggested causes are speculative."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. **Within range (normal)**. PR interval is consistent with normal AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval within normal reference and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. **Within range (normal)**. P-wave duration is within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration falls inside the reference range; description is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89.00 ms. **Below range (short T-wave duration)**. Shortened T-wave may reflect delineation artifact or early repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration below normal range and interpretation aligns with knowledge (artifact possible)."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. **Within range (normal)**. Pulse rate aligns with ECG heart rate, suggesting no significant arrhythmia or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate of 107.72\u202fbpm exceeds the 60\u2013100\u202fbpm reference but is labeled as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 375.00 ms. **Within range (normal)**. Pulse arrival time suggests normal vascular compliance and pulse wave propagation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT of 375\u202fms is above the 150\u2013250\u202fms heuristic range yet described as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. **Within range (normal)**. Respiratory rate is within resting adult range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate within adult resting reference; description correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.02 s. **Descriptive only**. Inspiratory time is within typical range for resting breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time within plausibility limits; descriptive statement appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.91 s. **Descriptive only**. Expiratory time is within typical range for resting breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time within plausibility limits; description appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.47 a.u. **Descriptive only**. Stiffness index is within arbitrary range; no validated reference.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; descriptive label is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 ratio. **Descriptive only**. Reflection index is within typical range for resting PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; description matches knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 305.00 ms. **Descriptive only**. Systolic time is within range for resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time within plausibility limits; descriptive statement is valid."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 253.00 ms. **Descriptive only**. Diastolic time is within range for resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time within plausibility limits; description appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. **Descriptive only**. Dicrotic notch is present, suggesting normal arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence correctly reported; no inference beyond data."
+  }
+ ]
+}

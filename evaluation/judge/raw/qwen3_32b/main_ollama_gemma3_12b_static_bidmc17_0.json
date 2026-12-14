@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=77 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=69 ms (slightly shortened compared to typical 80-120ms) (uncertain) \u2013 May indicate altered atrial function, further investigation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 69 ms, which is slightly below the reference range of 80-120 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=217.6 ms (significantly shortened compared to typical ~350-450ms) \u26a0\ufe0f - Potentially concerning; may reflect rapid repolarization or other underlying conditions \u2013 requires review and possible further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 217.6 ms, which is significantly below the reference range of 350-450 ms. The bullet incorrectly states it as 'significantly shortened' when it is actually prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=157 ms (within a reasonable range, but limited data n=1) \u2705 - Overall HRV appears acceptable based on the single sample available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 157 ms, which is within the reference range of >=50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=250 ms (elevated compared to typical ~20-50ms) (uncertain) \u2013 May reflect increased parasympathetic tone or artifact; requires more data points for confirmation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 250 ms, which is above the reference range of 20-50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=63.3% (markedly elevated compared to typical ranges, n=1) \u26a0\ufe0f - Suggests high vagal activity or potential measurement error; needs further assessment and validation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_pNN50 is 63.3%, which is above the reference range of >=5%. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.32 bpm (within the normal resting range of ~12-20 breaths/min) \u2705 - Respiratory rate is within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.32 bpm, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess respiratory distress using qSOFA criteria due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available, and the bullet correctly states that it cannot be assessed."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=78.53 bpm (consistent with ECG HR) \u2705 - Pulse rate corroborates heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 78.53 bpm, which is consistent with the ECG HR of 77 bpm. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=495 ms (prolonged compared to typical ~150-250ms) \u26a0\ufe0f \u2013 Suggests slower pulse wave velocity and potentially increased arterial stiffness; warrants further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495 ms, which is above the reference range of 150-250 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.43 (within a reasonable range, but limited context) \u2705 - Peripheral perfusion appears adequate based on this single value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_A_AC is 0.43, which is within a reasonable range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QTc Interval:** The significantly shortened QTc interval is the most concerning finding and requires prompt investigation to rule out underlying cardiac conditions or medication effects.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet incorrectly states that the QTc interval is 'significantly shortened' when it is actually prolonged. This is a major inaccuracy."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The prolonged pulse arrival time suggests arterial stiffness, which may be associated with increased cardiovascular risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495 ms, which is prolonged compared to the reference range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\ud83d\udccc **Data Limitations:** Many features have limited data (n=1 or missing), hindering definitive interpretation; repeat measurements and a more complete dataset are crucial. **Disclaimer:** This is an automated interpretation based on the provided data and context. It should not substitute for clinica",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly notes data limitations but does not overstate the findings. However, it is a general statement and not a specific finding."
+  }
+ ]
+}

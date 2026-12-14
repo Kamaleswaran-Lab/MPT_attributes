@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Elevated. Indicates potential tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 99.83\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 127\u202fms lies inside the reference 120\u2011200\u202fms range, indicating normal AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 396.00 ms. Within normal range. Indicates normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 396\u202fms is within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Elevated. May indicate prolonged QT interval, which can increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the 350\u2011450\u202fms heuristic, correctly described as elevated/prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 600 ms. (uncertain). Indicates a single measurement with no variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 600\u202fms matches the lower bound of normal; only one interval so variability cannot be assessed."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 13.3 ms. (uncertain). Suggests low heart rate variability, which may indicate stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.3\u202fms is well below the \u226550\u202fms normal threshold, indicating reduced HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.149. (uncertain). Low ratio may suggest reduced sympathetic activity or increased parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.149 is below the 0.5\u20113.0 reference, correctly interpreted as low."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm. Elevated. Indicates potential tachypnea, which may suggest respiratory distress or anxiety.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbpm is slightly above the 12\u201120\u202fbpm normal range, thus elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.49 s. (uncertain). Suggests normal inspiratory time but requires context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported; no reference range, statement of \u201cnormal\u201d with caveat is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.34 s. (uncertain). Suggests normal expiratory time but requires context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported; similar reasoning as inspiratory time."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.70. (uncertain). Indicates potential changes in vascular tone or blood flow.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value given; interpretation of \u201cpotential changes in vascular tone\u201d is speculative because no reference range exists."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 332.00 ms. (uncertain). Suggests normal systolic time but requires context for interpretation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for PPG_Tsys_ms; claiming it is normal is unfounded."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 269.00 ms. (uncertain). Suggests normal diastolic time but requires context for interpretation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Same issue as bullet\u202f12 \u2013 no reference to deem the diastolic time \u201cnormal.\u201d"
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The heart rate is elevated, which may indicate underlying stress or cardiovascular issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; stating it is contradicts the data and implies a diagnosis."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: The QTc interval is elevated, which could increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is prolonged; risk statement about arrhythmias aligns with knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Heart Rate Variability**: Suggests potential autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV indices (SDNN) support the comment on possible autonomic dysfunction."
+  }
+ ]
+}

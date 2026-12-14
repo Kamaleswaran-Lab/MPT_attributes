@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=84.27 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 84.27\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=735, std=nan - significantly increased (typically < 500 ms) + Clinical significance: decreased parasympathetic activity and increased sympathetic activity",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 735\u202fms lies within the 600\u20111000\u202fms reference; claim of it being significantly increased and indicating autonomic shift is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=128, std=nan - within typical range (>50 ms often seen in healthy adults) + Clinical significance: normal heart rate variability",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 128\u202fms exceeds the \u226550\u202fms lower limit, consistent with normal HRV as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: uncertain",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); the bullet correctly notes uncertainty and makes no further claim."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.23 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbreaths/min falls within the 12\u201120\u202fbpm reference range and is described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.61, n=unknown (uncertain) - unable to determine due to missing data + Clinical significance: uncertain",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time value (2.61\u202fs) is provided, so saying \"unable to determine due to missing data\" is inaccurate; however no incorrect clinical interpretation is made."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=86.08 (uncertain) - within typical range (compare with ECG_HR_bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm matches the ECG HR range and is correctly labeled normal."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.69, n=unknown (uncertain) - unable to determine due to missing data + Clinical significance: uncertain",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index value is present (1.69) but the bullet claims inability to determine due to missing data; the issue is lack of reference, not missing measurement."
+  }
+ ]
+}

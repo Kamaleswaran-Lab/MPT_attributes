@@ -1,0 +1,163 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 66.82 bpm. Within reference range (60-100 bpm). Indicates a normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and is within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is above the heuristic range; interpretation correctly qualified as uncertain."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330.00 ms. Above reference range (250-350 ms). Suggests prolonged ventricular systole phase, which may parallel QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "330\u202fms lies within the reference range (250\u2011350\u202fms), not above it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 72.00 ms. Below reference range (80-120 ms). Indicates a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below reference; artifact note aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 166.50 ms. Above reference range (120-200 ms). Suggests a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms is within the normal range, not above it; labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: nan. Unreliable measurement; cannot interpret.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT missing (nan) correctly reported as unreliable."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: nan. Unreliable measurement; cannot interpret.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc missing (nan) correctly reported as unreliable."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 899 ms. Within reference range (600-1000 ms). Indicates a normal mean NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN is within reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 16.7 ms. Below reference range (>= 50 ms). Indicates reduced overall heart rate variability, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN below \u226550\u202fms threshold; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 27.2 ms. Above reference range (20-50 ms). Suggests elevated beat-to-beat variability, possibly reflecting ectopy or artifact (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 27.2\u202fms is within the reference range (20\u201150\u202fms), not above it."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.43 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal adult range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.39 s. Descriptive; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time presented descriptively as allowed."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Descriptive; no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time presented descriptively as allowed."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.74 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate within normal range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, possibly indicating slower propagation or more compliant arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is above heuristic range; interpretation correctly qualified as uncertain."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is a positive finding.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch is factual, but calling it a \"positive finding\" adds unsupported clinical significance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole**: The atrial systole phase is prolonged, which may indicate delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight restates the prolonged atrial systole observation correctly."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Overall heart rate variability is reduced, suggesting potential illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV insight aligns with low SDNN finding."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: The PR interval is prolonged, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval is not prolonged; claim of first\u2011degree AV block is unsupported."
+  }
+ ]
+}

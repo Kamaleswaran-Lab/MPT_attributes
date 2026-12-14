@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value is within the reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00 ms. Within reference range (100-150 ms). Indicates a typical atrial systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase (183\u202fms) exceeds the reference range (100\u2011150\u202fms); report incorrectly states it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 316.00 ms. Within reference range (250-350 ms). Suggests a normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase (316\u202fms) falls inside the reference range (250\u2011350\u202fms)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Below reference range (80-120 ms). May be due to delineation artifact on single-lead ECG; interpretation is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration (74\u202fms) is below the reference range and note about possible artifact aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Within plausible limits (50-400 ms). Suggests a typical T wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration (144\u202fms) lies within physiological plausibility limits; interpretation is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within reference range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval (148\u202fms) is within the reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Within plausible limits (100-600 ms). Suggests a typical ST interval duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval (242\u202fms) is within plausible limits; statement is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within reference range (80-120 ms). Indicates normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment (104\u202fms) falls inside the reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within plausible limits (200-700 ms). Suggests a typical QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval (372\u202fms) is within physiological plausibility limits."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc (423.3\u202fms) lies within the reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 bpm. Within reference range (12-20 breaths/min). Suggests a typical respiratory rate derived from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate (17.5\u202fbpm) is within the normal range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate (18.89\u202fbpm) is within the reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Descriptive only; no reference range available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is described only; no reference range required."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. Descriptive only; no reference range available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is described only; no reference range required."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Suggests a normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (88.24\u202fbpm) is within the normal range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. Descriptive only; no reference range available.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value (483\u202fms) exceeds the heuristic reference range (150\u2011250\u202fms); report incorrectly says no reference range exists."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Descriptive only; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent; description matches knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: Descriptive only; no reference range available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of dicrotic notch is described only; no reference range in knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.47 a.u.. Descriptive only; compare within patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude given as descriptive value; aligns with guidance."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Heart Rate Variability (HRV)**: SDNN = 52.4 ms, RMSSD = 75.3 ms. Suggests reduced overall and short-term HRV. This may indicate illness severity or autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN (52.4\u202fms) is not reduced per reference (\u226550\u202fms normal); RMSSD (75.3\u202fms) is above typical range and may indicate ectopy, not reduced HRV."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.36 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.36\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=439.45 ms (elevated vs typical resting range \u26a0\ufe0f) \u2014 prolonged QTc may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 439.45\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it elevated is incorrect and implies risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: median=147 ms (elevated vs typical range \u26a0\ufe0f) \u2014 suggests increased vagal activity, possibly due to stress or medication.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 147\u202fms is indeed above the typical 20\u201150\u202fms range, but attributing it to increased vagal activity is misleading; high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: median=96.8 ms (elevated vs typical range \u26a0\ufe0f) \u2014 indicates increased HRV, which may reflect parasympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SDNN 96.8\u202fms exceeds the \u226550\u202fms norm, yet interpreting it as parasympathetic dominance is unsupported without rhythm confirmation."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=506 ms (elevated vs typical range \u26a0\ufe0f) \u2014 prolonged pulse arrival time suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 506\u202fms is above the heuristic 150\u2011250\u202fms range, but the knowledge base cautions that absolute values are uncertain due to device delay; stiffness inference is overreaching."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain) \u2014 unable to assess hemodynamic stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not provided; statement correctly notes unavailability."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.10 bpm (elevated vs typical resting range \u26a0\ufe0f) \u2014 tachypnea may indicate distress or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 19.10\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it elevated and suggesting tachypnea is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.62 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.62\u202fs has no defined reference; stating it is typical is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.51 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.51\u202fs similarly lacks a formal range; description is fine."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain) \u2014 unable to assess respiratory dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component unavailable; correctly reported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.81 (elevated vs typical range \u26a0\ufe0f) \u2014 increased stiffness index suggests arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG stiffness index has no validated reference; labeling it elevated and linking to arterial stiffness is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=-0.08 (within typical range) \u2705 \u2014 suggests normal peripheral resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RI value -0.08 is reported; while no normal range exists, negative values usually indicate fiducial\u2011point error\u2014statement lacks this nuance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=357.50 ms (elevated vs typical range \u26a0\ufe0f) \u2014 prolonged systolic duration may indicate vascular stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG systolic time has no reference; calling it elevated and attributing vascular stiffness is not supported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: Not available (uncertain) \u2014 unable to assess pulse wave velocity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Feature not available; correctly noted."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc (439.45 ms)**: May indicate risk for arrhythmias; further evaluation needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 439.45\u202fms is within normal limits; describing it as prolonged and a risk factor is inaccurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate (19.10 bpm)**: Suggests possible distress or metabolic imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 19.10\u202fbpm is not elevated; the insight mischaracterizes it as tachypnea."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time (506 ms)**: Indicates increased arterial stiffness; consider cardiovascular risk factors.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT is markedly prolonged, but interpreting this as definitive arterial stiffness exceeds the knowledge\u2011base caution about device delay."
+  }
+ ]
+}

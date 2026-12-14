@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Elevated. Indicates mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 91.74\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and as tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00. No reference range provided (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reference range (100\u2011150\u202fms) exists in knowledge base; stating no reference range is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00. No reference range provided (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "A value of 211\u202fms is below the normal ventricular systole range (250\u2011350\u202fms); claiming no reference range is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. No reference range provided (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the normal 80\u2011120\u202fms range; knowledge base provides a reference, contrary to \u201cno reference\u201d. "
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. No reference range provided (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration of 35\u202fms falls outside physiological plausibility limits (50\u2011400\u202fms); the bullet fails to note this implausibility."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Shortened. May suggest pre-excitation or other conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short (<120\u202fms) and may suggest pre\u2011excitation; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 648 ms. No reference range provided (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 648\u202fms lies within the normal 600\u20111000\u202fms range; stating no reference is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 20.4 ms. Low. Suggests reduced heart rate variability, which may indicate autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.4\u202fms is below the \u226550\u202fms normal threshold, indicating reduced HRV as described."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. No reference range provided (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. No reference range provided (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a validated range; the bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60 bpm. Elevated. Consistent with mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 91.6\u202fbpm is within normal limits (60\u2011100\u202fbpm); calling it elevated and tachycardia is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. No reference range provided (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 451\u202fms exceeds the heuristic 150\u2011250\u202fms range; claiming no reference range is inaccurate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is normal; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Mild Tachycardia**: Both ECG_HR_bpm and PPG_PR indicate elevated heart rates, suggesting mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both ECG and PPG rates are not elevated; stating mild tachycardia is false."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low HRV_HRV_SDNN suggests reduced heart rate variability, potentially indicating autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN indicates reduced HRV, consistent with knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm is within the normal range, indicating normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal range as per reference values."
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Above range. Suggests tachycardia; common responses include fever, pain, hypovolaemia, sepsis, anaemia, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2 bpm is above the reference range 60-100 and matches tachycardia description."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within plausibility limits (40\u2011400\u202fms) and normal range (100\u2011150\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. Outside physiological plausibility limits. Unreliable measurement; likely artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 3984.5\u202fms exceeds physiological limit 150\u2011700\u202fms; flagged as artifact correctly."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Below range. Rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is below reference 80\u2011120\u202fms and noted as likely artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27.00 ms. Outside physiological plausibility limits. Unreliable measurement; likely artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms is outside plausibility limits (50\u2011400\u202fms); correctly called unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below range. Can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below reference 120\u2011200\u202fms; interpretation matches knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. Within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is within plausibility limits (100\u2011600\u202fms); statement accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 100.00 ms. Within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 100\u202fms falls inside plausibility limits (0\u2011300\u202fms) and reference range; correctly described."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 16.71\u202fbpm is within the reference range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. Below range. Corresponds to a heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below reference 600\u20111000\u202fms, indicating HR >100\u202fbpm as stated."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. Below range. Indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is below the \u226550\u202fms reference, correctly noted as reduced variability."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73 ms. Below range. Suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is below reference 20\u201150\u202fms; interpretation matches."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 11.2 ratio. Above range. Relative predominance of LF power.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the 0.5\u20113.0 range; description appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0 %. Below range. Low pNN50 is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below \u22655% reference; statement correct."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time described; no reference range required."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described; aligns with knowledge."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20 bpm. Above range. Suggests tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2\u202fbpm exceeds the 60\u2011100\u202fbpm range; correctly labeled tachycardia."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index given as descriptive only; no reference needed."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44 ratio. Descriptive only; negative values indicate fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial\u2011point error per knowledge base."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time reported descriptively; aligns with guidance."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value given; knowledge states no validated reference, only plausibility limits, which are met."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Descriptive only; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence noted; descriptive as per knowledge."
+  },
+  {
+   "bullet": 24,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.02 a.u.. Descriptive only; device-dependent arbitrary units.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of dicrotic notch described; matches guidance."
+  },
+  {
+   "bullet": 25,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.72 a.u.. Descriptive only; amplitude-dependent arbitrary units.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope given descriptively; consistent with knowledge."
+  },
+  {
+   "bullet": 26,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.22 a.u.. Descriptive only; compare only within a patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude described; aligns with guidance."
+  },
+  {
+   "bullet": 27,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Reduced HRV:** The elevated heart rate (123.20 bpm) and significantly reduced HRV metrics (SDNN, RMSSD, pNN50) suggest autonomic dysfunction or physiological stress. Further investigation is warranted to determine the underlying cause.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation of high HR and low HRV as autonomic stress is supported; no diagnosis made."
+  },
+  {
+   "bullet": 28,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Artifacts:** Several ECG features are outside plausible limits, indicating potential measurement artifacts that require careful consideration during interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement that several ECG values are likely artifacts matches the data and knowledge base."
+  }
+ ]
+}

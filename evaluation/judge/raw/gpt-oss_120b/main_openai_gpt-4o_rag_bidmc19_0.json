@@ -1,0 +1,171 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.53 bpm. Within reference range. Indicates normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 208.00 ms. Above reference range. Suggests delayed atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 208\u202fms exceeds the 100\u2011150\u202fms reference, indicating prolonged AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 174.00 ms. Below reference range. May indicate rate-related shortening (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is below reference but linking it to tachycardia is inaccurate given HR ~73\u202fbpm."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011duration 43\u202fms is above the plausibility lower limit (40\u202fms); claim of being below plausibility limits is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 33.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 33\u202fms is below the 50\u2011ms plausibility floor, making it unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 136.00 ms. Within reference range. Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 136\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 171.00 ms. Below reference range. May be rate-related or due to delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 171\u202fms is below the 300\u2011400\u202fms reference; possible rate\u2011related or delineation error."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 142.00 ms. Above reference range. May indicate hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 142\u202fms exceeds the 80\u2011120\u202fms reference and may be seen with hypocalcaemia."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 294.50 ms. Below reference range. Rate-dependent; interpret QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 294.5\u202fms is below the 350\u2011450\u202fms reference; note rate dependence."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 312.67 ms. Below reference range. Suggests short QTc; delineation error likely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 312.67\u202fms is below the 350\u2011450\u202fms reference; short QTc likely artefactual."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.89 breaths/min. Above reference range. Indicates tachypnoea (ECG-derived).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.89\u202fbreaths/min is just above the 12\u201120 range, indicating tachypnoea."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.99 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.99\u202fbreaths/min falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.27 s. Descriptive; no reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.41 s. Descriptive; no reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 73.71 bpm. Within reference range. Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 73.71\u202fbpm is within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 509.00 ms. Above physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 509\u202fms is within plausibility limits (80\u2011600\u202fms); claim of exceeding limits is incorrect."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of dicrotic notch; non-specific finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent; absence is non\u2011specific as described."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.08 a.u.. Descriptive; no reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude given descriptively; no reference range needed."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Delayed Atrioventricular Conduction**: Prolonged atrial systole phase suggests delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase can suggest delayed AV conduction per knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: Several ECG and PPG features fall outside physiological plausibility limits, indicating potential measurement errors.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Some ECG/PPG features are implausible, but not all claimed; overall statement is partly correct."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qtc_interval_ms**: 466.83 ms, above reference range (350-450 ms); prolonged QTc. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value 466.83\u202fms is above the reference range 350\u2011450\u202fms; statement matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 451.50 ms, above reference range (350-450 ms); prolonged QT interval. Long QT; assess QTc because QT is strongly rate-dependent. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 451.5\u202fms exceeds reference 350\u2011450\u202fms; interpretation aligns with guidance."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 200.87 ms, above reference range (20-50 ms); elevated beat-to-beat variability. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 201\u202fms is far above the 20\u201150\u202fms range; comment about ectopy/artifact follows knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u2705 **ECG_HR_bpm**: 63.46 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 63.46\u202fbpm lies within 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u2705 **ECG_pr_interval_ms**: 144.00 ms, within reference range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms is within the 120\u2011200\u202fms range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: 15.85 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbreaths/min falls in the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **ECG_edr_rate_Bpm**: 15.67 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.67\u202fbreaths/min is within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 527.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG PAT 527\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation follows caveat rule."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 66.82 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.82\u202fbpm is within 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High beat\u2011to\u2011beat variability (RMSSD 201\u202fms) justifies the irregular rhythm/ectopy insight per rule R_IRREGULAR_RHYTHM."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT >250\u202fms triggers the absolute PAT caveat as defined in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by ~3\u202fbpm (<5\u202fbpm), satisfying concordance rule."
+  }
+ ]
+}

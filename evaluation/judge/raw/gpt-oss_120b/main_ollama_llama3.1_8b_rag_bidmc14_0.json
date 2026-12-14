@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 94.94\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431 ms. Above reference range (350-450 ms). Prolonged QT interval, may be associated with repolarization abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 431\u202fms lies inside the reference range (350\u2011450\u202fms); bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Above reference range (350-450 ms). Prolonged QTc interval, increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc of 502.93\u202fms is above the reference range, but recommending drug/electrolyte review exceeds descriptive scope."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm. Below reference range (12-20 breaths/min). Bradypnoea, consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 13.26\u202fbpm is within the reference range (12\u201120), not below as stated."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.78 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.78\u202fbpm falls within the normal range and is described accurately."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 94.86\u202fbpm is within the reference range and correctly labeled normal."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526 ms. Above physiological plausibility limit (150-250 ms). Long pulse arrival time, may suggest slower propagation or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT of 526\u202fms exceeds plausibility limits; interpretation as slower propagation is speculative and conflicts with guidance that such values are uncertain."
+  }
+ ]
+}

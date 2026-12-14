@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Within reference range. Indicates normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00 ms. Within reference range. Suggests normal atrial systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 147\u202fms falls inside the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 303.00 ms. Within reference range. Indicates normal ventricular systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 303\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 57.00 ms. Below reference range. May reflect delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 57\u202fms is below the 80\u2011120\u202fms range; note of possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 143.00 ms. Below reference range. Likely reflects delineation limits rather than disease (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 143\u202fms is below the 160\u2011200\u202fms range; interpretation as delineation limit follows knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within reference range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 271.00 ms. Below reference range. May be rate-related or due to delineation error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 271\u202fms is below the 300\u2011400\u202fms range; possible rate\u2011related or delineation error is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340.00 ms. Below reference range. Uncorrected QT shortens with faster heart rates; interpret QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 340\u202fms is below the 350\u2011450\u202fms range; note to interpret QTc instead aligns with guidance."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 390.93 ms. Within reference range. Indicates normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 390.93\u202fms falls within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.05 breaths/min. Above reference range. Suggests tachypnoea (ECG-derived).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.05\u202fbreaths/min exceeds the 12\u201120\u202frange; tachypnoea label is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 breaths/min. Above reference range. Indicates tachypnoea, a potential marker of respiratory distress or other conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 21.19\u202fbreaths/min is above the 12\u201120\u202freference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32 bpm. Within reference range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.32\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms. Above reference range. Suggests slower pulse-wave propagation or more compliant arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as slower propagation/compliance matches knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present. Suggests normal arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, but claiming it \u2018suggests normal arterial compliance\u2019 goes beyond the knowledge base which only says absence is non\u2011specific."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnoea Detected**: Both ECG-derived and RESP-derived respiratory rates indicate tachypnoea, which may suggest respiratory distress or other underlying conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both respiratory rates are above reference; noting possible tachypnoea and need for review aligns with rules."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and QTc**: Heart rate and corrected QT interval are within normal ranges, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and QTc are within normal ranges; stating stable cardiovascular function is a reasonable summary without diagnostic claim."
+  }
+ ]
+}

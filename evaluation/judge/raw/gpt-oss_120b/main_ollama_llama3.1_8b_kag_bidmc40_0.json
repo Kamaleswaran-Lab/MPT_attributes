@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: above reference range. Tachycardia; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 110.29\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms reference; explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the 350\u2011450\u202fms reference; note to use QTc is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: below reference range. Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 552\u202fms falls below the 600\u20111000\u202fms reference range; interpretation matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms exceeds the 20\u201150\u202fms reference; statement about ectopy/artifact is consistent with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.23\u202fbpm is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the 60\u2011100\u202fbpm reference; description of fast peripheral rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above the 150\u2011250\u202fms heuristic range; interpretation of longer PAT matches knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Tachycardia: ECG heart rate is above the reference range, indicating a potential underlying cause such as fever, pain, hypovolaemia, sepsis, anaemia, or hypoxaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates tachycardia finding with plausible causes; no diagnostic claim beyond observation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Respiratory-rate concordance: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP 16.36\u202fbpm and ECG\u2011derived 18.23\u202fbpm differ by <2\u202fbpm, satisfying concordance rule."
+  }
+ ]
+}

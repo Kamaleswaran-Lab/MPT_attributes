@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=81.19 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.19\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=489.73 (elevated vs typical resting range \u26a0\ufe0f) \u2014 prolonged QTc may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the normal 350\u2011450\u202fms range; comment about arrhythmia risk aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: median=225 (elevated vs typical range \u26a0\ufe0f) \u2014 high short-term variability may suggest increased vagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 225\u202fms is clearly above the 20\u201150\u202fms reference, but interpreting it as increased vagal activity contradicts the knowledge base that high RMSSD in ICU often reflects ectopy/artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: median=121.18 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 121.18\u202fmmHg lies within the normal 90\u2011140\u202fmmHg range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: median=37.44 (decreased vs typical range \u26a0\ufe0f) \u2014 low diastolic BP may indicate reduced perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 37.44\u202fmmHg is below the 60\u201190\u202fmmHg reference; comment about reduced perfusion matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not provided (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA systolic BP value is not provided."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=13.99 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.99\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.95 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.95\u202fs is inside plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=2.26 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.26\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not provided (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA respiratory rate value is not provided."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=508.00 (elevated vs typical range \u26a0\ufe0f) \u2014 prolonged pulse arrival time may indicate increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 508\u202fms exceeds the heuristic 150\u2011250\u202fms range, but stating it indicates increased arterial stiffness overreaches the knowledge caveat that such values are uncertain."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.21 (elevated vs typical range \u26a0\ufe0f) \u2014 increased stiffness index suggests arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling it as \u2018elevated vs typical range\u2019 invents a range and the stiffness interpretation is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.29 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI 0.29 lies within plausible values; no reference range required."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=312.50 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 312.5\u202fms is within plausibility limits (50\u2011700\u202fms)."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=438.50 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time 438.5\u202fms is within plausibility limits (50\u20111500\u202fms)."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc (489.73 ms)**: May indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc may increase arrhythmia risk; this aligns with the knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low diastolic BP (37.44 mmHg)**: Suggests potential perfusion concerns.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP can compromise perfusion; consistent with knowledge."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_pat_ms (508 ms)**: Indicates possible arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Elevated PAT suggests possible stiffness, but the knowledge base cautions that absolute PAT values are uncertain; the statement overreaches."
+  }
+ ]
+}

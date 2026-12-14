@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 97.56 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, infection, or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.56\u202fbpm is within the normal resting range (60\u2011100) yet described as elevated/tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median = 92 ms (decreased vs typical range) \u26a0\ufe0f \u2013 Shortened PR interval may suggest pre-excitation or accessory pathway.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below the reference 120\u2011200\u202fms; short PR interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 89.1 ms (low vs typical range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 89.1\u202fms exceeds the low\u2011HRV threshold (\u226550\u202fms) and is not low; bullet calls it low."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Mean = 64.8% (elevated vs typical range) \u2705 \u2013 High variability may reflect increased parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 value (64.8\u202f%) is indeed high, but attributing it to increased parasympathetic activity contradicts the knowledge base which warns that high pNN50 in ICU often reflects ectopy/irregular rhythm."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: Median = 117.25 mmHg (elevated vs typical range) \u26a0\ufe0f \u2013 Slightly elevated systolic BP may suggest prehypertension.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SBP 117\u202fmmHg lies within normal range (90\u2011140) yet labeled elevated/prehypertension."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available \u2013 Unable to assess hemodynamic stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that qSOFA systolic BP is unavailable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 22.60 bpm (elevated vs typical range) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm exceeds the resting range (12\u201120) and is appropriately described as elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.28 s (normal range) \u2705 \u2013 Inspiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.28\u202fs falls within plausibility limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.37 s (normal range) \u2705 \u2013 Expiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.37\u202fs is within plausible limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available \u2013 Unable to assess respiratory dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly states qSOFA respiratory component unavailable."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 453 ms (elevated vs typical range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may indicate increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation as prolonged and possibly indicating stiffness aligns with knowledge base caveats."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.20 (elevated vs typical range) \u26a0\ufe0f \u2013 Increased stiffness index may suggest arterial stiffness or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated reference; calling it elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.43 (normal range) \u2705 \u2013 Normal reflection index suggests balanced peripheral resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a normal range; stating it is normal is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** (HR 97.56 bpm) and **elevated respiratory rate** (22.60 bpm) suggest possible systemic stress or infection.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RR is elevated and HR near upper limit, which may suggest stress, but attributing infection is speculative beyond the data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN 89.1 ms) and **prolonged pulse arrival time** (453 ms) may indicate autonomic imbalance and vascular stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN is not reduced (89\u202fms) yet described as reduced; combined claim conflicts with data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal PPG reflection index** (0.43) and **normal inspiratory/expiratory times** suggest no immediate acute respiratory compromise.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Claims of normal RI and normal inspiratory/expiratory times lack reference ranges; cannot be asserted as normal."
+  }
+ ]
+}

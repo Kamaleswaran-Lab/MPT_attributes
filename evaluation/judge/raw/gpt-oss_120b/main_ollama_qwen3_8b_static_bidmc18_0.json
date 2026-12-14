@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.23 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.23\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=409.17 (elevated vs typical resting range) \u26a0\ufe0f (prolonged QTc may indicate risk for arrhythmias)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms is within the normal 350\u2011450\u202fms range; labeling it elevated and a risk factor is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=5.43 (low vs typical range) \u26a0\ufe0f (reduced overall HRV may indicate reduced autonomic variability)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 5.43\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV as described."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=0 (very low vs typical range) \u26a0\ufe0f (suggests minimal parasympathetic activity, possibly autonomic dysfunction)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is well below the typical \u22655\u202f% threshold, supporting the comment on minimal parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=488.00 (elevated vs typical range) \u26a0\ufe0f (delayed pulse arrival time may indicate increased arterial stiffness)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation of possible increased arterial stiffness is consistent with knowledge base caveats."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (missing data) (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); statement accurately reflects data availability."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.01 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbpm lies within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=21.12 (elevated vs typical range) \u26a0\ufe0f (discrepancy between ECG and respiratory rate may indicate artifact or misalignment)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 21.12\u202fbpm is slightly above the 12\u201120\u202fbpm reference; noting possible artifact aligns with guidance."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.65 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.65\u202fs falls within physiological plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.69 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.69\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=2.05 (elevated vs typical range) \u26a0\ufe0f (increased stiffness index suggests arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG stiffness index has no validated reference range; calling it elevated is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.36 (within typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for RI; stating it is within typical range cannot be verified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=238.00 (within typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time lacks a reference range; claim of being within typical range is not supported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=430.00 (within typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time also lacks a reference range; statement cannot be validated."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: sample='True' (normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch (True) is reported as normal per knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc** (409.17 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms is not prolonged; labeling it as a risk for arrhythmias is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=5.43 ms, pNN50=0) suggests possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 are consistent with reduced HRV and possible autonomic dysfunction."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG pat_ms** (488 ms) may indicate increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated PAT aligns with the possibility of increased arterial stiffness, acknowledging uncertainty."
+  }
+ ]
+}

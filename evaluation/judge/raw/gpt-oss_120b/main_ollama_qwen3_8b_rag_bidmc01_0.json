@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 390.93 ms. Above reference range (350-450 ms). Prolonged QTc, increasing risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 390.93\u202fms is within (not above) the 350\u2011450\u202fms range; labeling it prolonged and recommending drug review is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 23.8 ms. Below reference range (\u226550 ms). Reduced overall HRV, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV as described in the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 38.4 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 38.4\u202fms lies within the 20\u201150\u202fms range; stating it is below reference is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.116. Below reference range (0.5-3.0). Low LF/HF ratio, relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.116 is below the 0.5\u20113.0 reference and correctly interpreted as HF predominance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 3.08%. Below reference range (\u22655%). Low pNN50, common in older adults or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08\u202f% is below the \u22655\u202f% reference, matching the knowledge base description."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbreaths/min exceeds the 12\u201120\u202frange; claiming it is within range is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.38 s. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time description aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Descriptive; prolonged expiration may suggest airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time comment matches the knowledge base note on prolonged expiration."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.32\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479 ms. Above reference range (150-250 ms). Long pulse arrival time, suggesting slower propagation or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2011250\u202fms heuristic, correctly described as long PAT suggesting slower propagation or lower BP."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 276 ms. Descriptive; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time description is consistent with rate\u2011dependent nature noted in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 384 ms. Descriptive; shortens with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time comment matches the knowledge base statement about shortening with tachycardia."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.32. Descriptive; sensitive to vasomotor tone and probe site.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index description aligns with its qualitative interpretation in the knowledge base."
+  }
+ ]
+}

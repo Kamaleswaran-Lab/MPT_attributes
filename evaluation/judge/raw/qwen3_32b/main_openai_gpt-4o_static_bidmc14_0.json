@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 94.94 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The value 94.94 bpm is above the reference range of 60-100 bpm for ECG_HR_bpm. The bullet incorrectly states it is 'within typical resting range.'"
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 339 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 339 ms is within the reference range of 250-350 ms for ECG_ventSys_phase."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 111 ms. Slightly shortened compared to typical range (120-200 ms). \u26a0\ufe0f May indicate pre-excitation or other conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 111 ms is below the reference range of 120-200 ms for ECG_pr_interval_ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 502.93 ms. Prolonged compared to typical range (350-450 ms). \u26a0\ufe0f Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 502.93 ms is above the reference range of 350-450 ms for ECG_qtc_interval_ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 10.3 ms. Significantly lower than typical (>50 ms). \u26a0\ufe0f Reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 10.3 ms is below the reference range of >=50 ms for HRV_HRV_SDNN. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 1.06%. Lower than typical range (~10-30%). \u26a0\ufe0f Indicates reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 1.06% is below the reference range of ~10-30% for HRV_HRV_pNN50. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 13.26 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 13.26 breaths/min is within the reference range of 12-20 breaths/min for RESP_resp_rate_Bpm. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 94.86 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 94.86 bpm is consistent with the ECG_HR_bpm of 94.94 bpm. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 526 ms. Longer than typical range (150-250 ms). \u26a0\ufe0f Suggests increased arterial compliance or potential measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 526 ms is above the reference range of 150-250 ms for PPG_pat_ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Increased risk of arrhythmias; consider further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is supported by the data (ECG_qtc_interval_ms = 502.93 ms), but the phrasing 'increased risk of arrhythmias' is a generalization not directly stated in the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Indicates decreased autonomic variability; potential autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is supported by the data (HRV_HRV_SDNN = 10.3 ms and HRV_HRV_pNN50 = 1.06%), but the phrasing 'potential autonomic dysfunction' is speculative and not directly stated in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: No immediate concerns regarding respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value 13.26 breaths/min is within the reference range of 12-20 breaths/min for RESP_resp_rate_Bpm. The interpretation is consistent with the knowledge base."
+  }
+ ]
+}

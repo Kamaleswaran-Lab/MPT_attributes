@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 81.19\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 459.07 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 459\u202fms exceeds the 350\u2011450\u202fms heuristic range, correctly described as prolonged with uncertain arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 27.4 ms. Low. Indicates reduced heart rate variability, which may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 27.4\u202fms is below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 3.93. Elevated. Suggests sympathetic dominance in autonomic balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 3.93 exceeds the 0.5\u20113.0 range, correctly interpreted as elevated suggesting sympathetic predominance."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.28 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.28\u202fbpm falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.72 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated normal range; stating it is \u2018within normal range\u2019 is imprecise despite being plausible (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.97 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.97\u202fbpm lies within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.64. Within normal range. Suggests normal stiffness index, indicating good arterial elasticity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; claiming it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 129.02 mmHg. Within normal range. Suggests normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129.02\u202fmmHg is within the 90\u2011140\u202fmmHg reference."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 51.72 mmHg. Low. May indicate hypotension or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 51.72\u202fmmHg is below the 60\u201190\u202fmmHg range; description of low value with possible hypotension or error is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The prolonged ECG_qtc_interval_ms suggests a potential risk for arrhythmias, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Warning about prolonged QTc and arrhythmia risk aligns with knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Heart Rate Variability**: The low HRV_HRV_SDNN indicates reduced autonomic flexibility, which may be associated with stress or cardiovascular risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN indicating reduced autonomic flexibility matches the reference guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Rates**: Both ECG_HR_bpm and RESP_resp_rate_Bpm are within normal ranges, indicating stable heart and respiratory rates.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and RESP rate are within their respective normal ranges, correctly stated as stable."
+  }
+ ]
+}

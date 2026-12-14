@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: 123.20 bpm (elevated vs typical resting range). \u26a0\ufe0f Tachycardia suggests increased sympathetic drive or underlying cardiac issue; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm resting range; description of tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: 43.00 ms (decreased). (uncertain) May indicate altered atrial function, requires correlation with other ECG findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is below the 80\u2011120\u202fms reference range; wording reflects uncertainty appropriately."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_T_duration: 27.00 ms (decreased). (uncertain) Potentially abnormal repolarization; clinical significance unclear without further context and corrected QT interval data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms falls outside physiological plausibility limits (50\u2011400\u202fms); cannot be interpreted as a true decrease."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: 9.48 ms (significantly decreased). \u26a0\ufe0f Very low SDNN indicates severely reduced overall HRV, suggesting autonomic dysfunction or significant stress/illness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is far below the \u226550\u202fms reference; statement of very low HRV is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: 1.73 ms (very low). \u26a0\ufe0f Extremely low RMSSD suggests impaired vagal tone; concerning for potential cardiac or systemic issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is well under the 20\u201150\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: 11.2 (significantly elevated). (uncertain) May indicate increased sympathetic dominance, but interpretation is difficult with other HRV abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the 0.5\u20113.0 reference; description of elevated ratio is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: 18.43 bpm (slightly elevated vs typical resting range). Slightly elevated respiratory rate may reflect underlying stress or compensation for another physiological derangement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm lies within the 12\u201120\u202fbpm normal range; calling it slightly elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: 296.50 ms (prolonged). \u26a0\ufe0f Prolonged pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation; potential indicator of vascular aging/disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 296\u202fms is above the 150\u2011250\u202fms heuristic, but knowledge base warns that absolute PAT is uncertain; stating increased stiffness overstates certainty."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: 1.25 (within typical range, but trending high). (uncertain) Arterial stiffness index within normal limits, but warrants monitoring for changes over time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value has no validated range; noting it is within typical limits and may be trending high is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Tachycardia & HRV Abnormalities:** The elevated heart rate and severely reduced HRV metrics (SDNN, RMSSD) are the most concerning findings, suggesting autonomic dysfunction or underlying cardiac/systemic stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises the combination of tachycardia and low HRV as concerning, which aligns with knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness:** Prolonged pulse arrival time indicates increased arterial stiffness, which may contribute to cardiovascular risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Links prolonged PAT to arterial stiffness despite caveat that PAT alone is uncertain; interpretation exceeds evidence."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 RESP_resp_rate_Bpm: Respiratory rate is mildly elevated but within a potentially acceptable range given the tachycardia and other findings. \ud83d\udccc Further investigation into potential causes of tachycardia and HRV abnormalities is strongly recommended (e.g., medication review, cardiac evaluation). **No",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Claims respiratory rate is mildly elevated though it is normal, and adds a clinical recommendation beyond the data."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "key": "main|ollama:gemma3:12b|cag|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "cag",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.54 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 80.54\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 176.00 ms. Within reference range (100-150 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 176\u202fms exceeds the reference range 100\u2011150\u202fms; bullet incorrectly says it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 144.00 ms. Within reference range (250-350 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 144\u202fms is far below the reference 250\u2011350\u202fms; bullet wrongly claims it is within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 45.00 ms. Below reference range (80-120 ms). This is rarely clinically meaningful in isolation and may be a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 45\u202fms is below the 80\u2011120\u202fms reference and the note about possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 41.00 ms. Physiological plausibility limits are 50-400 ms; this value is an unreliable measurement and must not be interpreted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 41\u202fms falls outside plausibility limits (50\u2011400\u202fms); bullet correctly flags it as unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144.00 ms. Within reference range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 127.00 ms. Within heuristic range from the MPT v1 context; rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 127\u202fms is below its reference 300\u2011400\u202fms; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 97.00 ms. Within heuristic range from the MPT v1 context; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 97\u202fms falls inside the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 208.00 ms. Below reference range (350-450 ms). Corrected QT should be assessed instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 208\u202fms is below the 350\u2011450\u202fms reference; bullet correctly notes this."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.42 ms. Below reference range (350-450 ms). This is short; delineation error is more likely than a true short-QT syndrome.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 230.42\u202fms is below the 350\u2011450\u202fms reference; short QTc likely artifact as noted."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.24 bpm. Within reference range (12-20 breaths/min).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.24\u202fbpm exceeds the upper limit of the 12\u201120\u202fbpm reference; bullet incorrectly says it is within range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.83 breaths/min. Within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 16.83\u202fbpm lies within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.04 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is described only; no reference needed."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.42 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is described only; matches guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.54 bpm. Within physiological plausibility limits (25-250 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.54\u202fbpm is within plausibility limits (25\u2011250) and resting range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.13 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.24 ratio. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; description is correct."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 439.50 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time is presented descriptively without reference."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 243.50 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time described only; consistent with knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 447.00 ms. Descriptive only; no validated reference range exists.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 447\u202fms exceeds the heuristic reference 150\u2011250\u202fms; bullet incorrectly claims no reference exists."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Descriptive only; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a binary descriptor; statement is accurate."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.23 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of dicrotic notch is descriptive only; matches guidance."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.32 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope described without reference; appropriate."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.26 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude is descriptive only; aligns with knowledge base."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Intervals:** The short P wave duration (45 ms) and the low QTc interval (230.42 ms) warrant review for potential delineation artifacts or underlying rhythm abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly flags short P\u2011wave and low QTc as needing review; no diagnostic claim made."
+  }
+ ]
+}

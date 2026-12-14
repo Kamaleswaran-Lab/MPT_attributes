@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): 92.59 bpm (normal)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 92.59\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): 121 ms (within typical range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 121\u202fms falls inside the 100\u2011150\u202fms typical range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Ventricular systole phase (ECG_ventSys_phase): 293 ms (within typical range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the 250\u2011350\u202fms reference interval."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "P wave duration (ECG_P_duration): 52.5 ms (shortened, \u26a0\ufe0f possible conduction issue)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52.5\u202fms is below the 80\u2011120\u202fms range; the note of possible conduction issue is speculative because short P waves are often artefacts on single\u2011lead ECG."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "T wave duration (ECG_T_duration): 122.5 ms (elevated vs typical resting range, uncertain)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122.5\u202fms is below the 160\u2011200\u202fms reference, not elevated as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "PR interval (ECG_pr_interval_ms): 108 ms (within typical range)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is short (<120\u202fms); the bullet incorrectly says it is within typical range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "ST segment (ECG_st_segment_ms): 130 ms (elevated vs typical resting range, \u26a0\ufe0f possible ischemia)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "ST segment 130\u202fms is slightly above the 80\u2011120\u202fms range (elevated), but linking it to possible ischemia exceeds what the knowledge base supports for a single\u2011lead ST\u2011segment measurement."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): 334 ms (shortened vs typical resting range, uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 334\u202fms is below the 350\u2011450\u202fms reference, correctly described as shortened."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): 386.61 ms (elevated vs typical resting range, \u26a0\ufe0f possible arrhythmia risk)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Corrected QTc 386.61\u202fms lies within the normal 350\u2011450\u202fms range; the bullet incorrectly calls it elevated."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): 14.77 breaths/min (normal)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.77\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "Inspiratory time (RESP_insp_time): 1.84 s (elevated vs typical resting range, uncertain)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated resting range for inspiratory time; stating it is elevated cannot be verified."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "Expiratory time (RESP_exp_time): 2.16 s (within typical range)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The knowledge base provides no typical range for expiratory time, so claiming it is within range is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): 92.59 bpm (normal)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 92.59\u202fbpm matches the normal 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): 1.38 (elevated vs typical resting range, \u26a0\ufe0f possible arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference; labeling it as elevated is unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "Reflection Index (PPG_RI): 0.16 (within typical range)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection Index lacks a reference range; stating it is within typical range cannot be confirmed."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): 494 ms (elevated vs typical resting range, uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 494\u202fms exceeds the 150\u2011250\u202fms heuristic, correctly described as elevated and uncertain."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged ST segment may indicate ischemia; consider cardiac enzymes and ECG monitoring.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Suggesting ischemia from a prolonged ST segment is beyond the knowledge base; it provides no diagnostic claim for ischemia."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Shortened QT interval with elevated corrected QT interval suggests possible arrhythmia risk; consider further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval is shortened while QTc is normal; the bullet\u2019s contradictory interpretation and arrhythmia risk suggestion are unsupported."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 Normal heart rate and respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate fall within their respective normal ranges."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\ud83d\udccc Consider further investigation into prolonged P wave duration for potential conduction issue.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration is shortened, not prolonged; recommending investigation for a prolonged P wave is inaccurate and speculative."
+  }
+ ]
+}

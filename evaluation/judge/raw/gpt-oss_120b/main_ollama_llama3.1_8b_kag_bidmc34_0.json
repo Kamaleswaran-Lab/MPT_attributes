@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc34|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc34",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.86 bpm. Within reference range. Normal adult resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 80.86\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 145.50 ms. Within reference range. Normal adult PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 145.5\u202fms falls inside the 120\u2011200\u202fms adult resting range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 400.28 ms. Within reference range. Corrected QT interval within normal limits for adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 400.28\u202fms is within the 350\u2011450\u202fms reference range and plausibility limits."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 745.25 ms. Within reference range. Normal mean NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 745\u202fms lies in the 600\u20111000\u202fms reference interval."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.22 ms. Within reference range. Normal short-term SDNN.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.22\u202fms exceeds the \u226550\u202fms lower limit for short\u2011term HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.89 breaths/min. Within reference range. Normal adult resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.89\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.51 breaths/min. Within reference range. Normal estimated respiratory rate from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.51\u202fbreaths/min falls inside the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.86 bpm. Within reference range. Normal pulse rate agreement with ECG heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.86\u202fbpm is within 60\u2011100\u202fbpm and matches ECG HR (difference\u202f0\u202fbpm), satisfying concordance."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 473.00 ms. Above reference range. Long pulse arrival time, uncertain due to device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 473\u202fms exceeds the heuristic 150\u2011250\u202fms range; statement correctly notes uncertainty due to device delay."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Rhythm**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR agree within 5\u202fbpm, indicating reliable beat detection per rule R_HR_PR_CONCORDANCE."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long Pulse Arrival Time**: PAT above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Long PAT is flagged appropriately with the caveat from rule R_PAT_DEVICE_DELAY."
+  }
+ ]
+}

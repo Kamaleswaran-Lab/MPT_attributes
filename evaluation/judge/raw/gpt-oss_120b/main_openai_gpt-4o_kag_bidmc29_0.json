@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.36\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 160.00 ms. Above reference range. Prolonged atrial systole phase may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 160\u202fms exceeds the 100\u2011150\u202fms adult resting range; statement correctly notes it is above range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 47.00 ms. Below reference range. Short P wave; rarely clinically meaningful in isolation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 47\u202fms is below the 80\u2011120\u202fms reference; description matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 146.92 ms. Above reference range. High RMSSD often reflects ectopic beats or artifact in critically ill adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD ~147\u202fms is well above the 20\u201150\u202fms range; interpretation aligns with guidance about ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.41 ratio. Below reference range. Relative predominance of HF power, often respiratory-linked.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.41 is below the 0.5\u20113.0 reference; explanation matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbreaths/min lies within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.63 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.63\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.36 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm falls inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. Above reference range. Long PAT suggests slower propagation or long pre-ejection period; interpret as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the 150\u2011250\u202fms heuristic; statement correctly flags uncertainty."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal ECG-PPG Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <5\u202fbpm, satisfying the concordance rule."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-Rate Concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and EDR rates differ by <2\u202fbreaths/min, meeting the concordance criterion."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT Caveat**: Pulse arrival time is above the 150-250 ms heuristic range; interpret absolute values as uncertain due to device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range triggers the absolute PAT caveat as described in the knowledge base."
+  }
+ ]
+}

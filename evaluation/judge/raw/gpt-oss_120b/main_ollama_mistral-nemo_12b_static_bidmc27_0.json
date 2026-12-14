@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=88.37 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=422.43 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is within the normal 350\u2011450\u202fms range, not prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=73.9 ms, n=1; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms exceeds the \u226550\u202fms threshold for a normal value."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac Output (ABP_CO): median.nan mmHg; typical resting: ~4-8 L/min. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Cardiac output is missing (nan); stating uncertainty matches the data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=11.16 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Bradypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbreaths/min is below the 12\u201120\u202fbreaths/min resting range, indicating bradypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Estimated Respiratory Rate from ECG (ECG_edr_rate_Bpm): median=14.67 breaths/min; typical resting: ~12-20 breaths/min. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 14.67\u202fbreaths/min lies within the normal range; noting uncertainty is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=88.24 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm agrees with ECG HR (difference <5\u202fbpm), indicating a normal concordant rate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.42; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference; labeling it as elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=409 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 409\u202fms exceeds the heuristic 150\u2011250\u202fms range, but the knowledge base cautions that absolute values are uncertain; calling it simply \u2018prolonged\u2019 omits this caveat."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Prolonged corrected QT interval (ECG_qtc_interval_ms) may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; asserting arrhythmia risk is inaccurate and constitutes overreach."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern**: Elevated Stiffness Index (PPG_SI) suggests increased arterial stiffness, which could contribute to cardiovascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Elevated Stiffness Index cannot be concluded from the data; linking it to disease risk exceeds available evidence."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Heart Rate Variability (HRV_HRV_SDNN) is within normal range, indicating adequate autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is within normal limits, but HRV interpretation assumes sinus rhythm and artifact\u2011free data, which are not confirmed."
+  }
+ ]
+}

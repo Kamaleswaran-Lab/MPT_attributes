@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 144\u00b0. Within normal range (120\u00b0-150\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Feature uses ms (100\u2011150\u202fms) not degrees; reported normal range and unit are incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 360\u00b0. Within normal range (300\u00b0-360\u00b0). Normal ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase reference is 250\u2011350\u202fms; value 360\u202fms is above but report uses wrong degree scale and range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 105 ms. Within normal range (80-120 ms). Normal P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 105\u202fms lies within the 80\u2011120\u202fms reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 155 ms. Above normal range (<140 ms). Prolonged T wave duration, may indicate ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 155\u202fms is below the 160\u2011200\u202fms normal range; report incorrectly calls it prolonged and uses wrong cutoff (<140\u202fms)."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 131\u202fms is within the 120\u2011200\u202fms reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 311 ms. Above normal range (<240 ms). Prolonged ST segment duration, may indicate ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 311\u202fms falls inside the normal 300\u2011400\u202fms range; report incorrectly labels it as prolonged with an invalid cutoff (<240\u202fms)."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 155 ms. Within normal range (70-160 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 155\u202fms exceeds the reference upper limit of 120\u202fms; reporting it as normal is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485 ms. Above normal range (<450 ms). Prolonged QT interval, may indicate risk of arrhythmias or sudden cardiac death (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 485\u202fms is above the 350\u2011450\u202fms range, correctly described as prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Above normal range (<450 ms). Prolonged QTc interval, may indicate risk of arrhythmias or sudden cardiac death (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms exceeds the 350\u2011450\u202fms reference; correctly identified as prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 bpm. Within normal range (10-30 bpm). Normal EDR rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.83\u202fbpm is just above the 12\u201120\u202fbpm normal range; report uses a broader 10\u201130\u202fbpm range, which is not the knowledge\u2011base reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 bpm. Below normal range (>16 bpm). Decreased respiratory rate, may indicate hypoventilation or other respiratory issues (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm lies within the normal 12\u201120\u202fbpm range; report incorrectly states it is below normal."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Above normal range (<120 mmHg). Elevated systolic blood pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg is above the reference upper limit of 140\u202fmmHg, correctly flagged as elevated, but the report cites an incorrect normal ceiling (<120\u202fmmHg)."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 67.63 mmHg. Within normal range (60-90 mmHg). Normal diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 67.63\u202fmmHg is within the 60\u201190\u202fmmHg reference."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 101.04 mmHg. Within normal range (70-110 mmHg). Normal mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 101.04\u202fmmHg falls inside the 70\u2011105\u202fmmHg normal range."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **T wave abnormalities**: Prolonged T wave duration and prolonged QT interval may indicate ischemia or other cardiac abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged QT is supported, but T\u2011wave duration is not prolonged; linking both to ischemia suggests a speculative diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated systolic blood pressure**: Systolic blood pressure above normal range indicates hypertension, which increases risk of cardiovascular disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated SBP indicates hypertension risk, which aligns with the data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and rhythm**: Normal heart rate and PR interval suggest normal sinus rhythm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Normal HR and PR interval suggest sinus rhythm but rhythm was not directly measured; inference is reasonable but not fully confirmed."
+  }
+ ]
+}

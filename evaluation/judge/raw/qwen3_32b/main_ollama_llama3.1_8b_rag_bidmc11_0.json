@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=92.59 bpm. Above range. Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 92.59 bpm, which is above the reference range of 60-100 bpm. The interpretation aligns with the knowledge base, noting elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia, or arrhythmia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=386.61 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet states ECG_qtc_interval_ms is 'below range (uncertain)', but the value is 386.61 ms, which is within the reference range of 350-450 ms. The correct interpretation would be that it is within range, not below."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=14.77 breaths/min. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 14.77 breaths/min, which is within the reference range of 12-20 breaths/min. The bullet incorrectly states it is 'above range', which contradicts the data."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=92.59 bpm. Above range. Elevated pulse rate may reflect increased sympathetic tone or peripheral vascular resistance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 92.59 bpm, which is above the reference range of 60-100 bpm. The interpretation aligns with the knowledge base, noting elevated pulse rate may reflect increased sympathetic tone or peripheral vascular resistance."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg (unreliable measurement). MAP outside physiological plausibility limits is far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is reported as 'nan mmHg (unreliable measurement)', which is consistent with the patient data and the knowledge base guidance on artifacts and implausible values."
+  }
+ ]
+}

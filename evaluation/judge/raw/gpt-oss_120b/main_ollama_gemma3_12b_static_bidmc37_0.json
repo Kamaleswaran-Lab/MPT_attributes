@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc37|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc37",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90.36 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - May indicate mild tachycardia; further investigation warranted if symptomatic.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 90.36\u202fbpm is within the normal 60\u2011100\u202fbpm range; describing it as slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=449.54 ms (within typical range ~350-450 ms) \u2705 - QTc interval appears normal, but monitoring is advised given elevated heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 449.54\u202fms falls inside the reference 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=6.93 ms (significantly decreased vs typical >50ms) \u26a0\ufe0f - Suggests reduced overall HRV; potential indicator of autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.93\u202fms is far below the \u226550\u202fms reference, correctly noted as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=7.31 ms (markedly decreased vs typical ~20-50 ms) \u26a0\ufe0f - Indicates low short-term vagal activity, potentially linked to reduced parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.31\u202fms is well below the typical 20\u201150\u202fms range, correctly described as decreased."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=0% (very low vs typical range of 20-30%) \u26a0\ufe0f - Further supports decreased parasympathetic influence; may reflect underlying health condition or lifestyle factors.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is low; reference cites \u22655\u202f% (or ~20\u201130\u202f% in young adults). Stating the typical range as 20\u201130\u202f% is slightly off."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.27 bpm (slightly elevated vs typical resting range ~12-20 breaths/min) \u26a0\ufe0f - May indicate mild respiratory distress; correlation with other clinical signs needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.27\u202fbpm lies within the normal 12\u201120\u202fbpm range; calling it slightly elevated is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=19.20 bpm (within typical resting range ~12-20 bpm) \u2705 - Respiratory rate estimated from ECG is consistent with observed rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.20\u202fbpm matches the normal 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=463 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Suggests slower pulse wave propagation, potentially indicating increased arterial stiffness or reduced vascular compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 463\u202fms exceeds the heuristic 150\u2011250\u202fms range, but knowledge cautions that absolute values are uncertain and should not be interpreted as arterial stiffness; the bullet overreaches by suggesting pathology."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.40 (within a normal range; interpretation uncertain without reference data) \u2705 - Arterial Stiffness Index appears within expected bounds but requires comparison to age-matched norms.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for SI; the statement correctly notes uncertainty while calling it within expected bounds."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_RI: median=0.09 (within a normal range; interpretation uncertain without reference data) \u2705 - Reflection index is consistent with typical values, but further context needed for definitive assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no reference range; the bullet appropriately reports the value as typical and uncertain."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** Significantly reduced HRV metrics (SDNN, RMSSD, pNN50) raise concerns about autonomic dysfunction and overall cardiovascular health; requires investigation into potential underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics can reflect autonomic dysfunction per knowledge base; the concern is a reasonable interpretation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Secondary Concern:** Elevated heart rate and respiratory rate warrant further evaluation to rule out tachycardia or respiratory distress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 90\u202fbpm and respiratory rate 19\u202fbpm are within normal resting ranges; labeling them as elevated is incorrect."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation:** Comprehensive clinical assessment including patient history, physical exam, and potentially additional diagnostic testing (e.g., ambulatory ECG monitoring, stress test) is recommended to clarify findings and guide management. **Note:** The data summary indicates a limited numbe",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "The note about limited data is accurate, but recommending further diagnostic testing exceeds the scope of a purely descriptive summary."
+  }
+ ]
+}

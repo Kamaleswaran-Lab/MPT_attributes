@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.53\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms range; short PR can reflect pre\u2011excitation or artifact."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation and prompting review of drugs/electrolytes."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 28.1 ms. Below reference range (\u226550 ms). Reduced overall HRV; associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms reference, denoting reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 44.9 ms. Above reference range (20-50 ms). Elevated beat-to-beat variability; may reflect ectopic beats or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 44.9\u202fms lies within the 20\u201150\u202fms range, not above it as claimed."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.165. Below reference range (0.5-3.0). Low LF/HF ratio; relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.165 is below the 0.5\u20113.0 reference, indicating relative HF predominance."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 breaths/min. Within reference range (12-20 breaths/min). Normal resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate; agrees with RESP rate within 5 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.45\u202fbreaths/min is within range and differs from RESP rate by <5\u202fbpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Within reference range (150-250 ms). Long pulse arrival time; suggests slower propagation (more compliant arteries or lower blood pressure) or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 468\u202fms exceeds the 150\u2011250\u202fms heuristic; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of dicrotic notch; non-specific; may be due to age, arterial stiffness, or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent (False); statement correctly notes non\u2011specificity."
+  }
+ ]
+}

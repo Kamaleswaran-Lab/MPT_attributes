@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=110.29 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the resting reference 60\u2011100\u202fbpm, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=292.00 (prolonged vs typical range of 350-450 ms) - **Prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the reference 350\u2011450\u202fms; the report incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=122 (lower values may indicate reduced autonomic variability) - **Reduced HRV**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms threshold, yet the bullet states reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Uncertain systolic blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); describing it as uncertain is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.36 (elevated vs typical resting range of 12-20 breaths/min) - **Tachypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm lies within the normal 12\u201120\u202fbpm range; labeling it elevated/tachypnea is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.69 (uncertain) - **Uncertain inspiratory time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference range; stating it is uncertain is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: not available - **No respiratory rate data**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate data are present, so claiming it unavailable is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=109.89 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the 60\u2011100\u202fbpm reference, correctly identified as tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.48 (uncertain) - **Uncertain arterial stiffness**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index lacks a validated range; describing it as uncertain is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=449.00 (longer time indicates more compliant arteries) - **Increased arterial compliance**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is longer than the typical 150\u2011250\u202fms heuristic, consistent with increased arterial compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Elevated heart rate and respiratory rate may indicate underlying stress or disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is elevated but respiratory rate is normal; the concern mixes correct and incorrect observations."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 Normal: HRV_HRV_CSI is within normal range, indicating good cardiac sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range for CSI; claiming it is within normal and reflects good sympathetic activity is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udcc8 Trend: PPG_pat_ms indicates increased arterial compliance, which may be a compensatory mechanism for underlying vascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "A trend cannot be inferred from a single PAT value, and the mechanistic explanation is speculative."
+  }
+ ]
+}

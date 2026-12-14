@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 89.09 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.09\u202fbpm is within the reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 417.85 ms (elevated vs typical resting range \u26a0\ufe0f) \u2014 Prolonged QTc may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 417.85\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it elevated and implying arrhythmia risk is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Median = 306 ms (elevated vs typical range \u26a0\ufe0f) \u2014 High short-term variability may suggest increased vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 306\u202fms exceeds physiological plausibility limits (1\u2011250\u202fms); the value is likely artifact, not genuine vagal activity."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Median = 42.7% (elevated vs typical range \u26a0\ufe0f) \u2014 High parasympathetic activity may indicate stress or autonomic imbalance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 42.7\u202f% is correctly reported as elevated, but attributing it to high parasympathetic tone is unsupported given the knowledge base warning about artifact in critically ill patients."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 503 ms (elevated vs typical range \u26a0\ufe0f) \u2014 Prolonged pulse arrival time may suggest increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 503\u202fms is above the heuristic range, but the interpretation as increased arterial stiffness exceeds the knowledge\u2011base caveat that absolute PAT is uncertain."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: Missing data (uncertain) \u2014 Incomplete blood pressure assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), correctly noted as incomplete assessment."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 17.54 bpm (elevated vs typical range \u26a0\ufe0f) \u2014 Tachypnea may indicate respiratory distress or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 17.54\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it elevated and suggesting distress is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.42 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.42\u202fs falls inside plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.98 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.98\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain) \u2014 Respiratory rate not assessed for qSOFA score.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is present in the data; stating it is unavailable is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 88.89 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.89\u202fbpm lies within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 0.97 (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index value is reported; however, no validated reference range exists, so saying it is \u2018within typical range\u2019 is ungrounded."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.23 (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value is given; without a reference range the claim of being \u2018within typical range\u2019 lacks support."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 503 ms (elevated vs typical range \u26a0\ufe0f) \u2014 Prolonged pulse arrival time may suggest increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Same as bullet\u202f5 \u2013 PAT value reported correctly but interpretation exceeds knowledge\u2011base limits."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is True; described as a normal finding aligns with the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (417.85 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats bullet\u202f2\u2019s error: QTc is not prolonged; risk statement unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (17.54 bpm) may suggest respiratory distress or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate is not elevated; the insight about distress is inaccurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal PPG_RI** and **PPG_SI** suggest no immediate vascular compromise.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Values for RI and SI are reported, but concluding no vascular compromise goes beyond the knowledge base which lacks reference ranges."
+  }
+ ]
+}

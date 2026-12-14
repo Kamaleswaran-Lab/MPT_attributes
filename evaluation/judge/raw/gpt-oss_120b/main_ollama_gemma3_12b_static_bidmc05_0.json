@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=98.20 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate of 98\u202fbpm is within the normal resting range (60\u2011100\u202fbpm); describing it as slightly elevated/tachycardic is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=230.85 ms (shortened vs typical range ~350-450 ms) \u2705 - QT interval is significantly shortened, which can be associated with certain medications or electrolyte imbalances (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 230.85\u202fms is below the reference 350\u2011450\u202fms; stating it is shortened aligns with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=9.03 ms (markedly decreased vs typical >50ms) \u26a0\ufe0f - Significantly reduced SDNN suggests impaired overall HRV and autonomic function; potential indicator of underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f9\u202fms is markedly lower than the \u226550\u202fms typical range and correctly interpreted as reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=10.8 ms (severely decreased vs typical ~20-50 ms) \u26a0\ufe0f - Very low RMSSD indicates severely diminished parasympathetic activity, potentially linked to stress or disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD\u202f10.8\u202fms is well below the 20\u201150\u202fms reference, supporting the claim of low parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_pNN50: mean=0% (extremely low vs typical range ~20-30%) \u26a0\ufe0f - Absence of NN interval variation suggests a complete lack of parasympathetic modulation; concerning for autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is indeed very low; however the cited typical range (~20\u201130%) does not match the knowledge base which lists \u22655% as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=11.51 bpm (slightly decreased vs typical range ~12-20 breaths/min) \u2705 - Mildly reduced respiratory rate, may be normal or indicate hypoventilation; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is slightly below the 12\u201120\u202fbpm resting range and the description is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=484.00 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation; potential indicator of vascular aging or hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of possible increased arterial stiffness follows the knowledge base (with noted uncertainty)."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.24 (within expected range, but comparison to typical values is unavailable) \u2705 - Peripheral perfusion appears adequate based on PPG amplitude.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for PPG_A_AC; stating that comparison is unavailable is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Autonomic Dysfunction:** The severely reduced HRV metrics (SDNN, RMSSD, pNN50) are the most concerning findings and warrant immediate investigation into potential causes (medications, underlying disease).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The summary correctly highlights markedly reduced HRV metrics as concerning autonomic dysfunction without making a definitive diagnosis."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Arterial Stiffness:** The slightly elevated heart rate combined with prolonged pulse arrival time suggests a possible interplay of cardiac and vascular factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is not elevated (98\u202fbpm is within normal limits); linking it to arterial stiffness is therefore inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rate within Normal Limits:** The respiratory rate is mildly decreased but not significantly concerning in isolation. **\ud83d\udccc Recommendation:** Further investigation into the cause of reduced HRV, including medication review, electrolyte assessment, and potentially autonomic function test",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "The respiratory-rate comment is correct, but the recommendation for medication review and autonomic testing exceeds what can be concluded from the data alone."
+  }
+ ]
+}

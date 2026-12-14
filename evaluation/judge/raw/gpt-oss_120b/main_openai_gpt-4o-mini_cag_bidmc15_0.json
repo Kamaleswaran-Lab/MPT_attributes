@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range (60-100 bpm). This indicates tachycardia, which may reflect physiological stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.91\u202fbpm is above the 60\u2011100\u202fbpm reference range and tachycardia description matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142.00 ms. Within range (100-150 ms). This suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 142\u202fms lies within the 100\u2011150\u202fms range; statement of normal timing is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Below range (80-120 ms). This may indicate a short P-wave duration, often a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is inside the 80\u2011120\u202fms reference range, not below it as claimed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. Above range (120-200 ms). This suggests a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms falls within the 120\u2011200\u202fms range; describing it as prolonged is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. Below range (600-1000 ms). This indicates a fast heart rate, correlating with the elevated heart rate observed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 557\u202fms is below the 600\u20111000\u202fms reference, indicating a fast heart rate consistent with HR data."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. Below range (>= 50 ms). This suggests reduced overall heart rate variability, which may be associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is well below the \u226550\u202fms reference, correctly interpreted as reduced overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.19 ms. Below range (20-50 ms). This indicates reduced short-term (vagal) heart rate variability, suggesting diminished parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms range, appropriately described as reduced vagal variability."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0%. Below range (>= 5%). This indicates low vagal modulation, which is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within range (12-20 breaths/min). This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min lies within the 12\u201120\u202frange; normal description is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.02 s. No validated reference range. This duration is descriptive and depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; providing a descriptive comment is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.91 s. No validated reference range. This duration is also descriptive and may indicate airflow dynamics.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; descriptive statement is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range (60-100 bpm). This indicates tachycardia in the peripheral pulse rate, consistent with the elevated heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202fbpm range, correctly labeled tachycardia and consistent with ECG HR."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.47 a.u.. No validated reference range. This value is descriptive and suggests arterial stiffness but must be interpreted with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it is descriptive and cautious is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 ratio. No validated reference range. This reflects wave reflection and peripheral vascular tone, but interpretation is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; the neutral description matches guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (107.91 bpm) indicates potential physiological stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight repeats the tachycardia finding without adding diagnosis or treatment."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Both SDNN (6.74 ms) and RMSSD (7.19 ms) are significantly below normal ranges, indicating reduced autonomic variability and potential illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV insight aligns with low SDNN and RMSSD values; no overreach."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: The PR interval (129.00 ms) suggests first-degree AV block, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval is not prolonged (129\u202fms within normal range) yet the bullet claims first\u2011degree AV block, constituting an unsupported diagnosis."
+  }
+ ]
+}

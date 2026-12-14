@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=102.39 bpm (elevated vs typical resting range). \u26a0\ufe0f Tachycardia may indicate underlying stress or cardiac issue; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39 bpm is above the resting reference (60-100) and described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=63.00 ms (shortened vs typical). (uncertain) May suggest altered atrial function, requires correlation with other ECG findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 63\u202fms is below the reference range (80\u2011120\u202fms); wording reflects uncertainty appropriately."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_T_duration: median=82.00 ms (shortened vs typical). (uncertain) Potential for repolarization abnormalities; clinical significance unclear without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 82\u202fms is below the reference (160\u2011200\u202fms) and the comment notes possible repolarisation issues with appropriate caution."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=95 ms. \u2705 Relatively high SDNN suggests good overall HRV, but limited data (n=1) restricts interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 95\u202fms exceeds the \u226550\u202fms threshold, indicating relatively high overall HRV; limitation noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=121 ms. \u2705 Elevated RMSSD indicates increased parasympathetic activity; may reflect fitness or relaxation state, but n=1 limits confidence.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 121\u202fms is above the typical range and may reflect ectopy/artefact in critically ill patients; claim of increased parasympathetic activity is not fully supported."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=1.66. \u2705 Within a typical range (approximate), suggesting balanced autonomic influence, but limited data restricts interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.66 lies within the reference (0.5\u20113.0) and is described as balanced autonomic influence."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.43 bpm. \u2705 Within the normal resting respiratory rate range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm falls within the normal resting range (12\u201120)."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not provided - unable to assess for respiratory distress. \ud83d\udccc Assess qSOFA score components if clinical suspicion exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Acknowledges missing qSOFA respiratory component; factual statement."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=102.39 bpm (consistent with elevated ECG HR). \u2705 Confirms tachycardia observed in ECG data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and both are elevated; statement correctly confirms tachycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.50. (uncertain) Arterial stiffness index; interpretation requires comparison to age-matched norms and trend analysis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; uncertainty noted appropriately."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=480.00 ms (prolonged vs typical). \u26a0\ufe0f Prolonged pulse arrival time suggests increased arterial stiffness, potentially linked to hypertension or aging.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 480\u202fms exceeds the heuristic range (150\u2011250\u202fms); knowledge base advises it is uncertain and should not be interpreted as increased stiffness."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True. \u2705 Dicrotic notch present, a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present; described as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia & Arterial Stiffness:** Elevated heart rate and prolonged pulse arrival time are concerning; may indicate underlying cardiovascular stress or hypertension.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Combines tachycardia with the previously contradicted PAT interpretation to suggest hypertension, which is not justified by the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Generally Adequate HRV:** While limited by small sample size (n=1), initial HRV metrics appear relatively healthy, suggesting reasonable autonomic function *at this moment*.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV metrics appear high but RMSSD may be artefactual; overall claim of good autonomic function is only partially supported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc **Further Investigation Needed:** A full clinical assessment including patient history, physical exam, and potentially additional diagnostic testing (e.g., ambulatory blood pressure monitoring) is recommended to clarify the cause of tachycardia and arterial stiffness. **Note:** The \"n=unknown\" or ",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Recommends further clinical assessment without making a specific diagnosis or treatment plan."
+  }
+ ]
+}

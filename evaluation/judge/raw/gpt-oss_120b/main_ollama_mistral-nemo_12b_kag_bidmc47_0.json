@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.57\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 168.00 ms. Above reference range. Prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 168\u202fms exceeds the 100\u2011150\u202fms heuristic range; description matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 217.50 ms. Below reference range. Shortened ventricular systole phase, often rate-related (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 217.5\u202fms is below the 250\u2011350\u202fms range, but linking it to tachycardia is not supported by the normal HR (\u224884\u202fbpm)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 148.00 ms. Below reference range. Short ST interval, rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 148\u202fms is below the 300\u2011400\u202fms heuristic range; explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms. Below reference range. Short QTc, may indicate delineation error on monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 296.67\u202fms is below the 350\u2011450\u202fms reference; short QTc comment matches guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 108.23 mmHg. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 108.23\u202fmmHg falls within the 90\u2011140\u202fmmHg range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 56.65 mmHg. Below reference range. Low diastolic pressure suggests vasodilation or aortic run-off.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 56.65\u202fmmHg is below the 60\u201190\u202fmmHg range; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 51.54 mmHg. Above reference range. Wide pulse pressure may indicate arterial stiffness, vasodilation, or aortic regurgitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 51.54\u202fmmHg exceeds the 30\u201150\u202fmmHg heuristic range; comment is consistent with possible causes."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 breaths/min. Above reference range. Tachypnoea is a sensitive marker of deterioration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbreaths/min is above the 12\u201120\u202frange; tachypnoea statement is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.52 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.52\u202fbreaths/min is just above the 12\u201120 range; description matches guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.57 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.57\u202fbpm lies within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 105.00 ms. Below reference range. Short pulse arrival time suggests faster pulse-wave propagation or short pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 105\u202fms is below the 150\u2011250\u202fms heuristic range; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular concerns**: Prolonged atrial systole phase, shortened ventricular systole phase, low diastolic blood pressure, and wide pulse pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises observed deviations (atrial phase prolonged, ventricular phase shortened, low DBP, wide PP) without making diagnostic claims."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Respiratory rate concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and ECG-derived rates differ by <2\u202fbreaths/min, satisfying concordance rule."
+  }
+ ]
+}

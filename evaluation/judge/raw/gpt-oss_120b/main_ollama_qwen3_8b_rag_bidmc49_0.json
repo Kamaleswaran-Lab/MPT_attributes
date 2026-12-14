@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 85.11\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 102 ms. Within reference range (120-200 ms). Slightly shortened PR interval; may reflect delineation artifact or mild pre-excitation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 102\u202fms is below the 120\u2011200\u202fms reference; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms reference and interpretation of prolonged QTc is consistent with knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.5 ms. Below reference range (\u226550 ms). Reduced overall HRV; associated with illness severity or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 19.5\u202fms is below \u226550\u202fms reference; reduced HRV statement aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 30.3 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV; suggests reduced parasympathetic modulation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 30.3\u202fms falls within the 20\u201150\u202fms reference, but bullet claims it is below range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.134. Below reference range (0.5-3.0). Low LF/HF ratio; relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.134 is below the 0.5\u20113.0 reference; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 breaths/min. Within reference range (12-20 breaths/min). Normal resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. Within reference range (12-20 breaths/min). Concordant with RESP-derived rate; no significant discordance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 16.71\u202fbreaths/min is within reference and agrees with RESP rate; concordance claim is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Below reference range (60-100 bpm). Low peripheral pulse rate; may reflect bradycardia or peripheral vascular issue.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 84.99\u202fbpm is within the 60\u2011100\u202fbpm range, yet bullet says it is below range and suggests bradycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63. Negative value; indicates fiducial-point error or artifact. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial-point error as described in knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the 150\u2011250\u202fms reference; bullet incorrectly states it is within range and infers normal compliance."
+  }
+ ]
+}

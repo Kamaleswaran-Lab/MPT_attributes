@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.6 bpm. Above reference range of 60-100 bpm. Tachycardia, likely due to physical exertion or stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.6\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 121 ms. Within normal range of 80-150 ms. Normal atrial depolarization duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 121\u202fms falls within the knowledge\u2011base reference (100\u2011150\u202fms), but the bullet cites an inaccurate reference range (80\u2011150\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293 ms. Above upper limit of reference range (240 ms). Prolonged ventricular depolarization, suggestive of right bundle branch block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase 293\u202fms is within the 250\u2011350\u202fms reference; the bullet incorrectly uses a 240\u202fms upper limit and diagnoses right bundle branch block."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.5 ms. Within normal range of 40-60 ms. Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52.5\u202fms is below the knowledge\u2011base reference (80\u2011120\u202fms); calling it normal is unsupported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.5 ms. Above upper limit of reference range (110 ms). Prolonged QRS complex, consistent with prolonged ventricular depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122.5\u202fms is below its reference (160\u2011200\u202fms) and the bullet mistakenly refers to a prolonged QRS complex."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 108 ms. Within normal range of 90-130 ms. Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is shorter than the reference range (120\u2011200\u202fms); stating it is normal uses an incorrect range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 250 ms. Above upper limit of reference range (240 ms). Prolonged ST segment, suggestive of ischemia or other pathological conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 250\u202fms is below its reference (300\u2011400\u202fms), not above; the ischemia implication is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 130 ms. Within normal range of 80-160 ms. Normal ST segment duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 130\u202fms exceeds the reference upper limit (80\u2011120\u202fms); the bullet claims it is normal using a broader range not in the KB."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 334 ms. Above upper limit of reference range (320 ms). Prolonged QT interval, suggestive of prolonged ventricular repolarization or electrolyte imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 334\u202fms is below the reference (350\u2011450\u202fms), yet the bullet says it is prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 386.61 ms. Above upper limit of reference range (450 ms in males). Prolonged QTc interval, suggestive of increased risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 386.6\u202fms lies within the reference (350\u2011450\u202fms); labeling it above the upper limit (450\u202fms) is false and suggests a diagnostic risk."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.35 bpm. Within normal range of 10-20 bpm. Normal heart rate variability due to breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 15.35\u202fbpm falls within the reference range (12\u201120\u202fbpm); interpretation as normal is consistent."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.77 bpm. Below lower limit of reference range (16-20 bpm). Bradycardia, suggestive of hypoventilation or respiratory depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.77\u202fbpm is within the reference (12\u201120\u202fbpm); the bullet incorrectly states it is below a 16\u201120\u202fbpm lower limit and calls it bradycardia."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.84 s. Within normal range of 1.5-2.5 s. Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.84\u202fs is plausible (0.3\u201110\u202fs) but the knowledge base provides no normal range; stating a specific normal window is not sourced."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.16 s. Within normal range of 1.5-3 s. Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.16\u202fs is plausible (0.3\u201115\u202fs) yet the KB lacks a defined normal range; the bullet\u2019s claimed range is unsourced."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP SBP/DBP/MAP are reported as NaN, so stating they are unreliable due to missing values is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: Unavailable data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP pulse pressure data unavailable; bullet correctly notes this."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_CO**: Unavailable data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP cardiac output surrogate unavailable; bullet accurately reflects missing data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with prolonged QT interval**: The patient's heart rate is elevated, and the QTc interval is prolonged. This combination increases the risk of arrhythmias such as ventricular tachycardia or fibrillation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not tachycardic and QTc is not prolonged; the combined risk statement is unsupported."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged ventricular depolarization**: The prolonged ventricular depolarization suggests right bundle branch block, which may indicate underlying cardiac pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular depolarization phase is within normal limits; diagnosing right bundle branch block is unfounded."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal atrial depolarization and PR interval**: The atrial depolarization phase and PR interval are within normal limits, indicating normal conduction from the atria to the ventricles.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is normal, but PR interval is short (108\u202fms) relative to the reference; stating both are normal is partially inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 89.42\u202fbpm is within the 60\u2011100\u202fbpm reference range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 329 ms (decreased vs typical range of 350-450 ms). Suggests shortened QT interval, which may indicate risk for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 329\u202fms is below the 350\u2011450\u202fms reference (shortened), but the claim of arrhythmia risk goes beyond the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 77.5 ms (normal, >50 ms). Indicates adequate overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms exceeds the \u226550\u202fms normal threshold; interpretation as adequate variability matches the KB."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 6.64% (decreased vs typical range of 10-20% in middle-aged). Suggests reduced parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "KB gives >=5% as normal; bullet cites a 10\u201120% middle\u2011aged range not present in KB, making the comparison unsupported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are NaN (missing); statement that metrics are missing is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbpm lies within the 12\u201120\u202fbpm reference; description of stability is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 s (normal, typical not provided). Suggests adequate inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no formal range; stating it appears normal is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.65 s (normal, typical not provided). Suggests adequate expiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; describing it as normal is fine."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, consistent with ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 89.69\u202fbpm is within the normal range; calling it elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.39 (elevated, typical not provided). Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG_SI is provided in KB; labeling the value as elevated is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 461 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms exceeds the 150\u2011250\u202fms heuristic range; interpretation of slower wave propagation aligns with KB."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG indicate elevated heart rates, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both ECG and PPG rates are within normal limits; stating tachycardia is false."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: May increase arrhythmia risk; consider monitoring and further assessment.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT is shortened per data, but the claim that this increases arrhythmia risk is not in the KB."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Function**: Respiratory metrics are within normal limits, indicating no immediate concerns.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory metrics are within normal ranges; describing function as stable matches KB."
+  }
+ ]
+}

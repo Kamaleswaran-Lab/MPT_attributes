@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.23 bpm. Elevated (>60). Suggestive of tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 90\u202fbpm is within normal range (60\u2011100) not elevated; tachycardia requires >100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 139.00\u00b0. Within normal range (120\u00b0 to 180\u00b0). Normal atrial depolarization duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Atrial systole phase is given in ms (139\u202fms) with reference 100\u2011150\u202fms; the bullet uses degrees and wrong normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 312.00\u00b0. Elevated (>270\u00b0). Suggestive of prolonged ventricular depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 312\u202fms lies within normal 250\u2011350\u202fms, not elevated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 103.00 ms. Within normal range (60 to 120 ms). Normal P wave duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 103\u202fms is normal; bullet\u2019s lower bound (60\u202fms) is inaccurate but classification is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 95.00 ms. Elevated (>80 ms). Suggestive of prolonged T wave duration, which may indicate myocardial ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 95\u202fms is below the normal range (160\u2011200\u202fms); bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 150.00 ms. Within normal range (120 to 200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 150\u202fms falls within reference 120\u2011200\u202fms; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 244.00 ms. Elevated (>220 ms). Suggestive of prolonged ST segment, which may indicate myocardial ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval 244\u202fms is below normal (300\u2011400\u202fms); bullet wrongly labels it elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 152.50 ms. Elevated (>130 ms). Suggestive of prolonged ST segment, which may indicate myocardial ischemia or other cardiac abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 152.5\u202fms exceeds the reference upper limit (120\u202fms) so prolonged; bullet\u2019s threshold (>130\u202fms) is off but direction correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 357.00 ms. Elevated (>450 ms). Suggestive of prolonged QT interval, which may indicate increased risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 357\u202fms is within normal 350\u2011450\u202fms; bullet incorrectly states it is elevated >450\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.17 ms. Elevated (>450 ms). Suggestive of prolonged QTc interval corrected for heart rate, which may indicate increased risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms lies in normal range (350\u2011450\u202fms); bullet wrongly calls it prolonged >450\u202fms."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.12 bpm. Within normal range (0 to 30). Normal ectopic depolarization rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 21.12\u202fbpm is slightly above the typical resting range (12\u201120) but still within plausibility limits; bullet\u2019s broader normal range (0\u201130) makes statement vague."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm. Low (<15). Suggestive of bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.01\u202fbpm is normal (12\u201120); bullet incorrectly labels it low (<15)."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.65 s. Within normal range (1 to 2 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.65\u202fs falls within plausible limits and described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.69 s. Elevated (>1.5 s). Suggestive of prolonged expiratory time, which may indicate obstructive lung disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No reference range for expiratory time; bullet asserts abnormality without basis."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are unreliable measurements (missing or invalid data).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); stating they are unreliable is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate may indicate increased sympathetic activity, stress, or cardiac disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 90\u202fbpm does not meet tachycardia criteria; insight overstates significance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: Prolonged QTc interval increases the risk of ventricular arrhythmias such as torsades de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms is within normal range; claim of prolonged QTc is false."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnea**: Low respiratory rate may indicate respiratory depression or other respiratory disorders.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18\u202fbpm is normal; labeling it bradypnea is incorrect."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_pr_interval_ms**: 114.00 ms, below reference range (120-200 ms); short PR interval. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 114\u202fms is below the reference range 120\u2011200\u202fms; interpretation matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qtc_interval_ms**: 483.56 ms, above reference range (350-450 ms); prolonged QTc. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms range; comment about risk aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_SDNN**: 2.41 ms, below reference range (>= 50 ms); reduced overall HRV. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below \u226550\u202fms reference; interpretation of reduced HRV is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 2.17 ms, below reference range (20-50 ms); reduced short-term (vagal) HRV. Low RMSSD suggests reduced parasympathetic modulation. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 2.17\u202fms is below the 20\u201150\u202fms range; statement about reduced vagal modulation matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_pNN50**: 0 %, below reference range (>= 5 %); low pNN50 (reduced vagal modulation). pNN50 below ~5% is common in older adults and in autonomic dysfunction. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 0\u202f% is below \u22655\u202f% reference; explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **RESP_resp_rate_Bpm**: 20.07 breaths/min, above reference range (12-20 breaths/min); tachypnoea. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 20.07\u202fbpm is just above the upper limit 20\u202fbpm; classification as tachypnoea follows the reference."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **ECG_edr_rate_Bpm**: 19.58 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 19.58\u202fbpm falls within 12\u201120\u202fbpm range; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 444.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation with uncertainty matches knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 89.96 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is within 60\u2011100\u202fbpm range; statement correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **SIRS heart-rate and respiratory-rate criteria**: Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria (temperature and white-cell count are not available).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90\u202fbpm (90.09) and RR >20\u202fbpm (20.07) satisfy SIRS rule; no diagnostic claim made."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are markedly reduced; aligns with rule for globally low HRV."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range triggers the caveat rule; statement is consistent with knowledge."
+  }
+ ]
+}

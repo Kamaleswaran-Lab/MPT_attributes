@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=94.94 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94.94\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=431.00 (prolonged, >450 ms) - **Prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 431\u202fms falls inside the reference 350\u2011450\u202fms range; calling it prolonged (>450\u202fms) is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=502.93 (prolonged, >450 ms) - **Prolonged Corrected QT interval**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms heuristic range, correctly identified as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=10.3 (low, <50 ms often seen in healthy adults) - **Reduced Heart Rate Variability**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is well below the \u226550\u202fms reference, appropriately described as reduced HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Uncertain Systolic Blood Pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is missing (nan); stating it is uncertain matches the data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.26 (decreased vs typical resting range of 12-20 breaths/min) - **Bradypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 13.26\u202fbpm lies within the normal 12\u201120\u202fbpm range; describing it as decreased/bradypnea is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.91 (uncertain) - **Uncertain Inspiratory Time**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time has a numeric median (2.91\u202fs); labeling it uncertain contradicts the available measurement."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=94.86 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94.86\u202fbpm is within normal limits; calling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=526.00 (longer time, >250 ms) - **Increased arterial stiffness**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 526\u202fms exceeds the heuristic range but guidance states such values are uncertain due to device delay; asserting increased arterial stiffness overreaches and contradicts the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "ABP_PP_ABP: median=nan (uncertain) - **Uncertain Pulse Pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure is missing (nan); stating it is uncertain aligns with the data."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value is within the reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase exceeds the adult resting heuristic range; possible delayed AV conduction is noted as uncertain per KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 316.00 ms. Above reference range (250-350 ms). Suggests prolonged ventricular systole phase, which may parallel QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase (316\u202fms) lies within the reference range (250\u2011350\u202fms), but bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Below reference range (80-120 ms). Indicates a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below the heuristic range; short duration likely a delineation artifact as described in KB."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration is below reference; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within reference range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval falls within normal range; statement matches KB."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Below reference range (300-400 ms). Suggests a short ST interval, possibly rate-related or delineation-related (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval is below the reference range; description follows KB guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within reference range (350-450 ms). Indicates a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval within normal limits; interpretation correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is within the adult resting heuristic range; statement matches KB."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal range; interpretation correct."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time described without reference range as per KB."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described appropriately; no reference range needed."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate within normal range; interpretation aligns with KB."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time exceeds heuristic range; longer PAT suggests slower propagation per KB (with caveat)."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Indicates absence of a dicrotic notch, which is non-specific and may reflect age or arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of dicrotic notch is non\u2011specific; statement matches KB."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial and Ventricular Systole**: Both atrial and ventricular systolic phases are prolonged, warranting further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole is prolonged but ventricular systole (316\u202fms) is within normal range; claim that both are prolonged is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short P-wave Duration**: Indicates potential delineation artifact; clinical correlation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short P\u2011wave duration insight correctly reflects the measured value and KB guidance."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absence of Dicrotic Notch**: Suggests possible arterial stiffness or other non-specific factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight about absent dicrotic notch aligns with knowledge base description."
+  }
+ ]
+}

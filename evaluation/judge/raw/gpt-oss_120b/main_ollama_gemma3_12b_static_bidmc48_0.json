@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=101.69 bpm (elevated vs typical resting range). *May indicate tachycardia; further investigation warranted.* \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the resting reference (60\u2011100) and described as elevated/tachycardia, matching data."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=402.44 ms (within typical range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 402.44\u202fms falls within the reference range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=80.8 ms (within a reasonable range, but limited data). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms lower limit; statement is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=99.3 ms (limited data; potentially elevated). *(uncertain)* \ud83d\udccc Consider repeat measurement for trend analysis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms is above the typical 20\u201150\u202fms range, correctly noted as potentially elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=1.32 (within typical range, but limited data). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.32 lies within the typical 0.5\u20113.0 range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.55 bpm (within normal resting range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm is within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=17.76 bpm (within normal resting range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.76\u202fbpm is also within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=101.69 bpm (consistent with ECG HR, but limited data). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (101.69\u202fbpm); consistency statement is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=4.17 (within typical range; arterial stiffness index). \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is within a typical range is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=463.00 ms (potentially prolonged pulse arrival time). *(uncertain)* \ud83d\udccc Assess for increased arterial stiffness, consider further evaluation if clinically indicated.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the heuristic 150\u2011250\u202fms range; uncertainty and suggestion for further evaluation are appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate:** The heart rate of 101.69 bpm is above the typical resting range and warrants investigation to determine underlying cause (e.g., anxiety, medication effect, cardiac condition).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates elevated HR finding without making a diagnosis; recommendation for investigation is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Generally Normal Respiratory Function:** Respiratory rates derived from ECG and PPG are within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both respiratory-rate measures are within normal limits as stated."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udccc **Limited Data & Trend Analysis Needed:** Many features have a sample size of 'n=1' or missing data ('nan'), making definitive conclusions difficult. Repeat measurements over time are crucial to establish trends and assess clinical significance. **Note:** The lack of blood pressure (ABP) data sign",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes limited data and need for trend analysis; no unsupported claims."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc23|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm (decreased) \u2014 Below typical resting range (60-100 bpm); indicates bradycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "62.18\u202fbpm is within the 60\u2011100\u202fbpm reference range; calling it decreased/bradycardic is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 474.50 ms (prolonged) \u2014 Above typical range (350-450 ms); may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 474.5\u202fms exceeds the 350\u2011450\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 111.51 mmHg (normal) \u2014 Within typical range (90-140 mmHg); indicates stable systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.51\u202fmmHg lies within the 90\u2011140\u202fmmHg normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 49.23 mmHg (decreased) \u2014 Below typical range (60-90 mmHg); may suggest hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 49.23\u202fmmHg is below the 60\u201190\u202fmmHg reference, consistent with hypotension."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 245 ms (elevated) \u2014 Above typical healthy adult range (>50 ms); indicates good autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 245\u202fms is far above typical values; knowledge cautions that very high SDNN likely reflects ectopy/artifact, not good autonomic tone."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm (normal) \u2014 Within typical resting range (12-20 breaths/min); indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbpm falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s (normal) \u2014 Typical inspiratory time; suggests adequate respiratory mechanics.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.70\u202fs is within physiological plausibility limits (0.3\u201110\u202fs) and can be described as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm (decreased) \u2014 Below typical range (60-100 bpm); aligns with bradycardia noted in ECG.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 62.11\u202fbpm is within the 60\u2011100\u202fbpm range; labeling it decreased is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.88 (normal) \u2014 Within expected range; indicates normal arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is \u2018normal\u2019 cannot be justified."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 486 ms (elevated) \u2014 Above typical range (150-250 ms); suggests increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms exceeds the heuristic 150\u2011250\u202fms range, which may suggest increased arterial stiffness per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: ECG_HR_bpm is low; may require further evaluation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG HR of 62\u202fbpm is not bradycardic; the bullet diagnoses bradycardia and recommends evaluation, which is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: ECG_qt_interval_ms is elevated; monitoring for arrhythmias is recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QT interval is indeed prolonged, but recommending monitoring goes beyond descriptive reporting."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Blood Pressure**: ABP_SBP is within normal limits, indicating no immediate hemodynamic concerns.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP within normal range supports the statement of stable blood pressure without implying a diagnosis."
+  }
+ ]
+}

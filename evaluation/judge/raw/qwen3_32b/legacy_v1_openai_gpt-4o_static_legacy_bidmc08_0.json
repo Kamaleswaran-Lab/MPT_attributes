@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc08|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 99.83 bpm, near upper typical range. Significance: Borderline tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median 99.83 bpm is near the upper limit of the reference range (60-100 bpm). Interpretation as borderline tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 470.03 ms, prolonged. \u26a0\ufe0f Significance: Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median 470.03 ms is above the reference range (350-450 ms). Interpretation as prolonged and a risk of arrhythmias is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 13.3 ms, decreased. \u26a0\ufe0f Significance: Reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean 13.3 ms is below the reference range (>=50 ms). Interpretation as decreased autonomic variability is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 20.8 ms, low end of typical. Significance: Reduced vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD mean 20.8 ms is at the low end of the reference range (20-50 ms). Interpretation as low vagal activity is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: Mean 0.149, low. Significance: Dominant parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF mean 0.149 is within the reference range (0.5-3.0), but the interpretation of 'dominant parasympathetic activity' is speculative and not supported by the data. The reference range is very approximate and LF/HF is a contested index."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 21.31 breaths/min, slightly elevated. Significance: Mild tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median 21.31 breaths/min is slightly above the reference range (12-20 breaths/min). Interpretation as mild tachypnea is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 21.19 breaths/min, consistent with RESP rate. Significance: Confirmed elevated respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median 21.19 breaths/min is consistent with RESP_resp_rate_Bpm median 21.31 breaths/min. Interpretation as confirmed elevated respiratory rate is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 99.83 bpm, consistent with ECG_HR_bpm. Significance: Consistent heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median 99.83 bpm is consistent with ECG_HR_bpm median 99.83 bpm. Interpretation as consistent heart rate is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.70, typical range unknown. Significance: Arterial stiffness (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median 1.70 is reported, but the knowledge base states that PPG_SI has no validated reference range. Interpretation as 'arterial stiffness (uncertain)' is speculative and not supported by the data."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 442.00 ms, prolonged. \u26a0\ufe0f Significance: Suggests compliant arteries or delayed pulse wave.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median 442.00 ms is above the reference range (150-250 ms). Interpretation as prolonged and suggesting compliant arteries or delayed pulse wave is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Risk of arrhythmias; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc interval is supported by the data (470.03 ms > 450 ms). Interpretation as a risk of arrhythmias is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN)**: Indicates reduced autonomic variability; potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV (SDNN) is supported by the data (13.3 ms < 50 ms). Interpretation as indicating reduced autonomic variability is accurate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Consistent Heart and Pulse Rate**: ECG and PPG heart rates align, indicating reliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG heart rates are consistent (99.83 bpm). Interpretation as indicating reliable measurements is accurate."
+  }
+ ]
+}

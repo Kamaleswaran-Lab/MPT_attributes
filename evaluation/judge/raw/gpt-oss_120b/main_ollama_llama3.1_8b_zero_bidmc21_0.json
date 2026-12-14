@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Within normal range. Normal heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 123 bpm exceeds normal range (60-100) but bullet says within normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value 119\u202fms is within plausibility and reference; bullet incorrectly calls it unreliable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50 ms. Prolonged ventricular systolic phase duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 3984\u202fms far exceeds physiological limit (150\u2011700\u202fms); should be flagged as artifact, not a prolonged physiologic finding."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Shortened PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is short but bullet refers to PR interval and mislabels it."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27.00 ms. Shortened T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms is below plausibility limit (50\u202fms); cannot be interpreted as a true shortened T wave."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Within normal range. Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below normal range (120\u2011200\u202fms); bullet incorrectly says it is within normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. Prolonged ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is shorter than reference (300\u2011400\u202fms); bullet claims prolongation."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval missing; correctly labeled unreliable."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc interval missing; correctly labeled unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Low EDR rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR rate 16.71\u202fbpm lies within normal range (12\u201120); bullet calls it low."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Within normal range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm is within reference range; statement matches data."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 seconds. Prolonged inspiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.66\u202fs is within plausibility limits; no basis to label it prolonged."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 seconds. Prolonged expiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is within plausibility limits; claim of prolongation unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP missing (nan); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP missing (nan); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP missing (nan); correctly flagged as unreliable."
+  }
+ ]
+}

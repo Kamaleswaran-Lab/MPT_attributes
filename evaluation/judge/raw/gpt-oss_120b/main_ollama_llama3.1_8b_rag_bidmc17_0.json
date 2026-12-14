@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=77.02 bpm. Below range. Bradycardia may reflect high vagal tone, conduction block, drugs (e.g., beta-blockers) or hypothermia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 77 bpm is within the normal range (60\u2011100), not below; claim of bradycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=193.00 ms. Above range. Prolonged QT interval; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval of 193\u202fms is well below the reference range (350\u2011450\u202fms); bullet incorrectly states it is above range and prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.32 bpm. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP_resp_rate of 18.32\u202fbpm lies within the normal range (12\u201120); bullet incorrectly labels it as below range and low."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=18.99 bpm. Below range. Surrogate estimate of low respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_edr_rate of 18.99\u202fbpm is within the normal range (12\u201120); bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=495.00 ms. Above range. Long pulse arrival time; suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms of 495\u202fms exceeds the heuristic range (150\u2011250\u202fms); interpretation of a long PAT indicating slower propagation/compliance matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan), so stating it is unreliable due to missing value is accurate."
+  }
+ ]
+}

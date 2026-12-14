@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. **Above range (tachycardia)**. Fast ventricular rate; may reflect fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. **Below range (short PR interval)**. May indicate pre-excitation or junctional rhythm; frequently a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms reference; short PR explanation matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. **Above range (prolonged QTc)**. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms range; risk statement follows guideline guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. **Below range (reduced overall HRV)**. Low SDNN indicates reduced autonomic variability; associated with illness severity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the \u226550\u202fms lower limit, not reduced; bullet incorrectly labels it as below range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 148 ms. **Above range (elevated beat-to-beat variability)**. High RMSSD in a critically ill adult more likely reflects ectopy or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is well above the 20\u201150\u202fms reference; interpretation of high variability matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.726. **Within range (normal LF/HF ratio)**. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.726 falls within the 0.5\u20113.0 normal range; statement is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. **Within range (normal)**. Respiratory rate consistent with adult resting heuristic.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 bpm. **Within range (normal)**. ECG-derived respiratory rate consistent with adult resting heuristic.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbpm is marginally above the 12\u201120\u202fbpm heuristic; bullet calls it within range, which is a minor inaccuracy."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available. No data to assess PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate not reported in data; bullet correctly notes lack of data."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. **Above range (long pulse arrival time)**. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the 150\u2011250\u202fms heuristic range; interpretation as long PAT is consistent with knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Dicrotic notch absent; may reflect age, arterial stiffness, or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent (False) matches data; explanation aligns with knowledge that absence is non\u2011specific."
+  }
+ ]
+}

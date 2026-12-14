@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=73.89 bpm; typical resting range: ~60-100 bpm. \u2705 Normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.89\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): median=183.50 ms; typical: ~100-150 ms. \u26a0\ufe0f Increased.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183.5\u202fms exceeds the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Ventricular systole phase (ECG_ventSys_phase): median=272.00 ms; typical: ~250-350 ms. \u26a0\ufe0f Increased.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 272\u202fms lies within the 250\u2011350\u202fms reference; it is not increased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): median=292.00 ms; typical: ~350-450 ms. \u26a0\ufe0f Prolonged (uncertain due to limited data).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the 350\u2011450\u202fms range, so it is short, not prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP data are missing (nan), correctly reported as not available."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=16.91 breaths/min; typical resting range: ~12-20 breaths/min. \u2705 Normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.91\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time (RESP_insp_time, RESP_exp_time): not available.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory times are present (1.84\u202fs, 1.76\u202fs) but bullet says not available."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: not applicable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is available, so stating qSOFA_rr not applicable is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=74.26 bpm; compare with ECG_HR_bpm. \u2705 Normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 74.26\u202fbpm matches ECG HR (73.89) within 5\u202fbpm; normal concordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=2.04; higher \u2192 stiffer arteries. \u26a0\ufe0f Increased.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG stiffness index; labeling it \u2018increased\u2019 is not evidence\u2011based."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=463.00 ms; typical: ~150-250 ms. \u26a0\ufe0f Prolonged.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly described as prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Heart rate and respiratory rate are within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within their normal resting ranges."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Abnormalities noted in atrial systole phase, ventricular systole phase, QT interval, Stiffness Index, and Pulse Arrival Time warrant further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase and QT interval are not abnormal; bullet lists them incorrectly."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Prolonged QT interval may indicate risk of arrhythmias (uncertain due to limited data).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval is short, not prolonged; concern about arrhythmia risk is unfounded."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc Recommendation: Monitor ECG for arrhythmias and consider cardiology consultation if symptoms develop.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Provides a clinical recommendation (monitor ECG, cardiology consult) which goes beyond data\u2011driven summary."
+  }
+ ]
+}

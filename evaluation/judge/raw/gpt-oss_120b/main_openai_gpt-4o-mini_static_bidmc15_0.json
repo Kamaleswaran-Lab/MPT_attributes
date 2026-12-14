@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the 60\u2011100\u202fbpm reference range and the comment about tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms (decreased vs typical range of ~80-120 ms). Clinical significance: Within normal limits but on the lower end.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value (87\u202fms) lies within the normal 80\u2011120\u202fms range; describing it as \u201cdecreased\u201d is inaccurate though noting it\u2019s on the lower end is acceptable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms (decreased vs typical >50 ms). Clinical significance: Suggests reduced autonomic variability, indicating potential stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is far below the \u226550\u202fms reference, correctly interpreted as reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (decreased vs typical ~10-20% in middle-aged). Clinical significance: Indicates low parasympathetic activity, which may be concerning for cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference and the interpretation of low parasympathetic activity matches the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm (normal vs typical resting range of ~12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm falls within the 12\u201120\u202fbpm normal range; statement is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.02 s (uncertain). Clinical significance: Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.02\u202fs is plausible (0.3\u201110\u202fs) and the note that interpretation needs context is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 107.72 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202fbpm reference, matching the ECG tachycardia observation."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.47 (elevated; typical values not provided). Clinical significance: Suggests increased arterial stiffness, which may indicate vascular health concerns.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; labeling it \u201celevated\u201d is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 (uncertain). Clinical significance: Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI value has no reference range; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (107.91 bpm) may indicate underlying cardiovascular issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "General comment that tachycardia may indicate cardiovascular issues is plausible but somewhat speculative without further data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (6.74 ms) and pNN50 (0%) suggest potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 are correctly linked to reduced HRV/autonomic dysfunction per the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Rate**: Normal respiratory rate (15.19 bpm) indicates no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal respiratory rate is accurately described as indicating no immediate distress."
+  }
+ ]
+}

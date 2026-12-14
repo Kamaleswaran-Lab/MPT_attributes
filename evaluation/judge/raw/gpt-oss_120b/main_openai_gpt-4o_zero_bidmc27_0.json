@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is inside the normal heuristic range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 73.9 ms. Normal range (uncertain). Reflects normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms meets the \u226550\u202fms normal criterion."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 104 ms. Elevated (uncertain). May indicate increased parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is above the 20\u201150\u202fms reference (elevated), but attributing it to increased parasympathetic activity is speculative; high RMSSD in ICU often reflects ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.859. Low (uncertain). Suggests possible autonomic imbalance with parasympathetic dominance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.859 lies within the normal range 0.5\u20113.0, not low as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbpm is below the normal heuristic range 12\u201120\u202fbpm; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 3.46 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; claiming it is within normal range cannot be derived."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.93 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for expiratory time; the normal\u2011range claim is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm falls within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42. Within normal range. Suggests normal stiffness index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; stating it is within normal is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.17. Within normal range. Indicates normal reflection index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; the normal claim cannot be justified."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 322.00 ms. Within normal range. Suggests normal systolic time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no validated normal range; asserting it is normal exceeds the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV_RMSSD**: The elevated RMSSD may indicate increased parasympathetic activity, which could be a response to stress or other factors (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Linking elevated RMSSD to increased parasympathetic activity is speculative and not supported by the knowledge base for critically ill patients."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Parameters**: Most cardiovascular and respiratory parameters are within normal ranges, suggesting stable physiological function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Many parameters are within normal limits, but some (e.g., respiratory rate, RMSSD) are not; the blanket statement of overall normality overstates the data."
+  }
+ ]
+}

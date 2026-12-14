@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: above reference range. Above reference range; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 101.69 bpm is above the 60-100 reference range; listed causes are appropriate generic explanations."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the 350\u2011450 reference range; note about using QTc is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: below reference range. Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 597\u202fms is just below the 600\u20111000 reference range; interpretation matches."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms exceeds the 20\u201150 reference range; comment on likely artifact is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm lies within the 12\u201120 reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.76\u202fbpm is within the 12\u201120 reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm is above the 60\u2011100 reference range; description of fast rate is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the 150\u2011250 heuristic range; interpretation of longer PAT is consistent with knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Concerns**: ECG heart rate is above the reference range, indicating potential underlying causes such as fever, pain, hypovolaemia, sepsis, anaemia, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates tachycardia and generic possible causes; no diagnostic claim made."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP (17.55) and ECG\u2011EDR (17.76) differ by <2\u202fbpm, satisfying concordance rule."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Uncertain PAT**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above heuristic range; uncertainty note follows the specific guidance rule."
+  }
+ ]
+}

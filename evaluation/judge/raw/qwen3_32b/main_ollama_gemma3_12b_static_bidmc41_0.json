@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=81.19 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=489.73 ms (near upper limit of typical range ~350-450 ms) \u26a0\ufe0f - QTc interval slightly prolonged, potentially indicating risk for arrhythmia (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is near the upper limit of the reference range (350-450 ms) and is flagged as potentially prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=144 ms (elevated compared to typical >50ms) \ud83d\udcc8 - Suggests increased overall HRV, but limited data makes interpretation difficult.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 144 ms, which is within the reference range (>50 ms), but the interpretation of 'elevated' is imprecise given the lack of a specific upper limit."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=225 ms (elevated compared to typical ~20-50 ms) \ud83d\udcc8 - Indicates higher short-term vagal activity; may reflect fitness or relaxation state, but needs context.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 225 ms, which is above the reference range (20-50 ms), but the interpretation is speculative as high RMSSD in critically ill patients is more likely due to artifact or arrhythmia."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=121.18 mmHg (within typical resting range ~90-140 mmHg) \u2705 - Systolic blood pressure is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 121.18 mmHg, which is within the reference range of 90-140 mmHg."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_DBP: median=37.44 mmHg (low compared to typical 60-90 mmHg) \u26a0\ufe0f - Diastolic blood pressure is significantly low, potentially concerning for hypotension or shock; requires further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 37.44 mmHg, which is below the reference range of 60-90 mmHg and is flagged as concerning."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.99 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.99 bpm, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=80.00 bpm (compare with ECG HR) \u2705 - Pulse rate aligns with ECG heart rate, suggesting accurate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.00 bpm, which aligns with the ECG HR of 81.19 bpm, suggesting accurate measurement."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.21 (within typical range; interpretation uncertain) \u26a0\ufe0f- Stiffness Index is within a normal range but its clinical significance requires further context and comparison to age-matched norms.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.21, but the reference range is not validated, so the interpretation is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=508.00 ms (elevated compared to typical ~150-250 ms) \ud83d\udcc8 - Pulse arrival time prolonged, suggesting reduced arterial stiffness or delayed pulse wave propagation; may be related to vessel compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 508.00 ms, which is well above the reference range of 150-250 ms and is flagged as an implausible artifact."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** The significantly low diastolic blood pressure (37.44 mmHg) warrants immediate investigation to rule out hypotension and potential causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The low diastolic blood pressure is correctly flagged as concerning and warrants further investigation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Secondary Concern:** The slightly prolonged QTc interval requires monitoring and consideration of any medications that could prolong it.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc interval is correctly flagged as requiring monitoring and consideration of medications."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Overall, the heart rate and respiratory rate are within normal limits. \ud83d\udccc Further data collection (e.g., patient history, medication list) is needed to fully interpret HRV findings and PPG pulse morphology. **Note:** The limited dataset (n=1 for many features) significantly restricts definitive con",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The summary is generally accurate, but the interpretation of HRV findings and PPG pulse morphology is speculative due to the limited dataset."
+  }
+ ]
+}

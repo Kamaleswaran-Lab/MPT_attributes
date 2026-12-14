@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 77.02\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Below normal range (uncertain). May suggest shortened repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217.6\u202fms is below the physiological plausibility limit (250\u202fms); such values must be flagged as unreliable and not interpreted as shortened repolarisation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 157 ms. Elevated. Suggests high heart rate variability, potentially indicating good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 157\u202fms exceeds the \u226550\u202fms lower reference but no upper normal limit is defined; stating it indicates good autonomic function is not guaranteed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 250 ms. Elevated. Reflects high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 250\u202fms is far above the normal range (20\u201150\u202fms) and in critically ill patients high values usually reflect ectopy/artifact, not parasympathetic tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.221. Low. Indicates a dominance of parasympathetic over sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.221 is below the reference 0.5\u20113.0 and correctly interpreted as HF dominance (parasympathetic predominance)."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate 18.32\u202fbpm lies within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 seconds. Within normal range. Indicates normal inspiratory duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time is provided in the knowledge base; claiming it is \u2018within normal range\u2019 cannot be verified."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 seconds. Within normal range. Indicates normal expiratory duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Similarly, expiratory time lacks a reference range; stating it is normal is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 78.53 bpm. Within normal range. Suggests normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 78.53\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms. No reference range provided (uncertain). Indicates pulse arrival time, but significance is unclear without reference.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 495\u202fms exceeds the heuristic normal range (150\u2011250\u202fms) but is still within plausibility limits; bullet incorrectly says no reference range exists."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most cardiovascular and respiratory markers are within normal ranges, indicating stable physiological function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Most markers are in range, but some (e.g., QTc, HRV extremes) are abnormal; the overall \u2018stable physiological function\u2019 statement is overly broad."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Heart Rate Variability**: Elevated HRV markers suggest high autonomic flexibility, which is generally positive but should be interpreted in clinical context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV values can suggest greater autonomic flexibility, though context\u2011dependent; bullet correctly adds a cautionary note."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QTc Interval**: The QTc interval is below the typical range, which may warrant further investigation to rule out measurement error or clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short QTc is flagged as potentially erroneous and warrants further review, matching knowledge base guidance."
+  }
+ ]
+}

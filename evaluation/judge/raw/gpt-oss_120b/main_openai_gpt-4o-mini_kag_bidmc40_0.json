@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|kag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "kag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 110.29 bpm is above the 60-100 reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below 120\u2011200\u202fms reference; explanation aligns with KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 240.00 ms. below reference range. Short electrical systole; often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "VentSys phase 240\u202fms is below 250\u2011350\u202fms reference; interpretation matches KB."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms. below reference range. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below 80\u2011120\u202fms reference; statement follows KB."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 292.00 ms. below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below 350\u2011450\u202fms reference; interpretation consistent with KB."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 552.27 ms. below reference range. Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 552\u202fms is below 600\u20111000\u202fms reference; comment matches KB."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173.41 ms. above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms exceeds 20\u201150\u202fms range; explanation of possible ectopy aligns with KB."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122.09 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms meets the \u226550\u202fms guideline; statement is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.18\u202fms falls within 350\u2011450\u202fms reference; interpretation matches KB."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm is within 12\u201120\u202fbpm range; statement correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds 60\u2011100\u202fbpm reference; interpretation follows KB."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above 150\u2011250\u202fms heuristic; description of longer propagation aligns with KB (caveat noted but not contradictory)."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: ECG_HR_bpm is above reference range, indicating a fast ventricular rate which may require further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly notes tachycardia based on HR above reference without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: ECG_pr_interval_ms is below reference range, potentially indicating pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight accurately flags short PR interval as potentially significant, consistent with KB."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Reassuring Respiratory Rate**: RESP_resp_rate_Bpm is within reference range, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly states respiratory rate is within normal range, no overreach."
+  }
+ ]
+}

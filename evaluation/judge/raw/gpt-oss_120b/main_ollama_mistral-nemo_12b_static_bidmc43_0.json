@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): 89.42 bpm (typical resting range: ~60-100 bpm) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 89.42\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): 110 ms (typical: ~100-150 ms) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 110\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Ventricular systole phase (ECG_ventSys_phase): 288 ms (typical: ~250-350 ms) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 288\u202fms is within the 250\u2011350\u202fms reference interval."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): 375.29 ms (typical: ~350-450 ms) \u26a0\ufe0f prolonged",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms lies inside the 350\u2011450\u202fms normal range; labeling it as prolonged is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_MeanNN): 681 ms (low, typical >50 ms) \u26a0\ufe0f decreased",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN interval 681\u202fms is within the 600\u20111000\u202fms reference; describing it as low is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Sympathovagal balance (HRV_HRV_LFHF): 0.435 (typical ~0.5-3) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.435 is slightly below the typical 0.5\u20113 range, yet the bullet marks it as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): 17.13 breaths/min (typical resting: ~12-20 breaths/min) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time ratio (RESP_insp_time/RESP_exp_time): 1.82 / 1.65 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory times are plausible; no specific range required, so \u201cnormal\u201d is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): 89.69 bpm (similar to ECG_HR_bpm) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm matches ECG HR (difference <10\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): 2.39 (higher \u2192 stiffer arteries) \u26a0\ufe0f elevated",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference; claiming it is elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Reflection Index (PPG_RI): 0.39 (typical range uncertain) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection Index lacks a reference range; stating it is acceptable is neutral but cannot be confirmed as \u201cnormal.\u201d"
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Bradycardia and prolonged corrected QT interval suggest potential risk of arrhythmia \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Patient does not have bradycardia (HR\u202f\u2248\u202f89) nor prolonged QTc; the arrhythmia risk claim is unfounded."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Decreased heart rate variability may indicate reduced autonomic function \u26a0\ufe0f",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No evidence of decreased HRV in the provided data; the statement is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "Elevated Stiffness Index suggests increased arterial stiffness, warranting further investigation \u26a0\ufe0f",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness Index lacks a validated range, so asserting increased arterial stiffness and recommending further investigation exceeds what can be derived from the data."
+  }
+ ]
+}

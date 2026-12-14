@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=66.82 bpm (within typical resting range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 66.82\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=166.50 ms (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms falls inside the 120\u2011200\u202fms reference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=299.00 ms (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 299\u202fms is just below the 300\u2011400\u202fms heuristic range; claim of \u201cwithin typical range\u201d is slightly inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=16.7 ms (low; may indicate reduced autonomic variability) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 16.7\u202fms is well below the \u226550\u202fms reference, correctly described as low."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=27.2 ms (low; suggests reduced vagal activity) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 27.2\u202fms lies within the 20\u201150\u202fms normal range; describing it as low is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=8.18% (low; may indicate reduced parasympathetic tone) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 8.18\u202f% exceeds the \u22655\u202f% lower limit; calling it low contradicts the reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=479.00 ms (elevated; suggests increased pulse wave delay, possibly stiffer arteries) \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 479\u202fms is above the 150\u2011250\u202fms heuristic range (elevated), but interpreting this as arterial stiffness exceeds the knowledge\u2011base caution."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement correctly notes that SBP for qSOFA is unavailable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.43 bpm (elevated; tachypnea; may indicate distress) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbpm is within the 12\u201120\u202fbpm normal range; labeling it elevated is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.83 bpm (elevated; consistent with tachypnea) \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.83\u202fbpm is also within normal limits; claim of elevation is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.39 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.39\u202fs is plausible; no reference contradicts the \u201cnormal\u201d comment."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.67 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is plausible; description as normal is acceptable."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=66.74 bpm (matches ECG_HR_bpm; consistent) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within a few bpm, correctly noted as consistent."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=479.00 ms (elevated; suggests increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Same issue as bullet\u202f7: PAT is elevated but the stiffness interpretation exceeds guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (dicrotic notch present; normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is reported; described as normal is reasonable."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: median=0.36 (normal amplitude; no significant deviation) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude value has no defined reference; stating it is unremarkable is acceptable."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN, RMSSD, pNN50)**: Suggests diminished autonomic variability; may indicate sympathetic overactivity or vagal withdrawal.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV is correctly noted, but attributing it specifically to sympathetic overactivity or vagal withdrawal adds speculation beyond the knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate (19.43 bpm)**: Tachypnea; may indicate hypoxia, pain, or metabolic disturbance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 19.43\u202fbpm is not tachypneic per the 12\u201120\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PPG_pat_ms (479 ms)**: Suggests increased arterial stiffness; may be associated with hypertension or aging.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT is prolonged, but concluding increased arterial stiffness goes beyond the cautious interpretation advised in the knowledge base."
+  }
+ ]
+}

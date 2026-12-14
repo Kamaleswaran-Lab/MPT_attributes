@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. Above reference range. Fast ventricular rate; consider tachycardia causes such as fever, pain, or arrhythmia .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29 bpm exceeds reference 60-100 and interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range. Short PR interval; may indicate pre-excitation or ectopic rhythm .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below reference 120\u2011200\u202fms; possible pre\u2011excitation noted per knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122.09 ms. Within reference range. Normal heart rate variability .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms meets \u226550\u202fms reference; described as normal HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173.41 ms. Above reference range. High beat-to-beat variability; may reflect ectopic beats or artifact .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms exceeds 20\u201150\u202fms range; interpretation of ectopy/artifact matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.04 %. Below reference range. Reduced vagal modulation; common in older adults or autonomic dysfunction .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.04\u202f% is below \u22655\u202f% reference; reduced vagal tone description is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. Within reference range. Normal corrected QT interval .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357\u202fms falls within 350\u2011450\u202fms range; labeled normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. Within reference range. Normal respiratory rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm is within 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.23 breaths/min. Within reference range. Normal respiratory rate estimate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 18.23\u202fbpm is within 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. Above reference range. Fast peripheral pulse rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds 60\u2011100\u202fbpm reference; described as fast."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. Above reference range. Long pulse arrival time; uncertain interpretation due to device and pre-ejection delays .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above 150\u2011250\u202fms heuristic; uncertainty noted per rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Short PR Interval**: Elevated heart rate and short PR interval suggest possible arrhythmia or pre-excitation .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines observed tachycardia and short PR; suggests possible arrhythmia/pre\u2011excitation without diagnosing."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Beat-to-Beat Variability**: Elevated RMSSD suggests ectopic beats or artifact rather than high vagal tone .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High RMSSD interpreted as ectopy/artifact aligns with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Reliable Respiratory Rate**: Concordance between ECG and RESP-derived respiratory rates supports reliable measurement .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR and RESP rates differ by <2\u202fbpm, meeting concordance rule; statement of reliability is appropriate."
+  }
+ ]
+}

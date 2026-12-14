@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=107.91 bpm (elevated vs typical resting range). *\u26a0\ufe0f Tachycardia may indicate stress or underlying cardiac condition.*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the resting reference (60\u2011100) and described as elevated; interpretation is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=87.00 ms (slightly shortened vs typical). *(uncertain)*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms falls within the normal range (80\u2011120\u202fms); calling it shortened is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_PR_interval_ms: median=129.00 ms (within typical range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms lies within the reference 120\u2011200\u202fms; statement matches data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=6.74 ms (significantly decreased). *\u26a0\ufe0f Reduced HRV suggests autonomic dysfunction; further investigation warranted.*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is far below the \u226550\u202fms reference, correctly noted as reduced HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=7.19 ms (markedly decreased). *\u26a0\ufe0f Low RMSSD reinforces concern for reduced vagal tone and potential autonomic imbalance.*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is well below the 20\u201150\u202fms range; interpretation of low vagal tone aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=0.409 (within typical range, but limited data). \u2705",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.409 is below the typical 0.5\u20113.0 range, yet described as within range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.19 bpm (within typical range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm is inside the 12\u201120\u202fbpm reference; statement correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=15.84 bpm (within typical range). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.84\u202fbpm falls within the normal range; description accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=107.72 bpm (consistent with elevated ECG HR). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches elevated ECG HR; consistency claim is factual."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.47 (within typical range, but limited data). \u2705",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is within a typical range is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=375.00 ms (potentially prolonged vs typical; age-dependent). *(uncertain)*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly noted as potentially prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True (dicrotic notch present). \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True matches the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Tachycardia & Reduced HRV:** The elevated heart rate coupled with severely reduced SDNN and RMSSD raises concern for autonomic dysfunction or underlying stress/cardiac issue; further investigation is needed to determine the cause.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines observed tachycardia and low HRV; interpretation aligns with knowledge without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rate within Normal Limits:** Initial assessment of respiratory function appears unremarkable based on available data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both respiratory measurements are within normal limits; statement is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc **Further Data Needed:** Many features have \"unknown\" sample sizes (n=unknown) and missing values (nan), limiting interpretation. A more complete dataset, including blood pressure and qSOFA scores, is crucial for a comprehensive assessment. **Note:** The limited data and the presence of 'nan' valu",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes data limitations and need for more information; no overreaching claim."
+  }
+ ]
+}

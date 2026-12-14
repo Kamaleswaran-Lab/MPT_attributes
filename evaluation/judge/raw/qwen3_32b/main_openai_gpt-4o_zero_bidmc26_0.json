@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.09 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 89.09 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 417.85 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 417.85 ms, which is within the reference range of 350-450 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 201 ms. Elevated. Suggests high heart rate variability, potentially indicating good autonomic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 201 ms, which is above the reference range of >=50 ms, but the interpretation as 'elevated' is misleading. SDNN values above 200 ms are often due to ectopy or irregular rhythm in critically ill patients, not necessarily good autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 306 ms. Elevated. Indicates high parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 306 ms, which is above the reference range of 20-50 ms. High RMSSD in a critically ill adult is more likely to reflect ectopic beats or irregular rhythm rather than high vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.162. Low. Suggests dominance of parasympathetic activity over sympathetic.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.162, which is within the reference range of 0.5-3.0. The interpretation as 'low' is correct and suggests parasympathetic dominance."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.54 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.54 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.42 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.42 seconds, which is within the physiological plausibility limits of 0.3-10 seconds, but the reference range is not validated. The interpretation as 'within normal range' is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.98 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.98 seconds, which is within the physiological plausibility limits of 0.3-15 seconds, but the reference range is not validated. The interpretation as 'within normal range' is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.89 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 88.89 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.97. Within normal range. Suggests normal stiffness index, indicating good arterial elasticity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 0.97, but the reference range is not validated. The interpretation as 'within normal range' is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.23. Within normal range. Suggests normal reflection index, indicating normal vascular tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.23, but the reference range is not validated. The interpretation as 'within normal range' is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most cardiovascular and respiratory markers are within normal ranges, indicating stable physiological function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement that most cardiovascular and respiratory markers are within normal ranges is generally correct, but it omits the elevated HRV markers, which are not within normal ranges."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate Variability**: High HRV markers suggest increased parasympathetic activity, which may be beneficial but should be interpreted in clinical context (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of elevated HRV markers as 'increased parasympathetic activity' is misleading. In critically ill patients, high HRV values are more likely to reflect ectopy or irregular rhythm rather than true parasympathetic dominance."
+  }
+ ]
+}

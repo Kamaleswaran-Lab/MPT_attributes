@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=92.59 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The heart rate (92.59 bpm) is within the adult resting reference range (60-100 bpm), but the report incorrectly labels it as 'uncertain' and states 'within typical resting range' without acknowledging that it is on the upper end of the range. The interpretation as 'normal heart rate' is acceptable, "
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=334.00 (uncertain) - slightly prolonged (>350 ms) + Clinical significance: potential for arrhythmia or electrolyte imbalance",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The QT interval (334 ms) is below the reference range (350-450 ms), so it is not 'slightly prolonged'. The claim of 'potential for arrhythmia or electrolyte imbalance' is speculative and not supported by the data alone. The QT interval should be interpreted in the context of the corrected QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=20.2 (uncertain) - lower than typical (>50 ms) + Clinical significance: reduced autonomic variability, potentially indicating stress or fatigue",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The SDNN value (20.2 ms) is below the reference range (>=50 ms), but the report incorrectly states it is 'lower than typical (>50 ms)' and interprets it as 'reduced autonomic variability, potentially indicating stress or fatigue'. The interpretation is speculative and lacks justification from the da"
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: uncertain blood pressure reading",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The SBP is reported as 'nan', indicating missing data. The interpretation as 'uncertain blood pressure reading' is accurate and appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=14.77 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The respiratory rate (14.77 breaths/min) is within the reference range (12-20 breaths/min). The interpretation as 'normal respiratory rate' is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.84 (uncertain) - slightly longer than typical + Clinical significance: potential for respiratory muscle fatigue or decreased lung function",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The reference knowledge base does not provide a validated reference range for inspiratory time. The report incorrectly states it is 'slightly longer than typical' and interprets it as 'potential for respiratory muscle fatigue or decreased lung function', which is speculative and unsupported."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=92.59 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The pulse rate (92.59 bpm) is within the reference range (60-100 bpm). The interpretation as 'normal pulse rate' is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.38 (uncertain) - slightly elevated (>1.2) + Clinical significance: potential for increased arterial stiffness or peripheral resistance",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The reference knowledge base states that the PPG stiffness index (SI) has no validated reference range. The report incorrectly states it is 'slightly elevated (>1.2)' and interprets it as 'potential for increased arterial stiffness or peripheral resistance', which is speculative and unsupported."
+  }
+ ]
+}

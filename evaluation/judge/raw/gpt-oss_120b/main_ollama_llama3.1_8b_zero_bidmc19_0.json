@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=73.53 bpm. Within normal range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.53\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=208.00 ms. (uncertain) Atrial systolic phase duration is not typically reported in milliseconds; this value may be unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is reported in ms with a reference 100\u2011150\u202fms; value 208\u202fms is above range, not an unreliable unknown."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=174.00 ms. (uncertain) Ventricular systolic phase duration is not typically reported in milliseconds; this value may be unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase has a reference 250\u2011350\u202fms; 174\u202fms is below it, and the feature is validly reported in ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=43.00 ms. Within normal range. Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration reference 80\u2011120\u202fms; 43\u202fms is markedly short, not normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=33.00 ms. Within normal range. Normal T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration reference 160\u2011200\u202fms and plausibility limit \u226550\u202fms; 33\u202fms is implausible, yet bullet calls it normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=136.00 ms. (uncertain) PR interval is not typically reported in milliseconds; this value may be unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval is routinely reported in ms with reference 120\u2011200\u202fms; 136\u202fms is within range, so claim of unreliability is unsupported."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=171.00 ms. (uncertain) ST segment duration is not typically reported in milliseconds; this value may be unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval reference 300\u2011400\u202fms; 171\u202fms is short. Bullet incorrectly labels it uncertain/unreliable."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=294.50 ms. Within normal range. Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval reference 350\u2011450\u202fms; 294.5\u202fms is below range, not normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=312.67 ms. Elevated. Prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc reference 350\u2011450\u202fms; 312.67\u202fms is short, yet bullet says prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.99 bpm. (uncertain) Respiratory rate is not typically reported in beats per minute; this value may be unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.99\u202fbpm lies within normal range 12\u201120\u202fbpm; claim of unreliability is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=2.27 seconds. Within normal range. Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.27\u202fs falls within plausibility limits (0.3\u201110\u202fs). No reference range needed."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=n/a mmHg. Unreliable measurement. Blood pressure is not reported.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); stating it is unreliable matches the data."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=n/a mmHg. Unreliable measurement. Diastolic blood pressure is not reported.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is missing (nan); bullet correctly notes unreliability."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=n/a mmHg. Unreliable measurement. Mean arterial pressure is not reported.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP is missing (nan); bullet correctly notes it is not reported."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_P_duration**: 45.00 ms, below reference range (80-120 ms); short P-wave duration. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 45.00 ms, which is below the reference range (80-120 ms). The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 208.00 ms, below reference range (350-450 ms); short QT interval. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 208.00 ms, which is below the reference range (350-450 ms). The interpretation correctly notes the need to consider QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 182.73 ms, above reference range (20-50 ms); elevated beat-to-beat variability. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 182.73 ms, which is above the reference range (20-50 ms). The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_LFHF**: 0.50 ratio, below reference range (0.5-3.0 ratio); low LF/HF ratio. Relative predominance of HF power (often respiratory-linked). (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.50, which is at the lower end of the reference range (0.5-3.0). The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qtc_interval_ms**: 230.42 ms: unreliable measurement (outside plausibility limits; not interpreted).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 230.42 ms, which is within the physiological plausibility limits (250-700 ms). The claim that it is 'unreliable measurement' is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **ECG_edr_rate_Bpm**: 20.24 breaths/min, above reference range (12-20 breaths/min); tachypnoea (ECG-derived). High surrogate respiratory rate. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 20.24 breaths/min, which is above the reference range (12-20 breaths/min). The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: 16.83 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.83 breaths/min, which is within the reference range (12-20 breaths/min). The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 447.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 447.00 ms, which is above the reference range (150-250 ms). The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 80.54 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.54 bpm, which is within the reference range (60-100 bpm). The interpretation is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about irregular rhythm or ectopy is consistent with the knowledge base and the high HRV variability."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about absolute PAT caveat aligns with the knowledge base and the high PPG_pat_ms value."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about ECG-PPG rate concordance is consistent with the data and the knowledge base."
+  }
+ ]
+}

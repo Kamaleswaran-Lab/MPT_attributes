@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=66.82 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 66.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): median=186 ms; typical: ~100-150 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the 100\u2011150\u202fms heuristic range (within plausibility limits)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Ventricular systole phase (ECG_ventSys_phase): median=330 ms; typical: ~250-350 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 330\u202fms lies inside the 250\u2011350\u202fms reference; it is not increased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "P wave duration (ECG_P_duration): median=72 ms; typical: ~80-120 ms. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 72\u202fms is below the 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "T wave duration (ECG_T_duration): median=134 ms; typical: ~160-200 ms. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 134\u202fms is below the 160\u2011200\u202fms reference."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "PR interval (ECG_pr_interval_ms): median=166.5 ms; typical: ~120-200 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms falls within the normal 120\u2011200\u202fms range; it is not increased."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "ST segment (ECG_st_segment_ms): median=166 ms; typical: ~80-120 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 166\u202fms exceeds the 80\u2011120\u202fms heuristic range (within plausibility limits)."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "Respiratory rate estimated from ECG (ECG_edr_rate_Bpm): median=19.83 bpm; typical resting: ~12-20 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.83\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=19.43 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 19.43\u202fbreaths/min is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Inspiratory time (RESP_insp_time): median=1.39 s; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for inspiratory time; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "Expiratory time (RESP_exp_time): median=1.67 s; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for expiratory time; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=66.74 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.74\u202fbpm matches ECG HR (difference <1\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=479 ms; typical: ~150-250 ms. **\u26a0\ufe0f Increased, suggesting increased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 479\u202fms is above the 150\u2011250\u202fms heuristic range, but the knowledge base cautions that absolute values are uncertain for stiffness interpretation."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "Dicrotic notch exists (PPG_DN_exists): sample='True'. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True; no abnormal implication."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "**Concern:** Prolonged atrial and ventricular systole phases may indicate impaired cardiac function. **\u26a0\ufe0f Further investigation recommended.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Only atrial systole is prolonged; ventricular phase is within normal range. Claim of impaired cardiac function exceeds data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "**Concern:** Decreased P and T wave durations may suggest abnormal electrical activity in the heart. **\u26a0\ufe0f Consider ECG review by cardiologist.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P and T wave durations are decreased as reported, but linking this to abnormal electrical activity is speculative without further ECG evidence."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "**Normal:** Heart rate, respiratory rate, and pulse rate are within typical ranges. **\u2705 No immediate concerns.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate, respiratory rate, and pulse rate all lie within their respective normal ranges."
+  }
+ ]
+}

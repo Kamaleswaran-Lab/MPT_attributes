@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 331\u202fms is below the 350\u2011450\u202fms reference; note about rate dependence and using QTc is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65\u202fms lies within the 350\u2011450\u202fms reference range, not above it; recommending drug/electrolyte review exceeds data scope."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 480 ms. Below range (uncertain). Short mean NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 480\u202fms is below the 600\u20111000\u202fms reference, correctly linked to faster heart rate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 33.4 ms. Below range. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV as described."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 56.3 ms. Below range (uncertain). Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 56.3\u202fms exceeds the 20\u201150\u202fms reference; bullet incorrectly states it is below range and suggests reduced vagal tone."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.20 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.2\u202fbpm falls within the 12\u201120\u202fbpm reference, not below it."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 bpm. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.96\u202fbpm is within the 12\u201120\u202fbpm range, contrary to \u201cBelow range\u201d claim."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is not present in the data; stating it as unavailable is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unavailable (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic pressure is missing (nan); reporting it as unavailable is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unavailable (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP diastolic pressure is missing (nan); reporting it as unavailable is correct."
+  }
+ ]
+}

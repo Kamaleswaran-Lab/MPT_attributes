@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Elevated compared to normal resting heart rate (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Within normal range (typically 100-110 ms). Suggests normal atrial systolic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms falls inside the reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Within normal range (typically 200-300 ms). Indicates normal ventricular systolic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 211\u202fms is below the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Within normal range (typically 60-100 ms). Suggests normal atrial depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the reference 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Within normal range (typically 20-40 ms). Indicates normal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms is far below the reference 160\u2011200\u202fms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Within normal range (typically 120-200 ms). Suggests potential conduction abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short of the normal 120\u2011200\u202fms range; the bullet incorrectly states it is within normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Within normal range (typically 80-120 ms). Indicates normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is below the reference 300\u2011400\u202fms; claim of normality is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 bpm. Unreliable measurement; requires further evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No evidence that the ECG\u2011derived respiratory rate (20.37\u202fbpm) is unreliable; it lies within plausibility limits."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm. Within normal range (12-20 bpm). Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm is within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Within normal range (typically 1-2 s). Suggests normal inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.59\u202fs is plausible and matches typical values."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range (typically 1-2 s). Indicates normal expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is plausible and matches typical values."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60. Elevated compared to typical values (60-100). Suggests increased peripheral resistance or vascular tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.6\u202fbpm is within normal 60\u2011100\u202fbpm; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Within normal range (typically 300-600 ms). Indicates normal pulse transit time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 451\u202fms exceeds the reference heuristic 150\u2011250\u202fms; claim of being within normal is wrong."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (91.74 bpm) may indicate increased sympathetic activity or stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Labels HR 91.74\u202fbpm as tachycardia (elevated) which it is not; constitutes an unsupported diagnosis."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Conduction Abnormality**: Shortened PR interval (81.00 ms) may suggest potential conduction issues (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short PR interval (81\u202fms) may indicate conduction abnormality; the statement aligns with knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory rate and timing are within normal limits, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate and timing are within normal limits, supporting stable respiratory function."
+  }
+ ]
+}

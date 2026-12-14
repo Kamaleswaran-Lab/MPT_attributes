@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=84.27 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 84.27\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_edr_rate_Bpm: median=23.63 bpm (elevated vs. typical 12-20 bpm) \u26a0\ufe0f - Elevated respiratory rate may warrant further investigation into potential underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 23.63\u202fbpm exceeds the 12\u201120\u202fbpm reference; description of elevation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=128 ms (within a reasonable range, but limited data \u2013 n=1) \u2705 - Overall HRV appears acceptable given the small sample size; larger dataset needed for definitive assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 128\u202fms meets the \u226550\u202fms guideline; statement matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=196 ms (elevated vs typical 20-50ms) \u26a0\ufe0f - Elevated RMSSD suggests increased parasympathetic activity, which could be normal or indicate a need to investigate further.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 196\u202fms is well above the 20\u201150\u202fms range; interpretation as elevated is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_pNN50: mean=81.2% (significantly elevated vs typical ranges; n=1) \u26a0\ufe0f - Extremely high pNN50 indicates very high beat-to-beat variability, potentially reflecting autonomic dysregulation or artifact \u2013 requires careful review and validation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 81.2\u202f% far exceeds typical \u22655\u202f%; warning about possible artifact aligns with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ECG_pr_interval_ms: median = 93 ms (shortened vs typical range of 120-200ms) \u26a0\ufe0f - Short PR interval may indicate accessory pathway conduction; warrants further investigation with a full ECG assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 93\u202fms is below the 120\u2011200\u202fms range; suggestion of accessory pathway is appropriate caution."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.23 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbpm falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.61 s (within reasonable range, but limited data) \u2705 - Inspiratory time appears acceptable; further assessment with a larger dataset would be beneficial.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.61\u202fs is within plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=86.08 bpm (consistent with ECG HR) \u2705 - Pulse rate corroborates heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm agrees with ECG HR (~84\u202fbpm) within the 5\u202fbpm concordance rule."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.69 (within typical range, but limited data) \u2705 - Stiffness Index appears normal; further assessment needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is \"within typical range\" is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=506 ms (prolonged vs typical 150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests reduced arterial stiffness and slower pulse wave propagation, potentially related to age or vascular compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of prolonged PAT is consistent with knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate & PR Interval:** The elevated respiratory rate (ECG_edr_rate_Bpm) and shortened PR interval require further investigation to rule out underlying medical conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both elevated ECG-derived RR and short PR are factual observations warranting further review."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Extremely High pNN50:** The exceptionally high HRV_HRV_pNN50 value is concerning and requires careful review for artifact or a true physiological signal; clinical correlation is essential.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High pNN50 is correctly flagged as needing artifact check."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Generally Acceptable Heart Rate & Respiratory Rate:** Baseline heart rate and respiratory rate are within expected ranges, providing some reassurance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall HR and RR are within expected resting ranges."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc **Data Limitations:** The limited sample size (n=1) for many HRV features significantly restricts the reliability of these findings; a larger dataset is crucial for accurate interpretation. **Note:** The \"nan\" values indicate missing data which limits the ability to draw definitive conclusions. AB",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes limited sample size and missing data without making diagnostic claims."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 91.05 bpm is within the reference range 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 142\u202fms falls inside the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 183.67\u202fms is below the reference range 350\u2011450\u202fms; bullet incorrectly calls it within range and normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms. Below reference range (>= 50 ms). Reduced overall HRV.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 132\u202fms exceeds the lower limit \u226550\u202fms; bullet wrongly states it is below reference and reduced."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191 ms. Within reference range (20-50 ms). Suggests reduced short-term (vagal) HRV.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 191\u202fms is far above the reference range 20\u201150\u202fms; bullet incorrectly says it is within range and suggests reduction."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 17.8%. Below reference range (>= 5%). Low vagal modulation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 17.8\u202f% is above the \u22655\u202f% reference; bullet claims it is below reference and low vagal modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.774. Within reference range (0.5-3.0). Balanced sympathovagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.774 lies within the reference range 0.5\u20113.0 and interpretation is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbreaths/min is within the reference range 12\u201120."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.73 breaths/min. Slightly above reference range (12-20). Mildly elevated ECG-derived respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.73\u202fbreaths/min is within 12\u201120; bullet incorrectly labels it slightly above."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available. No data to assess PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG-derived respiratory rate data were provided; statement correctly notes absence."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms exceeds the heuristic reference range 150\u2011250\u202fms; bullet incorrectly says it is within normal range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present, suggesting normal arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is factual, but inferring \"normal arterial compliance\" is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44 a.u. No reference range. Descriptive only; higher values may suggest stiffer arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no reference range; description matches knowledge base stating higher values may suggest stiffness (uncertain)."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.00 (uncertain). Negative value suggests fiducial-point error or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial\u2011point error or artifact as per the knowledge base."
+  }
+ ]
+}

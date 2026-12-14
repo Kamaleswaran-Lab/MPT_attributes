@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Above range. Indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94.94\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 120.00 ms. Within range. Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 120\u202fms lies in the 100\u2011150\u202fms normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 339.00 ms. Within range. Indicates normal ventricular systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 339\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 100.00 ms. Within range. Reflects normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 100\u202fms falls in the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 153.00 ms. Below range. Suggests a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 153\u202fms is below the 160\u2011200\u202fms reference; short T\u2011wave likely artifact as noted."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below range. Indicates a short PR interval, which may suggest pre-excitation or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms range; short PR may reflect pre\u2011excitation or artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 290.00 ms. Below range. Suggests a short ST interval, potentially rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 290\u202fms is below the 300\u2011400\u202fms reference; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431.00 ms. Within range. Reflects normal total ventricular depolarization and repolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 431\u202fms lies within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Above range. Indicates prolonged QTc, which increases the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms range; prolonged QTc risk noted correctly."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 breaths/min. Below range. Indicates bradypnoea, which may suggest sedation or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 13.26\u202fbreaths/min is within the 12\u201120\u202frange, not below it."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm. Above range. Indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94.86\u202fbpm is within normal range; labeling as tachycardia is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms. Above range. Suggests slower pulse-wave propagation, potentially indicating more compliant arteries or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 526\u202fms exceeds the 150\u2011250\u202fms heuristic, consistent with longer transit time (more compliant arteries/lower BP)."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of the dicrotic notch may indicate arterial stiffness or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of dicrotic notch is non\u2011specific but can be associated with stiffness/vasoconstriction as described."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (94.94 bpm) and pulse rate (94.86 bpm) suggest physiological stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate 94.94\u202fbpm is not elevated; calling it tachycardia overstates the finding."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: The QTc of 502.93 ms raises concerns for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc >500\u202fms correctly identified as prolonged with arrhythmia risk."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: The respiratory rate of 13.26 breaths/min indicates bradypnoea, warranting further evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate 13.26\u202fbreaths/min is normal; labeling it bradypnoea is inaccurate."
+  }
+ ]
+}

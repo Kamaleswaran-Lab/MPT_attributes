@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. Above reference range. Long P-to-R timing; may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "158\u202fms exceeds the 100\u2011150\u202fms atrial systole reference; comment aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "81\u202fms is below the 120\u2011200\u202fms PR interval range; interpretation follows the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms is above the 350\u2011450\u202fms reference but below the high\u2011risk 500\u202fms threshold; statement is consistent."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553.17 ms. Below reference range. Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MeanNN 553\u202fms is below the 600\u20111000\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 103.94 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 103.94\u202fms meets the \u226550\u202fms reference; statement correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms lies within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbreaths/min is just above the upper limit of 20; labeling as high surrogate rate is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. Above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm reference range; interpretation appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 446\u202fms is above the 150\u2011250\u202fms heuristic; knowledge base states absolute PAT values are uncertain and should not be interpreted as indicating slower propagation or compliance."
+  }
+ ]
+}

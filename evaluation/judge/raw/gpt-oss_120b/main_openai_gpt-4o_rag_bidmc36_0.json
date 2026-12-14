@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 72.82 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 138.00 ms. Within reference range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 138\u202fms falls in the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 368.00 ms. Prolonged. May indicate delayed ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 368\u202fms exceeds the 250\u2011350\u202fms range, correctly described as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 48.00 ms. Below reference range. Likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 48\u202fms is below the 80\u2011120\u202fms range; artifact explanation matches knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range. May suggest pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms range; possible pre\u2011excitation or artifact is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.99 ms. Prolonged. Increased risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the 350\u2011450\u202fms range, correctly noted as prolonged with uncertain arrhythmia risk."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.72 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.72\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.62 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.62\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 72.82 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 72.82\u202fbpm lies in the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 373.00 ms. Descriptive only. No validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time has no validated reference; description as descriptive only is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 452.00 ms. Descriptive only. No validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time also lacks a reference; statement matches knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 469.00 ms. Above reference range. Suggests slower pulse-wave propagation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms is above the 150\u2011250\u202fms range but indicates slower\u2014not faster\u2014pulse\u2011wave propagation; direction is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: The ECG_ventSys_phase is prolonged, which may indicate delayed ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged ventricular systole correctly."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged, suggesting an increased risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc correctly."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart and Pulse Rate**: Both ECG_HR_bpm and PPG_PR are within the normal range, indicating stable heart and pulse rates.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and PPG PR are within normal ranges; statement is accurate."
+  }
+ ]
+}

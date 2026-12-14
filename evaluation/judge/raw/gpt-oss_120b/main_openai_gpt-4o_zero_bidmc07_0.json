@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.09\u202fbpm is within the 60\u2011100\u202fbpm reference range and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms heuristic range; labeling it prolonged with uncertain arrhythmia risk matches the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 2.41 ms. Low. Indicates reduced heart rate variability, which may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms reference, indicating reduced HRV as noted."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.23. Elevated. Suggests sympathetic dominance in autonomic balance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "LF/HF ratio 2.23 lies within the normal 0.5\u20113.0 range; calling it elevated and implying sympathetic dominance is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.07 bpm. Slightly elevated. May indicate mild hyperventilation or increased respiratory demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is just above the upper limit of 20\u202fbpm, reasonably described as slightly elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.56 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.56\u202fs falls within physiological plausibility limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69. Within normal range. Suggests normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No validated normal range exists for PPG_SI; stating it is within normal range cannot be supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.31. Within normal range. Indicates normal vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG_RI also lacks a reference range; claiming it is within normal range is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The prolonged ECG_qtc_interval_ms may suggest a risk for arrhythmias, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates the prolonged QTc finding and its potential arrhythmic risk, consistent with knowledge."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: The low HRV_HRV_SDNN indicates reduced heart rate variability, which could be a marker of autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates reduced SDNN as a marker of autonomic dysfunction, which aligns with the reference."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Peripheral Pulse Rate**: The PPG_PR is within the normal range, indicating a stable peripheral circulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Confirms normal peripheral pulse rate, matching bullet\u202f7 and the reference range."
+  }
+ ]
+}

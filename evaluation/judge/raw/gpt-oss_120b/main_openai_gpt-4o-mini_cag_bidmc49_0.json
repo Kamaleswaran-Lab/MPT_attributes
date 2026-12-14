@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 85.11\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 150.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value equals the upper limit (150\u202fms); not strictly above the 100\u2011150\u202fms range as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 337.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole phase, parallels QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "337\u202fms lies within the 250\u2011350\u202fms reference; bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 62.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "62\u202fms is below the 80\u2011120\u202fms P\u2011wave reference and likely a delineation artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Above reference range (160-200 ms). Indicates a prolonged T-wave duration, may accompany repolarisation abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "122\u202fms is below the 160\u2011200\u202fms T\u2011wave reference; bullet incorrectly says it is above."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 102.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, potentially indicating pre-excitation or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "102\u202fms is below the 120\u2011200\u202fms PR interval range; short PR may indicate pre\u2011excitation or artifact as noted."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 430.00 ms. Within reference range (350-450 ms). Indicates a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "430\u202fms falls within the 350\u2011450\u202fms QT reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range (350-450 ms). Suggests prolonged QTc, which increases the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms normal range, indicating prolongation."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbreaths/min is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.86 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 84.99\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63. No validated reference range. Negative value suggests fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI suggests fiducial\u2011point error as per knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500.00 ms. Above physiological plausibility limits (150-250 ms). Indicates uncertainty due to potential device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the plausibility limits (150\u2011250\u202fms); uncertainty noted correctly."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc exceeds 480 ms, indicating a potential risk for torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc >480\u202fms is above normal range and may increase torsade risk; no definitive diagnosis made."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave Duration**: P-wave duration is below the normal range, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration below normal range; artifact explanation appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: Ventricular systole phase is prolonged, which may indicate underlying conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase (337\u202fms) is within the reference range, not prolonged as claimed."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 88.37\u202fbpm is within the reference range 60\u2011100\u202fbpm and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 132.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "132\u202fms lies in the atrial systole reference 100\u2011150\u202fms; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 318.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systolic phase, which may parallel QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "318\u202fms is within the ventricular systole reference (250\u2011350\u202fms), not above it as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "65\u202fms is below the P\u2011wave reference 80\u2011120\u202fms; note of possible artifact aligns with guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 160.00 ms. Within reference range (160-200 ms). Indicates a normal T-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "160\u202fms falls at the lower edge of the T\u2011wave reference 160\u2011200\u202fms; described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 107.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, potentially indicating pre-excitation or a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "107\u202fms is below PR reference 120\u2011200\u202fms; possible pre\u2011excitation or artifact correctly qualified."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within reference range (350-450 ms). Indicates a normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "372\u202fms lies within QT reference 350\u2011450\u202fms; interpretation appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Within reference range (350-450 ms). Suggests a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is inside the 350\u2011450\u202fms range; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 breaths/min. Below reference range (12-20 breaths/min). Indicates bradypnoea, which may suggest sedation or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbpm is below the 12\u201120\u202fbpm reference and bradypnoea comment follows guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Indicates a normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within 60\u2011100\u202fbpm; normal description correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42 a.u.. No validated reference range. Descriptive only; higher values may suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; bullet correctly states descriptive nature."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.17 ratio. No validated reference range. Descriptive only; reflects wave reflection and peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index also lacks a reference; description matches knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 409.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation (more compliant arteries or lower blood pressure) (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 409\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation of slower propagation follows the feature card."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: ECG_ventSys_phase is prolonged, which may indicate underlying cardiac concerns.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase is not prolonged (value within reference); labeling it as a concern is inaccurate and speculative."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: RESP_resp_rate_Bpm is low, suggesting potential respiratory depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Bullet mislabels low respiratory rate as \"Bradycardia\" and draws an unsupported conclusion about depression."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave Duration**: ECG_P_duration is below range, indicating a possible delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short P\u2011wave duration below reference is correctly noted with possible artifact qualifier."
+  }
+ ]
+}

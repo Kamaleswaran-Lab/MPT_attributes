@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_P_duration**: 47.00 ms, below reference range (80-120 ms); short P-wave duration. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 47\u202fms is below the reference range 80\u2011120\u202fms and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_RMSSD**: 146.92 ms, above reference range (20-50 ms); elevated beat-to-beat variability. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 146.92\u202fms exceeds reference 20\u201150\u202fms; explanation aligns with knowledge about ectopy/artifact in critically ill."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **HRV_HRV_LFHF**: 0.41 ratio, below reference range (0.5-3.0 ratio); low LF/HF ratio. Relative predominance of HF power (often respiratory-linked). (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.41 is below the reference 0.5\u20113.0; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u2705 **ECG_HR_bpm**: 90.36 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 90.36\u202fbpm lies within reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u2705 **ECG_pr_interval_ms**: 125.00 ms, within reference range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms is within reference 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: 19.10 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbreaths/min is within reference 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **ECG_edr_rate_Bpm**: 19.63 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.63\u202fbreaths/min is within reference 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 506.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds reference 150\u2011250\u202fms; interpretation follows knowledge base and notes uncertainty."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 90.36 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm is within reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement mirrors rule R_PAT_DEVICE_DELAY about PAT being above heuristic range and uncertain."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by 0\u202fbpm (<5), satisfying concordance rule."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Respiratory-rate concordance**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and EDR rates differ by <2 breaths/min, meeting concordance criteria."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|kag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "kag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 611.56 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 611.56\u202fms lies in the 600\u20111000\u202fms reference interval."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms. below reference range. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.03\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV as described."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 10.80 ms. below reference range. Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 10.8\u202fms is below the 20\u201150\u202fms reference, consistent with reduced parasympathetic modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 breaths/min. below reference range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is below the 12\u201120\u202fbpm range; the added clinical speculation (sedation, opioids) is not directly supported by data."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 breaths/min. above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.54\u202fbpm exceeds the 12\u201120\u202fbpm reference, indicating a high surrogate rate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms is above the 150\u2011250\u202fms heuristic; while the statement matches the general interpretation, guidance notes uncertainty due to device delay, which was not mentioned."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally Reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are reduced; this aligns with the rule linking low values to globally depressed HRV and illness severity."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory-rate Discordance**: RESP-derived and ECG-derived respiratory rates differ by more than 5 breaths/min; the RESP-channel value is preferred and the surrogate is likely unreliable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP (11.5) vs EDR (21.5) differ >5\u202fbpm; per rule, RESP is preferred and surrogate likely unreliable."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Reassuring Heart Rate**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR are identical (98.2\u202fbpm), satisfying the concordance rule within 5\u202fbpm."
+  }
+ ]
+}

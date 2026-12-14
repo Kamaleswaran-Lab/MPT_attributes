@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=87.98 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG heart rate 87.98\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=188.50 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 188.5\u202fms is far below the 350\u2011450\u202fms reference; the bullet incorrectly calls it prolonged and suggests arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=14.8 (uncertain) - low (<50 ms often seen in healthy adults) + Clinical significance: reduced autonomic variability, potentially indicating stress or fatigue",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 14.8\u202fms is below the \u226550\u202fms normal range, indicating low variability; wording about \u201coften seen in healthy adults\u201d is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess blood pressure",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); the bullet correctly states that blood pressure cannot be assessed."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.19 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min falls within the 12\u201120\u202fbpm reference range and is described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.80 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.80\u202fs has no defined reference range; stating it is \u201cwithin typical range\u201d is vague but not contradictory."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=87.85 (uncertain) - matches ECG_HR_bpm, suggesting normal pulse rate + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 87.85\u202fbpm matches ECG HR (difference <1\u202fbpm), indicating concordant and normal pulse rate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.23 (uncertain) - within typical range + Clinical significance: normal arterial stiffness",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference range; claiming it is within a typical range and normal is unsupported."
+  }
+ ]
+}

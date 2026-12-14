@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc02|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc02",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.77 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 90.77\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=372.00 ms. Above reference range (350-450 ms). Prolonged QT interval, may indicate repolarization abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 372\u202fms lies inside the reference range (350\u2011450\u202fms); bullet incorrectly calls it above range and prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.28 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea, consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 15.28\u202fbreaths/min is within the reference range (12\u201120); bullet wrongly labels it below range and bradypnoea."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=16.13 breaths/min. Above reference range (12-20 breaths/min). Tachypnoea, sensitive early marker of deterioration.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 16.13\u202fbreaths/min is within the reference range (12\u201120); bullet incorrectly states it is above range and tachypnoea."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=91.19 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.19\u202fbpm falls within the reference range 60\u2011100\u202fbpm; description is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan); bullet correctly notes measurement is unreliable due to missing data."
+  }
+ ]
+}

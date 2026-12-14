@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|zero|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "zero",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Elevated. Suggests increased heart rate, possibly due to sympathetic activation or underlying cardiac pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "94.94\u202fbpm is within the normal resting range (60\u2011100\u202fbpm); labeling it as elevated is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Normal. Indicates normal atrioventricular conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval of 111\u202fms is below the reference range (120\u2011200\u202fms); calling it normal is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431.00 ms. Prolonged. May suggest risk for torsades de pointes, though further clinical context is needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 431\u202fms falls within the normal range (350\u2011450\u202fms); describing it as prolonged is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Prolonged. Indicates potential for arrhythmia, especially in the presence of electrolyte imbalances or drug effects.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 502.93\u202fms exceeds the upper limit (\u2248500\u202fms) and is correctly identified as prolonged with potential arrhythmic risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms. Low. Suggests reduced overall variability, possibly indicating autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f=\u202f10.3\u202fms is well below the \u226550\u202fms normal threshold, appropriately described as low reduced variability."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 14.9 ms. Low. Indicates reduced parasympathetic activity, potentially reflecting sympathetic dominance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD\u202f=\u202f14.9\u202fms is below the reference range (20\u201150\u202fms) and correctly labeled low."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.162. Elevated. Suggests increased sympathetic activity relative to parasympathetic tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 0.162 is below the normal range (0.5\u20113.0); calling it elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 526.00 ms. Prolonged. May indicate impaired peripheral circulation or vascular compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT\u202f=\u202f526\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly described as prolonged with possible vascular implications."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm. Elevated. Suggests increased respiratory effort, possibly due to hypoxia, acidosis, or pulmonary pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 13.26\u202fbpm lies within the normal range (12\u201120\u202fbpm); labeling it elevated is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_SBP**: NaN. Unreliable measurement. No data available to assess systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is NaN; stating measurement is unavailable and unreliable matches the data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_DBP**: NaN. Unreliable measurement. No data available to assess diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is NaN; correctly reported as no data available."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_MAP**: NaN. Unreliable measurement. No data available to assess mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP is NaN; accurately described as unavailable/unreliable."
+  }
+ ]
+}

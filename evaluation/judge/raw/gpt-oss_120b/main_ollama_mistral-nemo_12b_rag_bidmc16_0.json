@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Above range (>100 bpm). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. Within reference range (100-150 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the 100\u2011150\u202fms reference; it is not within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280.00 ms. Above range (>350 ms). Prolonged ventricular systole.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 280\u202fms lies inside the 250\u2011350\u202fms normal window, not >350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below range (<80 ms). Shortened P-wave duration (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the 80\u2011120\u202fms reference; short P\u2011wave noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 135.00 ms. Within reference range (160-200 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 135\u202fms is below the 160\u2011200\u202fms reference, not within range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below range (<120 ms). Short PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms reference; short PR correctly identified."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 245.00 ms. Below range (<300 ms). Short ST interval (rate-related).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 245\u202fms is below the 300\u2011400\u202fms reference; short ST interval noted."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within reference range (80-120 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms falls within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Above range (>350 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms is inside the normal 350\u2011450\u202fms window; not prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Above range (>450 ms). Prolonged QTc interval (high risk).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference; prolonged QTc correctly flagged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 bpm. Within reference range (12-20 breaths/min).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.18\u202fbpm is just above the upper limit of 12\u201120\u202fbpm; reported as within range is slightly inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm lies within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. No reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference range; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. No reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no reference range; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. Within reference range (60-100 bpm).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm reference; not within range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Above range (>250 ms). Long pulse arrival time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is above the 150\u2011250\u202fms heuristic; long PAT correctly identified."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is above the normal range, which may indicate fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General possible causes of tachycardia are listed without asserting a specific diagnosis."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval**: Prolonged QTc interval increases the risk of torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc risk statement aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long pulse arrival time**: Long PAT suggests slower pulse-wave propagation or long pre-ejection period, which may indicate reduced arterial compliance or cardiac dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation of long PAT matches the knowledge\u2011base description."
+  }
+ ]
+}

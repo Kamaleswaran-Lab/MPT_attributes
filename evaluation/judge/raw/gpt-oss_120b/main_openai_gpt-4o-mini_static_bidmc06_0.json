@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479 ms (typical range: 350-450 ms) \u2014 Prolonged QT interval; may increase risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the reference upper limit 450\u202fms, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 112 ms (typical: >50 ms) \u2014 Normal overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 112\u202fms is above the >50\u202fms threshold for normal overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 109.40 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.40\u202fmmHg lies within the reference range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure; may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the reference 60\u201190\u202fmmHg; low DBP can suggest hemodynamic instability."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg (typical range: 70-105 mmHg) \u2014 Decreased mean arterial pressure; may indicate inadequate perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.80\u202fmmHg is slightly below the reference lower limit 70\u202fmmHg, indicating a decreased MAP."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm falls within the reference range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s (uncertain) \u2014 Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for inspiratory time; stating it is \u2018normal\u2019 is uncertain."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s (uncertain) \u2014 Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for expiratory time; claiming it is \u2018normal\u2019 is uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm (typical range: compare with ECG_HR_bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm is within the reference range 60\u2011100\u202fbpm and matches ECG HR."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31 (uncertain) \u2014 Arterial stiffness is within normal limits.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated reference; cannot assert it is \u2018within normal limits\u2019."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09 (uncertain) \u2014 Low reflection index; suggests good peripheral resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Reflection index lacks a reference range; stating \u2018low \u2026 suggests good peripheral resistance\u2019 is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QT interval (479 ms) may require monitoring for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged QT is factual, but recommending monitoring goes beyond data\u2011driven interpretation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased diastolic blood pressure (48.54 mmHg) and mean arterial pressure (68.80 mmHg) may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP and MAP can indicate hemodynamic instability per knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 Normal heart rate (81.74 bpm) and respiratory rate (19.96 bpm) suggest stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges, supporting a stable assessment."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.27\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 146.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "146\u202fms lies inside the 100\u2011150\u202fms reference; bullet incorrectly states it is above the range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 355.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole phase, which may parallel QT prolongation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "355\u202fms exceeds the upper limit of 350\u202fms, correctly noted as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 36.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "36\u202fms is below the 80\u2011120\u202fms range; artifact comment matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 145.00 ms. Below reference range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "145\u202fms is below the 160\u2011200\u202fms T\u2011duration range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 93.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, which can indicate pre-excitation or a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "93\u202fms is below the 120\u2011200\u202fms PR interval range; possible pre\u2011excitation or artifact noted correctly."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 305.00 ms. Above reference range (300-400 ms). Indicates a prolonged ST interval, which may contribute to QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "305\u202fms falls within the 300\u2011400\u202fms ST interval range; bullet incorrectly claims it is above the reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 23.63 bpm. Below physiological plausibility limits (4-60 breaths/min). This value is likely an unreliable measurement and must not be interpreted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "23.63\u202fbpm is inside the plausibility limits (4\u201160\u202fbpm); bullet wrongly says it is below limits and unreliable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "13.23 breaths/min lies within the 12\u201120\u202fbreaths/min reference range; described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.61 s. No validated reference range. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive statement is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.89 s. No validated reference range. Descriptive; prolonged expiration can accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time description matches knowledge (no reference range, possible obstruction)."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "86.08\u202fbpm is within the 60\u2011100\u202fbpm pulse\u2011rate range; described as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 a.u.. No validated reference range. Higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated range; comment about uncertainty aligns with guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.30 ratio. No validated reference range. Reflects wave reflection and peripheral vascular tone; interpretation is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated range; statement of uncertainty is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. Above reference range (150-250 ms). Suggests slower pulse-wave propagation, possibly indicating more compliant arteries or lower blood pressure (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "506\u202fms exceeds the 150\u2011250\u202fms PAT heuristic range; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: The prolonged ventricular systole phase may indicate potential electrical conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged ventricular systole is factual; linking it to possible electrical conduction issues is speculative but not a definitive diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-Wave Duration**: The short P-wave duration is likely a delineation artifact and should be interpreted with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short P\u2011wave likely artifact; matches knowledge base guidance."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG-derived Respiratory Rate Unreliable**: The ECG-derived respiratory rate is below physiological plausibility limits, indicating a measurement artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate (23.63\u202fbpm) is within plausibility limits; bullet incorrectly labels it as unreliable due to being below limits."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Above range (tachycardia). Possible fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it; tachycardia label and cause list are inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Above range (prolonged atrial systole phase). May accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 166\u202fms exceeds the 100\u2011150\u202fms reference, correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below range (shortened ventricular systole phase). Rate-related tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 151\u202fms is below the 250\u2011350\u202fms range, correctly described as shortened and rate\u2011related."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Within range (normal P-wave duration).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms lies within the 80\u2011120\u202fms reference; statement is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (short T-wave duration). Usually reflects delineation limits rather than disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration 35\u202fms falls below physiological plausibility limits (50\u2011400\u202fms); should be flagged as unreliable, not simply a short T wave."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within range (normal PR interval).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms is within the 120\u2011200\u202fms reference; description is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Within range (normal ST interval).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 124\u202fms is well below the 300\u2011400\u202fms reference; labeling it as normal is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 87.50 ms. Within range (normal ST segment duration).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 87.5\u202fms falls within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Above range (prolonged QT interval). Assess QTc because QT is strongly rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 196\u202fms is below the 350\u2011450\u202fms reference; it is not prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Above range (prolonged QTc). Markedly prolonged QTc (>500 ms) increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 230.85\u202fms is below the normal range (350\u2011450\u202fms) and far from >500\u202fms threshold; claim of marked prolongation is false."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 bpm. Within range (normal ECG-derived respiratory rate).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.54\u202fbpm exceeds the adult resting range (12\u201120) and should be noted as slightly high, not normal."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm. Below range (bradypnoea). Consider sedation, opioids or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 11.51\u202fbpm is below the 12\u201120\u202fbpm reference; bradypnoea comment is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Above range (elevated pulse rate). Discordant with ECG heart rate; suggests arrhythmia with pulse deficit or PPG artifact (**R_HR_PR_DISCORDANCE**).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate equals ECG HR (98.2\u202fbpm), which is within normal range and concordant; bullet incorrectly calls it elevated and discordant."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Above range (long pulse arrival time). Absolute PAT includes device/filter delays between ECG and PPG channels; uncertain interpretation (**R_PAT_DEVICE_DELAY**).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms exceeds the 150\u2011250\u202fms heuristic; rule R_PAT_DEVICE_DELAY correctly applied."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with hypotension**: Tachycardia combined with systolic hypotension suggests haemodynamic instability (possible shock physiology) (**R_TACHY_HYPOTENSION**).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No blood pressure data are provided, so tachycardia with hypotension cannot be asserted."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Markedly prolonged QTc**: QTc exceeds 500 ms, a high-risk threshold for torsade de pointes; review QT-prolonging drugs and electrolytes (**R_QTC_GT_500**).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is far below the >500\u202fms high\u2011risk threshold; claim of markedly prolonged QTc is false."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=89.09 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=417.85 ms (within typical range ~350-450 ms) \u2705 - Corrected QT interval appears normal, reducing risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value is within the normal reference interval."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=201 ms (uncertain) \u2013 SDNN is elevated relative to typical values (>50ms), potentially indicating reduced overall HRV; further investigation needed (uncertain). \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is indeed high, but interpreting it as reduced HRV contradicts physiological meaning."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=306 ms (uncertain) - RMSSD is significantly elevated, suggesting increased parasympathetic activity. (uncertain)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD value is extremely high; stating it reflects increased parasympathetic tone is not justified."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=0.162 (uncertain) \u2013 LF/HF ratio appears low; may indicate a shift towards parasympathetic dominance (uncertain). \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio is low and the suggested parasympathetic dominance aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.54 bpm (within typical range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate matches data and lies within normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=88.89 bpm (compare with ECG_HR_bpm) \u2705 \u2013 Pulse rate aligns with the ECG heart rate, suggesting accurate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate aligns closely with ECG heart rate as reported."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=0.97 (uncertain) - Stiffness Index is within a typical range; arterial stiffness assessment requires further context and comparison to age-matched norms (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated typical range exists for PPG_SI; claiming it is within a typical range is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=503.00 ms (uncertain) \u2013 Pulse Arrival Time appears prolonged, potentially indicating slower pulse wave propagation or reduced arterial compliance (uncertain). \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value exceeds the heuristic normal window; interpretation as possibly slower wave propagation is permissible with uncertainty."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' - Presence of a dicrotic notch is noted; this is generally normal and reflects peripheral resistance. \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is recorded and generally considered normal."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated SDNN & RMSSD:** The significantly elevated HRV metrics (SDNN, RMSSD) warrant further investigation to understand the underlying cause \u2013 could be related to medication, fitness level or autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated HRV metrics are noted, but attributing them to specific causes (medication, fitness) is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The prolonged pulse arrival time suggests potential arterial stiffness; longitudinal monitoring and risk factor assessment are recommended. \ud83d\udccc Consider assessing for hypertension or other vascular disease risk factors.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may suggest stiffness, but the knowledge base flags such values as uncertain; recommendation is advisory."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Generally Normal ECG & Respiratory Rates:** The ECG and respiratory rates appear within expected ranges, suggesting no immediate acute distress. **Note:** Many features have \"n=unknown\" which limits interpretation. The data appears to be from a single measurement (range = value-value), which is ",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall summary correctly reflects normal ECG/respiratory rates and missing ABP data."
+  }
+ ]
+}

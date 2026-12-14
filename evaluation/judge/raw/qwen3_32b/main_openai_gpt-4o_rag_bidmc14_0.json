@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 94.94 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 120.00 ms. Within reference range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 120.00 ms, which is within the reference range of 100-150 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 339.00 ms. Within reference range. Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 339.00 ms, which is within the reference range of 250-350 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 100.00 ms. Within reference range. Normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 100.00 ms, which is within the reference range of 80-120 ms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 153.00 ms. Below reference range. Short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_T_duration is 153.00 ms, which is below the reference range of 160-200 ms. The interpretation of it being likely a delineation artifact is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below reference range. Short PR interval, possible pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 111.00 ms, which is below the reference range of 120-200 ms. The interpretation of it being a short PR interval with possible pre-excitation or artifact is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 290.00 ms. Below reference range. Short ST interval, possibly rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_st_interval_ms is 290.00 ms, which is below the reference range of 300-400 ms. The interpretation of it being possibly rate-related is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Above reference range. Prolonged QTc, increased risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 502.93 ms, which is above the reference range of 350-450 ms. The interpretation of it being prolonged and indicating increased risk of torsade de pointes is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.78 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 15.78 breaths/min, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.26 breaths/min, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.91 s. Descriptive only. Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 2.91 s. The knowledge base states that this is descriptive only and no reference range is available."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.60 s. Descriptive only. Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.60 s. The knowledge base states that this is descriptive only and no reference range is available."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 94.86 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms. Above physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 526.00 ms, which is above the physiological plausibility limits of 80-600 ms. The knowledge base states that values above 600 ms are unreliable, so this is a contradiction."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Descriptive only. Absence of dicrotic notch, non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is False. The knowledge base states that absence of a dicrotic notch is non-specific."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The QTc interval is prolonged at 502.93 ms, indicating an increased risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc interval is correctly identified and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: The PR interval is short at 111.00 ms, suggesting possible pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The short PR interval is correctly identified and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable PPG PAT Measurement**: The PPG pulse arrival time is above physiological plausibility limits, indicating an unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 526.00 ms, which is above the physiological plausibility limits of 80-600 ms. The knowledge base states that values above 600 ms are unreliable, so this is a contradiction."
+  }
+ ]
+}

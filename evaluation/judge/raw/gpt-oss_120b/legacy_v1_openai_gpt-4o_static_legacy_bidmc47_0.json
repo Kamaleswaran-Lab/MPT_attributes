@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc47|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 83.57 bpm, within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.57\u202fbpm falls within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 168 ms, prolonged compared to typical 100-150 ms. \u26a0\ufe0f Prolonged atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 168\u202fms exceeds the 100\u2011150\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 217.5 ms, shortened compared to typical 250-350 ms. \u26a0\ufe0f Shortened ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 217.5\u202fms is below the 250\u2011350\u202fms reference, indicating shortening."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 37 ms, shortened compared to typical 80-120 ms. \u26a0\ufe0f Shortened P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms is outside physiological plausibility (40\u2011200\u202fms); such a value cannot be reliably interpreted as shortened."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 296.67 ms, shortened compared to typical 350-450 ms. \u26a0\ufe0f Shortened QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 296.7\u202fms is below the 350\u2011450\u202fms reference range, correctly described as shortened."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 34.9 ms, below typical >50 ms. \u26a0\ufe0f Reduced heart rate variability, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 34.9\u202fms is below the \u226550\u202fms heuristic, indicating reduced HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Median SBP 108.23 mmHg, DBP 56.65 mmHg, within normal range. \u2705 Normal blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "DBP 56.65\u202fmmHg is below the 60\u201190\u202fmmHg reference; stating both SBP and DBP are normal is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 21.99 breaths/min, slightly elevated above typical 12-20. \u26a0\ufe0f Mild tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min range, correctly noted as mild tachypnea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.52 breaths/min, within typical range. \u2705 Normal respiratory rate from ECG estimation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.52\u202fbreaths/min is marginally above the 12\u201120\u202frange but still within plausibility; describing it as \u2018within typical range\u2019 is borderline."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 83.57 bpm, consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.57\u202fbpm matches ECG HR and lies in the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 105 ms, shorter than typical 150-250 ms. \u26a0\ufe0f Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 105\u202fms is below the 150\u2011250\u202fms heuristic suggesting increased stiffness, but absolute PAT values are uncertain due to device delays."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.83, indicating adequate peripheral perfusion. \u2705 Normal peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG AC amplitude; claiming \u2018adequate perfusion\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged atrial systole and shortened ventricular systole phases** may indicate potential cardiac conduction issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Linking prolonged atrial and shortened ventricular phases to specific conduction pathology is speculative and beyond the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QTc interval** and reduced HRV suggest possible autonomic dysfunction or cardiac electrical instability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Suggesting autonomic dysfunction or electrical instability from shortened QTc and reduced HRV is inferential and not directly justified."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness** indicated by shortened PPG pulse arrival time, warranting further vascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Inferring increased arterial stiffness from a short PAT and recommending further vascular assessment exceeds what the data reliably support."
+  }
+ ]
+}

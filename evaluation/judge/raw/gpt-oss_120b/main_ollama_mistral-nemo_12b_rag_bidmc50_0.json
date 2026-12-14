@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within normal range (60-100 bpm). Normal sinus rhythm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "HR value and range correct, but claim of normal sinus rhythm cannot be derived from HR alone."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 179.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase, possibly due to delayed AV conduction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Value above reference is correct; suggested cause (delayed AV conduction) is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 325.00 ms. Within normal range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase within reference range; no extra interpretation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.00 ms. Below reference range (80-120 ms). Short P-wave duration, likely an artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration below reference; note that short values often reflect artifact aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 128.00 ms. Within normal range (160-200 ms). Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 128\u202fms is below the reference range (160\u2013200\u202fms), yet bullet says it is within normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below reference range (120-200 ms). Short PR interval, possibly indicating pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval short and possible pre\u2011excitation/junctional rhythm matches knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 306.00 ms. Within normal range (300-400 ms). Normal ST interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval within normal range; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 165.00 ms. Above reference range (80-120 ms). Long ST segment, possibly due to hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment long and possible hypocalcaemia aligns with knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 434.00 ms. Within normal range (350-450 ms). Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval within reference range; statement correct."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above reference range (350-450 ms). Prolonged QTc, increasing risk of torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc above reference; risk comment follows knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 bpm. Within normal range (12-20 breaths/min). Normal respiratory rate estimated from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate within normal range; statement correct."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm. Below reference range (12-20 breaths/min). Bradypnoea, consider sedation or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 14.84\u202fbpm is within the reference range, not below it."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s. No validated reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive note appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. No validated reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; description is acceptable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.24 bpm. Within normal range (60-100 bpm). Normal pulse rate from PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate within normal range; statement accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Above reference range (150-250 ms). Long pulse arrival time, suggesting slower pulse-wave propagation or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT markedly above heuristic range; interpretation of slower propagation/long pre\u2011ejection aligns with knowledge."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Prolonged QTc interval (470.26 ms) increases risk of torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Risk statement is correct, but recommending review of drugs/electrolytes constitutes a clinical action beyond data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR interval**: Short PR interval (94.00 ms) may indicate pre-excitation or junctional/ectopic atrial rhythm. Confirm on 12-lead ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short PR interval possible causes match knowledge; no diagnosis made."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Normal sinus rhythm**: Heart rate within normal range (76.53 bpm), with no significant arrhythmias detected.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Conclusion of normal sinus rhythm is not supported by HR data alone."
+  }
+ ]
+}

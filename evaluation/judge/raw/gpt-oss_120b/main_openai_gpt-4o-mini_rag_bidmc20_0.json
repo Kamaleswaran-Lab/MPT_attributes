@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 87.98 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 87.98\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 145.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole, possibly indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 145\u202fms lies inside the 100\u2011150\u202fms reference; bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 138.50 ms. Below reference range (250-350 ms). Indicates a shortened ventricular systole phase, often rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 138.5\u202fms is below the 250\u2011350\u202fms range and interpretation matches knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 59.00 ms. Below reference range (80-120 ms). Suggests a short P wave, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 59\u202fms is below 80\u2011120\u202fms; short P wave likely artifact as noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 36.00 ms. Below reference range (160-200 ms). Indicates a short T wave, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 36\u202fms is below 160\u2011200\u202fms; short T wave attributed to delineation limits."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Below reference range (120-200 ms). Suggests a short PR interval, potentially indicating pre-excitation or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 121\u202fms falls within the 120\u2011200\u202fms range; bullet incorrectly says it is below reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 188.50 ms. Below reference range (350-450 ms). Indicates a short QT interval, likely a delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 188.5\u202fms is below 350\u2011450\u202fms; interpretation as likely delineation error is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 214.61 ms. Above reference range (350-450 ms). Suggests prolonged QTc, which increases the risk of torsade de pointes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 214.61\u202fms is well below the 350\u2011450\u202fms range; bullet incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min lies within 12\u201120\u202frange and described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 87.85 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 87.85\u202fbpm is within 60\u2011100\u202fbpm reference; stated as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch suggests normal arterial function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present; presence can suggest normal arterial function per knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500.00 ms. Within physiological plausibility limits (80-600 ms). Indicates a normal pulse arrival time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms is within plausibility limits, but absolute interpretation as \u2018normal\u2019 is uncertain due to device delay caveat."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole**: The atrial systole phase is prolonged, which may indicate delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Insight repeats the incorrect claim that atrial systole is prolonged."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole**: The ventricular systole phase is shortened, often related to heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ventricular systole matches the measured value and known rate\u2011related effect."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: The corrected QT interval is prolonged, increasing the risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc is not prolonged; claim of increased arrhythmia risk is unsupported."
+  }
+ ]
+}

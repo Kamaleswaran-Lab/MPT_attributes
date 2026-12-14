@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within normal range. Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 85.11 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 430.00 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 430.00 ms, which is within the reference range of 350-450 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. (uncertain) May indicate a prolonged QT interval; further evaluation needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 483.56 ms, which is above the reference range of 350-450 ms. The interpretation is correct, but the label 'uncertain' is unnecessary since the value is clearly above the upper limit."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 706 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_MeanNN is 706 ms, which is within the reference range of 600-1000 ms. The 'uncertain' label is unnecessary since the value is valid and within range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.5 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 19.5 ms, which is below the reference range of >=50 ms. The 'uncertain' label is unnecessary since the value is clearly below the lower limit."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 30.3 ms. (uncertain) Indicates a single measurement; further context needed for interpretation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 30.3 ms, which is within the reference range of 20-50 ms. The 'uncertain' label is unnecessary since the value is valid and within range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.86 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s. (uncertain) Requires context for interpretation; may indicate normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.67 s, which is within the physiological plausibility limits of 0.3-10 s. The 'uncertain' label is unnecessary since the value is valid and within range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.86 s. (uncertain) Requires context for interpretation; may indicate normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.86 s, which is within the physiological plausibility limits of 0.3-15 s. The 'uncertain' label is unnecessary since the value is valid and within range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Within normal range. Indicates normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 84.99 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.86. (uncertain) Requires context for interpretation; may indicate normal systemic index.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.86, which is a valid value. However, the knowledge base states that PPG_SI has no validated reference range, so the 'uncertain' label is appropriate, but the phrase 'may indicate normal systemic index' is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63. (uncertain) May indicate an unreliable measurement; further evaluation needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is -0.63, which is below zero. The knowledge base states that negative values indicate fiducial-point errors, so the interpretation is correct, but the 'uncertain' label is redundant."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential QT Prolongation**: ECG_qtc_interval_ms is 483.56 ms, which may indicate a prolonged QT interval; further evaluation is warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 483.56 ms, which is above the reference range of 350-450 ms. The interpretation is correct and consistent with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate**: ECG_HR_bpm is 85.11 bpm, indicating a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 85.11 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct and consistent with the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm is 16.86 bpm, suggesting normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.86 bpm, which is within the reference range of 12-20 bpm. The interpretation is correct and consistent with the knowledge base."
+  }
+ ]
+}

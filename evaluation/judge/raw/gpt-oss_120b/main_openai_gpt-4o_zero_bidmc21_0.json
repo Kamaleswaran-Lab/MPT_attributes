@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Elevated. Indicates tachycardia, which may suggest increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits; description of tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Shortened. May indicate pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms reference range; note about possible pre\u2011excitation matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. Unreliable measurement due to lack of variability data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 489\u202fms is a valid measurement (below normal range) but the claim it is unreliable due to lack of variability is not supported by the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. Low. Suggests reduced heart rate variability, potentially indicating autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is well below the \u226550\u202fms reference, indicating reduced HRV as described."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 11.2. Elevated. Implies sympathetic dominance over parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the 0.5\u20113.0 range; stating sympathetic dominance is a strong interpretation that the knowledge base treats as contested."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 seconds. No reference range provided. Normal inspiratory time (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time is provided; claiming it is \u2018normal\u2019 is not justified."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20 bpm. Elevated. Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is above the normal range, correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25. No reference range provided. Suggests normal stiffness index (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it suggests a normal value is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44. Unreliable measurement due to negative value, which is physiologically implausible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative reflection index is physiologically implausible; labeling the measurement unreliable aligns with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Detected**: Elevated heart rate observed in both ECG and PPG, indicating potential cardiac stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG show elevated rates, correctly noting tachycardia without making a diagnosis."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low HRV_HRV_SDNN suggests possible autonomic imbalance, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN indicates reduced HRV; the insight matches the data and knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm is within normal limits, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits; the statement correctly reflects this."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 85.11 bpm, which is above the reference range of 60-100 bpm and consistent with tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms (elevated vs typical range of 350-450 ms). Suggests prolonged QT interval, which may increase risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 483.56 ms, which is above the reference range of 350-450 ms and consistent with prolonged QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.5 ms (decreased vs typical >50 ms). Indicates reduced overall heart rate variability, potentially reflecting autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 19.5 ms, which is below the reference range of >=50 ms and consistent with reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.14% (decreased vs typical 10-30%). Suggests low parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 2.14%, which is below the reference range of >=5% and consistent with reduced parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.86 bpm, which is within the reference range of 12-20 bpm and consistent with normal respiratory function."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.67 s, but the reference range is not provided in the knowledge base. The statement 'uncertain' is appropriate, but the lack of reference range limits the interpretation."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm (normal vs typical range of 60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 84.99 bpm, which is within the reference range of 60-100 bpm and consistent with heart rate findings."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.86 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.86, but the reference range is not provided in the knowledge base. The interpretation of 'elevated' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, potentially reflecting arterial compliance issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 500 ms, which is above the reference range of 150-250 ms. However, the knowledge base explicitly states that absolute PAT values should be interpreted as uncertain due to device/filter delays. The interpretation of 'elevated' and 'arterial compliance issues' is not supported."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval** (ECG_qtc_interval_ms) may necessitate monitoring for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about prolonged QT interval is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced heart rate variability** (HRV_HRV_SDNN) could indicate autonomic dysfunction and warrants further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about reduced heart rate variability is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness** (PPG_SI) may suggest cardiovascular risk factors that need addressing.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight about increased arterial stiffness is not supported by the knowledge base, as PPG_SI has no validated reference range and its interpretation is described as uncertain."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=85.11 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 85.11\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=483.56 (prolonged, >450 ms) \u26a0\ufe0f *Prolonged QTc may indicate risk for arrhythmias*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the heuristic upper limit of 450\u202fms, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=19.5 (low, <50 ms) \u26a0\ufe0f *Reduced HRV suggests decreased autonomic variability*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 19.5\u202fms is below the \u226550\u202fms reference, correctly described as low."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=30.3 (low, <20 ms) \u26a0\ufe0f *Low RMSSD indicates reduced vagal activity*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 30.3\u202fms lies within the 20\u201150\u202fms reference; it is not low as stated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=500.00 (elevated, >250 ms) \u26a0\ufe0f *Prolonged pulse arrival time suggests increased arterial stiffness*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms is above the 150\u2011250\u202fms heuristic range, but the knowledge base cautions that absolute values are uncertain; the statement omits this caveat."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (missing data) \ud83d\udccc *Blood pressure data not available for assessment*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), correctly noted as unavailable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=16.86 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbpm is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.67 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.67\u202fs falls inside plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.86 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.86\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=16.71 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 16.71\u202fbpm lies in the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: missing (no data) \ud83d\udccc *Respiratory rate estimated from PPG not available*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is missing and correctly reported as unavailable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.86 (elevated, >1.5) \u26a0\ufe0f *Increased stiffness index suggests arterial stiffness*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; labeling 1.86 as \u2018elevated >1.5\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=-0.63 (low, <0) \u26a0\ufe0f *Negative RI may indicate increased peripheral resistance or measurement error*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates likely fiducial\u2011point error per the KB; the added physiological speculation exceeds the provided guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=297.00 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms 297\u202fms is within plausibility limits (50\u2011700\u202fms)."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=105.00 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tdias_ms 105\u202fms is within plausibility limits (50\u20111500\u202fms)."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: missing (no data) \ud83d\udccc *Pulse wave velocity not assessed*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Feature missing; correctly noted as not assessed."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (483.56 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc finding consistent with bullet\u202f2."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=19.5, RMSSD=30.3) suggests decreased autonomic variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is low, but RMSSD is not low; the insight mixes a correct and an incorrect statement."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (500 ms) suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is prolonged, yet the knowledge base advises caution interpreting absolute PAT values; the claim omits this caveat."
+  }
+ ]
+}

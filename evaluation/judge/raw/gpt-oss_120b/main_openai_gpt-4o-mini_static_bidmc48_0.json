@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: tachycardia may indicate stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the resting reference (60\u2011100) and described as tachycardia without diagnostic claim."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338 ms (shortened vs typical range of ~350-450 ms). Clinical significance: potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 338\u202fms is below the reference range (350\u2011450\u202fms); description of a shortened interval and possible arrhythmia risk aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 80.8 ms (normal, >50 ms typical). Clinical significance: indicates adequate overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms threshold, correctly labeled as normal variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.8% (decreased vs typical range of ~10-30%). Clinical significance: low parasympathetic activity may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.8\u202f% is below the typical \u22655\u202f% range; interpretation of low parasympathetic activity matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm (normal vs typical resting range of ~12-20 bpm). Clinical significance: indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm falls within the resting reference (12\u201120) and is described as stable."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (101.69\u202fbpm), correctly identified as elevated relative to 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_SI**: 4.17 (elevated, typical values not specified). Clinical significance: suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling it 'elevated' and inferring increased arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43 (uncertain). Clinical significance: negative values may indicate abnormal peripheral resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Negative PPG_RI values indicate fiducial\u2011point errors, not abnormal peripheral resistance; the claim is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (101.69 bpm) may require further evaluation for underlying causes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Correctly notes tachycardia but adds a recommendation for further evaluation, which exceeds descriptive scope."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: QT interval of 338 ms poses potential arrhythmia risk; monitoring advised.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Accurately describes shortened QT; however advising monitoring is a clinical recommendation beyond the data\u2011only summary."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Rate**: Normal respiratory rate indicates no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits and described as stable without diagnostic claim."
+  }
+ ]
+}

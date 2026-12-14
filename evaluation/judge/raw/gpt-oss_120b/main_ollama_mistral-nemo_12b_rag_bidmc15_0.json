@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range (>100). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.91 bpm is above the 60-100 reference range and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142 ms. Above range (>150). Prolonged atrial systole phase (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 142\u202fms lies within the 100\u2011150\u202fms reference, not above >150\u202fms as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87 ms. Within range (80-120). Normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is inside the 80\u2011120\u202fms range and correctly described as normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89 ms. Below range (<160). Short T-wave duration (usually delineation limits).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 89\u202fms is below the 160\u2011200\u202fms reference; short T\u2011wave note matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129 ms. Within range (120-200). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms falls within 120\u2011200\u202fms range and is correctly called normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 breaths/min. Within range (12-20). Normal respiratory rate derived from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.84 breaths/min is within the 12\u201120 range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.19 breaths/min is within the 12\u201120 range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.02 s. No reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference; descriptive statement is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.91 s. No reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no reference; descriptive statement is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range (>100). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100 range and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.47 a.u.. No reference range. Descriptive only (higher values loosely suggest stiffer arteries).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; descriptive note is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 ratio. No reference range for bedside PPG. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no reference; description is acceptable."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 305 ms. No reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time lacks a reference range; descriptive note is fine."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 253 ms. No reference range. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference range; description is fine."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 375 ms. Above range (>250). Long pulse arrival time (slower propagation or long pre-ejection period).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms is above the 150\u2011250\u202fms heuristic, but interpretation of slower propagation or long pre\u2011ejection period exceeds the knowledge base caution about uncertainty."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence matches the data (True)."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG heart rates are above the normal range, suggesting possible fever, pain, hypovolemia, sepsis, anemia, hypoxemia or arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR values are indeed above normal, but listing specific possible causes is speculative and not directly supported by the data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal P-wave duration**: The P-wave duration is within the normal range, indicating no interatrial conduction delay or left atrial abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Normal P\u2011wave duration is correct; however stating it 'indicates no interatrial conduction delay' is stronger than warranted given single\u2011lead uncertainty."
+  }
+ ]
+}

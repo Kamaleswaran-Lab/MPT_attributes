@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=79.58 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 79.58\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=727 ms; typical: varies with age/fitness. **\u26a0\ufe0f Decreased** (uncertain due to single sample).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 727\u202fms lies inside the normal range (600\u20111000\u202fms); labeling it decreased is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=119 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 119\u202fms exceeds the \u226550\u202fms threshold, correctly described as normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=346.35 ms; typical: ~350-450 ms (varies with HR). **\u26a0\ufe0f Prolonged** (uncertain due to single sample).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 346.35\u202fms is below the reference lower limit (350\u202fms); it is not prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that SBP for qSOFA is unavailable."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.33 bpm; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.33\u202fbpm falls within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.45 s; typical varies with age/fitness. **\u26a0\ufe0f Increased** (uncertain due to single sample).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range is provided for inspiratory time; claiming it is increased is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that respiratory rate for qSOFA is unavailable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=79.79 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 79.79\u202fbpm matches ECG HR (difference <1\u202fbpm), within normal limits."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.18; typical varies with age/fitness. **\u26a0\ufe0f Elevated** (uncertain due to single sample).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "There is no validated reference range for PPG stiffness index; labeling it elevated is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=465 ms; typical: ~150-250 ms (age- and BP-dependent). **\u26a0\ufe0f Increased** (indicates increased arterial stiffness).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the heuristic 150\u2011250\u202fms range (so increased), but the knowledge base cautions that absolute values are uncertain for stiffness interpretation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Prolonged QTc interval may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; stating a risk of arrhythmia is inaccurate and constitutes overreaching clinical inference."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Increased pulse wave velocity (PPG_pat_ms) suggests increased arterial stiffness, which could contribute to cardiovascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "High PAT suggests increased arterial stiffness per heuristic, but the knowledge base warns this interpretation is uncertain; the statement is only partially supported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Heart rate and respiratory rate within typical ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within typical resting ranges as documented."
+  }
+ ]
+}

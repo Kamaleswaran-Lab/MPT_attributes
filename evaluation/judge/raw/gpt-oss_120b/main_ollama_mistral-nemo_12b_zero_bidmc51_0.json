@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.69 bpm. Within normal range (60-100 bpm). Mildly elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is within normal range; calling it mildly elevated contradicts the reference."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00\u00b0. Within normal range (120\u00b0-180\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference uses ms (100\u2011150\u202fms); report uses degrees and wrong range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 313.00\u00b0. Above normal range (270\u00b0-360\u00b0). Prolonged ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 313\u202fms is within normal 250\u2011350\u202fms; report incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 36.00 ms. Within normal range (25-40 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 36\u202fms is below the normal 80\u2011120\u202fms; report claims it is normal with an incorrect range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 138.00 ms. Above normal range (70-110 ms). Prolonged T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 138\u202fms is below normal 160\u2011200\u202fms; report states it is prolonged and uses a wrong reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms lies within the normal 120\u2011200\u202fms range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 298.00 ms. Above normal range (240-260 ms). Prolonged ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 298\u202fms is just below the normal 300\u2011400\u202fms; report incorrectly says it is above a different range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 154.00 ms. Within normal range (70-130 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 154\u202fms exceeds the normal 80\u2011120\u202fms; report claims it is within normal limits."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353.00 ms. Above normal range (280-360 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 353\u202fms falls within normal 350\u2011450\u202fms; report labels it prolonged with an inaccurate range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 403.55 ms. Above normal range (350-450 ms). Prolonged QTc interval, indicating possible prolonged ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 403.55\u202fms is inside the normal 350\u2011450\u202fms range; reporting it as above normal and prolonged is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.57 bpm. Within normal range (10-30 bpm). Normal EDR rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 21.57\u202fbpm is slightly above the adult resting heuristic (12\u201120) but still within physiological plausibility; stating it is normal is marginally inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.13 bpm. Below normal range (12-20 bpm). Decreased respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.13\u202fbpm lies within the normal 12\u201120\u202fbpm range; report incorrectly calls it below normal."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s. Within normal range (1-2 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no formal reference; description as typical is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.63 s. Within normal range (1-2 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a defined range; statement is reasonable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing (nan), so noting unavailability is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular**: Prolonged QTc interval (403.55 ms) indicates possible prolonged ventricular repolarization, which may increase the risk of arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged per reference; asserting increased arrhythmia risk exceeds the data."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory**: Decreased respiratory rate (18.13 bpm) suggests potential hypoventilation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal; claiming hypoventilation is unfounded and speculative."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Cardiovascular**: Normal heart rate (89.69 bpm), normal PR interval (138 ms), and normal P wave duration (36 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and PR interval are normal, but P\u2011wave duration is abnormal; the bullet mixes correct and incorrect statements."
+  }
+ ]
+}

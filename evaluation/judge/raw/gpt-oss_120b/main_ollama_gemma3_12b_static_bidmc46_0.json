@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=107.14 bpm (elevated vs typical resting range). *Tachycardia may indicate stress or underlying cardiac condition.* \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107 bpm is above the resting reference range and described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=67.00 ms (shortened vs typical). *(uncertain)* May suggest altered atrial function, further investigation needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is indeed shortened; suggesting altered atrial function is speculative beyond the data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=279.29 ms (shortened vs typical). *Shortened QTc interval can be associated with hyperthyroidism or certain medications.* \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 279\u202fms is below the reference range, but attributing it to hyperthyroidism or drugs is not supported by the provided data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=88.6 ms. *Within a reasonable range, but limited data (n=1) makes interpretation difficult.* \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the \u226550\u202fms lower limit and the comment about limited data is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=125 ms. *Elevated RMSSD with limited data; may reflect increased vagal tone or measurement artifact.* \ud83d\udcc8",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 125\u202fms is above the typical range; noting possible vagal tone or artifact aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO: All values missing (nan). *Critical blood pressure and cardiac output data unavailable for assessment.* \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP values are missing (nan) as reported."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.86 bpm (within typical range). *Respiratory rate appears normal, but limited data.* \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm falls within the normal reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Data missing. *Unable to assess respiratory distress using qSOFA criteria.* \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is absent; statement correctly notes missing data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=106.95 bpm (consistent with elevated ECG HR). *Confirms tachycardia.* \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches the elevated ECG HR, confirming tachycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=7.36 (elevated vs typical). *Suggests increased arterial stiffness, potentially related to hypertension or aging.* \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; labeling it as 'elevated' is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=465.00 ms (prolonged vs typical). *Further supports increased arterial stiffness and slower pulse wave propagation.* \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 465\u202fms exceeds the heuristic 150\u2011250\u202fms range and can suggest slower wave propagation."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True. *Presence of dicrotic notch is noted, but amplitude needs assessment.* \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is correctly reported as True."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia & Shortened QTc:** The elevated heart rate (107 bpm) and shortened corrected QT interval warrant further investigation to rule out underlying cardiac or metabolic conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combining tachycardia and short QTc warrants further evaluation; no diagnosis is made."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness:** Elevated PPG stiffness index and prolonged pulse arrival time suggest arterial stiffening, potentially contributing to increased blood pressure and cardiovascular risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT finding is plausible, but the claim of 'elevated' stiffness index lacks a reference basis."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Limited Data Concerns:** The extremely limited sample size (n=1 for many HRV features) severely restricts the reliability of these findings; repeat measurements are crucial. \ud83d\udccc **Disclaimer:** This interpretation is based solely on the provided data summary and context. A complete clinical assess",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes limited sample size limits reliability; no overreaching statements."
+  }
+ ]
+}

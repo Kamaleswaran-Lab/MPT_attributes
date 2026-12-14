@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=92.59 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 92.59 bpm, which is slightly elevated compared to the reference range of 60-100 bpm. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=52.50 ms (shortened vs typical 80-120ms) (uncertain) - May suggest altered atrial function, requires correlation with other findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 52.50 ms, which is below the reference range of 80-120 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=386.61 ms (within typical range ~350-450 ms) \u2705 - QTc interval appears normal at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 386.61 ms, which is within the reference range of 350-450 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=20.2 ms (decreased vs >50 ms often seen in healthy adults) \u26a0\ufe0f - Reduced overall HRV suggests autonomic dysfunction or reduced adaptability; requires further assessment and longitudinal monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 20.2 ms, which is below the reference range of >=50 ms. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=12.6 ms (decreased vs typical ~20-50ms) \u26a0\ufe0f - Low RMSSD indicates diminished parasympathetic activity, potentially linked to stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 12.6 ms, which is below the reference range of 20-50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=0% (very low vs typical range of 20-30%) \u26a0\ufe0f - Extremely reduced proportion of NN intervals differing by >50ms strongly suggests impaired parasympathetic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_pNN50 is 0%, which is below the reference range of >=5%. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=14.77 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate appears normal at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 14.77 bpm, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 qSOFA respiratory rate assessment is missing, limiting ability to assess for respiratory distress. \ud83d\udccc - Obtain and include in future assessments.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available in the data provided, so the statement about missing data is correct, but the bullet is unsupported as it does not reference a specific value."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.38 (within typical range) \u2705 - Arterial stiffness index appears normal at this time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.38, but the knowledge base states that PPG_SI has no validated reference range. The claim that it is 'within typical range' is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=494.00 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests reduced arterial compliance and potentially increased peripheral vascular resistance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 494.00 ms, which is above the reference range of 150-250 ms. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2013 Dicrotic notch present, which is a normal finding. \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating the dicrotic notch is present, which is a normal finding. The interpretation is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Autonomic Dysfunction:** The markedly decreased HRV metrics (SDNN, RMSSD, pNN50) are concerning and warrant further investigation to identify underlying causes (e.g., stress, medication effects, autonomic neuropathy).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The claim of 'significant autonomic dysfunction' is reasonable given the HRV metrics, but the bullet does not specify the exact metrics or their values, making it slightly imprecise."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Arterial Stiffness:** Prolonged pulse arrival time suggests arterial stiffness, which may be related to age or other vascular risk factors. Longitudinal monitoring is recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of prolonged pulse arrival time as 'potential arterial stiffness' is reasonable, but the bullet does not mention the caveat that absolute PAT is influenced by device delays and should be interpreted with caution."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **ECG Rhythm and Rate Generally Normal:** While heart rate is slightly elevated, the ECG rhythm appears generally normal based on available data. **Note:** The limited dataset (n=1 for many features) significantly restricts interpretation validity. \"nan\" values indicate missing data which limits a",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about 'ECG rhythm and rate generally normal' is reasonable, but the claim that 'limited dataset significantly restricts interpretation validity' is somewhat speculative and not quantitatively supported."
+  }
+ ]
+}

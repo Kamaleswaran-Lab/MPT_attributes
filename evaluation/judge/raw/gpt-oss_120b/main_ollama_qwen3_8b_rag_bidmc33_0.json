@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.27\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 93.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 93\u202fms is below the 120\u2011200\u202fms range; short PR noted with appropriate caveats."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 355.00 ms. Within reference range (250-350 ms). Normal ventricular systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 355\u202fms exceeds the upper limit of 350\u202fms but is reported as within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 36.00 ms. Below reference range (80-120 ms). Short P-wave duration; likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 36\u202fms is below the 80\u2011120\u202fms range; artifact comment appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 159.00 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 159\u202fms is above the 80\u2011120\u202fms reference yet described as within range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 128 ms. Below reference range (>= 50 ms). Reduced overall HRV; may indicate reduced autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 128\u202fms meets the \u226550\u202fms criterion; bullet incorrectly states it is below the reference and reduced."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 196 ms. Within reference range (20-50 ms). Elevated short-term HRV; may reflect ectopy or irregular rhythm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 196\u202fms far exceeds the 20\u201150\u202fms range but is called within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.471. Within reference range (0.5-3.0). Normal LF/HF ratio; no clear sympathovagal imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.471 is slightly below the lower bound of 0.5; bullet says it is within range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea; may reflect sedation or opioid use.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbreaths/min lies inside the 12\u201120\u202frange yet described as below it."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.61 s. Descriptive; prolonged inspiratory time may suggest airflow obstruction or ventilator settings.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; describing it as prolonged and suggesting obstruction is speculative but not outright wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.89 s. Descriptive; normal expiration time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively with no contradictory claim."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm. Below reference range (60-100 bpm). Low pulse rate; may reflect bradycardia or PPG artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm is within the 60\u2011100\u202fbpm range but bullet says it is below."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 506\u202fms exceeds the 150\u2011250\u202fms heuristic yet described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.30. Descriptive; reflects peripheral vascular tone and wave reflection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value reported descriptively without unsupported claims."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 a.u. Descriptive; higher values may suggest stiffer arteries, though reference range is not validated.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index noted with appropriate disclaimer about lack of validated range."
+  }
+ ]
+}

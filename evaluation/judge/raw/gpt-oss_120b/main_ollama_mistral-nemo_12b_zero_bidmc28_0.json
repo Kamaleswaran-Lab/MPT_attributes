@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 79.58 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value matches reference range 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 140.00\u00b0. Within normal range (120\u00b0-180\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range is 100\u2011150\u202fms, not 120\u00b0\u2011180\u00b0, and the report uses wrong units/range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 200.00\u00b0. Above normal range (<160\u00b0). Prolonged ventricular systole phase, may indicate left ventricular hypertrophy or other cardiac abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase reference is 250\u2011350\u202fms; value 200\u202fms is below, not prolonged, and degrees are incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Within normal range (35-55 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration normal range is 80\u2011120\u202fms; 41\u202fms is markedly short, not normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 32.00 ms. Below normal range (>40 ms). Shortened T wave duration, may indicate hyperkalemia or other electrolyte imbalances (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration reference is 160\u2011200\u202fms; 32\u202fms is far below and the report\u2019s range is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 73.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval normal range is 120\u2011200\u202fms; 73\u202fms is short, not within normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 144.00 ms. Above normal range (<160 ms). Prolonged ST segment, may indicate ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval reference is 300\u2011400\u202fms; 144\u202fms is below, not prolonged, and the report misstates the range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 107.00 ms. Within normal range (80-120 ms). Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment duration 107\u202fms falls within the 80\u2011120\u202fms reference."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.00 ms. Below normal range (>360 ms). Shortened QT interval, may indicate increased risk of ventricular arrhythmias (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 314\u202fms is below the 350\u2011450\u202fms reference; statement of short QT is correct, but risk claim is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 346.35 ms. Within normal range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 346.35\u202fms is slightly below the 350\u2011450\u202fms normal range, yet report calls it normal."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.79 bpm. Within normal range (<20 bpm). Normal EDR rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.79\u202fbpm lies within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.33 bpm. Within normal range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.33\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.45 s. Within normal range (<1.6 s). Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No explicit normal range for inspiratory time; value 1.45\u202fs is plausible but the stated cutoff (<1.6\u202fs) is arbitrary."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. Within normal range (>1.5 s). Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no defined normal range; 1.73\u202fs is plausible but the report\u2019s >1.5\u202fs rule is not from the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, and **ABP_CO** are unreliable measurements due to missing or invalid data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are missing (nan), so labeling them unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Ventricular Systole Phase**: Prolonged ventricular systole phase may indicate left ventricular hypertrophy or other cardiac abnormalities.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Data do not show prolonged ventricular systole; the insight speculates disease without basis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **T Wave Duration**: Shortened T wave duration may indicate hyperkalemia or other electrolyte imbalances.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Short T\u2011wave duration is likely an artifact; linking it to hyperkalemia is unsupported."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **QT Interval**: Shortened QT interval may indicate increased risk of ventricular arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Short QT interval is noted, but asserting increased arrhythmia risk goes beyond the provided data and knowledge."
+  }
+ ]
+}

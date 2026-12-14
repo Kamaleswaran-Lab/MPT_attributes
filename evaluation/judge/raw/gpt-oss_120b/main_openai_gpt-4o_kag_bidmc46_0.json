@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Above reference range. Fast ventricular rate; consider tachycardia causes .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14 bpm is above the reference range 60-100 and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. Below reference range. Short PR interval; confirm on 12-lead ECG .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 96\u202fms is below the reference 120\u2011200\u202fms; short PR noted appropriately."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. Below reference range. Short QTc; delineation error likely .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 279.29\u202fms is below the reference 350\u2011450\u202fms and flagged as likely delineation error."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 125.26 ms. Above reference range. Elevated beat-to-beat variability; may reflect ectopic beats or artifact .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 125\u202fms exceeds the reference 20\u201150\u202fms; interpretation of possible ectopy/artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.33 %. Below reference range. Reduced vagal modulation; common in older adults .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.33\u202f% is below the \u22655\u202f% reference and described as reduced vagal modulation."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.59 ms. Within reference range. Normal heart rate variability .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms meets the \u226550\u202fms reference; called normal HRV which is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 37.00 ms. Unreliable measurement (outside plausibility limits; not interpreted) .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 37\u202fms is outside plausibility limits (\u226450\u202fms) and marked unreliable."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 99.00 ms. Unreliable measurement (outside plausibility limits; not interpreted) .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 99\u202fms is below plausibility lower bound (100\u202fms); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 breaths/min. Within reference range. Normal respiratory rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm lies within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.09 breaths/min. Within reference range. Normal surrogate respiratory rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 19.09\u202fbpm is within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm. Above reference range. Fast peripheral pulse rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds the reference 60\u2011100\u202fbpm; described as fast."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 465.00 ms. Above reference range. Long pulse arrival time; interpret as uncertain .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is above heuristic range (150\u2011250\u202fms) but within plausibility; uncertainty correctly noted."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Short Intervals**: ECG heart rate is above reference range with short PR and QTc intervals, suggesting potential arrhythmia or measurement artifacts .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines tachycardia with short PR and QTc, appropriately flags possible arrhythmia or artifact without diagnosing."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Rate Concordance**: ECG and PPG rates agree within 5 bpm, supporting reliable beat detection .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <5\u202fbpm, satisfying concordance rule; interpretation is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Uncertain Pulse Arrival Time**: Long PAT suggests slower propagation; interpret with caution due to device and pre-ejection delays . ```",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Long PAT noted as uncertain due to device/pre\u2011ejection delays, matching knowledge base guidance."
+  }
+ ]
+}

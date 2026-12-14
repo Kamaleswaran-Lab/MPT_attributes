@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. Elevated. Indicates tachycardia, which may suggest increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. Within normal range. Suggests normal ventricular repolarization timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.65\u202fms falls within the 350\u2011450\u202fms normal range; interpretation is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 33.4 ms. Low. Indicates reduced heart rate variability, which may reflect autonomic imbalance or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms reference, correctly labeled low with plausible physiological comment."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 56.3 ms. Within normal range. Suggests normal short-term heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 56.3\u202fms exceeds the normal 20\u201150\u202fms range; bullet incorrectly states it is within normal limits."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.0506. Low. Suggests a dominance of parasympathetic activity or reduced sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0506 is far below the 0.5\u20113.0 reference, correctly described as low; interpretation is reasonable."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.61 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating it is \u2018within normal range\u2019 is vague but not contradictory."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.12 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a reference; the claim of normality is imprecise."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 125.52 bpm. Elevated. Consistent with elevated heart rate, possibly indicating increased sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 125.52\u202fbpm exceeds the 60\u2011100\u202fbpm range and is correctly called elevated."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.76. Within normal range. Suggests normal stiffness index, indicating normal arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; asserting it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.14. Within normal range. Suggests normal reflection index, indicating normal peripheral vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; claiming normality is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Reduced HRV**: Elevated ECG_HR_bpm and low HRV_HRV_SDNN suggest increased cardiac workload and reduced autonomic flexibility, potentially indicating stress or cardiovascular strain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines documented tachycardia and low SDNN; interpretation about increased workload/stress is consistent with data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: RESP_resp_rate_Bpm and related metrics are within normal ranges, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory metrics are within expected limits; statement of normal function is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: Both ECG_HR_bpm and PPG_PR are elevated, reinforcing the presence of tachycardia, which may require further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are elevated; noting tachycardia and need for review is justified without overreaching."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 87.98 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 87.98\u202fbpm is within the normal 60\u2011100\u202fbpm range; calling it elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 214.61 ms (prolonged vs typical range of 350-450 ms). Suggests potential risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 214.61\u202fms is below the reference 350\u2011450\u202fms, not prolonged; risk statement is unfounded."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 14.8 ms (decreased vs typical >50 ms). Indicates reduced autonomic variability, potentially reflecting stress or health issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 14.8\u202fms is well below the \u226550\u202fms normal range, indicating reduced variability as described."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.37 (elevated). Suggests sympathetic dominance, which may indicate stress or anxiety.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.37 lies within the reference 0.5\u20113.0; labeling it elevated and implying sympathetic dominance is not supported."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm falls in the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.80 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 87.85 bpm (elevated vs typical range of 60-100 bpm). Consistent with tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 87.85\u202fbpm is within normal limits; describing it as elevated/tachycardia is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.23 (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; noting uncertainty is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500.00 ms (elevated vs typical range of 150-250 ms). Suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 500\u202fms exceeds the heuristic 150\u2011250\u202fms but the knowledge base cautions that absolute values are uncertain and should not be interpreted as arterial stiffness."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (87.98 bpm) and pulse rate (87.85 bpm) may indicate underlying stress or cardiovascular issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Claims of tachycardia based on HR 87.98\u202fbpm (which is normal) and speculative stress cause are not supported by data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc interval of 214.61 ms poses a risk for arrhythmias and requires monitoring.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 214\u202fms is not prolonged; the risk statement is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (14.8 ms) suggests decreased autonomic function, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly indicates reduced autonomic variability."
+  }
+ ]
+}

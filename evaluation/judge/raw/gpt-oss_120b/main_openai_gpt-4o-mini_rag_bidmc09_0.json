@@ -1,0 +1,163 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 144.00 ms. Within reference range (100-150 ms). Suggests normal atrial systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "144\u202fms lies between the reference limits 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 360.00 ms. Above reference range (250-350 ms). May indicate prolonged ventricular systole, potentially associated with QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "360\u202fms exceeds the ventricular systole reference 250\u2011350\u202fms; comment about possible QT association is cautious."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 105.00 ms. Within reference range (80-120 ms). Reflects normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "105\u202fms is within the P\u2011wave duration range 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 155.00 ms. Above reference range (160-200 ms). Suggests a potential abnormality in ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "155\u202fms is below the T\u2011duration reference (160\u2011200\u202fms), not above as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within reference range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "131\u202fms falls within PR interval range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 311.00 ms. Below reference range (300-400 ms). Suggests a short ST interval, possibly rate-related.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "311\u202fms is inside the ST interval reference 300\u2011400\u202fms; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485.00 ms. Above reference range (350-450 ms). Indicates prolonged QT interval, which may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 485\u202fms exceeds the reference 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Above reference range (350-450 ms). Suggests prolonged corrected QT interval, raising concern for torsades de pointes risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms is above the reference 350\u2011450\u202fms; risk comment aligns with knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbreaths/min lies within 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.73 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.73\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.08 a.u.. No validated reference range. Suggests potential arterial stiffness but must be interpreted cautiously.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference; cautious statement about stiffness is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.28 ratio. No validated reference range. Reflects wave reflection and peripheral vascular tone, interpretation uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no reference range; description is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 397.00 ms. No validated reference range. Descriptive of systolic time duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 385.00 ms. No validated reference range. Descriptive of diastolic time duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 438.00 ms. Above reference range (150-250 ms). Suggests slower pulse-wave propagation, possibly indicating more compliant arteries.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 438\u202fms is above the heuristic range, but linking it to arterial compliance is speculative."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: The prolonged QT interval (485.00 ms) and QTc (526.47 ms) raise concerns for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QT/QTc correctly flagged as a potential arrhythmia risk."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ST Interval**: The short ST interval (311.00 ms) may indicate rate-related changes that require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval is actually within reference; claim of shortening is inaccurate."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Normal Heart Rate**: The heart rate (76.82 bpm) is within normal limits, suggesting stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate stated as normal aligns with the data and reference range."
+  }
+ ]
+}

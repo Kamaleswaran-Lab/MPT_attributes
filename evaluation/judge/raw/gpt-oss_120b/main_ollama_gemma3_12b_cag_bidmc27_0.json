@@ -1,0 +1,211 @@
+{
+ "key": "main|ollama:gemma3:12b|cag|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "cag",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 132.00 ms. Within reference range (100-150 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "132\u202fms lies between the 100\u2011150\u202fms reference for atrial systole."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 318.00 ms. Within reference range (250-350 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "318\u202fms is within the 250\u2011350\u202fms ventricular systole range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below reference range (80-120 ms). Rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "65\u202fms is below the 80\u2011120\u202fms P\u2011wave reference; note about artifact matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 160.00 ms. Within reference range (160-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "160\u202fms equals lower bound of 160\u2011200\u202fms T\u2011duration range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 107.00 ms. Below reference range (120-200 ms). Can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "107\u202fms is below the 120\u2011200\u202fms PR interval reference; caveats are accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 274.00 ms. Within reference range (300-400 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "274\u202fms is below the ST interval reference (300\u2011400\u202fms) yet reported as within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 115.00 ms. Within reference range (80-120 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "115\u202fms falls inside the 80\u2011120\u202fms ST segment reference."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within reference range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "372\u202fms is within the QT interval reference of 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Within reference range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms lies between 350\u2011450\u202fms reference limits."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 14.67 bpm. Within plausible limits (4-60 breaths/min). Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 14.67\u202fbpm is within plausibility limits; note about RESP preference is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 breaths/min. Below reference range (12-20 breaths/min). Suggests bradypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 11.16\u202fbreaths/min is below the 12\u201120\u202fbreaths/min reference, indicating bradypnoea."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 3.46 s. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.93 s. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively; aligns with knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within plausible limits (25-250 bpm). Should agree with ECG heart rate within ~10 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within plausible limits and matches ECG HR."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42 a.u.. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference; descriptive statement correct."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.17 ratio. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; description appropriate."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 322.00 ms. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time reported without reference; acceptable."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 357.50 ms. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time reported without reference; acceptable."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 409.00 ms. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time given; no reference range cited, consistent with knowledge base."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a binary descriptor; statement matches data."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.19 a.u.. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude value reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 5.07 a.u.. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope given without reference; description appropriate."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.47 a.u.. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude reported descriptively; aligns with knowledge base."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia & Bradypnoea:** The patient exhibits both bradycardia (ECG heart rate of 88.37 bpm) and bradypnoea (RESP respiratory rate of 11.16 breaths/min).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate of 88.37\u202fbpm is not bradycardic (bradycardia <60\u202fbpm); labeling it as such overreaches the data."
+  }
+ ]
+}

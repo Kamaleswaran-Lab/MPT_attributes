@@ -1,0 +1,41 @@
+\begin{table*}[t]
+\centering\small
+\caption{End-to-end robustness to waveform noise (GPT-4o-mini; 53 reports per row). Noise was added to the ECG and PPG waveforms before MPT processing. Mean [95\% bootstrap CI]. Artifact flag rate: share of implausible physiomarker values that the summary explicitly calls unreliable. Artifacts interpreted: implausible values interpreted as physiology. Key-status agreement: share of key-vital statuses stated in the summary that match the status computed from the clean recording.}
+\label{tab:table_e2e_noise}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & Hallucination & Artifact flag & Artifacts interp. & Key-status agreement \\
+Strategy & rate (\%) & rate (\%) & per report & with clean (\%) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Clean recording}} \\
+Static prompt (v1) & 14.8 {\scriptsize[13.1, 16.5]} & 0.0 {\scriptsize[0.0, 0.0]} & 0.23 & 74.6 {\scriptsize[67.7, 81.2]} \\
+RAG & 12.6 {\scriptsize[10.7, 14.7]} & 2.3 {\scriptsize[0.0, 6.8]} & 0.68 & 86.8 {\scriptsize[81.7, 91.4]} \\
+CAG & 13.8 {\scriptsize[11.8, 15.8]} & 18.2 {\scriptsize[6.1, 32.6]} & 0.53 & 78.1 {\scriptsize[73.5, 82.5]} \\
+KAG & 0.5 {\scriptsize[0.1, 0.9]} & 4.5 {\scriptsize[0.0, 13.6]} & 0.00 & 98.6 {\scriptsize[97.2, 99.7]} \\
+Template (no LLM) & 0.0 {\scriptsize[0.0, 0.0]} & 39.4 {\scriptsize[22.0, 59.1]} & 0.00 & 100.0 {\scriptsize[100.0, 100.0]} \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textit{White Gaussian noise, 10 dB SNR}} \\
+Static prompt (v1) & 16.8 {\scriptsize[15.1, 18.4]} & 0.0 {\scriptsize[0.0, 0.0]} & 0.87 & 63.4 {\scriptsize[57.2, 69.2]} \\
+RAG & 20.0 {\scriptsize[18.1, 22.0]} & 0.0 {\scriptsize[0.0, 0.0]} & 3.21 & 69.7 {\scriptsize[63.9, 75.5]} \\
+CAG & 19.5 {\scriptsize[17.5, 21.7]} & 21.9 {\scriptsize[12.0, 33.0]} & 2.62 & 67.2 {\scriptsize[61.2, 73.0]} \\
+KAG & 0.2 {\scriptsize[0.0, 0.4]} & 20.1 {\scriptsize[10.4, 31.1]} & 0.00 & 84.4 {\scriptsize[80.8, 88.2]} \\
+Template (no LLM) & 0.0 {\scriptsize[0.0, 0.0]} & 23.1 {\scriptsize[16.2, 30.7]} & 0.00 & 77.7 {\scriptsize[73.7, 81.9]} \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textit{White Gaussian noise, 0 dB SNR}} \\
+Static prompt (v1) & 18.4 {\scriptsize[15.9, 20.8]} & 0.0 {\scriptsize[0.0, 0.0]} & 1.11 & 50.7 {\scriptsize[44.5, 56.6]} \\
+RAG & 17.7 {\scriptsize[15.8, 19.7]} & 1.9 {\scriptsize[0.4, 3.7]} & 2.60 & 55.6 {\scriptsize[49.2, 61.3]} \\
+CAG & 15.0 {\scriptsize[12.7, 17.3]} & 11.7 {\scriptsize[5.8, 18.4]} & 2.09 & 57.2 {\scriptsize[51.6, 62.7]} \\
+KAG & 0.4 {\scriptsize[0.1, 0.7]} & 36.5 {\scriptsize[25.6, 48.4]} & 0.02 & 66.7 {\scriptsize[62.2, 71.6]} \\
+Template (no LLM) & 0.0 {\scriptsize[0.0, 0.0]} & 39.9 {\scriptsize[31.6, 47.9]} & 0.00 & 56.1 {\scriptsize[52.7, 59.5]} \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textit{Motion-artifact bursts}} \\
+Static prompt (v1) & 18.3 {\scriptsize[16.3, 20.3]} & 0.0 {\scriptsize[0.0, 0.0]} & 0.79 & 61.0 {\scriptsize[54.3, 67.0]} \\
+RAG & 13.7 {\scriptsize[11.8, 15.6]} & 0.4 {\scriptsize[0.0, 1.2]} & 0.66 & 83.6 {\scriptsize[78.0, 89.1]} \\
+CAG & 14.5 {\scriptsize[12.5, 16.6]} & 4.6 {\scriptsize[0.8, 9.7]} & 0.55 & 79.8 {\scriptsize[74.1, 85.2]} \\
+KAG & 0.6 {\scriptsize[0.3, 1.0]} & 43.3 {\scriptsize[29.8, 56.7]} & 0.00 & 90.3 {\scriptsize[87.7, 92.6]} \\
+Template (no LLM) & 0.0 {\scriptsize[0.0, 0.0]} & 73.3 {\scriptsize[63.1, 82.6]} & 0.00 & 89.1 {\scriptsize[85.8, 91.9]} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=94.04 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 94.04\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=458.86 (prolonged, >450 ms) \u26a0\ufe0f *Prolonged QTc may indicate risk for arrhythmias*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the heuristic upper limit of 450\u202fms; prolonged QTc is linked to arrhythmia risk in the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=97.3 (low, <50 ms) \u26a0\ufe0f *Reduced HRV suggests decreased autonomic variability*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms is above the low\u2011HRV threshold (\u226550\u202fms); the bullet incorrectly labels it as low."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: median=75.19 (low, <90 mmHg) \u26a0\ufe0f *Low systolic BP may indicate hypoperfusion*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the reference range 90\u2011140\u202fmmHg, indicating hypotension."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: median=49.37 (low, <70 mmHg) \u26a0\ufe0f *Low mean arterial pressure suggests poor perfusion*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 49.37\u202fmmHg is well below the reference range 70\u2011105\u202fmmHg, suggesting poor perfusion."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.15 (elevated, >20 bpm) \u26a0\ufe0f *Tachypnea may indicate respiratory distress*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15\u202fbpm lies within the normal 12\u201120\u202fbpm range; the bullet incorrectly calls it elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.19 (elevated, >20 bpm) \u26a0\ufe0f *Respiratory rate mismatch with ECG may suggest dysrhythmia or hypoxia*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.19\u202fbpm is within the normal range (12\u201120\u202fbpm); labeling it as elevated is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=537.00 (elevated, >250 ms) \u26a0\ufe0f *Prolonged pulse arrival time suggests increased arterial stiffness*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the heuristic upper limit of 250\u202fms; prolonged PAT can suggest increased arterial stiffness, with a caveat about device delay."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.35 (elevated, >1.3) \u26a0\ufe0f *High stiffness index indicates increased arterial stiffness*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SI value is reported correctly (1.35) but the knowledge base states no validated reference range; calling it \u2018elevated >1.3\u2019 lacks a supported threshold."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.09 (low, <0.1) \u26a0\ufe0f *Low reflection index may indicate reduced peripheral resistance*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated reference range in the knowledge base; labeling 0.09 as \u2018low <0.1\u2019 is not grounded."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc** (458.86 ms) and **low HRV** (SDNN=97.3 ms) suggest potential arrhythmia risk and reduced autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc prolongation is correct, but SDNN is not low (97\u202fms). The bullet infers arrhythmia risk and reduced autonomic function based on an incorrect HRV claim."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low BP** (MAP=49.37 mmHg) and **elevated respiratory rate** (17.15 bpm) may indicate hypoperfusion or early shock.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low MAP is accurate; however respiratory rate 17.15\u202fbpm is not elevated, so the combined inference about early shock is only partially justified."
+  }
+ ]
+}

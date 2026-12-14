@@ -1,0 +1,123 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc35|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 102.39 bpm. Elevated above typical resting range (60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm and within the tachycardia range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 161 ms. Prolonged compared to typical (100-150 ms). \u26a0\ufe0f May suggest atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 161 ms, which is above the reference range of 100-150 ms. The interpretation of prolonged atrial systole phase is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 292 ms. Within typical range (250-350 ms). \u2705 Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 292 ms, which is within the reference range of 250-350 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 63 ms. Shortened compared to typical (80-120 ms). \u26a0\ufe0f May indicate atrial conduction abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 63 ms, which is below the reference range of 80-120 ms. The interpretation of shortened P-wave duration is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 335 ms. Shortened compared to typical (350-450 ms). \u26a0\ufe0f May suggest risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 335 ms, which is below the reference range of 350-450 ms. The interpretation of shortened QT interval is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 95 ms. Elevated, indicating good autonomic variability. \u2705 Healthy HRV.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is above the reference range of >=50 ms. However, the interpretation of 'elevated, indicating good autonomic variability' is misleading. High SDNN in critically ill patients often reflects ectopy or irregular rhythm, not healthy autonomic function."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 121 ms. Elevated, suggesting strong vagal activity. \u2705 Healthy parasympathetic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 121 ms, which is above the reference range of 20-50 ms. The interpretation of 'elevated, suggesting strong vagal activity' is misleading. High RMSSD in critically ill patients often reflects ectopy or irregular rhythm, not healthy vagal function."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.43 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 102.39 bpm. Elevated, consistent with ECG heart rate. \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated pulse rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 480 ms. Prolonged, suggesting more compliant arteries. \u26a0\ufe0f May indicate vascular compliance issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480 ms, which is above the reference range of 150-250 ms. However, the interpretation of 'suggesting more compliant arteries' is misleading. Absolute PAT values are affected by device delays and cannot be directly interpreted as vascular compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.50. Elevated, suggesting increased arterial stiffness. \u26a0\ufe0f Potential vascular health concern.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, but the knowledge base states that PPG_SI has no validated reference range and is amplitude-dependent. The interpretation of 'suggesting increased arterial stiffness' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG indicate elevated heart rate, suggesting potential cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia is supported by the elevated heart rate in both ECG and PPG. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction Abnormalities**: Prolonged atrial systole phase and shortened P duration may indicate atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about atrial conduction abnormalities is supported by the prolonged atrial systole phase and shortened P duration. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Vascular Compliance**: Prolonged pulse arrival time and elevated stiffness index suggest potential vascular compliance concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight about vascular compliance is partially speculative. While PPG_pat_ms is prolonged, the interpretation of 'vascular compliance issues' is not fully supported by the knowledge base, which cautions against interpreting absolute PAT values as vascular compliance."
+  }
+ ]
+}

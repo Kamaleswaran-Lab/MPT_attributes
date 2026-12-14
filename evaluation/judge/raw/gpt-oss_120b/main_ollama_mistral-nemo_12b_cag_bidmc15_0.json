@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range (tachycardia). Possible fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9 bpm is above the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142.00 ms. Above range (prolonged atrial systole phase). May accompany delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 142\u202fms lies within the 100\u2011150\u202fms reference; not prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Within range (normal P-wave duration).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is inside the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89.00 ms. Below range (short T-wave duration). Usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 89\u202fms is below the 160\u2011200\u202fms reference; short T\u2011wave likely delineation artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. Within range (normal PR interval).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms falls within the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms** (uncertain): Not available in the data. Cannot be interpreted without QTc value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc not present in data; statement correctly notes it cannot be interpreted."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 breaths/min. Within range (normal respiratory rate). Discordant with RESP-derived rate; consider artifact or irregular rhythm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 15.84\u202fbreaths/min is within the 12\u201120 range, but claim of discordance with RESP (15.19) is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. Below range (short mean NN). Fast heart rate (>100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 557\u202fms is below the 600\u20111000\u202fms reference, indicating fast heart rate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. Below range (reduced overall HRV). Possible illness severity or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is far below the \u226550\u202fms normal threshold, showing reduced HRV."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.19 ms. Within range (normal short-term HRV). Discordant with SDNN; consider irregular rhythm or ectopy.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms reference; statement that it is within range is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range (elevated pulse rate). Discordant with ECG heart rate; possible arrhythmia with pulse deficit.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm is above normal range, but difference from ECG HR (<0.2\u202fbpm) does not meet >10\u202fbpm discordance criterion."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**PPG_SI**: 2.47 a.u.. Not height-normalised; uncertain clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value reported with correct caveat about lack of validated reference."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**PPG_RI**: 0.47 ratio. Not validated for bedside PPG; uncertain clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value reported with appropriate uncertainty disclaimer."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 375.00 ms. Above range (long pulse arrival time). Absolute PAT includes device delays; consider relative trends only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms exceeds the 150\u2011250\u202fms heuristic; note about device delay is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within range (normal respiratory rate). Discordant with EDR; consider artifact or irregular rhythm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 15.19\u202fbreaths/min is within normal range, but claim of discordance with EDR (15.84) is not justified."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with possible pulse deficit**: ECG heart rate and PPG pulse rate differ by >10 bpm.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Rule requires >10\u202fbpm difference between ECG and PPG; the rates are essentially equal, so pulse\u2011deficit inference is unfounded."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating depressed autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are reduced, matching the \u2018globally reduced HRV\u2019 rule."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 94.04 bpm. Elevated compared to typical resting range (~60-100 bpm). Clinical significance: Mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94 bpm is within the 60\u2011100\u202fbpm reference; calling it elevated and mild tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 321 ms. Within typical range (~250-350 ms). Clinical significance: Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 321\u202fms lies inside the 250\u2011350\u202fms range; description as normal is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 61 ms. Shortened compared to typical range (~80-120 ms). Clinical significance: Possible atrial conduction abnormality (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 61\u202fms is below the 80\u2011120\u202fms range, but attributing a possible atrial conduction abnormality is speculative; uncertainty noted."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 458.86 ms. Prolonged compared to typical range (~350-450 ms). Clinical significance: Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the 350\u2011450\u202fms upper limit; prolonged QTc and arrhythmia risk are consistent with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 97.3 ms. Elevated compared to typical (>50 ms). Clinical significance: Good autonomic variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97\u202fms is above the \u226550\u202fms normal threshold, but labeling it as \u2018good autonomic variability\u2019 ignores that very high values may reflect ectopy."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: Median 75.19 mmHg. Decreased compared to typical resting range (~90-140 mmHg). Clinical significance: Hypotension, potential hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the 90\u2011140\u202fmmHg range; description of hypotension and possible instability matches guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.15 breaths/min. Within typical resting range (~12-20 breaths/min). Clinical significance: Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15\u202fbpm falls within the 12\u201120\u202fbpm reference; statement of normal is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 19.19 breaths/min. Within typical range (~12-20 bpm). Clinical significance: Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.19\u202fbpm is within the 12\u201120\u202fbpm range; description of normal is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 94.04 bpm. Matches ECG_HR_bpm, indicating consistent heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate (both 94.04\u202fbpm); claim of consistency is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.35. Elevated, suggesting increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; calling it \u2018elevated\u2019 and inferring increased arterial stiffness is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 537 ms. Prolonged compared to typical (~150-250 ms). Clinical significance: Suggests compliant arteries or measurement anomaly (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the 150\u2011250\u202fms heuristic; description of prolonged PAT with uncertain interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Risk of arrhythmias; monitor for potential cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc carries arrhythmia risk per the knowledge base; warning is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension**: Low systolic blood pressure; assess for potential causes and monitor hemodynamic status.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SBP constitutes hypotension; recommendation to assess causes matches guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Both direct and ECG-derived rates are within normal limits, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both direct and ECG\u2011derived respiratory rates are within normal limits; statement of stable respiration is correct."
+  }
+ ]
+}

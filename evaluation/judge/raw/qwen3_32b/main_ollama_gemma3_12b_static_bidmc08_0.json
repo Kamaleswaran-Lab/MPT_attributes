@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=99.83 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 99.83 bpm, which is slightly above the reference range of 60-100 bpm. The interpretation of mild tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=470.3 ms (near upper limit of typical range ~350-450 ms) (uncertain) \u2013 QTc prolongation could suggest electrolyte imbalance or medication effect, requires monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 470.03 ms, which is near the upper limit of the reference range of 350-450 ms. The interpretation of potential QTc prolongation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=13.3 ms (significantly decreased vs typical >50ms) \u26a0\ufe0f - Reduced overall HRV suggests autonomic dysfunction; potential indicator of reduced resilience to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 13.3 ms, which is significantly below the reference range of >=50 ms. The interpretation of reduced overall HRV is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=20.8 ms (low vs typical ~20-50 ms) \u26a0\ufe0f \u2013 Low RMSSD indicates diminished parasympathetic activity, potentially linked to decreased vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 20.8 ms, which is at the lower end of the reference range of 20-50 ms. The interpretation of low RMSSD is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=0.149 (very low vs typical ~0.5-3) - Suggests a shift towards sympathetic dominance; requires further context for interpretation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.149, which is below the reference range of 0.5-3.0. The interpretation is generally correct, but the statement 'very low' is imprecise and the reference range is approximate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=21.31 bpm (slightly elevated vs typical resting range ~12-20 breaths/min) \u26a0\ufe0f - Mild tachypnea may indicate respiratory distress or underlying condition; requires assessment of oxygen saturation and work of breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.31 bpm, which is slightly above the reference range of 12-20 bpm. The interpretation of mild tachypnea is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=21.19 bpm (slightly elevated vs typical resting range ~12-20 bpm) \u2013 Consistent with RESP_resp_rate_Bpm, reinforces potential respiratory concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 21.19 bpm, which is slightly above the reference range of 12-20 bpm. The interpretation is consistent with the knowledge base and the data."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=442 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Increased pulse arrival time suggests arterial stiffness and slower pulse wave propagation; may indicate vascular aging or hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 442 ms, which is well above the reference range of 150-250 ms. The interpretation of increased pulse arrival time is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.70 (elevated vs typical range, unknown) \u2013 Elevated Stiffness Index supports the finding of increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.70, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of 'elevated' is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_RI: median=0.21 (within expected range, but context dependent) - Peripheral resistance appears normal; further assessment needed to rule out isolated arterial stiffening.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.21, but the knowledge base states that PPG_RI has no validated reference range. The interpretation of 'within expected range' is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** The combination of elevated heart rate, reduced HRV metrics (SDNN, RMSSD), and prolonged pulse arrival time suggests potential cardiovascular stress and/or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of cardiovascular stress and autonomic dysfunction based on elevated heart rate, reduced HRV, and prolonged pulse arrival time is consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Distress:** Mild tachypnea warrants further investigation to rule out respiratory compromise or underlying pulmonary issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of mild tachypnea and the need for further investigation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 PPG_DN_exists: Presence of dicrotic notch is a positive finding indicating normal arterial function. \ud83d\udccc Recommend comprehensive assessment including blood pressure measurement, oxygen saturation monitoring, and review of medication list. **Note:** The data summary indicates \"n=unknown\" for many fea",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about the presence of the dicrotic notch is supported by the data. However, the recommendation for comprehensive assessment and the note about missing ABP data are valid but not directly supported by the knowledge base."
+  }
+ ]
+}

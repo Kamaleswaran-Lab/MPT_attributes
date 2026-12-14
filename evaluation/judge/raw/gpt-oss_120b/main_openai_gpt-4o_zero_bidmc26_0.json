@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.09 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.09\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 417.85 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 417.85\u202fms falls inside the normal range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 201 ms. Elevated. Suggests high heart rate variability, potentially indicating good autonomic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "SDNN reference is \u226550\u202fms; the knowledge base does not define an upper \u2018elevated\u2019 limit nor link high SDNN to good autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 306 ms. Elevated. Indicates high parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD far exceeds the normal range (20\u201150\u202fms) and high values usually reflect ectopy/artifact, not parasympathetic tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.162. Low. Suggests dominance of parasympathetic activity over sympathetic.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.162 is below the reference 0.5\u20113.0, indicating relative HF dominance as described."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.54 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.54\u202fbpm lies within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.42 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is within physiological plausibility limits (0.3\u201110\u202fs) but no validated \u2018normal\u2019 range exists."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.98 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is physiologically plausible yet lacks a defined normal reference."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.89 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.89\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.97. Within normal range. Suggests normal stiffness index, indicating good arterial elasticity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; stating it is \u2018within normal\u2019 is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.23. Within normal range. Suggests normal reflection index, indicating normal vascular tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; claiming it is normal is not supported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most cardiovascular and respiratory markers are within normal ranges, indicating stable physiological function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "The summary says most markers are within normal ranges, but several (HRV SDNN/RMSSD, SI, RI) are out of range or lack reference values; thus the claim is contradictory and overreaches."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate Variability**: High HRV markers suggest increased parasympathetic activity, which may be beneficial but should be interpreted in clinical context (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Elevated HRV does not necessarily indicate beneficial parasympathetic activity per knowledge base; the interpretation is speculative and overreaching."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94.94\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms (prolonged vs typical range of 350-450 ms). Increased risk for arrhythmias; monitoring advised.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms reference (prolonged) but recommending monitoring is a treatment suggestion beyond data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms (decreased vs typical >50 ms). Suggests reduced autonomic variability, potentially indicating stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is below the >50\u202fms reference, correctly described as reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.06% (decreased vs typical 10-30%). Low parasympathetic activity; may reflect poor heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.06% is below the \u22655\u202f% reference; the bullet cites a typical range of 10\u201130\u202f%, which is inaccurate but interpretation remains correct."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbpm lies within the normal 12\u201120\u202fbpm range; description of stability is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.91 s (uncertain). Requires context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating it is uncertain and needs context aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm (elevated vs typical range of 60-100 bpm). Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 94.86\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; calling it tachycardia is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms (elevated vs typical range of 150-250 ms). Suggests increased arterial stiffness; further assessment may be warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 526\u202fms exceeds the heuristic 150\u2011250\u202fms range and should be treated as uncertain; attributing increased arterial stiffness is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (94.94 bpm) and prolonged QTc (502.93 ms) warrant further investigation for potential cardiac issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; labeling tachycardia is false and suggesting further cardiac investigation is a diagnostic recommendation."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (10.3 ms) and pNN50 (1.06%) indicate diminished autonomic function, which may require lifestyle or therapeutic interventions.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Low SDNN and pNN50 correctly indicate reduced HRV, but recommending lifestyle or therapeutic interventions exceeds the data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Rate**: Normal respiratory rate (13.26 bpm) suggests no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal; stating no immediate distress is consistent with reference range."
+  }
+ ]
+}

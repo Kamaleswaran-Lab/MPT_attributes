@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.41 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 81.41\u202fbpm lies within the reference range 60\u2011100\u202fbpm and is correctly described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 347 ms. Above reference range (350-450 ms). Prolonged QT interval, but note that this is a rate-dependent measure and should be interpreted with caution.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 347\u202fms is below the lower limit of the reference range (350\u2011450\u202fms); the bullet incorrectly states it is above the range and calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 24.79 bpm. Below reference range (12-20 breaths/min). Bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm 24.79\u202fbpm exceeds the reference range (12\u201120\u202fbpm); the bullet wrongly labels it as below range and bradypnoea."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 25.65 bpm. Below reference range (12-20 breaths/min). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm 25.65\u202fbpm is above the reference range (12\u201120\u202fbpm); the bullet incorrectly states it is below range and low."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.19 bpm. Within reference range (60-100 bpm). Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 81.19\u202fbpm falls within the reference range 60\u2011100\u202fbpm and is correctly described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Not reported due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan) in the patient data, so reporting it as not available is accurate."
+  }
+ ]
+}

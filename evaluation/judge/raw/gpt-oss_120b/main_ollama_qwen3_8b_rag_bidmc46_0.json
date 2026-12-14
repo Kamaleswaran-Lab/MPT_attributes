@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. **Above range** (tachycardia). May reflect fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the adult resting range (60\u2011100) and tachycardia description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. **Below range** (short PR interval). May indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 96\u202fms is below the reference (120\u2011200\u202fms); short PR interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. **Within range**. No significant deviation from reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 279.29\u202fms is below the reference range (350\u2011450\u202fms), not within it as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.6 ms. **Above range** (reduced overall HRV). Suggests reduced autonomic variability, possibly associated with illness severity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the lower limit (\u226550\u202fms); describing it as \u201cabove range (reduced HRV)\u201d is opposite of the knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 125 ms. **Above range** (elevated short-term HRV). May reflect ectopy or irregular rhythm rather than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 125\u202fms is above the reference (20\u201150\u202fms) and the note about possible ectopy matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.74. **Within range** (LF/HF ratio). No significant deviation from reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.74 lies within the cited normal range (0.5\u20113.0)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 106.95 bpm. **Above range** (elevated pulse rate). May suggest peripheral vasodilation or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds adult resting range; interpretation is consistent with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 465.00 ms. **Within range** (normal pulse arrival time). Suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is well above the heuristic normal (150\u2011250\u202fms); bullet incorrectly calls it within range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 breaths/min. **Within range** (normal respiratory rate). No significant deviation from reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbreaths/min falls inside adult resting range (12\u201120)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.75 s. **Within range** (normal inspiratory time). No significant deviation from reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.75\u202fs is within physiological plausibility limits; no reference range needed."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. **Within range** (normal expiratory time). No significant deviation from reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is within plausibility limits; description is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.36 a.u. **No reference range**. Descriptive only; higher values loosely suggest stiffer arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference range; bullet correctly labels it descriptive only."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.06. **No reference range**. Descriptive only; reflects wave reflection and vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; description matches guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 251.00 ms. **No reference range**. Descriptive only; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference range; bullet correctly treats it as descriptive."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 289.00 ms. **No reference range**. Descriptive only; shortens with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference range; description is appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. **No reference range**. Dicrotic notch present; absence may suggest arterial stiffness or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is reported correctly; no reference range required."
+  }
+ ]
+}

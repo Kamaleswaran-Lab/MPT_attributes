@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|kag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "kag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "84.27\u202fbpm is within the 60\u2011100\u202fbpm adult resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 146.00 ms. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "146\u202fms lies between the 100\u2011150\u202fms reference for atrial systole phase."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 355.00 ms. above reference range. Long electrical systole; parallels QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "355\u202fms exceeds the 250\u2011350\u202fms range, indicating prolonged ventricular systole as described."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 93.00 ms. below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "93\u202fms is below the 120\u2011200\u202fms PR interval range; short PR interpretation matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 159.00 ms. above reference range. Long ST segment; may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "159\u202fms exceeds the 80\u2011120\u202fms ST segment range; long ST segment explanation aligns with KB."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 23.63 breaths/min. above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "23.63 breaths/min is above the 12\u201120\u202fbreaths/min reference for ECG\u2011derived respiration."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 196.24 ms. above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD of ~196\u202fms is well above the 20\u201150\u202fms range; high value interpretation follows KB."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.47 ratio. below reference range. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.47 is below the 0.5\u20113.0 reference, indicating HF predominance as stated."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 81.23 %. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f\u2248\u202f81\u202f% meets the \u22655\u202f% normal criterion; described as within range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 23.63 breaths/min. above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats bullet 6; value and interpretation are correct."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "13.23 breaths/min falls within the 12\u201120\u202fbreaths/min adult resting range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "86.08\u202fbpm is inside the 60\u2011100\u202fbpm pulse\u2011rate reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 506\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation matches KB caveat."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: ECG_ventSys_phase 355.00 ms (above reference range) suggests long electrical systole; parallels QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates bullet\u202f3 with correct reference and implication."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory-Rate Discordance**: ECG_edr_rate_Bpm 23.63 breaths/min (above reference range) differs from RESP_resp_rate_Bpm 13.23 breaths/min by >5 breaths/min; RESP is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR (23.63) vs RESP (13.23) differ >5 breaths/min; rule\u2011based discordance correctly applied."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and PPG Rate Concordance**: ECG_HR_bpm 84.27 bpm and PPG_PR 86.08 bpm agree within 5 bpm, supporting reliable beat detection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <5\u202fbpm, satisfying concordance rule."
+  }
+ ]
+}

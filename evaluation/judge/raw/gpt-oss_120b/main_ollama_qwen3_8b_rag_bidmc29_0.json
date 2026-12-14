@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 90.36\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms falls inside the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 439.45 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may reflect drug or electrolyte effect).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 439.45\u202fms is within (not above) the 350\u2011450\u202fms range; labeling it as prolonged and speculating on cause is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 333 ms. Within reference range (250-350 ms). Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 333\u202fms lies within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.63 bpm. Within reference range (12-20 bpm). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.63\u202fbpm is inside the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 bpm. Within reference range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 19.10\u202fbpm is within the reference range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.63 bpm. Within reference range (12-20 bpm). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated ECG-derived respiratory rate correctly described as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available. No data to assess PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that PPG\u2011derived respiratory rate is unavailable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.36 bpm. Within reference range (60-100 bpm). Normal PPG-derived pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the heuristic range 150\u2011250\u202fms; stating it is within range is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 357.50 ms. Descriptive only. Rate-dependent systolic time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Provides a descriptive comment only, which matches knowledge\u2011base guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.08. Negative value indicates fiducial-point error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI correctly identified as likely fiducial\u2011point error per the knowledge base."
+  }
+ ]
+}

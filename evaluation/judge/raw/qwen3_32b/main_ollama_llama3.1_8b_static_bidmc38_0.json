@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=80.54 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=80.54 is within the reference range of 60-100 bpm and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=208.00 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms median=208.00 is well below the reference range of 350-450 ms and the claim of 'prolonged (>450 ms)' is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=122 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: potential concern for decreased heart rate variability",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=122 is above the reference range of >=50 ms, not lower. The interpretation of 'lower values' is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess blood pressure",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (median=nan), and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.83 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=16.83 is within the reference range of 12-20 breaths/min and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.04 (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is missing (median=nan), and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=80.54 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=80.54 is within the reference range of 60-100 bpm and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.13 (uncertain) - higher values often seen in better peripheral perfusion + Clinical significance: potential concern for increased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=2.13 has no validated reference range, and the interpretation of 'higher values often seen in better peripheral perfusion' is not supported by the knowledge base."
+  }
+ ]
+}

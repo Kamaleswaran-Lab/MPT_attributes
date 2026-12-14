@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 67 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 67\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186 ms. Above range (>150 ms). Prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the 100\u2011150\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330 ms. Within reference range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 330\u202fms falls within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 72 ms. Within reference range (80-120 ms). Normal P-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is 72\u202fms, which is below the 80\u2011120\u202fms reference; the bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 134 ms. Below range (<160 ms). Short T-wave duration, likely due to delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 134\u202fms is below the 160\u2011200\u202fms range and the note about delineation limits matches the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 167 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 167\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 299 ms. Within reference range (300-400 ms). Normal ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval is 299\u202fms, just below the 300\u2011400\u202fms range; bullet incorrectly claims it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 166 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 166\u202fms exceeds the 80\u2011120\u202fms reference; bullet wrongly says it is normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Not available (NaN).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval not available (NaN) matches the data."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Not available (NaN).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc interval not available (NaN) matches the data."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20 bpm. Within reference range (12-20 bpm). Normal respiratory rate derived from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate ~20\u202fbpm is at the upper limit of the 12\u201120\u202fbpm range, thus within reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19 bpm. Within reference range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 19\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.39 s. Not available in knowledge base for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no specific interpretation rule; statement correctly notes lack of guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Not available in knowledge base for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; bullet appropriately states that."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 67 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 67\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479 ms. Above range (>250 ms). Long pulse arrival time, suggesting slower pulse-wave propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms is above the 150\u2011250\u202fms heuristic, but interpretation should note uncertainty per R_PAT_DEVICE_DELAY; bullet gives a plausible but overconfident explanation."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Atrial systole phase prolonged**: Prolonged atrial systole phase may indicate delayed AV conduction. Consider cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase may suggest delayed AV conduction, matching knowledge."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate**: Both heart rate (67 bpm) and respiratory rate (19 bpm) are within normal ranges, suggesting adequate cardiorespiratory function at this timepoint.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stating that HR and RR are normal and imply adequate cardiorespiratory function is a reasonable summary without diagnostic claim."
+  }
+ ]
+}

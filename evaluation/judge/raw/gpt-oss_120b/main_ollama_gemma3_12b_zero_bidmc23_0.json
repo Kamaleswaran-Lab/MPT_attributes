@@ -1,0 +1,195 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Within normal range. Suggests a resting heart rate within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 62.18\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 137.00 ms. Within typical range. Reflects atrial systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 137\u202fms falls inside the 100\u2011150\u202fms typical range and plausibility limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 434.00 ms. Within typical range. Represents ventricular systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 434\u202fms exceeds the reference 250\u2011350\u202fms; bullet incorrectly says it is typical."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 90.00 ms. Within normal limits. Indicates the time for atrial depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 90\u202fms is within the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 159.00 ms. Within expected range. Reflects ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 159\u202fms is just below the 160\u2011200\u202fms reference; bullet claims it is expected."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within normal range. Represents atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms lies within the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 405.00 ms. Within expected range. Reflects the isoelectric period after ventricular depolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 405\u202fms exceeds the 300\u2011400\u202fms reference; bullet says it is expected."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 241.00 ms. Within normal limits. Represents the initial portion of the ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 241\u202fms far exceeds the 80\u2011120\u202fms normal range; bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 474.50 ms. Within expected range. Reflects total ventricular depolarization and repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 474.5\u202fms is above the 350\u2011450\u202fms reference; bullet states it is within expected range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Within normal limits. Corrected QT interval, accounting for heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 480.1\u202fms exceeds the 350\u2011450\u202fms normal range; bullet incorrectly says it is normal."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 986 ms. Single data point; interpretation limited without context or comparison group. Represents the average duration of NN intervals.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 986\u202fms is within the 600\u20111000\u202fms reference and description is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 245 ms. Single data point; interpretation limited without context or comparison group. Reflects overall HRV variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 245\u202fms is plausible (\u2264250\u202fms) and above the \u226550\u202fms normal threshold; no erroneous claim made."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 316 ms. Single data point; interpretation limited without context or comparison group. Indicates short-term beat-to-beat variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 316\u202fms exceeds plausibility limit (\u2264250\u202fms); interpreting it as physiological variability ignores artifact warning."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0477. Single data point; interpretation limited without context or comparison group. Represents low-frequency power, potentially related to sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF power value is reported without a reference range; description matches knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0208. Single data point; interpretation limited without context or comparison group. Reflects high-frequency power, possibly linked to parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HF power value is reported without a reference range; description matches knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm. Within normal range. Suggests a typical respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Single data point; interpretation limited without context or comparison group. Represents inspiratory time duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported as a single data point; no unsupported claim."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.63 s. Single data point; interpretation limited without context or comparison group. Reflects expiratory time duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported as a single data point; no unsupported claim."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 111.51 mmHg. Within normal range. Represents systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.5\u202fmmHg is within the 90\u2011140\u202fmmHg normal range."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 49.23 mmHg. Within normal range. Indicates diastolic blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "DBP 49.2\u202fmmHg is below the 60\u201190\u202fmmHg reference; bullet incorrectly says it is normal."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 69.57 mmHg. Within expected range. Reflects mean arterial pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 69.6\u202fmmHg is just under the 70\u2011105\u202fmmHg range; stating it is \u2018expected\u2019 is marginally inaccurate."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.86 mmHg. Within typical range. Represents pulse pressure, the difference between systolic and diastolic pressures.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.9\u202fmmHg exceeds the 30\u201150\u202fmmHg normal range; bullet incorrectly calls it typical."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Limited Data:** The data appears to be from a single observation (n=1 for most HRV features), making meaningful comparisons or trend analysis impossible. Further measurements are needed for reliable interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes limited data (single observation) and need for more measurements."
+  }
+ ]
+}

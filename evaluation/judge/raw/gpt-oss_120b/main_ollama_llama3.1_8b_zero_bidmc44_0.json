@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=91.05 bpm. Within normal range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.05\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=171.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 171\u202fms is above the normal range but still within plausibility limits; not physiologically implausible."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=121.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 121\u202fms falls below plausibility lower limit (150\u202fms) \u2192 unreliable measurement."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=40.00 ms. Within normal range. Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 40\u202fms is below the normal range (80\u2011120\u202fms) and at the plausibility edge; cannot be called normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=39.00 ms. Within normal range. Normal T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 39\u202fms is below plausibility limit (\u226550\u202fms); not within normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=142.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 142\u202fms lies within both reference (120\u2011200\u202fms) and plausibility limits; labeling it unreliable is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=97.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 97\u202fms is below plausibility lower bound (100\u202fms), thus implausible."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=160.00 ms. Within normal range. Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 160\u202fms is below plausibility limit (200\u202fms); cannot be described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=183.67 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 183.67\u202fms is below plausibility lower bound (250\u202fms), making it unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=16.58 bpm. Within normal range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbpm falls within normal range (12\u201120\u202fbpm)."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan mmHg. Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=nan mmHg. Unreliable measurement (missing value).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is missing (nan); correctly flagged as unreliable."
+  }
+ ]
+}

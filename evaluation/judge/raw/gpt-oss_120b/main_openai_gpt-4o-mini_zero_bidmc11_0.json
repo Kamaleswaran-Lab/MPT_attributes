@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.59 bpm. Elevated compared to typical resting heart rate ranges (60-100 bpm). This may indicate increased sympathetic activity or stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 92.59\u202fbpm is within the 60\u2011100\u202fbpm reference range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 108.00 ms. Within normal limits (120-200 ms). Indicates normal atrioventricular conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is below the normal 120\u2011200\u202fms range; report incorrectly calls it normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 334.00 ms. Shortened compared to normal ranges (typically 350-450 ms). This may suggest a risk for arrhythmias (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT 334\u202fms is indeed shorter than the 350\u2011450\u202fms reference, but stating a risk for arrhythmia is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 386.61 ms. Within normal limits (typically < 450 ms). Suggests normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 386.61\u202fms falls within the normal 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 645 ms. Indicates good overall heart rate variability, suggesting a healthy autonomic nervous system.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 645\u202fms is within the normal range, but labeling it as \u201cgood overall HRV\u201d adds an unwarranted positive judgement."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 20.2 ms. Indicates moderate variability; lower values may suggest stress or autonomic imbalance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.2\u202fms is below the \u226550\u202fms reference; describing it as moderate variability is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.06. Elevated ratio indicates a predominance of sympathetic activity over parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.06 lies within the normal 0.5\u20113.0 range; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.77 bpm. Within normal limits (12-20 bpm). Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.77\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.84 s. Within normal limits (typically 1-2 s). Suggests normal inspiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.84\u202fs is a plausible value; no specific reference needed."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.16 s. Within normal limits (typically 2-3 s). Suggests normal expiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.16\u202fs is within typical clinical expectations."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 92.59. Elevated compared to typical ranges (60-100 bpm). Indicates increased peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 92.59\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.38. Within normal limits (typically 1-2). Suggests adequate peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is within normal limits invents a range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.16. Low compared to typical ranges (0.2-0.7). May indicate reduced vascular tone or compliance (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI has no established normal range; claiming it is low compared to a typical range is unfounded."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The heart rate is elevated, which may indicate stress or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is not elevated; the insight mischaracterises the data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: The QT interval is shortened, which may pose a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is shortened; noting a possible (uncertain) arrhythmia risk aligns with knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory metrics are within normal limits, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All respiratory metrics are within normal limits, supporting the statement of normal function."
+  }
+ ]
+}

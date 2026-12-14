@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=73.53 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 73.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=816 ms; typical: varies with age/fitness. **\u26a0\ufe0f Decreased (uncertain).**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 816\u202fms lies within the normal 600\u20111000\u202fms range; labeling it decreased is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=21.7 ms; typical: >50 ms often seen in healthy adults. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 21.7\u202fms is below the \u226550\u202fms reference, correctly described as decreased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=312.67 ms; typical: ~350-450 ms (varies with HR). **\u2705 Normal.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 312.67\u202fms is below the normal 350\u2011450\u202fms range; calling it normal is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not available; statement accurately reflects missing data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.99 bpm; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Bradypnea (low).**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.99\u202fbpm is within the 12\u201120\u202fbpm range; labeling it bradypnea is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=73.71 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 73.71\u202fbpm is normal and concordant with ECG HR."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=509 ms; typical range: ~150-250 ms (age- and BP-dependent). **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 509\u202fms exceeds the 150\u2011250\u202fms heuristic range, correctly noted as prolonged."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "Bradycardia with decreased HRV indices suggests possible autonomic dysfunction. **\u26a0\ufe0f Concern.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is not bradycardic; the insight incorrectly links bradycardia with HRV findings."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "Prolonged pulse arrival time may indicate increased arterial stiffness. **\u26a0\ufe0f Concern.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may suggest stiffness, but knowledge base cautions that absolute PAT values are uncertain; the statement is speculative."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "Bradypnea warrants monitoring for potential respiratory distress. **\u26a0\ufe0f Concern.** **\ud83d\udccc Recommendations**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal; describing it as bradypnea is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Monitor ECG and PPG trends for signs of arrhythmia or ischemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General recommendation to monitor trends is appropriate and does not exceed data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Consider further evaluation for autonomic dysfunction, given decreased HRV indices.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Decreased HRV indices justify suggestion of further autonomic evaluation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "Assess patient's respiratory status closely due to bradypnea. **\ud83d\udcc8 Trends (if available)**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is not low; recommending assessment due to bradypnea is incorrect."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "Track heart rate variability over time to monitor for changes in autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tracking HRV over time is a reasonable generic recommendation."
+  }
+ ]
+}

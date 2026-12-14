@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.23 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 90.23\u202fbpm is within the reference range 60\u2011100\u202fbpm and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 139.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "139\u202fms lies within the atrial systole reference 100\u2011150\u202fms; interpretation matches."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 312.00 ms. Above reference range (250-350 ms). May indicate prolonged ventricular systole, potentially related to heart rate or conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "312\u202fms is inside the ventricular systole range 250\u2011350\u202fms, not above it as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 103.00 ms. Within reference range (80-120 ms). Reflects normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "103\u202fms falls within P\u2011wave duration reference 80\u2011120\u202fms; description correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 95.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely a delineation artifact rather than a clinical concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "95\u202fms is below T\u2011wave reference 160\u2011200\u202fms and the note about likely artifact aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 150.00 ms. Within reference range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "150\u202fms is within PR interval range 120\u2011200\u202fms; interpretation appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 357.00 ms. Within reference range (350-450 ms). Suggests normal total ventricular depolarization and repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "357\u202fms lies in QT reference 350\u2011450\u202fms; description correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.17 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.17\u202fms is within the normal range 350\u2011450\u202fms; interpretation matches."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.12 breaths/min. Below reference range (12-20 breaths/min). Suggests bradypnoea (ECG-derived), which may indicate respiratory depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.12\u202fbpm exceeds the reference upper limit (20) \u2013 it is tachypnoea, not bradypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "18.01\u202fbpm is within RESP reference 12\u201120\u202fbpm; statement correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.09 bpm. Within reference range (60-100 bpm). Reflects a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.09\u202fbpm falls in normal range 60\u2011100\u202fbpm; description accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch suggests normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is noted, but claiming it \u2018suggests normal arterial function\u2019 overstates the evidence; the feature is non\u2011specific."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 488.00 ms. Above reference range (150-250 ms). Indicates slower pulse-wave propagation, possibly due to more compliant arteries or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms exceeds heuristic range 150\u2011250\u202fms; interpretation of slower propagation/compliance aligns with knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole**: The ventricular systole phase is prolonged, which may warrant further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase is not prolonged (value within normal range); the insight is unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia (ECG-derived)**: The ECG-derived respiratory rate is low, indicating potential respiratory depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet mislabels low ECG\u2011derived respiratory rate as \u2018bradycardia\u2019; term and interpretation are incorrect."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short T-wave Duration**: The T-wave duration is short, likely a delineation artifact rather than a clinical issue.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short T\u2011wave duration is correctly identified as likely a delineation artifact."
+  }
+ ]
+}

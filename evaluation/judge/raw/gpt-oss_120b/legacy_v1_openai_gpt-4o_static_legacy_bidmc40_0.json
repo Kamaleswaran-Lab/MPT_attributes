@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc40|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 110.29 bpm, elevated above typical resting range (60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the 60\u2011100\u202fbpm resting range; tachycardia label is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 240 ms, slightly below typical range (250-350 ms). \u26a0\ufe0f Suggests potential ventricular systole shortening.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole median 240\u202fms is below the 250\u2011350\u202fms reference; description of shortening matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66 ms, shortened compared to typical (80-120 ms). \u26a0\ufe0f May indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 66\u202fms is indeed shortened, but attributing it to atrial conduction issues is speculative; could be artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 42 ms, significantly shortened (typical 160-200 ms). \u26a0\ufe0f Suggests potential repolarization abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 42\u202fms is far below the reference, yet stating repolarisation abnormality is conjectural; likely a delineation error."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 99 ms, shortened (typical 120-200 ms). \u26a0\ufe0f May indicate pre-excitation or conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is shortened; possible pre\u2011excitation is one hypothesis but not confirmed from the data alone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 292 ms, shortened (typical 350-450 ms). \u26a0\ufe0f Suggests potential risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 292\u202fms is short; short QT does NOT imply arrhythmia risk (risk is linked to prolonged QT). The claim is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 122 ms, elevated above typical (>50 ms). \u2705 Indicates good autonomic variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms heuristic but high values in ICU often reflect ectopy; labeling it as \u2018good autonomic variability\u2019 is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 173 ms, elevated above typical (20-50 ms). \u2705 Suggests strong vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 173\u202fms is markedly elevated; in critically ill this more likely reflects artefact/ectopy rather than strong vagal tone. Interpretation is not justified."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.36 breaths/min, within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min resting range; normal label is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 109.89 bpm, elevated, consistent with ECG heart rate. \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm matches ECG HR ~110\u202fbpm and is above the resting range, so tachycardia statement is valid."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 449 ms, prolonged (typical 150-250 ms). \u26a0\ufe0f Suggests increased arterial compliance or delayed pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 449\u202fms exceeds the 150\u2011250\u202fms heuristic; while a longer PAT can suggest greater compliance, the knowledge base warns that absolute values are uncertain and should not be interpreted definitively."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.48, no typical range provided (uncertain). \ud83d\udccc Monitor for arterial stiffness changes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value has no reference range; noting it should be monitored for trends is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG indicate elevated heart rate, suggesting increased cardiac workload.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG show elevated rates, a reasonable observation of increased cardiac workload without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ECG Intervals**: Multiple shortened intervals (P, T, PR, QT) suggest potential conduction and repolarization abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Multiple intervals are shortened; suggesting possible conduction/repolarisation issues is plausible but may overstate certainty given artifact risk."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory function appears stable with a normal rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal range, supporting a statement of stable respiratory function."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.53 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 73.53\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 294.50 ms. Above reference range (350-450 ms). Uncorrected QT interval is rate-dependent; prefer QTc for clinical interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 294.5\u202fms is below, not above, the 350\u2011450\u202fms reference range; direction is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 312.67 ms. Above reference range (350-450 ms). Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 312.67\u202fms is below, not above, the 350\u2011450\u202fms reference range; statement mischaracterizes it as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.89 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.89\u202fbpm is slightly above the 12\u201120\u202fbpm reference range, not within it."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.99 bpm. Below reference range (12-20 breaths/min). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.99\u202fbpm lies within the 12\u201120\u202fbpm reference range; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 509.00 ms. Above physiological plausibility limits (150-250 ms). Unreliable measurement; absolute PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 509\u202fms exceeds plausibility limits (150\u2011250\u202fms); the caution about unreliability is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_CO**: unreliable measurement due to lack of reference range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO value is missing (nan) and a reference range does exist; stating it is unreliable due to lack of reference range is not supported."
+  }
+ ]
+}

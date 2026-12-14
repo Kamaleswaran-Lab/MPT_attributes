@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.69 bpm (elevated vs typical range of 60-100 bpm). Indicates potential tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 89.69\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353 ms (decreased vs typical range of 350-450 ms). Suggests a shortened QT interval, which may have implications for arrhythmia risk.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT 353\u202fms lies inside the reference 350\u2011450\u202fms range; calling it decreased and implying arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.6 ms (decreased vs typical >50 ms). Indicates reduced overall heart rate variability, potentially reflecting autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.6\u202fms is below the \u226550\u202fms normal threshold, correctly described as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.35% (decreased vs typical 10-30%). Suggests low parasympathetic activity, indicating reduced autonomic flexibility.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.35% is low (below \u22655\u202f%), but the bullet cites an incorrect typical range of 10\u201130\u202f%."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.13 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.13\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.89 bpm (elevated vs typical range of 60-100 bpm). Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 89.89\u202fbpm is normal; describing it as elevated/tachycardia is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.92 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No reference range for PPG_SI is provided; labeling the value as elevated and implying increased arterial stiffness is unfounded."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.34 (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference; noting uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (89.69 bpm) may require further evaluation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; the insight incorrectly flags tachycardia and suggests evaluation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (15.6 ms) and pNN50 (1.35%) indicate potential autonomic dysfunction, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 correctly indicate reduced HRV/autonomic dysfunction."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: QT interval of 353 ms may increase arrhythmia risk; monitoring is advised.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval is within normal limits; calling it shortened and a risk for arrhythmia is inaccurate."
+  }
+ ]
+}

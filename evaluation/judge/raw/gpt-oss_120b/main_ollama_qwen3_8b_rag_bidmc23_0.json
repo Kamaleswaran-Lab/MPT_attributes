@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 62.18\u202fbpm is within the 60\u2011100\u202fbpm reference range and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms falls inside the 120\u2011200\u202fms reference range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 480.10\u202fms exceeds the 350\u2011450\u202fms reference; bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 434 ms. Above reference range (250-350 ms). Prolonged ventricular systole phase, possibly associated with QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "VentSys phase 434\u202fms is above the 250\u2011350\u202fms range and the comment about possible QT association aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 245 ms. Above reference range (\u226550 ms). Suggests increased overall HRV, possibly reflecting improved autonomic modulation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 245\u202fms meets the \u226550\u202fms criterion but describing it as \u2018increased HRV suggesting improved autonomic modulation\u2019 over\u2011interprets a high value that may reflect ectopy."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 316 ms. Above reference range (20-50 ms). Indicates elevated short-term (vagal) HRV, possibly reflecting increased parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 316\u202fms is far above the 20\u201150\u202fms range; knowledge states high values likely reflect ectopy, not parasympathetic activity as claimed."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.29. Above reference range (0.5-3.0). Suggests relative predominance of LF power, possibly indicating sympathetic dominance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.29 lies within the 0.5\u20113.0 reference; bullet incorrectly says it is above range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range and described correctly."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.73 breaths/min. Slightly above reference range (12-20). Suggests mild tachypnoea (ECG-derived), possibly due to subtle physiological stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 18.73\u202fbreaths/min is within the 12\u201120\u202frange; bullet wrongly labels it as above range and tachypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 62.11\u202fbpm falls inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 486 ms. Within reference range (150-250 ms). Normal pulse arrival time, suggesting moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 486\u202fms exceeds the 150\u2011250\u202fms heuristic; bullet incorrectly states it is within range and normal."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 111.51 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.51\u202fmmHg is within the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 49.23 mmHg. Below reference range (60-90 mmHg). Low diastolic pressure, possibly indicating vasodilation or compromised coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 49.23\u202fmmHg is below the 60\u201190\u202fmmHg range; interpretation as low diastolic pressure is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 69.57 mmHg. Within reference range (70-105 mmHg). Normal mean arterial pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "MAP 69.57\u202fmmHg is just below the 70\u2011105\u202fmmHg reference; bullet incorrectly calls it within range and normal."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.86 mmHg. Above reference range (30-50 mmHg). Wide pulse pressure, possibly associated with arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.86\u202fmmHg exceeds the 30\u201150\u202fmmHg range; description of wide PP is consistent with knowledge."
+  }
+ ]
+}

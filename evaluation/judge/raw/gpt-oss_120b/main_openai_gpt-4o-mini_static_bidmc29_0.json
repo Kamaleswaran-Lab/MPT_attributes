@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 90.36\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 439.45 ms (normal, within typical range of 350-450 ms). QTc is stable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 439.45\u202fms falls inside the reference 350\u2011450\u202fms range and is correctly described as normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 96.8 ms (normal, >50 ms is typical). Suggests adequate overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 96.8\u202fms exceeds the \u226550\u202fms threshold for normal overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 147 ms (elevated vs typical range of ~20-50 ms). Indicates strong short-term vagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD value (147\u202fms) is indeed elevated, but interpreting it as strong vagal activity ignores knowledge that high RMSSD in critically ill may reflect ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.413 (low, typical range ~0.5-3). Suggests a potential imbalance in autonomic regulation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.413 is below the 0.5\u20113 reference range, indicating a low value; the cautious comment about possible imbalance aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 bpm (normal, within typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbpm lies within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.62 s (normal, typical values not provided). Suggests adequate inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported; no reference range is given, and the bullet merely states the value without unsupported claims."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.51 s (normal, typical values not provided). Indicates normal expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported; similarly, no reference range is provided and the statement is factual."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.36 bpm (elevated vs typical range of 60-100 bpm). Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 90.36\u202fbpm is within normal limits; calling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.81 (normal, typical values not provided). Suggests reasonable arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SI value given but no validated reference range exists; stating it is \u2018normal\u2019 is not fully supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.08 (decreased, typical values not provided). Indicates potential increased peripheral resistance (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Negative RI indicates a fiducial\u2011point error, not a physiological decrease; the suggested increased peripheral resistance is speculative and unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (90.36 bpm) may indicate underlying stress or pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate of 90.36\u202fbpm is not elevated; labeling it tachycardia and implying pathology is inaccurate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Autonomic Imbalance**: Low LF/HF ratio (0.413) suggests possible dysregulation of autonomic nervous system.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low LF/HF ratio may suggest autonomic dysregulation; this aligns with the knowledge base's cautious interpretation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Stable QTc Interval**: QTc is within normal limits, reducing immediate concerns for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is within normal limits, correctly indicating reduced immediate arrhythmia concern."
+  }
+ ]
+}

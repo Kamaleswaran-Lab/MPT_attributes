@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=98.20 (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 98.2\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=196.00 (prolonged vs typical range of 350-450 ms) - **prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 196\u202fms is far below the reference 350\u2011450\u202fms; it is shortened, not prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=9.03 (low, typically >50 ms in healthy adults) - **reduced autonomic variability**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.03\u202fms is well below the \u226550\u202fms healthy reference, correctly described as reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **cannot be determined**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is missing (nan); stating it cannot be determined is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=11.51 (decreased vs typical resting range of 12-20 breaths/min) - **bradypnea**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is below the 12\u201120\u202fbpm resting range, correctly identified as bradypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.23 (uncertain, typical range not specified) - **cannot be determined**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference; saying it cannot be determined is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=98.20 (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 98.2\u202fbpm lies within the normal 60\u2011100\u202fbpm range; calling it elevated/tachycardia is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=484.00 (uncertain, typical range not specified) - **cannot be determined**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT reference is 150\u2011250\u202fms; value 484\u202fms exceeds it, so a determination can be made. Saying the typical range is not specified is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "ABP_PP_ABP: median=nan (uncertain) - **cannot be determined**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure is missing (nan); stating it cannot be determined is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Prolonged QT interval and reduced autonomic variability may indicate cardiac dysfunction or other underlying conditions.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Claims prolonged QT and reduced variability indicate cardiac dysfunction; QT prolongation is incorrect and the statement infers a diagnosis."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate is within normal range, but inspiratory time is uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is slightly low (bradypnea), not normal as claimed."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Recommendation: Further investigation into cardiac function and potential underlying causes of tachycardia and prolonged QT interval.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommends investigation for tachycardia and prolonged QT, both of which are not supported by the data; this is a diagnostic recommendation beyond the evidence."
+  }
+ ]
+}

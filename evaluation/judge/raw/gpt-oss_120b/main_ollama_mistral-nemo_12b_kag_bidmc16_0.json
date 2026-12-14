@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. **Above reference range**. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia label matches."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. **Above reference range**. Prolonged atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the 100\u2011150\u202fms heuristic range; description of prolongation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. **Below reference range**. Short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the 80\u2011120\u202fms reference; short P\u2011wave statement is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. **Below reference range**. Short PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms range; short PR interval label is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. **Above reference range**. Prolonged QTc.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference; prolonged QTc statement aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 147.89 ms. **Above reference range**. Elevated beat-to-beat variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD \u2248148\u202fms is well above the 20\u201150\u202fms range; describing it as elevated beat\u2011to\u2011beat variability is factual."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. **Above reference range**. Tachypnoea (ECG-derived).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.18\u202fbreaths/min is just above the upper limit of 20; tachypnoea label matches."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. **Above reference range**. Elevated pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm range; elevated pulse rate description is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. **Above reference range**. Long pulse arrival time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is above the 150\u2011250\u202fms heuristic; stating it is long aligns with knowledge base (caveat noted)."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and prolonged QTc**: The patient's heart rate is above the normal range, and their QTc interval is prolonged, increasing the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines two factual findings (tachycardia and prolonged QTc) and notes increased arrhythmia risk, which is supported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal respiratory rates**: There is a discrepancy between the RESP-derived and ECG-derived respiratory rates, suggesting potential issues with respiratory monitoring or ventilation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP 19.33 vs ECG\u2011derived 20.18 differ by <1\u202fbreath/min; not a significant discrepancy, so claim of abnormal rates is false."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory rate**: The patient's respiratory rate is within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate (primary RESP measurement) is within normal range; statement is accurate."
+  }
+ ]
+}

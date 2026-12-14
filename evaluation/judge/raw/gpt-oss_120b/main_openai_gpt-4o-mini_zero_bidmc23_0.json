@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Within normal range. Indicates a resting heart rate that is generally considered healthy.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 62.18\u202fbpm falls within the reference 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms is inside the normal 120\u2011200\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 474.50 ms. Within normal range. Indicates normal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 474.5\u202fms exceeds the reference upper limit of 450\u202fms; stating it is normal is false."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Within normal range. Suggests normal corrected QT interval, indicating no significant risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 480.1\u202fms is above the normal 350\u2011450\u202fms range; claiming it is normal misinterprets the data."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 111.51 mmHg. Within normal range. Reflects adequate systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.51\u202fmmHg lies within the reference 90\u2011140\u202fmmHg range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 49.23 mmHg. Low. Indicates potential hypotension, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 49.23\u202fmmHg is below the normal 60\u201190\u202fmmHg range, correctly identified as low."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 69.57 mmHg. Within normal range. Suggests adequate mean arterial pressure for organ perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 69.57\u202fmmHg is just below the reference lower bound of 70\u202fmmHg; stating it is within normal is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm. Within normal range. Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is plausible (0.3\u201110\u202fs) but no validated normal range exists; describing it as normal is acceptable but not strictly evidence\u2011based."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.63 s. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is within physiological limits yet lacks a defined normal range; statement is reasonable but not fully supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm. Within normal range. Indicates a normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 62.11\u202fbpm is inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.88. Within normal range. Suggests good peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; claiming it is within normal cannot be substantiated."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_CO**: 3.80 L/min. Within normal range. Indicates adequate cardiac output.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Cardiac output surrogate 3.80\u202fL/min is below the reference 4\u20118\u202fL/min range; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Hypotension**: ABP_DBP is low, which may indicate a risk for inadequate perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP appropriately flags potential hypotension risk."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiac Function**: Most ECG and ABP parameters are within normal ranges, suggesting stable cardiovascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Overall claim of normal cardiac function ignores abnormal QT/QTc and low CO/MAP values; constitutes an unsupported diagnostic conclusion."
+  }
+ ]
+}

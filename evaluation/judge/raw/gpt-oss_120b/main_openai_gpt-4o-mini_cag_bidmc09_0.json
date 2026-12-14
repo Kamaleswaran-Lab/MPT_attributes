@@ -1,0 +1,171 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 144.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "144\u202fms lies inside the 100\u2011150\u202fms reference; bullet incorrectly says it is above range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 360.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole phase, which may parallel QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "360\u202fms exceeds the upper limit of 350\u202fms; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 105.00 ms. Within reference range (80-120 ms). Reflects normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "105\u202fms is within the 80\u2011120\u202fms reference for P\u2011wave duration."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 155.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "155\u202fms is below the 160\u2011200\u202fms T\u2011duration range; artifact note is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within reference range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "131\u202fms falls within the 120\u2011200\u202fms PR interval reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 311.00 ms. Below reference range (300-400 ms). Suggests a short ST interval, possibly rate-related.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "311\u202fms is inside the 300\u2011400\u202fms ST interval range; bullet incorrectly labels it as below range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485.00 ms. Above reference range (350-450 ms). Indicates prolonged QT interval, necessitating further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "485\u202fms exceeds the QT reference (350\u2011450\u202fms); prolonged label is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Above reference range (350-450 ms). Markedly prolonged QTc, which is a high-risk threshold for torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms is above 350\u2011450\u202fms and >500\u202fms high\u2011risk threshold; statement matches knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "19.97 breaths/min lies within the 12\u201120 range and described as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.53 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented descriptively; no reference needed."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is presented descriptively; no reference needed."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Above reference range (90-140 mmHg). Indicates hypertension (systolic).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg exceeds the 90\u2011140\u202fmmHg range; hypertension label appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 67.63 mmHg. Below reference range (60-90 mmHg). Suggests low diastolic pressure, which may compromise coronary perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "DBP 67.63\u202fmmHg is within the 60\u201190\u202fmmHg reference, not below it."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 101.04 mmHg. Within reference range (70-105 mmHg). Indicates adequate mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 101.04\u202fmmHg falls inside the 70\u2011105\u202fmmHg range and is described as adequate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 100.26 mmHg. Above reference range (30-50 mmHg). Suggests wide pulse pressure, possibly indicating arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 100.26\u202fmmHg exceeds the 30\u201150\u202fmmHg reference; wide PP interpretation fits knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_CO**: 7.70 L/min. Within reference range (4-8 L/min). Indicates a normal cardiac output surrogate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO 7.70\u202fL/min is within the 4\u20118\u202fL/min surrogate range."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Markedly prolonged QTc of 526.47 ms, indicating high risk for torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc risk; no diagnosis or treatment claimed."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypertension**: Systolic blood pressure of 167.89 mmHg indicates hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Highlights hypertension based on SBP; consistent with data."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Pressure**: Diastolic blood pressure of 67.63 mmHg suggests potential compromise of coronary perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Diastolic pressure is normal (67.63\u202fmmHg); claim of low diastolic pressure is inaccurate."
+  }
+ ]
+}

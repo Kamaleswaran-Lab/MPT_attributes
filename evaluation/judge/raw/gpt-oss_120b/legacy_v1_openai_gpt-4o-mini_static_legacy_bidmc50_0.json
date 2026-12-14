@@ -1,0 +1,99 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc50|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 76.53\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval, potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the adult resting heuristic 350\u2011450\u202fms, indicating prolongation; value is within physiological plausibility limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 28.1 ms (typical: >50 ms) \u2014 Decreased HRV, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the reference >50\u202fms, correctly described as decreased HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.06% (typical: ~10-20% in middle-aged) \u2014 Very low parasympathetic activity, suggesting autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.06% is well below the \u22655\u202f% reference, supporting the statement of very low parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm 14.84 falls within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s (uncertain) \u2014 Inspiratory time appears within normal limits but lacks comparative data.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no established reference range; stating it is \u201cwithin normal limits\u201d is not supported, though the value is reported correctly."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.24 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 76.24\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time, indicating potential arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 468\u202fms exceeds the heuristic 150\u2011250\u202fms; knowledge base cautions that absolute PAT cannot be interpreted as arterial stiffness, so the claim is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QTc interval may increase the risk of arrhythmias; further evaluation is recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc does increase arrhythmia risk per the knowledge base; the insight restates this correctly."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased HRV and low parasympathetic activity suggest potential autonomic dysfunction; consider further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Decreased HRV metrics and low pNN50 are consistent with reduced autonomic variability, matching the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Normal heart rate and respiratory rate indicate stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal resting ranges, justifying the statement of stable function."
+  }
+ ]
+}

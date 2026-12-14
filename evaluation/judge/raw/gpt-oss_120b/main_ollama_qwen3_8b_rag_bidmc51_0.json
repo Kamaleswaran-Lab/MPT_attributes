@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.69 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 89.69\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms falls inside the 120\u2011200\u202fms reference range; description matches."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 403.55 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may reflect drug or electrolyte effect).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 403.55\u202fms is within the 350\u2011450\u202fms reference range, not above it; claim of prolongation is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.6 ms. Below reference range (>= 50 ms). Reduced overall HRV (uncertain, may reflect illness or artifact).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.6\u202fms is below the >=50\u202fms reference, correctly noted as reduced HRV with appropriate uncertainty."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 18 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV (uncertain, may reflect age or autonomic dysfunction).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 18\u202fms is below the 20\u201150\u202fms range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.35%. Below reference range (>= 5%). Low pNN50 (uncertain, may reflect reduced vagal modulation or age).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.35% is below the >=5\u202f% reference and described accurately."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.13 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.13\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range; statement correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.57 breaths/min. Above reference range (12-20 breaths/min). Elevated ECG-derived respiratory rate (uncertain, may reflect artifact or increased breathing).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 21.57\u202fbreaths/min exceeds the 12\u201120\u202frange; description matches."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.89 bpm. Below reference range (60-100 bpm). Low pulse rate (uncertain, may reflect arrhythmia or PPG artifact).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 89.89\u202fbpm is within the 60\u2011100\u202fbpm range, not below it; claim of low pulse rate is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 486 ms. Within reference range (150-250 ms). Normal pulse arrival time (uncertain, may reflect vascular compliance).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 486\u202fms exceeds the heuristic reference 150\u2011250\u202fms; stating it is within range is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.34. Within reference range (no validated range). Normal reflection index (uncertain, may reflect vascular tone).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated range; noting it as within (i.e., not abnormal) is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.92 a.u. (no validated range). Normal stiffness index (uncertain, may reflect arterial stiffness).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index lacks a reference range; describing it as normal is acceptable."
+  }
+ ]
+}

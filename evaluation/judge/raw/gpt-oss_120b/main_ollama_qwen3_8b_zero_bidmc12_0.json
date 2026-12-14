@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|zero|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "zero",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Elevated. Suggests increased sympathetic activity or possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91.7\u202fbpm is within normal range (60\u2011100) but described as elevated; interpretation of sympathetic activity is speculative."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Prolonged. May indicate delayed atrial systole or conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms falls inside the reference 100\u2011150\u202fms; labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Prolonged. Suggests delayed ventricular systole, possibly related to impaired cardiac contractility.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 211\u202fms is below the normal 250\u2011350\u202fms range, not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Prolonged. May indicate first-degree AV block or conduction delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short (reference 120\u2011200\u202fms); described as prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Prolonged. Could suggest delayed ventricular activation or conduction abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is far below the reference 300\u2011400\u202fms; not prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 125.00 ms. Prolonged. May indicate prolonged ST segment, possibly associated with ischemia or electrolyte imbalance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "ST segment 125\u202fms is slightly above the upper normal limit (80\u2011120\u202fms) so \u2018prolonged\u2019 is acceptable, but linking it to ischemia or electrolyte imbalance exceeds the data."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 648 ms. Low. Suggests reduced heart rate variability, possibly indicating autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 648\u202fms lies within normal 600\u20111000\u202fms; calling it low is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 20.4 ms. Low. Indicates reduced overall variability, consistent with autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.4\u202fms is below the \u226550\u202fms reference, correctly described as reduced overall variability."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 14.8 ms. Low. Reflects reduced short-term variability, suggesting parasympathetic withdrawal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 14.8\u202fms is below the 20\u201150\u202fms reference, correctly noted as reduced short\u2011term variability."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0. No variability. Indicates no change in heart rate, possibly due to arrhythmia or extreme autonomic suppression.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 of 0% matches data; speculation about arrhythmia or extreme autonomic suppression is beyond the measurement."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm. Elevated. Suggests increased respiratory rate, possibly due to hypoxia, anxiety, or infection.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm is within normal 12\u201120\u202fbpm; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Prolonged. May indicate increased inspiratory resistance or neuromuscular impairment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No reference range for inspiratory time; calling 1.59\u202fs prolonged and attributing pathology is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Prolonged. Suggests increased expiratory time, possibly due to obstructive lung disease or airway resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No reference range for expiratory time; describing 1.67\u202fs as prolonged and suggesting disease lacks basis."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Prolonged. May indicate prolonged pulse transit time, possibly related to increased vascular resistance or reduced cardiac output.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 451\u202fms exceeds the heuristic 150\u2011250\u202fms, so \u2018prolonged\u2019 is correct; linking it to vascular resistance or low cardiac output is speculative."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates presence of diastolic notch, which may suggest valvular pathology or increased afterload.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Presence of a dicrotic notch is reported, but interpreting it as indicating valvular pathology or increased afterload is not supported by the data."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.21. Low. Suggests reduced amplitude of diastolic notch, possibly due to decreased left ventricular function or reduced aortic pressure.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No reference range for A_dn; calling the value low and inferring reduced LV function or aortic pressure is unsupported."
+  }
+ ]
+}

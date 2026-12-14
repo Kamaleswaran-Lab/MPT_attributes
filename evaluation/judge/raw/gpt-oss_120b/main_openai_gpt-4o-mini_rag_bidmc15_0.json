@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range. This indicates tachycardia, which may be due to various factors such as fever, pain, or hypovolaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.91 bpm exceeds reference 60-100 and tachycardia explanation is generic."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142.00 ms. Within range. This suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 142\u202fms falls within reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Below range. This may indicate a short P wave, which is often a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms is within the 80\u2011120\u202fms reference, not below range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. Within range. This suggests normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms lies inside the 120\u2011200\u202fms reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. Below range. This indicates a fast heart rate, correlating with the elevated heart rate observed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 557\u202fms is below the 600\u20111000\u202fms reference and matches elevated HR."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. Below range. This suggests reduced overall heart rate variability, which may be associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is below the \u226550\u202fms reference, indicating reduced variability."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.19 ms. Below range. This indicates reduced vagal modulation, suggesting decreased parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms reference, suggesting reduced vagal tone."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.409 ratio. Below range. This indicates a relative predominance of high-frequency power, often linked to respiratory influences.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.409 is below the 0.5\u20113.0 reference, indicating HF predominance."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within range. This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min falls within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.02 s. Descriptive only. This duration is dependent on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented as descriptive only, which aligns with knowledge."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.91 s. Descriptive only. This duration may indicate normal expiratory timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described descriptively, consistent with guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range. This suggests tachycardia, consistent with the elevated heart rate observed in the ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202freference, indicating tachycardia."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. The presence of a dicrotic notch indicates normal arterial elasticity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; stating it indicates normal arterial elasticity is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 ratio. Descriptive only. This reflects wave reflection and peripheral vascular tone but lacks a validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value given with descriptive note; no reference range required."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (107.91 bpm) may indicate underlying stress or pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General comment that tachycardia may reflect stress or pathology is acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (6.74 ms) and RMSSD (7.19 ms) suggest decreased autonomic variability, potentially indicating illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and RMSSD correctly linked to reduced autonomic variability and possible illness severity."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave Duration**: The P-wave duration (87.00 ms) is below the normal range, which may be a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is not below normal range; claim of shortened P\u2011wave is inaccurate."
+  }
+ ]
+}

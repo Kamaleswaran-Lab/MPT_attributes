@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Elevated heart rate. May indicate tachycardia or stress response.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 99.83\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Prolonged QTc interval. Potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the reference 350\u2011450\u202fms, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 13.3 ms. Low variability. Suggests reduced autonomic flexibility.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.3\u202fms is well below the \u226550\u202fms normal threshold, showing low variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.149. Low LF/HF ratio. Indicates parasympathetic dominance or reduced sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.149 is below the 0.5\u20113.0 reference, correctly described as low."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm. Elevated respiratory rate. May suggest hyperventilation or respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbpm is above the 12\u201120\u202fbpm range, thus elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.49 seconds. Within normal range. Normal inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.49\u202fs lies within plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.34 seconds. Within normal range. Normal expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.34\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Elevated pulse rate. Consistent with elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 99.83\u202fbpm falls inside the normal 60\u2011100\u202fbpm range; not elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.70. Within normal range. Suggests normal arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; cannot claim it is within normal limits."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.21. Within normal range. Indicates normal vascular resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a reference range; stating it is normal is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 332.00 ms. Prolonged systolic time. May indicate increased cardiac workload.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference defining \u2018prolonged\u2019 PPG_Tsys_ms; value is plausible but cannot be labeled prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate and Respiratory Rate**: Both ECG_HR_bpm and RESP_resp_rate_Bpm are elevated, suggesting a possible stress response or underlying condition.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is elevated, but heart rate is not; the combined stress inference is only partly correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: ECG_qtc_interval_ms is prolonged, which may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc correctly linked to increased arrhythmia risk."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Vascular Indices**: PPG_SI and PPG_RI are within normal ranges, indicating stable vascular health.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Normality of PPG_SI and PPG_RI cannot be asserted due to lack of reference ranges."
+  }
+ ]
+}

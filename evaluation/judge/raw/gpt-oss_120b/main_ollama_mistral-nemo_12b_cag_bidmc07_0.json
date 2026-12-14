@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.1 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm matches data and is within the 60-100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 151 ms. Above range (>150 ms). Prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 151\u202fms is just above the 100\u2011150\u202fms heuristic range; description of possible delayed AV conduction aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 288 ms. Above range (>350 ms). Prolonged ventricular systole phase, suggesting prolonged QT interval or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase of 288\u202fms lies within the 250\u2011350\u202fms reference range, not above 350\u202fms as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 82 ms. Within reference range (80-120 ms). Normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 82\u202fms is within the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 126 ms. Above range (>160 ms). Prolonged T-wave duration, possibly indicating repolarisation abnormality or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 126\u202fms is below the 160\u2011200\u202fms reference; the bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 114 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 114\u202fms is short (below 120\u202fms), not within the 120\u2011200\u202fms normal range as claimed."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 231 ms. Within reference range (300-400 ms). Normal ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 231\u202fms is below the 300\u2011400\u202fms reference; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.5 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104.5\u202fms falls inside the 80\u2011120\u202fms normal window."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 422 ms. Above range (>350 ms). Prolonged QT interval, warranting review of electrolytes and QT-prolonging drugs.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 422\u202fms is within the 350\u2011450\u202fms reference; describing it as prolonged is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.6 ms. Above range (>450 ms). Markedly prolonged QTc (>500 ms), high risk for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 483.6\u202fms exceeds 450\u202fms but is below the >500\u202fms high\u2011risk threshold claimed; risk statement is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.6 bpm. Within reference range (12-20 bpm). Normal respiratory rate from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.58\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "...",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content not provided; placeholder assumed neutral."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.1 bpm. Within reference range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 20.07\u202fbpm is essentially at the upper limit of the 12\u201120\u202fbpm range and can be considered within normal limits."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "...",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content not provided; placeholder assumed neutral."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm. Within reference range (60-100 bpm). Normal pulse rate from PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 a.u.. No validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; statement correctly reflects uncertainty."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.31 ratio. No validated reference range for bedside PPG; compare only within patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index lacks a validated range; the bullet appropriately notes this."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "...",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content not provided; placeholder assumed neutral."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG_QTc above range**: Markedly prolonged QTc (>500 ms) is high risk for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is 483.6\u202fms (<500\u202fms); claiming markedly prolonged QTc >500\u202fms and high torsade risk is unsupported."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate**: Both ECG-derived and PPG-derived rates are within normal ranges.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is normal; however the bullet references a PPG\u2011derived respiratory rate that is not present in the data, making the statement partially inaccurate."
+  }
+ ]
+}

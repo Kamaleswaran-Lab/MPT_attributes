@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 66.82 bpm. Within normal range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG heart rate 66.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 899 ms. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 899\u202fms is physiologically plausible and within the reference range; labeling it unreliable is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 16.7 ms. Unreliable measurement (physiologically implausible value).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 16.7\u202fms is low but still within plausibility limits; it is not an implausible artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186.00 degrees. Within normal range. Normal atrial systolic phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the normal range (100\u2011150\u202fms); calling it normal is wrong and units are mislabelled."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330.00 degrees. Within normal range. Normal ventricular systolic phase.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 330\u202fms falls within the normal range, but the bullet uses incorrect unit (degrees)."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.43 bpm. Within normal range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbpm is within the reference range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (physiologically implausible value).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No SBP value is provided; claiming an unreliable implausible measurement cannot be derived from data."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement (physiologically implausible value).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No DBP value is provided; the statement about unreliability is not supported by the data."
+  }
+ ]
+}

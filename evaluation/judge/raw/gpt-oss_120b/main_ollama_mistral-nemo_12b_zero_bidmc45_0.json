@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 63.46 bpm. Within normal range (50-100 bpm). Normal heart rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value correct but reference range cited (50\u2011100) does not match knowledge base (60\u2011100)."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00\u00b0. Within normal range (90\u00b0-180\u00b0). Normal atrial systole phase.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Uses degrees instead of ms and incorrect normal range; not aligned with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 417.00\u00b0. Above normal range (<250\u00b0). Prolonged ventricular systole phase, suggesting possible left bundle branch block or other conduction abnormalities (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value exceeds heuristic range (250\u2011350\u202fms) so \u2018prolonged\u2019 is correct, but unit/normal range description is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 106.00 ms. Within normal range (80-120 ms). Normal P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration within reference 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 176.00 ms. Above normal range (<140 ms). Prolonged T wave duration, suggesting possible repolarization abnormalities or long QT syndrome (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reference range for T\u2011duration is 160\u2011200\u202fms; bullet uses wrong cutoff (<140\u202fms)."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval within reference 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 402.00 ms. Above normal range (<350 ms). Prolonged ST segment duration, suggesting possible ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST interval reference is 300\u2011400\u202fms; bullet cites <350\u202fms as normal, which is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 224.00 ms. Within normal range (180-260 ms). Normal ST segment duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST segment reference is 80\u2011120\u202fms; bullet\u2019s claimed normal range (180\u2011260\u202fms) is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 451.50 ms. Above normal range (<390 ms). Prolonged QT interval, suggesting possible long QT syndrome or other repolarization abnormalities (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "QT reference 350\u2011450\u202fms; bullet uses <390\u202fms as normal, which is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.83 ms. Above normal range (<450 ms). Corrected QT interval is prolonged, suggesting possible long QT syndrome or other repolarization abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms exceeds reference 350\u2011450\u202fms; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.85 bpm. Below normal range (>12 breaths/min). Bradycardia respiratory rate.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbpm is within normal 12\u201120\u202fbpm; bullet incorrectly calls it below normal."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.92 seconds. Within normal range (1-3 seconds). Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No explicit reference range in knowledge base; statement of \u2018normal\u2019 is reasonable but not directly sourced."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.85 seconds. Within normal range (1-4 seconds). Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same as above for expiratory time; plausible description without a defined reference."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, and **ABP_CO** are unreliable measurements due to missing or invalid data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); stating they are unreliable is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiac Conduction Abnormalities**: Prolonged ventricular systole phase, prolonged ST segment duration, and prolonged QT interval suggest possible conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Links several prolonged measurements to possible conduction abnormalities; some source measurements are inaccurate and the causal claim exceeds data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Bradycardia**: Low respiratory rate may indicate respiratory depression or other underlying conditions.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal; labeling it \u2018bradycardia respiratory rate\u2019 and implying pathology is unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate**: Normal heart rate is a positive finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate of 63.46\u202fbpm falls within normal resting range."
+  }
+ ]
+}

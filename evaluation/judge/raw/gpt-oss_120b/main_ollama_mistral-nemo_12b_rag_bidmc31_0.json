@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc31|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.03 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 84.03\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 170.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 170\u202fms exceeds the 100\u2011150\u202fms reference, correctly noted as prolonged (uncertain)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 301.00 ms. Within reference range (250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 301\u202fms lies within the 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 55.00 ms. Below reference range (80-120 ms). Short P-wave duration (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 55\u202fms is below the 80\u2011120\u202fms reference; correctly described as short (uncertain)."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 108.00 ms. Within reference range (160-200 ms). Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 108\u202fms is below the 160\u2011200\u202fms reference but reported as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 173.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 173\u202fms falls within the 120\u2011200\u202fms range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 260.00 ms. Below reference range (300-400 ms). Short ST interval (rate-related).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 260\u202fms is below the 300\u2011400\u202fms reference and correctly called short."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 150.00 ms. Within reference range (80-120 ms). Normal ST segment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 150\u202fms exceeds the 80\u2011120\u202fms reference yet described as within range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 320.00 ms. Below reference range (350-450 ms). Short QT interval (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 320\u202fms is below the 350\u2011450\u202fms reference and noted as short (uncertain)."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.94 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.94\u202fms lies within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.87 bpm. Within reference range (12-20 breaths/min). Normal surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.87\u202fbpm is inside the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.68 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.68\u202fbpm is within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.92 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.92\u202fbpm falls in the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42 a.u.. No validated reference range. Higher value loosely suggests stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for PPG SI; statement correctly notes uncertainty."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.31 ratio. No validated reference range for bedside PPG. Negative values indicate fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG RI has no validated range; description is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 374.00 ms. No validated reference range. Normal pulse systolic time (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference for PPG systolic time; the bullet appropriately labels it uncertain."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 342.00 ms. No validated reference range. Normal pulse diastolic time (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference for PPG diastolic time; uncertainty is correctly indicated."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 454.00 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG PAT 454\u202fms exceeds the 150\u2011250\u202fms heuristic range but is reported as normal."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial systole phase prolonged**: Prolonged atrial systole phase may indicate delayed AV conduction or interatrial conduction delay, but interpretation is uncertain due to short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation of prolonged atrial systole phase with uncertainty aligns with knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate**: Both heart rate and respiratory rate are within normal ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges as shown by the data."
+  }
+ ]
+}

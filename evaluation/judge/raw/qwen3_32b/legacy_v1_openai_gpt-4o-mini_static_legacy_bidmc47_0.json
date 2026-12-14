@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc47|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 83.57 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 266 ms (typical range: 350-450 ms) \u2014 Prolonged QT interval, potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 266 ms, which is below the reference range of 350-450 ms. The interpretation of a prolonged QT interval is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms (typical range: 350-450 ms) \u2014 Significantly shortened QTc, may indicate increased risk for cardiac events.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 296.67 ms, which is below the reference range of 350-450 ms. The bullet incorrectly states it as 'significantly shortened QTc' when it is actually within the lower end of the reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 108.23 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 108.23 mmHg, which is within the reference range of 90-140 mmHg. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 56.65 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure, may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 56.65 mmHg, which is below the reference range of 60-90 mmHg. The interpretation of decreased diastolic blood pressure is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm (typical range: 12-20 bpm) \u2014 Elevated respiratory rate, potential tachypnea indicating distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.99 bpm, which is above the reference range of 12-20 bpm. The interpretation of elevated respiratory rate is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.35 s (uncertain) \u2014 Inspiratory time appears within normal limits but requires context for full assessment.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.35 s, but the reference range is not defined. The statement is correct in noting the uncertainty, but the 'within normal limits' part is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.57 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 83.57 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 105 ms (typical range: 150-250 ms) \u2014 Shortened pulse arrival time, may indicate increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 105 ms, which is below the reference range of 150-250 ms. The interpretation of shortened pulse arrival time is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval** and **shortened QTc** may pose a risk for arrhythmias; further cardiac evaluation recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement is partially correct. The QT interval is prolonged, but the QTc is not significantly shortened. The interpretation of 'shortened QTc' is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased diastolic blood pressure** could indicate potential hemodynamic instability; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement correctly identifies the decreased diastolic blood pressure and the potential for hemodynamic instability."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** suggests possible respiratory distress; consider further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement correctly identifies the elevated respiratory rate and suggests further assessment."
+  }
+ ]
+}

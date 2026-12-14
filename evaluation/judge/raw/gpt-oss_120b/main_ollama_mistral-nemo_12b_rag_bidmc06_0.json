@@ -1,0 +1,219 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 ms. Above reference range (prolonged atrial systole phase, uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the 100\u2011150\u202fms heuristic range; described as prolonged and uncertain."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 ms. Above reference range (prolonged ventricular systole phase). May indicate prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 185\u202fms is below the 250\u2011350\u202fms reference, not above."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 37.00 ms. Below reference range (short P-wave duration, uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms is well below the 80\u2011120\u202fms range; correctly noted as short."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 40.00 ms. Below reference range (short T-wave duration, usually delineation limits).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 40\u202fms is below the 160\u2011200\u202fms reference; correctly described as short."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Within normal range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the normal 120\u2011200\u202fms range, but bullet says it is within normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 170.00 ms. Above reference range (long ST interval contributes to QT prolongation).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 170\u202fms is below the 300\u2011400\u202fms reference; bullet incorrectly calls it long."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 128.00 ms. Above reference range (long ST segment, may occur with hypocalcaemia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 128\u202fms exceeds the 80\u2011120\u202fms range; correctly noted as prolonged."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above reference range (prolonged QT interval). Consider QTc correction and review for QT-prolonging drugs.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms is above the 350\u2011450\u202fms reference; correctly identified as prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Not available (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc not available (nan) matches the data."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 bpm. Within normal range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.47\u202fbpm is just above the 12\u201120\u202fbpm normal range; bullet says within normal, a minor inaccuracy."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Not available in reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference range; bullet correctly notes lack of reference."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Not available in reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no reference range; bullet correctly notes lack of reference."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31 a.u.. Not available in reference range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; bullet correctly states uncertainty."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09 ratio. Not available in reference range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated reference; bullet correctly states uncertainty."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 373.00 ms. Above reference range (prolonged systolic time, rate dependent).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for systolic time; stating it is \u2018above reference\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 361.00 ms. Within normal range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference range; claiming it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Above reference range (long pulse arrival time). May indicate slower pulse-wave propagation or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 585\u202fms exceeds the 150\u2011250\u202fms heuristic range; bullet correctly notes it as long with possible interpretations."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: Dicrotic notch present.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence matches the categorical data (True)."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.08 a.u.. Not available in reference range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude has no reference; bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 5.48 a.u.. Not available in reference range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope has no reference; bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.47 a.u.. Not available in reference range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular**: Prolonged atrial systole phase, prolonged ventricular systole phase, short P-wave duration, and prolonged QT interval warrant further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Insight lists prolonged ventricular systole phase, which is incorrect (the value is short), making the statement contradictory."
+  },
+  {
+   "bullet": 25,
+   "section": "insights",
+   "text": "\u2705 **Respiratory**: Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory insight correctly states normal respiratory rate."
+  }
+ ]
+}

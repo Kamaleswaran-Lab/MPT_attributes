@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=81.74 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within the reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=162 ms (typical 100-150ms) \u2013 Slightly prolonged atrial systole phase (uncertain). May warrant further investigation if clinically relevant.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is above the heuristic range, correctly described as slightly prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=185 ms (typical 250-350ms) - Ventricular systole phase is shortened, potentially indicating altered ventricular function (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase is below the reference range and is accurately called shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=nan \u2013 QTc interval unavailable; critical for assessing arrhythmia risk. \u26a0\ufe0f **Requires calculation and assessment.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is missing (nan) as shown in the data; statement reflects that."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=112 ms - Within a reasonable range, but limited data (n=1) makes interpretation difficult. \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value lies within the reasonable range and limitation note is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=185 ms \u2013 Elevated RMSSD suggests increased parasympathetic activity; may reflect fitness or relaxation state (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD of 185\u202fms far exceeds the reference (20\u201150\u202fms); knowledge base states high values likely reflect ectopy, not increased parasympathetic tone."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=109.4 mmHg (typical 90-140 mmHg) \u2705 - Systolic blood pressure is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is within the adult resting range and described correctly."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "ABP_DBP: median=48.54 mmHg (typical 60-90 mmHg) \u2013 Diastolic blood pressure is low, potentially indicating hypotension or vasodilation. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is below the reference range; interpretation as low is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.96 bpm (typical 12-20 breaths/min) \u2705 - Respiratory rate is slightly elevated but within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate matches data and sits at the upper edge of normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 qSOFA respiratory rate assessment could not be performed due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is indeed unavailable in the dataset."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_PR: median=81.74 bpm (matches ECG HR) \u2705 - Pulse rate confirms heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate equals ECG HR as reported; statement is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.31 \u2013 Arterial stiffness index within a typical range, but interpretation is context-dependent. \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming a \u2018typical range\u2019 is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=585 ms (typical 150-250ms) - Pulse arrival time is prolonged, suggesting reduced arterial compliance and potentially increased stiffness. \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is markedly prolonged, which may suggest reduced compliance, but the knowledge base adds a device\u2011delay caveat that is omitted."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2013 Dicrotic notch present, which can be normal but may also indicate vascular changes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch is correctly reported; interpretation is cautious."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **QTc Interval Missing:** The lack of a QTc interval calculation is a critical concern requiring immediate attention to assess arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Highlighting missing QTc as a concern is appropriate and does not overstep."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended pulse arrival time suggests arterial stiffness, potentially linked to age or underlying vascular disease. Further investigation may be warranted.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same PAT interpretation as bullet\u202f13; lacks device\u2011delay disclaimer."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\ud83d\udccc **Low Diastolic Blood Pressure:** The low diastolic blood pressure should be investigated for potential causes and clinical significance. **Note:** Data limitations (small sample sizes, missing values) significantly impact the reliability of these interpretations. A more comprehensive dataset is n",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low diastolic pressure flagged for investigation aligns with the data and knowledge base."
+  }
+ ]
+}

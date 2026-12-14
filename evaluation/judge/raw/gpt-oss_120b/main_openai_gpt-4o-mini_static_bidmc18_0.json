@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.23 bpm (elevated vs typical resting range of ~60-100 bpm). Indicates potential tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 90.23\u202fbpm is within the normal 60\u2011100\u202fbpm range; calling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.17 ms (normal vs typical range of ~350-450 ms). QTc is within acceptable limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409\u202fms lies inside the reference 350\u2011450\u202fms range and is correctly described as normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 5.43 ms (decreased vs typical >50 ms). Suggests reduced autonomic variability, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 5.43\u202fms is far below the \u226550\u202fms guideline, so reduced autonomic variability is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.87 (elevated vs typical ~0.5-3). Indicates a sympathetic dominance in autonomic balance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "LF/HF ratio 2.87 falls within the cited 0.5\u20113 range; labeling it elevated and implying sympathetic dominance is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm (normal vs typical resting range of ~12-20 bpm). Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbpm is within the normal 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.65 s (uncertain). Inspiratory time appears normal but lacks comparative data.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference range; stating it appears normal adds an unsupported judgment."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.09 bpm (elevated vs typical resting range of ~60-100 bpm). Pulse rate aligns with heart rate findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 90.09\u202fbpm is within the normal 60\u2011100\u202fbpm range; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.05 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference for PPG_SI; describing it as elevated and implying increased stiffness lacks basis."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 488.00 ms (elevated vs typical range of ~150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly interpreted as prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (90.23 bpm) may require further evaluation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate of 90.23\u202fbpm is not elevated; labeling it tachycardia is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (5.43 ms) indicates potential autonomic dysfunction, warranting further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly signals reduced HRV and possible autonomic dysfunction."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Elevated PPG_SI (2.05) and prolonged pulse arrival time (488.00 ms) suggest vascular health concerns.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Conclusion relies on PPG_SI, which lacks a reference; the PAT finding is valid but overall stiffness claim is only partially justified."
+  }
+ ]
+}

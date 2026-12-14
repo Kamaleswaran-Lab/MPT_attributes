@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. High. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm and within the plausibility limits (25-250 bpm). The interpretation of tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00\u00b0. Within normal range (140\u00b0 - 220\u00b0). Normal atrial activation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The reference range for ECG_atrialSys_phase is 100-150 ms, not 140\u00b0-220\u00b0. The value of 161.00 ms is above the reference range and should be flagged as elevated, not within normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 292.00\u00b0. Elevated (>270\u00b0). Delayed ventricular depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 292.00 ms, which is above the reference range of 250-350 ms. The interpretation of elevated and delayed ventricular depolarization is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Within normal range (50 ms - 120 ms). Normal P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 63.00 ms, which is within the reference range of 80-120 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 82.00 ms. Elevated (>45 ms). Prolonged QRS complex.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_T_duration is 82.00 ms, which is within the reference range of 160-200 ms. The claim that it is elevated and indicates prolonged QRS complex is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 154.00 ms. Within normal range (120 ms - 200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 154.00 ms, which is within the reference range of 120-200 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 270.00 ms. Elevated (>240 ms). Prolonged ST segment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_st_interval_ms is 270.00 ms, which is below the reference range of 300-400 ms. The claim that it is elevated is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 335.00 ms. Elevated (>300 ms). Prolonged QT interval (uncertain due to missing heart rate correction).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 335.00 ms, which is within the reference range of 350-450 ms. The claim that it is elevated is incorrect. However, the note about missing heart rate correction is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 401.64 ms. Elevated (>450 ms). Prolonged QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is above the reference range of 350-450 ms. The interpretation of elevated is correct, but the knowledge base states that values above 500 ms are high risk, not 450 ms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.43 bpm. Low (<25 bpm). Decreased heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 17.43 bpm, which is within the reference range of 12-20 bpm. The claim that it is low is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 bpm. Low (<18 bpm). Bradypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 bpm, which is within the reference range of 12-20 bpm. The interpretation of low is incorrect, but the value is close to the lower end of the range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.64 s. Within normal range (1 - 2 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.64 s, which is within the reference range of 0.3-10 s. The interpretation is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range (1 - 2 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.67 s, which is within the reference range of 0.3-15 s. The interpretation is correct."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are missing. Unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP, ABP_DBP, and ABP_MAP are missing, and the interpretation that they are unreliable is correct."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: Not available due to missing systolic and diastolic blood pressure values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_PP_ABP is not available due to missing systolic and diastolic blood pressure values. The interpretation is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_CO**: Not available due to missing systolic and diastolic blood pressure values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO is not available due to missing systolic and diastolic blood pressure values. The interpretation is correct."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 102.39 bpm, indicating possible cardiac stress or disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia is supported by the ECG_HR_bpm value of 102.39 bpm, which is above the reference range."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval**: QTc interval of 401.64 ms suggests potential risk for ventricular arrhythmias (uncertain due to missing heart rate correction).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about prolonged QT interval is partially supported. The QTc interval is 401.64 ms, which is above the reference range, but the note about missing heart rate correction is incorrect since QTc is already corrected."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Normal atrial activation**: Atrial depolarization phase is within normal range at 161.00\u00b0.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The insight about normal atrial activation is contradicted. The ECG_atrialSys_phase is 161.00 ms, which is above the reference range of 100-150 ms and should be flagged as elevated."
+  }
+ ]
+}

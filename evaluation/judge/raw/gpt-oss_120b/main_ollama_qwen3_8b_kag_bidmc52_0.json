@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|kag|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "kag",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. above reference range. Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the 60\u2011100\u202fbpm reference range; interpretation of possible causes matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 153.00 ms. below reference range. Shortened ventricular systole phase; often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 153\u202fms is below the 250\u2011350\u202fms reference; rate\u2011related shortening is correctly described."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 201.00 ms. below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 201\u202fms is below the 350\u2011450\u202fms range; note about rate dependence matches knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.00 ms. below reference range. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is far below the \u226550\u202fms reference and interpretation aligns with KB."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.78 ms. below reference range. Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.78\u202fms is below the 20\u201150\u202fms range; reduced parasympathetic tone description is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.0639 ratio. below reference range. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0639 is below the 0.5\u20113.0 reference; interpretation of HF predominance matches KB."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0 %. below reference range. pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference; statement about commonality in older adults is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 114.72 bpm. above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 114.72\u202fbpm exceeds 60\u2011100\u202fbpm range; fast peripheral rate description is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.55\u202fbreaths/min lies within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 breaths/min. within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.32\u202fbreaths/min is within the 12\u201120\u202freference range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 s. no validated reference range (descriptive only).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; descriptive label is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. no validated reference range (descriptive only).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; description is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 315.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms exceeds the 150\u2011250\u202fms heuristic, but knowledge cautions that absolute values are uncertain; interpretation should note this uncertainty."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 303.00 ms. no validated reference range (descriptive only).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no validated reference; statement is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 222.00 ms. no validated reference range (descriptive only).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time also lacks a reference; description is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: 1.00. no validated reference range (descriptive only).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is binary with no reference range; statement is appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally Reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are low; rule R_GLOBAL_LOW_HRV supports the insight without overreaching."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Shortened QT and Ventricular Systole**: ECG HR is above reference range, QT is below reference range, and ventricular systole is shortened, suggesting tachycardia-related changes .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia with short QT and ventricular systole aligns with rate\u2011related changes per knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rates Concordant**: RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and ECG-derived respiratory rates differ by <2\u202fbreaths/min; rule R_RESP_EDR_CONCORDANCE confirms concordance."
+  }
+ ]
+}

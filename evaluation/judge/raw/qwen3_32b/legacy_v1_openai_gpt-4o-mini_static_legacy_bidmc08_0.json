@@ -1,0 +1,99 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc08|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 99.83 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms (elevated vs typical range of 350-450 ms). Clinical significance: Prolonged QTc may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 470.03 ms, which is above the reference range of 350-450 ms. The interpretation of prolonged QTc is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 13.3 ms (decreased vs typical >50 ms). Clinical significance: Suggests reduced autonomic variability, potentially indicating stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 13.3 ms, which is below the reference range of >=50 ms. The interpretation of reduced autonomic variability is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 80.6% (elevated vs typical range of 10-30%). Clinical significance: High parasympathetic activity, which may indicate good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 80.6%, which is above the reference range of 5-30%. The interpretation of 'high parasympathetic activity' is incorrect because high pNN50 in critically ill patients usually reflects irregular rhythm or artifact, not high vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm (elevated vs typical range of 12-20 bpm). Clinical significance: Indicates potential tachypnea, which may suggest respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.31 bpm, which is above the reference range of 12-20 bpm. The interpretation of tachypnea is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 99.83 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.70 (elevated; typical values not provided). Clinical significance: Suggests increased arterial stiffness, which may be a risk factor for cardiovascular events.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.70, but the knowledge base states that PPG_SI has no validated reference range and is descriptive only. The interpretation of 'increased arterial stiffness' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Indicates slower pulse wave propagation, suggesting more compliant arteries.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 442.00 ms, which is above the reference range of 150-250 ms. The interpretation of 'slower pulse wave propagation, suggesting more compliant arteries' is incorrect because the knowledge base states that absolute PAT values are uncertain and should not be interpreted as definite arteria"
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (99.83 bpm) and prolonged QTc (470.03 ms) warrant further investigation for potential cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia and prolonged QTc is consistent with the data and the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate**: Elevated respiratory rate (21.31 bpm) may indicate underlying respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about elevated respiratory rate is consistent with the data and the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **High Vagal Tone**: Elevated pNN50 (80.6%) suggests good parasympathetic activity, which is generally favorable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The insight about 'high vagal tone' is contradicted by the knowledge base, which states that very high pNN50 in critically ill patients usually reflects irregular rhythm or artifact, not high vagal tone."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 66.82 bpm. Within normal range (50-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 66.82\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186.00\u00b0. Within normal range (140\u00b0-220\u00b0). Normal atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the reference range 100\u2011150\u202fms; the report\u2019s normal claim is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330.00\u00b0. Above normal range (300\u00b0-50\u00b0). Prolonged ventricular systole phase, may indicate right bundle branch block (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 330\u202fms lies within the reference range 250\u2011350\u202fms, not prolonged as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 72.00 ms. Within normal range (60-120 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 72\u202fms is below the reference range 80\u2011120\u202fms; claiming normal is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 134.00 ms. Above normal range (80-120 ms). Prolonged T wave duration, may indicate prolonged repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 134\u202fms is below the reference range 160\u2011200\u202fms, yet reported as prolonged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 166.50 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms is within the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 299.00 ms. Above normal range (80-140 ms). Prolonged ST segment, may indicate ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 299\u202fms is just below the lower limit of the reference range 300\u2011400\u202fms; also wrong reference values used."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 166.00 ms. Within normal range (70-130 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 166\u202fms exceeds the reference range 80\u2011120\u202fms; reporting it as normal is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 899 ms. Within normal range (>500 ms). Normal mean NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 899\u202fms lies within the reference range 600\u20111000\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 16.7 ms. Within normal range (<50 ms). Normal SDNN, indicating normal heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 16.7\u202fms is below the normal threshold \u226550\u202fms; the report incorrectly calls it normal."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 66.74 ms. Within normal range (60-80 ms). Normal pulse arrival time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse rate 66.74\u202fbpm is within the reference range, but the bullet mistakenly uses \u201cms\u201d as unit and a narrower range (60\u201180)."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.43 bpm. Below normal range (12-20 bpm). Decreased respiratory rate, may indicate hypoventilation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbpm is within the normal range 12\u201120\u202fbpm; reporting it as below normal is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.39 s. Within normal range (1-2 s). Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.39\u202fs falls within physiological plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range (1-2 s). Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.67\u202fs is also within plausible limits."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable. Unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP features are NaN/unavailable; stating they are unavailable is accurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Ventricular Systole Phase**: Prolonged ventricular systole phase may indicate right bundle branch block.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Ventricular systole phase is not prolonged, and suggesting right bundle branch block is speculative diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ST Segment Duration**: Prolonged ST segment may indicate ischemia or other cardiac abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment duration (166\u202fms) exceeds its reference range, so noting possible ischemia as a tentative interpretation is acceptable."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate**: Decreased respiratory rate may indicate hypoventilation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal; claiming it is decreased and may indicate hypoventilation is unfounded."
+  }
+ ]
+}

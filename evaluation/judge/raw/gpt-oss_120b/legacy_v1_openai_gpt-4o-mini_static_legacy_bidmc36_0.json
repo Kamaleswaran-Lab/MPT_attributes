@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc36|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 72.82 bpm (normal range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.99 ms (elevated; typical range: 350-450 ms) \u2014 Prolonged QTc may increase risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation and potential arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 24.9 ms (decreased; typical: >50 ms) \u2014 Low HRV suggests reduced autonomic variability, potentially indicating stress or health issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 24.9\u202fms is below the \u226550\u202fms reference, reflecting reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 4.71% (decreased; typical: ~10-20% in middle-aged) \u2014 Low parasympathetic activity, indicating potential autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.71\u202f% is below the KB\u2019s \u22655\u202f% threshold; the cited \u201c~10\u201120\u202f%\u201d typical range is not in the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.62 bpm (normal range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.63 s (uncertain) \u2014 Inspiratory time within expected limits (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.63\u202fs has no validated reference; stating it is within expected limits (uncertain) is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 72.82 bpm (normal range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.58 (uncertain) \u2014 Arterial stiffness index; interpretation uncertain without typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; marking interpretation as uncertain aligns with KB."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 469.00 ms (elevated; typical: ~150-250 ms) \u2014 Increased pulse arrival time suggests reduced arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 469\u202fms is far above the 150\u2011250\u202fms heuristic and, per G_PAT_DEVICE_DELAY, should be treated as uncertain\u2014not interpreted as reduced arterial compliance."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged **QTc interval** may necessitate further cardiac evaluation to assess arrhythmia risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc prolongation is factual; recommending further cardiac evaluation exceeds the data\u2011driven scope."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Low **HRV** and **pNN50** indicate potential autonomic dysfunction, warranting lifestyle or clinical interventions.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Low HRV and pNN50 are correctly described, but suggesting lifestyle or clinical interventions goes beyond pure measurement interpretation."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 Normal **heart rate** and **respiratory rate** suggest stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges, supporting a statement of stable function."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=81.19 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=81.19 is within the reference range of 60-100 bpm and is correctly labeled as normal heart rate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=416.00 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms median=416.00 is within the reference range of 350-450 ms and is not prolonged. The claim that it is prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=489.73 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=489.73 is above the reference range of 350-450 ms and is correctly labeled as prolonged. However, the interpretation of 'potential risk of arrhythmia or cardiac conduction delay' is speculative and not directly supported by the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=144 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: potential concern for decreased heart rate variability",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=144 is well above the reference range of >=50 ms and is not 'lower values may indicate reduced autonomic variability.' The claim is incorrect and contradicts the data."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=121.18 (uncertain) - elevated (>140 mmHg) + Clinical significance: potential risk of hypertension",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP median=121.18 is within the reference range of 90-140 mmHg and is not elevated. The claim that it is elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.99 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=13.99 is within the reference range of 12-20 breaths/min and is correctly labeled as normal respiratory rate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.95 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time median=1.95 is within the physiological plausibility limits of 0.3-10 s and is correctly labeled as within typical range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=80.00 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=80.00 is within the reference range of 60-100 bpm and is correctly labeled as normal pulse rate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.21 (uncertain) - higher values often seen in better peripheral perfusion + Clinical significance: potential concern for decreased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=1.21 is correctly labeled as uncertain, but the interpretation of 'higher values often seen in better peripheral perfusion' is not supported by the knowledge base. The knowledge base states that PPG_SI has no validated reference range and must be interpreted as uncertain."
+  }
+ ]
+}

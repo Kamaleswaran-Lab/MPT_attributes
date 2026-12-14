@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 76.53\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 179.00 ms. Above reference range. Prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 179\u202fms exceeds the 100\u2011150\u202fms reference (but within plausibility), correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 52.00 ms. Below reference range. Short P-wave duration, treat as uncertain due to single-lead ECG delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52\u202fms is below the 80\u2011120\u202fms reference; uncertainty due to single\u2011lead ECG is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Below reference range. Short PR interval, may indicate pre-excitation or junctional/ectopic atrial rhythm; confirm on 12-lead ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the 120\u2011200\u202fms reference; possible pre\u2011excitation noted and recommendation for 12\u2011lead confirmation aligns with guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 165.00 ms. Above reference range. Long ST segment, may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 165\u202fms exceeds the 80\u2011120\u202fms reference; association with hypocalcaemia is consistent with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms is above the 350\u2011450\u202fms reference; warning about torsade risk follows the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN (value)**: 28.13 ms. Below reference range. Low SDNN indicates reduced overall autonomic variability, associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN \u224828\u202fms is below the \u226550\u202fms reference; interpretation of reduced variability matches the guide."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50 (value)**: 1.06 %. Below reference range. Reduced vagal modulation, common in older adults and autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.06\u202f% is below the \u22655\u202f% reference; statement about reduced vagal modulation is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s. No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; descriptive wording is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a validated reference; description is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.24 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.24\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Above reference range. Long pulse arrival time suggests slower propagation or long pre-ejection period; interpret absolute values as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 468\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as uncertain and indicating slower propagation follows the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular concerns**: Prolonged atrial systole phase, short PR interval, prolonged QTc, reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises observed abnormalities (prolonged atrial phase, short PR, prolonged QTc, low HRV) without making diagnostic claims."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Reliable heart rate measurement**: ECG heart rate and PPG pulse rate agree within 5 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <1\u202fbpm, satisfying the concordance rule; statement is accurate."
+  }
+ ]
+}

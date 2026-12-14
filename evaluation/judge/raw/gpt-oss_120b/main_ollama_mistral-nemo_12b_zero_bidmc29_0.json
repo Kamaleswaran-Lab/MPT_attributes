@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Above reference range of 60-100 bpm. Tachycardia, likely due to physical exertion or stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 90.36\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above; tachycardia claim is wrong."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 160.00 ms. Below lower limit of normal (180-240 ms). Shortened atrial systole phase, possibly indicating left atrial enlargement or dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 160\u202fms falls inside the 100\u2011150\u202fms reference; bullet uses incorrect normal limits (180\u2011240\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 333.00 ms. Within normal range (270-390 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 333\u202fms is within the correct reference (250\u2011350\u202fms); bullet\u2019s stated range is slightly off but interpretation of \u2018within normal\u2019 is acceptable."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 47.00 ms. Within normal range (110-120 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 47\u202fms is far below the 80\u2011120\u202fms reference; bullet incorrectly says it is normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89.00 ms. Above upper limit of normal (65-85 ms). Prolonged QT interval, suggesting possible risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 89\u202fms is well below the 160\u2011200\u202fms reference; bullet\u2019s range and claim of prolongation are wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within normal range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms lies within the 120\u2011200\u202fms reference; interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 288.00 ms. Above upper limit of normal (240-270 ms). Prolonged ST segment, suggestive of ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 288\u202fms is below the 300\u2011400\u202fms reference; bullet\u2019s stated normal limits are incorrect and it mislabels it as prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 383.00 ms. Above upper limit of normal (350-450 ms). Prolonged QT interval, suggesting possible risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 383\u202fms falls within the 350\u2011450\u202fms reference; bullet incorrectly says it is above the upper limit."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 439.45 ms. Above upper limit of normal (400 ms). Corrected QT interval is prolonged, indicating potential risk for ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 439.45\u202fms is inside the 350\u2011450\u202fms reference; stating it is above 400\u202fms and prolonged conflicts with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.63 bpm. Within normal range (10-25 bpm).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 19.63\u202fbpm is within both the KB range (12\u201120) and the bullet\u2019s broader range; minor mismatch in cited reference limits."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 bpm. Within normal range (12-20 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbpm lies within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.62 seconds. Within normal range (1.5-2.5 seconds).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for inspiratory time is provided in the knowledge base; bullet\u2019s claimed range is not sourced."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.51 seconds. Within normal range (1.5-3 seconds).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a reference range in the KB; bullet\u2019s stated normal limits are unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, and **ABP_CO** are unreliable measurements due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), so labeling them unreliable is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated, likely due to physical exertion or stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 90.36\u202fbpm is not tachycardic (>100\u202fbpm); the insight attributes cause without data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: Corrected QT interval is prolonged, indicating potential risk for ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is within normal limits; claiming it is prolonged and a risk for arrhythmia is unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged ST Segment**: Prolonged ST segment suggests possible ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval is not prolonged; bullet incorrectly suggests ischemia."
+  }
+ ]
+}

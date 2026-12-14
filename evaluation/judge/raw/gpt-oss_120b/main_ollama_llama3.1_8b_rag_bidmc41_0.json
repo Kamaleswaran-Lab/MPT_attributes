@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "81.19\u202fbpm lies within the reference range 60\u2011100\u202fbpm; statement is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 416 ms. Above reference range (350-450 ms). Prolonged QT interval; may accompany repolarisation abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 416\u202fms is within the 350\u2011450\u202fms reference range, not above it; claiming prolongation is incorrect and suggests pathology."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 bpm. Below reference range (12-20 breaths/min). Bradypnoea; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate of 13.99\u202fbpm falls within the 12\u201120\u202fbpm range; labeling it as bradypnoea is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 48.68 bpm. Below reference range (12-20 breaths/min). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate of 48.68\u202fbpm exceeds the 12\u201120\u202fbpm range; stating it is below reference is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 121.18 mmHg. Above reference range (90-140 mmHg). Hypertension; consider potential causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Systolic BP of 121.18\u202fmmHg is within the 90\u2011140\u202fmmHg range; describing it as hypertension is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Below reference range (60-90 mmHg). Low diastolic pressure; may suggest vasodilation or aortic run-off.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic BP of 37.44\u202fmmHg is below the 60\u201190\u202fmmHg reference; interpretation that low DBP may indicate vasodilation or aortic run\u2011off aligns with knowledge base."
+  }
+ ]
+}

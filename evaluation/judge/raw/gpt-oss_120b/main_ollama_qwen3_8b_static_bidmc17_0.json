@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 77.02 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 77 bpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 217.60 ms (elevated vs typical resting range) \u26a0\ufe0f (may indicate prolonged QTc, possibly due to medication or electrolyte imbalance)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217\u202fms is below the 350\u2011450\u202fms reference; the bullet incorrectly calls it elevated and suggests prolonged QTc risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Median = 250 ms (elevated vs typical range) \u2705 (suggests increased vagal activity)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 250\u202fms is indeed far above the normal range, but interpreting it as increased vagal activity ignores guidance that such high values likely reflect ectopy/artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Median = 63.3% (elevated vs typical range) \u2705 (suggests increased parasympathetic variability)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 63.3\u202f% is elevated relative to the \u22655\u202f% reference, yet attributing it to increased parasympathetic tone is unsupported for critically ill recordings."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 495 ms (prolonged vs typical range) \u26a0\ufe0f (suggests increased pulse arrival time, possibly indicating arterial stiffness or hypotension)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 495\u202fms exceeds the 150\u2011250\u202fms heuristic, but absolute values are deemed uncertain; suggesting arterial stiffness or hypotension overreaches the data."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that SBP for qSOFA is unavailable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.32 bpm (elevated vs typical resting range) \u26a0\ufe0f (tachypnea may indicate distress or metabolic acidosis)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.32\u202fbpm lies within the normal 12\u201120\u202fbpm range; labeling it elevated/tachypneic is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.86 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.86\u202fs is plausible and described as typical."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.46 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.46\u202fs is plausible and described as typical."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that qSOFA respiratory component is unavailable."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 78.53 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 78.53\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median = 0.43 (within typical range) \u2705 (suggests moderate peripheral perfusion)",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range for AC amplitude; stating it is \u2018within typical range\u2019 and implies moderate perfusion is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 495 ms (prolonged vs typical range) \u26a0\ufe0f (suggests increased pulse arrival time, possibly indicating arterial stiffness or hypotension)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Same as bullet\u202f5: value exceeds heuristic range but interpretation of stiffness/hypotension overreaches guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: Sample = 'False' (no dicrotic notch) (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly reports absence of dicrotic notch and notes uncertainty per knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (217.60 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217\u202fms is not prolonged; claiming risk for arrhythmias is inaccurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (495 ms) may suggest arterial stiffness or hypotension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Absolute PAT value cannot be interpreted as stiffness or hypotension per guidance; the insight overreaches."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (18.32 bpm) may indicate early signs of respiratory distress or metabolic imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.32\u202fbpm is normal; labeling it elevated and suggesting distress is incorrect."
+  }
+ ]
+}

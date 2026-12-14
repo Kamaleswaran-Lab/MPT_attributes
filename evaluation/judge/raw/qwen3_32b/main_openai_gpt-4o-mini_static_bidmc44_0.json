@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm (elevated vs typical resting range of ~60-100 bpm). Indicates potential tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.05 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate and potential tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 171.00 ms (elevated vs typical range of ~100-150 ms). Suggests prolonged atrial systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 171.00 ms, which is above the reference range of 100-150 ms. The interpretation of prolonged atrial systole is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 40.00 ms (decreased vs typical range of ~80-120 ms). Indicates shortened P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 40.00 ms, which is below the reference range of 80-120 ms. The interpretation of shortened P wave duration is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms (prolonged vs typical range of ~350-450 ms). Suggests significant risk for arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 183.67 ms, which is below the reference range of 350-450 ms. The interpretation of prolonged QTc is incorrect. The QTc is actually shortened, not prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms (elevated vs typical >50 ms). Indicates good overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 132 ms, which is above the reference range of >=50 ms. The interpretation of elevated HRV and good overall heart rate variability is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 17.8% (elevated vs typical range of ~10-20% in middle-aged). Suggests good parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 17.8%, which is above the reference range of >=5%. The interpretation of elevated pNN50 and good parasympathetic activity is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 bpm (normal vs typical resting range of ~12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.58 bpm, which is within the reference range of 12-20 bpm. The interpretation of normal respiratory function is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 2.11 s, but no reference range is provided in the knowledge base. The interpretation of 'uncertain' is reasonable, but the bullet lacks a clear basis for further context."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm (normal vs typical resting range of ~60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.77 bpm, which is within the reference range of 60-100 bpm. The interpretation of normal pulse rate and consistency with heart rate findings is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 7.44, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of elevated SI and increased arterial stiffness is speculative and unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms (elevated vs typical range of ~150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 455.00 ms, which is above the reference range of 150-250 ms. The interpretation of elevated PAT and slower pulse wave propagation is incorrect. The knowledge base explicitly states that absolute PAT values should not be interpreted as definite arterial compliance."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (183.67 ms) poses a significant risk for arrhythmias and requires monitoring.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet states that the QTc interval is prolonged (183.67 ms), but the reference range for QTc is 350-450 ms. The QTc is actually shortened, not prolonged. The interpretation of significant risk for arrhythmias is therefore incorrect."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated heart rate** (91.05 bpm) and prolonged atrial systole (171.00 ms) may indicate underlying cardiac stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The elevated heart rate (91.05 bpm) and prolonged atrial systole (171.00 ms) are both supported by the data and the knowledge base. The interpretation of potential cardiac stress is reasonable."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Good heart rate variability** (SDNN 132 ms) and parasympathetic activity (pNN50 17.8%) suggest a resilient autonomic response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The HRV_HRV_SDNN (132 ms) and HRV_HRV_pNN50 (17.8%) are both above their reference ranges, indicating good heart rate variability and parasympathetic activity. The interpretation is accurate."
+  }
+ ]
+}

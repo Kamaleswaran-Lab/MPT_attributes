@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm value matches patient data and is within the reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 434.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 434\u202fms is within the 350\u2011450\u202fms reference range, not above it; claiming prolongation is incorrect and implies a diagnosis."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Above reference range (350-450 ms) and plausibility limit (250-700 ms). Markedly prolonged QTc, which increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc of 470.26\u202fms exceeds the 350\u2011450\u202fms range, but \u201cmarkedly prolonged\u201d (\u2265500\u202fms) is not met; recommendation to review drugs/electrolytes goes beyond data."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.45 bpm. Within reference range (12-20 breaths/min) but note that this is an ECG-derived respiratory rate, which is a surrogate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate matches patient data and falls within the reference range, with appropriate caveat about surrogate nature."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm. Below reference range (12-20 breaths/min). Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP_resp_rate_Bpm of 14.84\u202fbpm is within the 12\u201120\u202fbpm range, not below; the suggested causes are speculative."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Above plausibility limit (80-600 ms) and within the reported range of 150-250 ms for pulse arrival time. Uncertain interpretation due to device/filter delays between ECG and PPG channels.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT of 468\u202fms exceeds the 150\u2011250\u202fms reference range (not within it) though it is within plausibility limits; statement about being \u201cwithin\u201d the reference range is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_CO**: Not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO is indeed not available in the patient data, matching the bullet."
+  }
+ ]
+}

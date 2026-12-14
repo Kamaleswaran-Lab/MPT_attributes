@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=102.39 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, infection, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=401.64 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged QTc may increase risk of arrhythmias; further evaluation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is above the reference range of 350-450 ms. The interpretation of prolonged QTc is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=95 ms (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 95 ms, which is within the reference range of >=50 ms but at the lower end. The interpretation of reduced HRV is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=121 ms (elevated vs typical resting range) \u2705 \u2013 Suggests increased vagal activity, possibly due to parasympathetic dominance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 121 ms, which is above the reference range of 20-50 ms. The interpretation of increased vagal activity is contradicted by the knowledge base, which states that high RMSSD in critically ill adults often reflects ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=480 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may indicate increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480 ms, which is above the reference range of 150-250 ms. The interpretation of prolonged pulse arrival time is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.43 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may suggest hypoxia, anxiety, or metabolic acidosis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 bpm, which is above the reference range of 12-20 bpm. The interpretation of tachypnea is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=17.43 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Concordant with respiratory rate; may indicate respiratory distress or hypoxia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 17.43 bpm, which is above the reference range of 12-20 bpm. The interpretation of elevated respiratory rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.50 (elevated vs typical resting range) \u26a0\ufe0f \u2013 Increased stiffness index may indicate arterial stiffness or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of elevated stiffness index is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.08 (low vs typical resting range) \u26a0\ufe0f \u2013 Low reflection index may suggest decreased peripheral resistance or increased arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.08, but the knowledge base states that PPG_RI has no validated reference range. The interpretation of low reflection index is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=329 ms (elevated vs typical resting range) \u26a0\ufe0f \u2013 Prolonged systolic duration may indicate vascular stiffness or reduced cardiac output.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms is 329 ms, but the knowledge base states that PPG_Tsys_ms has no validated reference range. The interpretation of prolonged systolic duration is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (401.64 ms) and **elevated heart rate** (102.39 bpm) suggest potential cardiac arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The combination of prolonged QTc and elevated heart rate is consistent with the knowledge base and suggests potential cardiac arrhythmia risk."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV_SDNN** (95 ms) and **prolonged PPG_pat_ms** (480 ms) may indicate autonomic imbalance and arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of reduced HRV_SDNN is supported, but the interpretation of prolonged PPG_pat_ms as indicating arterial stiffness is partially supported, as the knowledge base notes that absolute PAT values are uncertain due to device delays."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Elevated RMSSD** (121 ms) suggests increased vagal tone, possibly compensating for sympathetic overactivity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The interpretation of elevated RMSSD as increased vagal tone is contradicted by the knowledge base, which states that high RMSSD in critically ill adults often reflects ectopy or artifact."
+  }
+ ]
+}

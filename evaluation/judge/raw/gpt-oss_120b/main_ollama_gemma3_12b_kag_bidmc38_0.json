@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:gemma3:12b|kag|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "kag",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.54 bpm. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 80.54\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 176.00 ms. above reference range. Long P-to-R timing; may accompany delayed AV conduction .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 176\u202fms exceeds the 100\u2011150\u202fms reference range but is within plausibility limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 45.00 ms. below reference range. Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 45\u202fms is below the 80\u2011120\u202fms reference; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144.00 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 733.39 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 733\u202fms is inside the 600\u20111000\u202fms reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122.48 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms lower limit; correctly described as within range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 182.73 ms. above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD ~183\u202fms is far above the 20\u201150\u202fms reference and the caveat about ectopy/artifact is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.50 ratio. below reference range. Relative predominance of HF power (often respiratory-linked) .",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.5 lies at the lower bound of the 0.5\u20113.0 reference; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.83 breaths/min. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.83\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.54 bpm. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.54\u202fbpm falls inside the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat**: 447.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period .",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 447\u202fms is above the 150\u2011250\u202fms heuristic, but interpretation as slower propagation conflicts with guidance that such values are uncertain."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Rate Concordance:** ECG heart rate and PPG pulse rate agree, supporting reliable beat detection in both channels .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates agree within 5\u202fbpm, matching concordance rule."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated RMSSD**: The elevated RMSSD may reflect ectopic beats or artifact rather than autonomic health; requires sinus rhythm for physiological interpretation .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated RMSSD caveat aligns with HRV guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** Absolute pulse arrival time is above the heuristic range and should not be interpreted as definite arterial compliance . DATA QUALITY FLAGS:",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that prolonged PAT should not be interpreted definitively."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "ECG_ventSys_phase = 144.00 ms is outside plausibility limits; see F3.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "VentSys phase 144\u202fms is below the plausibility lower limit (150\u202fms)."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "ECG_T_duration = 41.00 ms is outside plausibility limits; see F5.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 41\u202fms is below the plausibility lower limit (50\u202fms)."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "ECG_qtc_interval_ms = 230.42 ms is outside plausibility limits; see F10.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 230.42\u202fms is below the plausibility lower limit (250\u202fms)."
+  }
+ ]
+}

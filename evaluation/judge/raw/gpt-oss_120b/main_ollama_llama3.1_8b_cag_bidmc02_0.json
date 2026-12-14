@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc02|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc02",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.77 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 90.77\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=372.00 ms. Below range (uncertain). Short QT interval is rate-dependent; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 372\u202fms lies inside the 350\u2011450\u202fms reference range; calling it below range/short QT is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=427.26 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc of 427.26\u202fms is within the 350\u2011450\u202fms reference range, not above; stating prolonged QTc and recommending drug/electrolyte review is unsupported."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=16.13 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate of 16.13\u202fbpm falls within the 12\u201120\u202fbpm range; describing it as below range/bradypnoea is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.28 breaths/min. Below range. Bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate of 15.28\u202fbpm is within the normal 12\u201120\u202fbpm range; labeling it bradypnoea contradicts the data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: median=nan (unreliable measurement). PPG-derived respiratory rate is the least preferred surrogate; used only when RESP and EDR are unavailable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is reported as NaN, matching the patient data; note about it being the least preferred surrogate aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan (unreliable measurement). Physiomarkers outside physiological plausibility limits are far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic pressure is NaN in the data; stating it is unreliable follows the guidance on implausible values."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=nan (unreliable measurement).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP diastolic pressure is NaN as given; comment about unreliability is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan (unreliable measurement).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP mean arterial pressure is NaN in the dataset; reporting it as unreliable matches the data and guidance."
+  }
+ ]
+}

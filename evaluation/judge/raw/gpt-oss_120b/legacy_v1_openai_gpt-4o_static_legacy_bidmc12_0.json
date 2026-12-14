@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc12|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 91.74 bpm. Within typical resting range (60-100 bpm). Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches reference range and interpretation is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 106 ms. Within typical range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase within reference limits; statement correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 211 ms. Below typical range (250-350 ms). \u26a0\ufe0f Shortened ventricular systole phase, may indicate conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase below reference range; warning aligns with knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 63 ms. Below typical range (80-120 ms). \u26a0\ufe0f Shortened P wave duration, potential atrial conduction abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below reference; suggesting conduction abnormality is speculative as it may be artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 35 ms. Below typical range (160-200 ms). \u26a0\ufe0f Significantly shortened T wave duration, may suggest repolarization issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration far below reference; knowledge attributes short values mainly to delineation limits, not repolarisation pathology."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 81 ms. Below typical range (120-200 ms). \u26a0\ufe0f Shortened PR interval, possible pre-excitation syndrome.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval is short; possible pre\u2011excitation is a hypothesis but could also be artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 20.4 ms. Below typical (>50 ms). \u26a0\ufe0f Reduced HRV, may indicate decreased autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN well below \u226550\u202fms reference, indicating reduced HRV as described."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.37 breaths/min. Within typical resting range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate within normal adult range; interpretation correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.37 breaths/min. Within typical range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate falls within typical range; statement accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 91.60 bpm. Consistent with ECG heart rate, indicating normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and lies in normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 451 ms. Above typical range (150-250 ms). \u26a0\ufe0f Prolonged pulse arrival time, suggests increased arterial compliance or potential vascular issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is above heuristic range; longer PAT suggests greater arterial compliance per knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of dicrotic notch, indicating normal arterial waveform morphology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch detected; presence is normal as described."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ECG Intervals**: Multiple shortened ECG intervals (ventricular systole, P wave, PR interval) suggest potential conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Aggregates shortened intervals; while they may hint at conduction issues, artifact is also likely\u2014statement slightly overstates certainty."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low HRV_SDNN indicates reduced autonomic variability, which may be associated with stress or cardiovascular risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV aligns with knowledge linking low SDNN to decreased autonomic variability."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Suggests increased arterial compliance, warranting further vascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT interpreted as increased compliance and recommendation for further assessment is consistent with guidance."
+  }
+ ]
+}

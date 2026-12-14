@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range and description of a stable rate is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Elevated. Suggests possible hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg exceeds the 90\u2011140\u202fmmHg normal range; labeling it elevated/hypertension is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 67.63 mmHg. Within normal range. Indicates adequate diastolic pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 67.63\u202fmmHg falls within the 60\u201190\u202fmmHg reference range; statement is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 101.04 mmHg. Elevated. May indicate increased vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 101.04\u202fmmHg lies inside the normal 70\u2011105\u202fmmHg range, yet the bullet calls it elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485.00 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 485\u202fms exceeds the 350\u2011450\u202fms normal range; the bullet incorrectly says it is within normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Prolonged. May indicate risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms is above the 350\u2011450\u202fms normal range and >500\u202fms high\u2011risk threshold; description of prolongation and possible arrhythmia risk matches the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 bpm. Within normal range. Indicates adequate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.53 s. Within normal range. Suggests normal inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.53\u202fs falls within physiological plausibility limits; stating it is normal is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Within normal range. Indicates normal expiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.46\u202fs is also within plausibility limits; description is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.73 bpm. Within normal range. Reflects consistent peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.73\u202fbpm is within the 60\u2011100\u202fbpm range and agrees with ECG HR, supporting the statement."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.08. Within normal range. Indicates normal systemic perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal reference range exists for PPG stiffness index; claiming it is within normal range lacks support."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.28. Within normal range. Suggests adequate vascular tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index also has no established normal range; stating it is within normal range is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypertension Alert**: Elevated **ABP_SBP** at 167.89 mmHg indicates potential hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Alert correctly flags elevated SBP as a potential hypertension concern."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **QT Prolongation**: Prolonged **ECG_qtc_interval_ms** at 526.47 ms may indicate arrhythmia risk (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes QTc prolongation and uncertain arrhythmia risk per knowledge base."
+  }
+ ]
+}

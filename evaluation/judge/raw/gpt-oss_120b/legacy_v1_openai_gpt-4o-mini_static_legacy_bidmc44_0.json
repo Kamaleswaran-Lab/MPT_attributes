@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc44|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91.05\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms (prolonged vs typical range of 350-450 ms). Suggests significant risk for arrhythmias; urgent assessment recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 183.67\u202fms is far below the reference 350\u2011450\u202fms; it is not prolonged and does not imply arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms (elevated vs typical >50 ms). Indicates good overall heart rate variability, suggesting healthy autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SDNN 132\u202fms exceeds the \u226550\u202fms normal threshold, but very high values may reflect ectopy rather than healthy autonomic function; the positive health claim overreaches."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191 ms (elevated vs typical 20-50 ms). Reflects strong vagal activity, indicating good parasympathetic control.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 191\u202fms is above the 20\u201150\u202fms range, yet such high values in critically ill patients often indicate ectopic beats, not necessarily strong vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbpm lies within the normal 12\u201120\u202fbpm range; description is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; stating it is uncertain and needs context aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm (normal vs typical range of 60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.77\u202fbpm is within the normal 60\u2011100\u202fbpm range and matches ECG HR."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44 (elevated; typical values not provided). Suggests increased arterial stiffness, which may indicate cardiovascular risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; calling it \u2018elevated\u2019 and implying increased stiffness is not supported by the data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms exceeds the heuristic 150\u2011250\u202fms range, indicating slower pulse wave propagation consistent with the statement."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and prolonged QTc**: Immediate evaluation needed to assess potential arrhythmia risk.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "The patient does not have tachycardia (HR normal) nor prolonged QTc; the alert is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness**: May indicate cardiovascular risk; consider lifestyle modifications or further cardiovascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Evidence for increased arterial stiffness is lacking: PPG_SI claim unsupported and PAT elevation actually suggests greater compliance, not stiffness."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Good heart rate variability**: Suggests healthy autonomic function, which is a positive indicator for overall cardiovascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "High HRV metrics are present but may reflect ectopy/artifact; stating \u2018good heart rate variability\u2019 as a health indicator overreaches."
+  }
+ ]
+}

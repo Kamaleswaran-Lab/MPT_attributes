@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=72.82 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 72.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=48.00 ms (decreased compared to typical 80-120ms) \u26a0\ufe0f - Shortened P wave duration may indicate atrial abnormalities (uncertain). Further investigation warranted.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 48\u202fms is below the 80\u2011120\u202fms range; stating it may indicate atrial abnormality is speculative but not contradictory."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=24.9 ms (significantly decreased compared to >50ms) \u26a0\ufe0f - Very low SDNN suggests reduced overall HRV, potentially indicating autonomic dysfunction or stress. \ud83d\udccc Consider further assessment of autonomic nervous system function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 24.9\u202fms is well below the \u226550\u202fms reference, indicating reduced overall HRV as described in the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=27.1 ms (slightly below typical range ~20-50ms) \u26a0\ufe0f - Reduced RMSSD may reflect decreased vagal tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 27.1\u202fms actually falls within the 20\u201150\u202fms range; describing it as slightly below typical is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=466.99 ms (within typical resting range ~350-450 bpm) \u2705 - Corrected QT interval is within normal limits.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the reference upper limit of 450\u202fms, yet the bullet claims it is within normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.62 breaths/min (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbreaths/min lies inside the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=18.72 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Estimated respiratory rate from ECG is consistent with observed rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.72\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.58 (within a reasonable, but not well-defined range) \u2705 - Stiffness Index appears normal, but interpretation requires context of age and other factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference; stating it appears normal is consistent with knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=469.00 ms (prolonged compared to typical 150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests slower pulse wave velocity and potentially reduced arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms exceeds the heuristic 150\u2011250\u202fms range and suggests slower wave velocity as described."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' \u2705 - Presence of a dicrotic notch is normal, indicating proper arterial function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is normal per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV:** The significantly decreased SDNN and RMSSD are concerning and warrant further investigation to assess autonomic nervous system function and potential underlying causes (stress, disease).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises the low SDNN/RMSSD findings correctly without making diagnostic claims."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P Wave Duration:** The shortened P wave duration is an anomaly that requires further cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Notes shortened P\u2011wave duration as an anomaly, matching the data and knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udcc8 **Pulse Arrival Time:** Prolonged pulse arrival time suggests arterial stiffness which may be age-related or indicative of early vascular changes. \ud83d\udccc Monitor blood pressure and consider assessing for other cardiovascular risk factors. **Note:** The data summary indicates a very limited sample size ",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Provides appropriate cautions about sample size and missing ABP data; no unsupported claims."
+  }
+ ]
+}

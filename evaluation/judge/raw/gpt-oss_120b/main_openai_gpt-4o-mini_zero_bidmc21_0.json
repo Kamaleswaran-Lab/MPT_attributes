@@ -1,0 +1,163 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Elevated. Indicates tachycardia, which may suggest increased sympathetic activity or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00. Elevated. Suggests increased atrial activity, potentially indicating atrial overload or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within the 100\u2011150\u202fms normal range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50. Unreliable measurement. Physiologically implausible value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984.5\u202fms exceeds plausibility limits (150\u2011700\u202fms) and is rightly called implausible."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00 ms. Normal. Indicates normal atrial depolarization duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is far below the normal 80\u2011120\u202fms range; calling it normal is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27.00 ms. Normal. Suggests normal repolarization of the ventricles.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms is well below the normal 160\u2011200\u202fms range and implausible; not normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Normal. Indicates normal conduction through the atrioventricular node.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is shorter than the 120\u2011200\u202fms reference; should be described as short, not normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. Normal. Suggests normal ventricular depolarization and repolarization timing.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is below the heuristic 300\u2011400\u202fms normal range; describing it as normal is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71. Unreliable measurement. Physiologically implausible value.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 16.71\u202fbpm falls within plausibility (4\u201160) and reference (12\u201120) ranges; not unreliable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Normal. Indicates adequate respiratory rate for a resting state.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm is within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66 s. Normal. Suggests normal inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.66\u202fs lies within plausibility limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Normal. Indicates normal expiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is plausible; normal label is fine."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20. Elevated. Suggests increased peripheral resistance or vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2\u202fbpm is elevated, but the suggested cause (increased peripheral resistance) is not in the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25. Normal. Indicates stable systemic circulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference; stating it as normal is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44. Unreliable measurement. Physiologically implausible value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI (-0.44) indicates a likely artifact; correctly flagged as unreliable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369.00 ms. Normal. Suggests normal systolic time interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time 369\u202fms is within plausibility limits; normal description acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00 ms. Normal. Indicates normal diastolic time interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time 169\u202fms is plausible; normal label appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (123.20 bpm) may indicate underlying stress or cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight links observed tachycardia to possible stress; consistent with data and non\u2011diagnostic."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Activity**: Increased atrial phase (119.00) could suggest potential arrhythmias or overload.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial phase is not increased (value within normal); claiming potential arrhythmia based on a normal value is incorrect."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: Several values (ventricular phase, EDR rate, and RI) are physiologically implausible and should be interpreted with caution.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Notes several implausible measurements correctly, but includes ECG\u2011derived respiration which is actually plausible."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.41 bpm (normal range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.41 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 347 ms (typical range: 350-450 ms) \u2014 Slightly shortened QT interval; monitor for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 347 ms, which is slightly below the reference range of 350-450 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.2 ms (typical: >50 ms) \u2014 Decreased overall heart rate variability; may indicate reduced autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 15.2 ms, which is below the reference range of >=50 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 74.6% (typical: ~10-30% in adults) \u2014 Elevated parasympathetic activity; may reflect good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 74.6%, which is well above the typical range of ~10-30% in adults. The interpretation of 'elevated parasympathetic activity' is incorrect given the high value."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are missing (all metrics are NaN), so the statement is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 24.79 bpm (normal range: 12-20 bpm) \u2014 Elevated respiratory rate; may indicate tachypnea or distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 24.79 bpm, which is above the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.19 bpm (normal range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 81.19 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.82 (typical: varies) \u2014 Arterial stiffness is within expected range; further assessment may be needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 0.82, but the knowledge base states that PPG_SI has no validated reference range. The interpretation is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 565 ms (typical: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 565 ms, which is above the reference range of 150-250 ms."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased HRV**: Low SDNN indicates potential autonomic dysfunction; consider further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN (15.2 ms) is consistent with decreased HRV, which may indicate reduced autonomic function."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate**: Tachypnea may require immediate clinical assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate (24.79 bpm) is above the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Suggests increased arterial stiffness; monitor cardiovascular health closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged pulse arrival time (565 ms) is above the reference range of 150-250 ms."
+  }
+ ]
+}

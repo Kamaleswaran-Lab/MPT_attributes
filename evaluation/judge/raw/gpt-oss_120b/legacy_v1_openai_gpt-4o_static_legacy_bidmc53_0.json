@@ -1,0 +1,139 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc53|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 92.74 bpm. Within typical resting range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 92.74\u202fbpm is within the 60\u2011100\u202fbpm resting range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 137 ms. Within typical range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 137\u202fms falls inside the 100\u2011150\u202fms reference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 308 ms. Within typical range. Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 308\u202fms is within the 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66 ms. Below typical range. Shortened P wave duration (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the 80\u2011120\u202fms heuristic; uncertainty noted as appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 139 ms. Below typical range. Shortened T wave duration (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 139\u202fms is below the 160\u2011200\u202fms range; uncertainty correctly flagged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 124 ms. Within typical range. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms lies within the 120\u2011200\u202fms reference and is called normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 353 ms. Within typical range. Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 353\u202fms falls inside the 350\u2011450\u202fms range; described as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 118 ms. Above typical range. Indicates high heart rate variability, suggesting good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 118\u202fms exceeds the lower limit (\u226550\u202fms) but no upper reference is defined; calling it \u201cabove typical range\u201d is imprecise, though noting good autonomic function is reasonable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.52 breaths/min. Within typical resting range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbreaths/min is within the 12\u201120\u202frange and labeled normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.61 breaths/min. Consistent with respiratory rate. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.61\u202fbreaths/min matches the resting range and aligns with the RESP value."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 93.17 bpm. Consistent with ECG heart rate. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 93.17\u202fbpm agrees closely with ECG HR (difference <1\u202fbpm), so \u201cconsistent\u201d is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 12.21. Elevated stiffness index, suggesting increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling it as elevated and inferring arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 494 ms. Above typical range. Indicates slower pulse wave propagation, suggesting more compliant arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms is well above the typical 150\u2011250\u202fms range; interpretation of slower wave propagation / more compliant arteries (uncertain) follows the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **PPG_SI**: Elevated stiffness index suggests increased arterial stiffness, which may warrant further investigation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Repeats the unsupported claim that PPG_SI is elevated and suggests pathology without a reference range."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **HRV_HRV_SDNN**: High heart rate variability indicates good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same issue as bullet\u202f8: SDNN high variability is noted, but no upper normative limit exists; the positive interpretation is somewhat speculative."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: Normal respiratory rate, consistent with ECG-derived rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal range and matches ECG\u2011derived rate; statement is accurate."
+  }
+ ]
+}

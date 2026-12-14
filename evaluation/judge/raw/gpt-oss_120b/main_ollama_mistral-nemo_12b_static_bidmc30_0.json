@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=88.37 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 88.37\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=423.30 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 423.30\u202fms is within the normal 350\u2011450\u202fms range; labeling it as prolonged is incorrect and implies risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=52.4 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN 52.4\u202fms meets the \u226550\u202fms reference for normal variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=0.97; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for CSI; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=18.89 breaths/min; typical resting: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm 18.89\u202fbreaths/min falls within the typical 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "No significant abnormalities in respiratory patterns or coupling.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Only respiratory rate is provided; absence of other pattern data cannot be confirmed, but no obvious abnormality is evident."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse arrival time (PPG_pat_ms): median=483.00 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged, suggesting decreased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 483\u202fms exceeds the heuristic 150\u2011250\u202fms range (prolonged), which suggests more compliant arteries, but the knowledge base cautions that absolute PAT values are uncertain and should not be interpreted definitively."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Amplitude of AC/pulsatile component of PPG (PPG_A_AC): median=0.47; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_A_AC; noting uncertainty is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged corrected QT interval (ECG_qtc_interval_ms) may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; asserting arrhythmia risk is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate variability (HRV_HRV_SDNN) is within normal limits, suggesting adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates the normal SDNN finding correctly."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\ud83d\udccc Recommendation:** Consider further evaluation for prolonged QT interval, such as electrolyte levels and genetic testing if indicated.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Recommending further QT evaluation is unwarranted because QTc is within normal limits; it constitutes a diagnostic recommendation beyond the data."
+  }
+ ]
+}

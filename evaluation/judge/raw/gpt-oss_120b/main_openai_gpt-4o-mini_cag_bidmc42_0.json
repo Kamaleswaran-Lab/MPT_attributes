@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 142\u202fms lies inside the 100\u2011150\u202fms range, not above it as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 347.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole phase, which may parallel QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 347\u202fms is within the 250\u2011350\u202fms reference, not above."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 101.00 ms. Within reference range (80-120 ms). Reflects normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 101\u202fms falls within the 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 125.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 125\u202fms is below the 160\u2011200\u202fms reference; artifact note matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 163.00 ms. Above reference range (120-200 ms). Indicates a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 163\u202fms is within the 120\u2011200\u202fms range, not above it."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 388.00 ms. Within reference range (350-450 ms). Reflects normal total ventricular depolarization and repolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 388\u202fms lies inside the 350\u2011450\u202fms reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms. Within reference range (350-450 ms). Indicates a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 433.5\u202fms is within the 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.38\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Descriptive; no validated reference range. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is descriptive; no reference range required."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 s. Descriptive; no validated reference range. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is descriptive; no reference range required."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.68 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.68\u202fbpm falls within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.09 a.u.. Descriptive; no validated reference range. Suggests arterial stiffness but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated range; statement of uncertainty matches knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.15 ratio. Descriptive; no validated reference range. Reflects wave reflection and peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI is descriptive with no reference; description aligns with knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 428.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation or more compliant arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 428\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as slower propagation/compliance is consistent and flagged as uncertain."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial and Ventricular Systole**: Both atrial and ventricular systolic phases are prolonged, warranting further investigation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Both atrial and ventricular systolic phases are within normal ranges, so claim of prolongation is unfounded."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: Indicates potential first-degree AV block, which may require monitoring.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PR interval is normal; labeling it prolonged is inaccurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short T-Wave Duration**: Likely a delineation artifact, but should be noted for further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short T\u2011wave duration is correctly identified as likely a delineation artifact."
+  }
+ ]
+}

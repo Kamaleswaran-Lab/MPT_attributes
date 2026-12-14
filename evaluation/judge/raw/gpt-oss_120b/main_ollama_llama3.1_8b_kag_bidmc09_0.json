@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within reference range. Normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 144.00 ms. Within reference range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 144\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within reference range. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 131\u202fms is within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 311.00 ms. Within reference range. Normal ST interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 311\u202fms lies in the 300\u2011400\u202fms reference window."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: 526.47 ms. Above reference range. High risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 526.47\u202fms exceeds the 350\u2011450\u202fms range and >500\u202fms is high\u2011risk, but recommending drug/electrolyte review is a management suggestion beyond data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.83\u202fbreaths/min is slightly above the 12\u201120\u202fbpm range, correctly labeled as high surrogate RR."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.73 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.73\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Long PAT**: 438.00 ms. Above reference range. Uncertain; absolute bedside PAT includes device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 438\u202fms is above the 150\u2011250\u202fms heuristic; the note about uncertainty follows the knowledge\u2011base rule."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate**: Both within normal ranges, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR and respiratory rates are within normal ranges and concordant, supporting reliable detection."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: High risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Repeats QTc warning; same overreach issue as bullet\u202f5 (management recommendation)."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Surrogate Respiratory Rate**: May indicate respiratory distress or other underlying conditions.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "High surrogate RR may suggest distress, but attributing underlying condition is speculative beyond the data."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|kag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "kag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms reference; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below reference range. Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; suggested causes are listed in the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Below reference range. MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.80\u202fmmHg is just below the 70\u2011105\u202fmmHg reference; statement about ICU threshold (<65) is factual context."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Above reference range. Wide pulse pressure is common with arterial stiffness in older adults, and with vasodilation or aortic regurgitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.68\u202fmmHg exceeds the 30\u201150\u202fmmHg range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 4.96 L/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO surrogate 4.96\u202fL/min falls within the 4\u20118\u202fL/min reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms is above the 150\u2011250\u202fms heuristic; interpretation matches knowledge base (long PAT suggests slower propagation)."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic and Mean Arterial Pressure**: ABP_DBP and ABP_MAP are below reference range, indicating potential inadequate organ perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Both DBP and MAP are below their reference ranges, but MAP is not <65\u202fmmHg\u2014the threshold for inadequate perfusion\u2014so the perfusion risk claim is only partially justified."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Cardiac Output**: ECG_HR_bpm and ABP_CO are within reference range, reassuring for cardiovascular stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR and CO are within reference ranges; stating they are reassuring is consistent with knowledge base."
+  }
+ ]
+}

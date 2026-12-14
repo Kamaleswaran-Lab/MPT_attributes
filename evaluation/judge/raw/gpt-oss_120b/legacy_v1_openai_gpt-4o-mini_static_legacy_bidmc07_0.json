@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc07|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate, no immediate concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.09\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval; may increase risk of arrhythmias. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms heuristic range and is considered prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 2.41 ms (typical: >50 ms) \u2014 Significantly decreased HRV; indicates reduced autonomic variability. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms reference, indicating markedly reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.23 (typical: ~0.5-3) \u2014 Elevated sympathovagal balance; may suggest increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 2.23 lies within the typical 0.5\u20113 range; calling it elevated is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.07 bpm (typical range: 12-20 bpm) \u2014 Mildly elevated respiratory rate; may indicate mild distress. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is just above the upper limit of 20\u202fbpm, justifying a mild elevation comment."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.56 s (typical: not specified) \u2014 Normal inspiratory time, no immediate concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.56\u202fs falls within physiological plausibility limits; no reference range needed for a normal statement."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate, consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is within the 60\u2011100\u202fbpm range and matches ECG HR."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 (typical: not specified) \u2014 Arterial stiffness index; interpretation uncertain without typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 444.00 ms (typical: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests increased arterial stiffness. \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms exceeds the 150\u2011250\u202fms heuristic range, but the statement omits the caveat that absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QTc interval and decreased HRV indicate potential cardiac risk; further evaluation recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both prolonged QTc and very low HRV are present; noting potential cardiac risk and recommending further evaluation is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Mildly elevated respiratory rate may warrant monitoring for respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate slightly above normal; suggesting monitoring is reasonable."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged pulse arrival time suggests vascular stiffness; consider cardiovascular risk assessment.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may suggest stiffness, but the statement does not mention the measurement uncertainty caveat."
+  }
+ ]
+}

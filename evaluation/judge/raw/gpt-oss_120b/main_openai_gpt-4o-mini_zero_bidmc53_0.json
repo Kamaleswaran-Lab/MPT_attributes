@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.74 bpm. Elevated. This heart rate may indicate tachycardia, which could be a response to stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.74\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124.00 ms. Within normal range. This indicates normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms falls inside the reference 120\u2011200\u202fms; statement matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353.00 ms. Within normal range. This suggests a normal duration of ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 353\u202fms is within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.09 ms. Within normal range. This indicates a normal corrected QT interval, reducing the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.09\u202fms lies in the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 642 ms. Within normal range. This suggests good overall heart rate variability, indicating a healthy autonomic nervous system.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 642\u202fms is within the 600\u20111000\u202fms reference; interpretation as normal HRV is acceptable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 118 ms. Within normal range. This reflects a healthy level of autonomic regulation of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 118\u202fms exceeds the \u226550\u202fms lower limit; statement of normal autonomic regulation is consistent."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 166 ms. Within normal range. This indicates good parasympathetic activity and recovery capacity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 166\u202fms far exceeds the 20\u201150\u202fms reference; labeling it as normal and indicating good parasympathetic tone is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 93.17. Elevated. This may suggest increased peripheral resistance or altered vascular tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 93.17\u202fbpm is within the 60\u2011100\u202fbpm range; calling it elevated is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.52 bpm. Within normal range. This indicates a stable respiratory rate, suggesting adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbpm lies in the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 12.21. Elevated. This may indicate increased stiffness of the arterial walls, which could be a risk factor for cardiovascular events.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG stiffness index has no validated reference; stating it is elevated is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.45. Within normal range. This suggests normal peripheral vascular resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated normal range for PPG reflection index; claiming it is within normal is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The heart rate of 92.74 bpm may indicate tachycardia, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 92.74\u202fbpm is not tachycardic per reference; insight mislabels it as elevated."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased PPG PR**: The elevated PPG PR suggests potential vascular tone alterations, which may require monitoring.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate is not elevated; the insight about vascular tone alteration is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal HRV Metrics**: The heart rate variability metrics indicate a healthy autonomic nervous system, which is a positive sign for cardiovascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Most HRV metrics are within normal limits, but RMSSD is markedly high; overall claim of a healthy autonomic system overstates the data."
+  }
+ ]
+}

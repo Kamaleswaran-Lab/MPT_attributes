@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc48|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 101.69 bpm, slightly elevated above typical resting range (60-100 bpm). \u26a0\ufe0f Indicates mild tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69 bpm is just above the resting range 60-100 and indicates mild tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 283 ms, within typical range (250-350 ms). \u2705 Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 283\u202fms lies within the reference 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 338 ms, slightly shortened compared to typical (350-450 ms). \u26a0\ufe0f May indicate altered repolarization (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the 350\u2011450\u202fms range (shortened), but stating it may indicate altered repolarisation is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 80.8 ms, above typical threshold (>50 ms). \u2705 Suggests good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms threshold, consistent with good variability."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 99.3 ms, elevated above typical (20-50 ms). \u26a0\ufe0f Indicates high short-term vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms is high but knowledge states high values in ICU often reflect ectopy/artefact, not increased vagal activity."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.55 breaths/min, within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.76 breaths/min, consistent with direct respiratory measurement. \u2705 Confirms normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.76\u202fbpm matches the RESP value and is within normal limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 101.69 bpm, matches ECG heart rate, confirming tachycardia. \u26a0\ufe0f Consistent with cardiovascular findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate equals ECG HR (101.69\u202fbpm) confirming tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 4.17, no typical range provided (uncertain). Suggests potential arterial stiffness (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for SI; suggesting possible stiffness is speculative but flagged as uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 463 ms, longer than typical (150-250 ms). \u26a0\ufe0f Suggests more compliant arteries or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation as compliance or artefact is appropriately qualified as uncertain."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate observed in both ECG and PPG, indicating mild tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG show elevated rate, consistent with mild tachycardia."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory rate is within normal limits, confirmed by multiple modalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rates from RESP and ECG\u2011derived are within normal limits."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Arterial Compliance**: Prolonged PPG pulse arrival time suggests compliant arteries, but interpretation is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT may indicate compliant arteries; the statement correctly notes uncertainty."
+  }
+ ]
+}

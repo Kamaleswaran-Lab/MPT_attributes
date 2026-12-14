@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. **Above range (tachycardia)**. Fast ventricular rate; may reflect fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the adult resting range (60\u2011100) and within physiological plausibility; tachycardia comment is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 95.00 ms. **Below range (short PR interval)**. May indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 95\u202fms is below the reference range (120\u2011200\u202fms); possible pre\u2011excitation or artifact is a permissible speculation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. **Above range (prolonged QTc)**. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65\u202fms lies within the reference range (350\u2011450\u202fms), yet the bullet labels it as prolonged and advises drug/electrolyte review."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 33.4 ms. **Below range (reduced overall HRV)**. Low SDNN indicates reduced autonomic variability; associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms reference, correctly described as reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 56.3 ms. **Above range (elevated beat-to-beat variability)**. High RMSSD in a critically ill adult more often reflects ectopy or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 56.3\u202fms exceeds the 20\u201150\u202fms range; interpretation that high values may reflect ectopy/artifact matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.0506 ratio. **Below range (low LF/HF ratio)**. Relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0506 is below the 0.5\u20113.0 reference; description of HF predominance is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 125.52 bpm. **Above range (elevated pulse rate)**. Should agree with ECG heart rate within ~10 bpm; discordance suggests arrhythmia or PPG artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 125.52\u202fbpm exceeds the 60\u2011100\u202fbpm range but matches ECG HR within ~1\u202fbpm; note about concordance/discordance is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 breaths/min. **Within range (normal)**. No significant deviation from resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.20 breaths/min. **Within range (normal)**. Surrogate respiratory rate aligns with RESP-derived rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.20\u202fbreaths/min is within the normal range and close to the RESP value."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 9.00 ms. **Below range (short pulse arrival time)**. Suggests faster pulse-wave propagation (stiffer arteries or higher blood pressure).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 9\u202fms is far below physiological plausibility limits (80\u2011600\u202fms); labeling it as a short, clinically meaningful PAT is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 267.50 ms. **Descriptive only**. Rate-dependent and not validated against reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time is presented descriptively without reference comparison, which aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.14 ratio. **Descriptive only**. Reflects wave reflection and peripheral vascular tone, but no validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index is given as a descriptive value; no reference range claim is made, matching the knowledge base."
+  }
+ ]
+}

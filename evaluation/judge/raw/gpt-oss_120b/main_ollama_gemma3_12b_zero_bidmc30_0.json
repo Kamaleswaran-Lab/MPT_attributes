@@ -1,0 +1,195 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within normal range. Suggests a resting heart rate within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00. Unreliable measurement; value outside typical physiological ranges. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value 183\u202fms is above the heuristic range but still within physiological plausibility; calling it unreliable and outside typical ranges is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 316.00. Unreliable measurement; value outside typical physiological ranges. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "316\u202fms lies inside both reference (250\u2011350\u202fms) and plausibility limits; labeling it unreliable and out of range contradicts the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Within normal range. Suggests normal atrial depolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is below the reference 80\u2011120\u202fms; stating it is within normal range is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Within normal range. Indicates a reasonable repolarization duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 144\u202fms is below the 160\u2011200\u202fms reference; claim of normality is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within normal range. Reflects normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms falls within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Within normal range. Suggests a typical ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 242\u202fms is below the 300\u2011400\u202fms reference; stating it is normal contradicts the reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within normal range. Indicates a reasonable ST segment elevation/depression time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms lies within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within normal range. Suggests a typical duration of ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms is inside the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Within normal range. Reflects corrected QT interval, accounting for heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 423.3\u202fms falls within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 682. Unreliable measurement; only one data point available and value is unusual. Requires more data points to interpret.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN 682\u202fms is well within the 600\u20111000\u202fms reference; describing it as unusual and unreliable is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4. Low/decreased. Suggests reduced overall heart rate variability, potentially indicating lower parasympathetic influence or increased sympathetic dominance (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms meets the \u226550\u202fms guideline; labeling it low/decreased is inaccurate."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.3. Low/decreased. Similar to SDNN, suggests reduced parasympathetic activity (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 75.3\u202fms exceeds the 20\u201150\u202fms reference, so calling it low/decreased contradicts the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0676. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated range exists for LF; stating unreliability because of a single point is an unnecessary caution but not outright wrong."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.105. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same as LF \u2013 no reference range, the comment about unreliability is overly cautious but not contradictory."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Within normal range. Suggests a typical respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.59\u202fs is within plausibility limits (0.3\u201110\u202fs); calling it unreliable due to a single point is unsupported."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.58\u202fs is also within plausibility limits; the unreliability claim is not justified."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "All ABP features (ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO) are nan. Unreliable measurements; no arterial blood pressure data is available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP features are NaN, so stating no arterial pressure data is accurate."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "PPG_PR: 88.24. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within normal range; labeling it unreliable solely because of a single value adds unnecessary caution."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "PPG_A_AC: 0.47. Unreliable measurement; only one data point available. Requires more data points to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; the unreliability comment is overly cautious but not contradictory."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV**: The low SDNN and RMSSD values suggest reduced heart rate variability, which may warrant further investigation into autonomic nervous system function (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "SDNN and RMSSD are not low according to reference ranges; the insight about low HRV is inaccurate."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable ECG Data**: Several ECG features have implausible values, indicating potential measurement errors or artifact. Repeat measurements are necessary.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Some ECG values deviate from heuristic ranges, but most remain physiologically plausible; stating several features are implausible overstates the issue."
+  }
+ ]
+}

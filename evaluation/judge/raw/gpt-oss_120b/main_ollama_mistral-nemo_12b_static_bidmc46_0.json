@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=107.14 bpm; elevated vs typical resting range of 60-100 bpm \u2192 **tachycardia** (\u26a0\ufe0f)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the resting reference range 60\u2011100\u202fbpm, indicating tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): median=230 ms; prolonged (>450 ms) \u2192 **prolonged QT** (uncertain, \u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 230\u202fms is below the reference 350\u2011450\u202fms; the bullet incorrectly labels it as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=88.6 ms; decreased vs typical range of >50 ms \u2192 **reduced autonomic variability** (\u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the lower reference of \u226550\u202fms, so it is not decreased as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: median=nan mmHg; unavailable for interpretation",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is missing (nan); stating it is unavailable for interpretation is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=15.86 bpm; normal vs typical resting range of 12-20 breaths/min \u2192 **normal respiratory rate** (\u2705)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm falls within the normal resting range of 12\u201120 breaths/min."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=106.95 bpm; elevated vs ECG_HR_bpm \u2192 **possible pulse deficit** (uncertain, \u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (106.95) matches ECG HR (107.14) within <1\u202fbpm; no discordance or deficit exists."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=7.36; elevated \u2192 **increased arterial stiffness** (\u26a0\ufe0f)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG stiffness index, so labeling it as elevated is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**Tachycardia and prolonged QT interval** suggest potential arrhythmia risk (\u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval is not prolonged; the insight combines a false premise with an arrhythmia\u2011risk claim."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**Reduced autonomic variability** may indicate impaired cardiovascular regulation (\u26a0\ufe0f)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV SDNN is not reduced; therefore stating reduced autonomic variability is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Increased arterial stiffness** could contribute to hypertension or other vascular diseases (\u26a0\ufe0f)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index lacks a reference range, making the claim of increased arterial stiffness speculative."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc43|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm (elevated vs typical resting range of 60-100 bpm). Indicates possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 89.42\u202fbpm is within the normal 60\u2011100\u202fbpm range; calling it elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 329 ms (decreased vs typical range of 350-450 ms). Suggests shortened QT interval, which may have implications for arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 329\u202fms is below the reference 350\u2011450\u202fms, correctly described as shortened."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 77.5 ms (elevated vs typical >50 ms). Indicates good overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms exceeds the \u226550\u202fms normal threshold; interpretation as good HRV is consistent."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 6.64% (decreased vs typical 10-20% in middle-aged). Suggests reduced parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 6.64\u202f% is above the \u22655\u202f% minimum but lower than the informal 10\u201120\u202f% range cited; claim of reduced parasympathetic activity is plausible but reference range used is not in knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), correctly reported as uncertain."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 bpm (normal vs typical resting range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbpm lies within the normal 12\u201120\u202fbpm range; description is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating it is uncertain is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm (elevated vs typical resting range of 60-100 bpm). Suggests potential tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 89.69\u202fbpm is within normal range; labeling it elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.39 (elevated; typical values not provided). Indicates possible arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference for PPG stiffness index; calling the value \u2018elevated\u2019 and implying arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 461 ms (elevated vs typical range of 150-250 ms). Suggests slower pulse wave propagation, indicating more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms exceeds the heuristic 150\u2011250\u202fms range; interpretation of longer PAT as more compliant arteries aligns with knowledge."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (89.42 bpm) and pulse rate (89.69 bpm) may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both heart rate and pulse rate are within normal limits; stating tachycardia is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: QT interval at 329 ms could increase arrhythmia risk; monitor closely.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Shortened QT interval is not linked to increased arrhythmia risk in the knowledge base; the warning is speculative."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Good HRV**: Elevated SDNN indicates favorable autonomic function, but low pNN50 suggests reduced parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is high (good), but pNN50 of 6.64\u202f% is above the minimum normal threshold; describing reduced parasympathetic activity is only partially justified."
+  }
+ ]
+}

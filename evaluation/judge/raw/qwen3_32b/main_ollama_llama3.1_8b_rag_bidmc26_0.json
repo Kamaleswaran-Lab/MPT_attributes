@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=89.09 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 89.09 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=370.00 ms. Above reference range (350-450 ms). Prolonged QT interval, may indicate repolarization abnormality or QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 370 ms, which is within the reference range of 350-450 ms. The bullet correctly states it is within range, but the interpretation of 'prolonged QT interval' is inaccurate. However, the bullet still correctly identifies the value as above the lower bound of the reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.54 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.54 bpm, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=18.30 bpm. Above reference range (12-20 breaths/min). High surrogate respiratory rate, may indicate respiratory distress or sepsis.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 18.30 bpm, which is within the reference range of 12-20 breaths/min, not above it. The bullet incorrectly states it is above range."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=88.89 bpm. Within reference range (60-100 bpm). Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 88.89 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing data.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is reported as 'nan mmHg', indicating missing data. The bullet correctly identifies it as an unreliable measurement, but the interpretation is not supported by the data."
+  }
+ ]
+}

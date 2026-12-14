@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=73.53 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches reference range and interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=43.00 ms (decreased compared to typical 80-120ms) \u26a0\ufe0f - Shortened P wave duration may indicate atrial abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is well below the adult resting heuristic; uncertainty noted per knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=174.00 ms (shortened compared to typical 250-350ms) \u26a0\ufe0f - Reduced ventricular systole phase could suggest impaired contractility or loading conditions (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is shortened, but linking it to impaired contractility goes beyond the cautious interpretation in the KB (rate\u2011related shortening is more typical)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=21.7 ms (decreased compared to >50ms) \u26a0\ufe0f - Low SDNN suggests reduced overall HRV, potentially indicating autonomic dysfunction or decreased adaptability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN below 50\u202fms correctly described as reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=15.9 ms (decreased compared to ~20-50ms) \u26a0\ufe0f - Reduced RMSSD indicates diminished short-term vagal activity; may reflect stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD below reference range appropriately interpreted as diminished vagal activity."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=0% (significantly decreased compared to typical >5%) \u26a0\ufe0f - Very low pNN50 strongly suggests reduced parasympathetic influence on heart rate, potentially linked to autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0\u202f% matches KB statement that low values indicate reduced parasympathetic influence."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.99 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate lies within the normal range and is described correctly."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess respiratory distress risk. \ud83d\udccc - Further assessment of respiratory status recommended if clinically indicated.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Acknowledges missing qSOFA respiratory component; no unsupported claim."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=509.00 ms (prolonged compared to typical ~150-250ms) \u26a0\ufe0f - Extended pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT markedly above heuristic range and interpretation of possible arterial stiffness follows KB guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.08 (within a reasonable range, but comparison difficult without context) \u2705 - Peripheral perfusion appears adequate based on this single value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG AC amplitude has no validated reference; statement is appropriately non\u2011committal."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Autonomic Dysfunction:** The markedly reduced HRV metrics (SDNN, RMSSD, pNN50) are concerning and warrant further investigation to rule out underlying autonomic neuropathy or other conditions affecting vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics are correctly highlighted as potential autonomic dysfunction per KB."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Arterial Stiffness:** Prolonged pulse arrival time suggests arterial stiffness, which may be associated with increased cardiovascular risk. Further assessment of blood pressure and vascular health is recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT linked to arterial stiffness aligns with KB interpretation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate:** The heart rate itself appears within a normal range, although the ECG findings (P duration, ventricular systole) require further evaluation to determine clinical significance. **Note:** Many features are missing data (\"n=unknown\" or \"nan\"). This limits interpretation and nec",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall summary accurately reflects measured values without making diagnostic claims."
+  }
+ ]
+}

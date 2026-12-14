@@ -1,0 +1,171 @@
+{
+ "key": "main|openai:gpt-4o|cag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "cag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. Above reference range (60-100 bpm). Indicates tachycardia, which may be a response to various conditions such as fever or pain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia statement matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Within reference range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within the 100\u2011150\u202fms reference range; described as normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 240.00 ms. Below reference range (250-350 ms). Shortened ventricular systole phase, often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 240\u202fms is below the 250\u2011350\u202fms reference; correctly noted as shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms. Below physiological plausibility limits (40-200 ms). Unreliable measurement; do not interpret.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is within plausibility limits (40\u2011200\u202fms); bullet incorrectly says it is below limits and unreliable."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 42.00 ms. Below physiological plausibility limits (50-400 ms). Unreliable measurement; do not interpret.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 42\u202fms is below the 50\u2011400\u202fms plausibility range; unreliability claim matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range (120-200 ms). Short PR interval, possibly indicating pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms reference; short PR interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 192.00 ms. Below reference range (300-400 ms). Short ST interval, possibly rate-related or due to delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 192\u202fms is below the 300\u2011400\u202fms reference; description correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 134.50 ms. Above reference range (80-120 ms). Long ST segment, may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 134.5\u202fms exceeds the 80\u2011120\u202fms reference; long ST segment note matches knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 292.00 ms. Below reference range (350-450 ms). Short QT interval; interpret QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the 350\u2011450\u202fms reference; short QT comment follows guidance."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.18\u202fms falls within the 350\u2011450\u202fms normal range; correctly labeled normal."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 552 ms. Below reference range (600-1000 ms). Corresponds to a heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 552\u202fms is below the 600\u20111000\u202fms reference, indicating HR >100\u202fbpm as stated."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. Above reference range (>= 50 ms). High SDNN, possibly reflecting ectopy or irregular rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms lower limit; high value may reflect ectopy per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173 ms. Above reference range (20-50 ms). High RMSSD, likely due to ectopic beats or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms is far above the 20\u201150\u202fms reference; explanation of artifact/ectopy aligns with guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.23 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.23\u202fbreaths/min lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate from RESP channel.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 16.36\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. Above reference range (60-100 bpm). Elevated pulse rate, consistent with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the 60\u2011100\u202fbpm normal range; consistent with tachycardia."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. Above reference range (150-250 ms). Long pulse arrival time; interpret as uncertain due to device and pre-ejection delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above the 150\u2011250\u202fms heuristic; uncertainty note follows rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Observed**: Both ECG and PPG indicate elevated heart rates, suggesting increased physiological demand or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Observation that both ECG and PPG show elevated rates and suggest increased demand is a factual insight, not a diagnosis."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: Several ECG intervals (P duration, T duration) fall outside physiological plausibility limits, indicating potential measurement artifacts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly flags T\u2011duration as unreliable, but incorrectly includes P\u2011duration (which is within plausibility limits)."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Both ECG-derived and RESP-derived respiratory rates are within normal limits, supporting reliable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG-derived and RESP respiratory rates are within normal limits; statement accurately reflects data."
+  }
+ ]
+}

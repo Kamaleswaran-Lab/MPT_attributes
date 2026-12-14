@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=88.37 bpm. Within normal range for resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm falls within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=132.00 ms. (uncertain) - This value is not typically reported in standard ECG interpretations and may be unreliable.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value (132\u202fms) is within normal limits; note about it being rarely reported is acceptable caveat."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=318.00 ms. Prolonged ventricular systolic phase duration, potentially indicating left ventricular hypertrophy or other cardiac issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "318\u202fms lies inside the 250\u2011350\u202fms reference range, not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=65.00 ms. Shortened PR interval, which can be a sign of Wolff-Parkinson-White syndrome (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Bullet confuses P\u2011wave duration with PR interval and mislabels a short P\u2011duration as a PR issue."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=160.00 ms. Prolonged QT interval, potentially indicating electrolyte imbalances or cardiac ischemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration of 160\u202fms is at the lower end of its normal range, not prolonged QT."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=107.00 ms. Shortened PR interval, which can be a sign of Wolff-Parkinson-White syndrome (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 107\u202fms is below the 120\u2011200\u202fms range (short), matching the statement."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=274.00 ms. Prolonged ST segment duration, potentially indicating cardiac ischemia or injury.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 274\u202fms is below the 300\u2011400\u202fms reference; not prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=372.00 ms. Prolonged QT interval, potentially indicating electrolyte imbalances or cardiac ischemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms falls within normal 350\u2011450\u202fms range; claim of prolongation is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=422.43 ms. Prolonged QTc interval, potentially indicating electrolyte imbalances or cardiac ischemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is within the 350\u2011450\u202fms normal range; not prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: median=14.67 bpm. (uncertain) - This value is not typically reported in standard ECG interpretations and may be unreliable.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 14.67\u202fbpm is normal; noting it\u2019s rarely reported and may be unreliable is a permissible caveat."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=11.16 bpm. Below normal range for respiratory rate, potentially indicating respiratory depression or failure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbpm is slightly below the 12\u201120\u202fbpm resting range, consistent with \u201cbelow normal\u201d comment."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=3.46 seconds. Prolonged inspiratory time, potentially indicating respiratory muscle weakness or fatigue.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time 3.46\u202fs lies within plausible limits; no reference defines it as prolonged."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=n/a mmHg. Unreliable measurement - systolic blood pressure is typically reported in a numerical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (NaN); stating the measurement is unreliable matches the data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=n/a mmHg. Unreliable measurement - diastolic blood pressure is typically reported in a numerical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is missing (NaN); statement correctly notes unreliability."
+  }
+ ]
+}

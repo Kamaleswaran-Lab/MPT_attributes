@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 91.32 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 147 ms. Within typical range. \u2705 Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 147\u202fms falls inside the 100\u2011150\u202fms reference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 303 ms. Within typical range. \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 303\u202fms is within the 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 57 ms. Below typical range. \u26a0\ufe0f Shortened P wave duration; may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 57\u202fms is below the 80\u2011120\u202fms range, but attributing it to atrial conduction issues is speculative for single\u2011lead data."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 143 ms. Below typical range. \u26a0\ufe0f Shortened T wave duration; may suggest repolarization abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 143\u202fms is below the 160\u2011200\u202fms range; suggesting repolarisation abnormality is tentative."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 390.93 ms. Within typical range. \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 390.93\u202fms lies within the 350\u2011450\u202fms normal window."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 23.8 ms. Below typical range. \u26a0\ufe0f Reduced HRV; may indicate decreased autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 3.08%. Below typical range for age. \u26a0\ufe0f Low parasympathetic activity; potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08\u202f% is under the \u22655\u202f% typical value, consistent with lower parasympathetic activity."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 21.19 breaths/min. Slightly elevated. \u26a0\ufe0f Mild tachypnea; may indicate respiratory distress or increased metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbreaths/min exceeds the 12\u201120\u202frange, indicating mild tachypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 91.32 bpm. Matches ECG heart rate. \u2705 Consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (both 91.32\u202fbpm), showing concordance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 479 ms. Above typical range. \u26a0\ufe0f Prolonged pulse arrival time; suggests increased arterial compliance or potential vascular issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms is above the 150\u2011250\u202fms heuristic; interpreting it as increased compliance is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.03. Within typical range. \u2705 Normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; claiming a normal value is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ECG P and T wave durations**: May indicate conduction and repolarization abnormalities; further investigation recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Short P and T durations may hint at conduction/repolarisation issues, but single\u2011lead reliability is uncertain."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV and low pNN50**: Suggests potential autonomic dysfunction; consider evaluating autonomic nervous system health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV metrics align with possible autonomic dysfunction; recommendation to evaluate ANS is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PPG pulse arrival time**: Indicates increased arterial compliance; assess for vascular health concerns.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Guidance states absolute PAT values are uncertain; stating increased arterial compliance exceeds the evidence."
+  }
+ ]
+}

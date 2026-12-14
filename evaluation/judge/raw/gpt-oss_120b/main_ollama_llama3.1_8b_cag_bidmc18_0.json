@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.23 bpm. Above range (tachycardia). Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 90.23\u202fbpm is within the normal 60\u2011100\u202fbpm range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=357.00 ms. Below range (short QT interval). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 357\u202fms lies inside the reference 350\u2011450\u202fms; it is not below range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=409.17 ms. Above range (prolonged QT interval). Long QT; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409.17\u202fms is within the normal 350\u2011450\u202fms range, not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: median=21.12 bpm. Below range (bradypnoea). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 21.12\u202fbpm exceeds the upper limit (20) of the reference 12\u201120\u202fbpm; it is not bradypnoea."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.01 bpm. Above range (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 18.01\u202fbpm falls within the normal 12\u201120\u202fbpm range, not tachypnoea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=21.12 bpm. Below range (bradypnoea). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Duplicate of bullet\u00a04; same misclassification of ECG_edr_rate as bradypnoea."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=90.09 bpm. Above range (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 90.09\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan mmHg. Unreliable measurement. Physiomarkers outside physiological plausibility limits are far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (nan); reporting it as unreliable aligns with guidance on implausible/missing values."
+  }
+ ]
+}

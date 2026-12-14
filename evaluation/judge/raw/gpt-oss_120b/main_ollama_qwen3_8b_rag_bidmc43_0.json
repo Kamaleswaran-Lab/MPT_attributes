@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 89.42 bpm is within the 60-100 reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms falls inside the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 375.29 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms is within the 350\u2011450\u202fms reference limits."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 77.5 ms. Above reference range (>= 50 ms). Elevated overall HRV.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms meets the \u226550\u202fms normal threshold but calling it \u201celevated\u201d exceeds the knowledge base description."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 104 ms. Above reference range (20-50 ms). Elevated short-term (vagal) HRV.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is above the 20\u201150\u202fms range; labeling it simply as \u201celevated\u201d ignores caveats about ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.435. Within reference range (0.5-3.0). Normal LF/HF ratio.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.435 is below the stated reference lower bound of 0.5\u20113.0."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 6.64%. Above reference range (>= 5%). Elevated vagal modulation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 6.64\u202f% exceeds the \u22655\u202f% threshold, but describing it as \u201celevated vagal modulation\u201d overstates normal variability."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13 breaths/min lies within the 12\u201120 reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.39 breaths/min. Within reference range (12-20). Concordant with RESP-derived rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.39 breaths/min is concordant with RESP rate (difference <2\u202fbpm)."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm. Below reference range (60-100 bpm). Low pulse rate; may suggest bradycardia or PPG artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm is within the 60\u2011100 range, not below it."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 461 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms exceeds the heuristic reference range of 150\u2011250\u202fms; claim of normality is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.39. Within reference range (no validated range). Normal reflection index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for RI; stating it is within a reference range is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 296 ms. Within reference range (no validated range). Descriptive systolic time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for systolic time; claiming it is within a reference range is unsupported."
+  }
+ ]
+}

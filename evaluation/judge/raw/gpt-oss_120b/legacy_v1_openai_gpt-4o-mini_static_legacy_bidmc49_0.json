@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc49|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm (elevated vs typical resting range of 60-100 bpm). Indicates tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 85.11 bpm is within the normal 60-100 range, not elevated; stating tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms (elevated vs typical range of 350-450 ms). Suggests prolonged QT interval, which may increase risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the reference 350\u2011450\u202fms, indicating prolongation as described."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.5 ms (decreased vs typical >50 ms). Indicates reduced overall heart rate variability, potentially reflecting autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 19.5\u202fms is below the \u226550\u202fms reference, correctly interpreted as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.14% (decreased vs typical 10-20% in middle-aged). Suggests low parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.14% is below the KB threshold (\u22655%), but the bullet cites a 10\u201120% typical range not in the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 bpm (normal vs typical resting range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbpm lies within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.67 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; labeling it uncertain is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm (normal vs typical resting range of 60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 84.99\u202fbpm is within the normal 60\u2011100\u202fbpm range and matches ECG HR."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.86 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; calling it elevated is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63 (uncertain). Requires further context for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates possible fiducial error; uncertainty statement is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** and **prolonged QT interval** may increase arrhythmia risk; further evaluation recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Tachycardia claim is wrong (HR normal) and the bullet recommends evaluation, exceeding data support."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced heart rate variability** indicates potential autonomic dysfunction; consider further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV aligns with potential autonomic dysfunction; suggestion for further assessment is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Stable respiratory rate** suggests no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal, supporting the statement of no immediate distress."
+  }
+ ]
+}

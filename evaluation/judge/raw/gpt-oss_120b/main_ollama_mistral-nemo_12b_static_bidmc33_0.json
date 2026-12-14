@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=84.27 bpm; typical resting range: ~60-100 bpm. **Elevated**.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 84.27\u202fbpm is within the normal resting range (60\u2011100) but labeled elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Tachycardia may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Clinical significance refers to tachycardia which is not present in the data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value is indeed missing (nan)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical significance: **Uncertain**; prolonged QTc (>450 ms) can indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General statement about prolonged QTc risk is accurate and appropriately qualified as uncertain."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=128 ms; typical range: >50 ms. **Normal**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f=\u202f128\u202fms exceeds the >50\u202fms normal threshold."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Normal HRV suggests adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation that normal HRV suggests adequate autonomic function aligns with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=13.23 breaths/min; typical resting range: ~12-20 breaths/min. **Normal**.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "Clinical significance: Normal respiratory rate indicates adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement about adequate ventilation matches normal respiratory rate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time ratio (RESP_insp_time/RESP_exp_time): missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory/expiratory time ratio data are indeed missing."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Clinical significance: **Uncertain**; abnormal ratios may indicate respiratory distress or neurological dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Uncertainty about ratios is appropriate given missing data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=86.08 bpm; compare with ECG_HR_bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate value reported correctly; prompt to compare with ECG HR is factual."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical significance: **Discrepancy** between ECG and PPG pulse rates may indicate arrhythmia or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by only ~2\u202fbpm (concordant), not a discrepancy."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.69; higher values \u2192 stiffer arteries. **Elevated**.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; labeling it 'elevated' is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "Clinical significance: Increased arterial stiffness may indicate hypertension, aging, or vascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "General link between stiffness and vascular disease is correct, but rests on the prior unsupported claim of elevation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Elevated heart rate (84.27 bpm) warrants further investigation for potential cardiac pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; recommending investigation implies a diagnosis/action not justified."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal**: Normal HRV (HRV_HRV_SDNN=128 ms) suggests adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates the earlier supported interpretation of normal HRV."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation**: Monitor ECG and PPG pulse rates simultaneously to resolve any discrepancies.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Recommendation to resolve a discrepancy is unnecessary because rates are concordant; still a reasonable monitoring suggestion but overreaches by implying a problem."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\ud83d\udcc8 **Trend**: Monitor arterial stiffness index over time for potential progression of vascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Suggesting trend monitoring is generic advice; no data on trend yet, so only partially supported."
+  }
+ ]
+}

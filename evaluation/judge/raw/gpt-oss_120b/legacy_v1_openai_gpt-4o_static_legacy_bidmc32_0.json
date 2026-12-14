@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc32|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 81.41 bpm, within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 81.41\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 268 ms, within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 268\u202fms falls inside the 250\u2011350\u202fms reference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 49 ms, below typical range. \u26a0\ufe0f Shortened P wave duration, may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 49\u202fms is below the 80\u2011120\u202fms range, but the claim of conduction issues exceeds the knowledge\u2011base caution that short P waves are often artefactual."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 26 ms, below typical range. \u26a0\ufe0f Shortened T wave duration, may suggest repolarization abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 26\u202fms is far below the 160\u2011200\u202fms range; the knowledge base notes this is usually a delineation artifact rather than true repolarisation abnormality."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 65 ms, below typical range. \u26a0\ufe0f Shortened PR interval, may indicate pre-excitation or other conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 65\u202fms is below the 120\u2011200\u202fms range and may indicate pre\u2011excitation or other conduction abnormalities as described."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 15.2 ms, below typical range. \u26a0\ufe0f Reduced HRV, may indicate decreased autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 25.4 ms, within typical range. \u2705 Normal short-term vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 25.4\u202fms lies within the 20\u201150\u202fms typical range, consistent with normal short\u2011term vagal activity."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 24.79 breaths/min, above typical range. \u26a0\ufe0f Tachypnea, may indicate respiratory distress or increased metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.79\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min resting range, indicating tachypnoea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 25.65 breaths/min, above typical range. \u26a0\ufe0f Elevated respiratory rate from ECG, consistent with tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 25.65\u202fbreaths/min is above the 12\u201120\u202frange, matching the tachypnoea observation."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 81.19 bpm, consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.19\u202fbpm agrees with ECG HR and lies within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 565 ms, above typical range. \u26a0\ufe0f Prolonged pulse arrival time, may indicate increased arterial compliance or vascular issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 565\u202fms is above the 150\u2011250\u202fms heuristic; longer PAT suggests greater arterial compliance or lower BP as per knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 0.82, interpretation uncertain. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; stating interpretation uncertain aligns with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ECG Intervals**: Shortened P wave, T wave, and PR interval durations suggest potential conduction abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Aggregates shortened ECG intervals; while values are correct, attributing them to conduction abnormalities overstates certainty given artefact risk."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea**: Elevated respiratory rate may indicate respiratory distress or increased metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachypnoea insight matches the elevated respiratory rates reported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN suggests decreased autonomic variability, which may be clinically significant.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV insight reflects the low SDNN value and its clinical implication."
+  }
+ ]
+}

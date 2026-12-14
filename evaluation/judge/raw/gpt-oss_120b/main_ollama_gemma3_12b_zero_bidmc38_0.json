@@ -1,0 +1,267 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.54 bpm. Within normal range. Suggests a resting heart rate within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 80.54\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 176.00. Unreliable measurement; atrial systole duration is typically shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 176\u202fms exceeds the normal heuristic range (100\u2011150\u202fms); labeling it as unreliable is not supported by the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 144.00. Unreliable measurement; ventricular systole duration is typically shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 144\u202fms is below plausibility limit (150\u202fms) and thus considered unreliable per the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 45.00 ms. Within normal range. Suggests normal atrial depolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 45\u202fms is far below the normal range (80\u2011120\u202fms); stating it is within normal range is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 41.00 ms. Within normal range. Suggests normal ventricular repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 41\u202fms is well below the reference (160\u2011200\u202fms) and also outside plausibility limits; claim of normality is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144.00 ms. Within normal range. Indicates a normal delay between atrial and ventricular depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms lies within the normal range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 127.00 ms. Within normal range. Suggests normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 127\u202fms is below the reference range (300\u2011400\u202fms); calling it normal contradicts the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 97.00 ms. Within normal range. Indicates a typical ST segment elevation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 97\u202fms falls within its normal range (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 208.00 ms. Within normal range. Suggests normal ventricular depolarization and repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 208\u202fms is below the reference range (350\u2011450\u202fms); stating it is normal is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.42 ms. Within normal range. Indicates a corrected QT interval within expected limits, reducing risk of arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 230.42\u202fms is below plausibility limit (250\u202fms) and far under the normal range (350\u2011450\u202fms); claim of normality is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.24 bpm. Unreliable measurement; ectopic ventricular beats are typically much lower in frequency. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.24\u202fbpm is within physiological limits; labeling it unreliable and linking to ectopic ventricular beats is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 733 ms. Single data point, limited interpretation. Represents the average duration of normal heartbeats.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 733\u202fms is within the normal range (600\u20111000\u202fms) and description matches the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. Single data point, limited interpretation. Reflects overall HRV; a higher value generally indicates better adaptability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms threshold, but the statement that higher values generally indicate better adaptability oversimplifies the nuance in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 183 ms. Single data point, limited interpretation. Indicates parasympathetic nervous system activity and recovery capacity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 183\u202fms is far above typical values; the knowledge base warns high RMSSD may reflect ectopy/artifact, not parasympathetic tone as claimed."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.037. Single data point, limited interpretation. Represents low-frequency HRV component, often associated with sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF value presented with correct description; no reference range required."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0742. Single data point, limited interpretation. Reflects high-frequency HRV component, primarily driven by parasympathetic nervous system.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HF value described accurately; no reference range needed."
+  },
+  {
+   "bullet": 16,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.498. Single data point, limited interpretation. Ratio of LF to HF power; may reflect autonomic balance (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.498 is just below the heuristic lower bound (0.5); description of autonomic balance is acceptable but the slight out\u2011of\u2011range value is not noted."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.83 bpm. Within normal range. Suggests a typical respiratory rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.83\u202fbpm lies within normal range (12\u201120\u202fbpm)."
+  },
+  {
+   "bullet": 18,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.04. Single data point, limited interpretation. Represents the duration of inspiration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.04\u202fs is within plausibility limits; description is appropriate."
+  },
+  {
+   "bullet": 19,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.42. Single data point, limited interpretation. Represents the duration of expiration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.42\u202fs is plausible and described correctly."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.54. Single data point, limited interpretation. Reflects pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_PR is a pulse rate, not pulse arrival time; the statement misidentifies the metric."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.13. Single data point, limited interpretation. Indicates systolic influx.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The description 'systolic influx' is not defined in the knowledge base for PPG_SI and appears speculative."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.24. Single data point, limited interpretation. Represents relative impulse.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI definition as a ratio matches the knowledge base; statement is acceptable."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 439.50 ms. Single data point, limited interpretation. Reflects systolic time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time value is within plausibility limits and described correctly."
+  },
+  {
+   "bullet": 24,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 243.50 ms. Single data point, limited interpretation. Represents diastolic time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time value is plausible and description aligns with the knowledge base."
+  },
+  {
+   "bullet": 25,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 447.00 ms. Single data point, limited interpretation. Indicates pulse amplitude.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is pulse arrival time, not pulse amplitude; the interpretation is incorrect."
+  },
+  {
+   "bullet": 26,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (sample). Indicates the presence of a dicrotic notch in the PPG waveform.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch correctly reported as True."
+  },
+  {
+   "bullet": 27,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.23. Single data point, limited interpretation. Represents amplitude of the dicrotic notch.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of the dicrotic notch described accurately."
+  },
+  {
+   "bullet": 28,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.32. Single data point, limited interpretation. Reflects the maximum rate of increase in PPG signal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope description matches knowledge base."
+  },
+  {
+   "bullet": 29,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.26. Single data point, limited interpretation. Represents amplitude of arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude description is consistent with the knowledge base."
+  },
+  {
+   "bullet": 30,
+   "section": "vascular",
+   "text": "All ABP features (SBP, DBP, MAP, PP_ABP, CO) are NaN. Data unavailable for assessment; requires further investigation and collection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes ABP features are missing and need collection."
+  },
+  {
+   "bullet": 31,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Anomalies**: Several ECG parameters (atrial systole, ventricular systole, ectopy rate) show unreliable measurements, warranting careful review of the recording or repeat acquisition to rule out artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mentions atrial systole unreliability (not fully supported) and refers to an 'ectopy rate' which is not present; overall insight is partly inaccurate."
+  }
+ ]
+}

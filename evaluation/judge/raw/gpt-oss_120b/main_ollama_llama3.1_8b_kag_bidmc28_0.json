@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 79.58 bpm. Within reference range. Normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 79.58\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase**: ECG_ventSys_phase = 200.00 ms. Below reference range. Short electrical systole; often rate-related (tachycardia).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 200\u202fms is below the 250\u2011350\u202fms reference, but linking it to tachycardia is not supported (HR is normal)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 73.00 ms. Below reference range. Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 73\u202fms is below the 120\u2011200\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Short QTc interval**: ECG_qtc_interval_ms = 346.35 ms. Below reference range. QTc <350 ms is short; true short-QT syndrome is rare, so delineation error is more likely on monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 346.35\u202fms is just under the 350\u2011450\u202fms reference; short QTc comment aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.33 breaths/min. Within reference range. Normal respiratory rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.33\u202fbreaths/min falls within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.79 breaths/min. Within reference range. Normal respiratory rate estimate from ECG-derived respiration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.79\u202fbreaths/min is within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 79.79 bpm. Within reference range. Normal pulse rate on PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 79.79\u202fbpm lies in the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Long pulse arrival time (PAT)**: PPG_pat_ms = 465.00 ms. Above reference range. Long PAT suggests slower propagation and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the 150\u2011250\u202fms heuristic; while longer PAT can suggest slower propagation, the knowledge base cautions that absolute values are uncertain due to device delay."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate**: Both ECG-derived and PPG pulse rates are within normal ranges, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and PPG PR are normal and within ~5\u202fbpm of each other, supporting reliable detection."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High RMSSD (175\u202fms) indicates very high beat\u2011to\u2011beat variability; per the knowledge base this suggests possible ectopy or irregular rhythm."
+  }
+ ]
+}

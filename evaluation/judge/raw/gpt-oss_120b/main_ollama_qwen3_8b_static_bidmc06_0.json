@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=81.74 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=479 ms (prolonged) \u26a0\ufe0f (may indicate risk for arrhythmias)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 479\u202fms exceeds the 350\u2011450\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: mean=185 ms (elevated) \u26a0\ufe0f (suggests increased vagal activity, possibly due to stress or medication)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 185\u202fms is markedly elevated, but the suggested cause (increased vagal activity) contradicts guidance that high RMSSD in ICU often reflects ectopy or artifact."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: median=109.40 mmHg (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg lies within the 90\u2011140\u202fmmHg normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: median=48.54 mmHg (low) \u26a0\ufe0f (may indicate hypotension or reduced peripheral resistance)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg reference, correctly described as low."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA systolic BP is unavailable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.96 bpm (tachypnea) \u26a0\ufe0f (elevated, may indicate distress or hypoxia)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm is within the normal 12\u201120\u202fbpm range; labeling it tachypnea is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.44 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.44\u202fs falls inside plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.55 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA respiratory rate is unavailable."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.31 (elevated) \u26a0\ufe0f (suggests increased arterial stiffness)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG SI; calling it \u2018elevated\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=585 ms (prolonged) \u26a0\ufe0f (may indicate reduced pulse wave velocity or increased arterial stiffness)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms exceeds the heuristic 150\u2011250\u202fms range (prolonged), but the interpretation linking it to increased stiffness contradicts the knowledge that prolonged PAT suggests slower wave propagation."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.09 (low) \u26a0\ufe0f (may indicate increased peripheral resistance or decreased arterial stiffness)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG RI has no reference range; stating a low value indicates specific physiology is unsupported."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=81.74 bpm (matches ECG HR, consistent) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate (both 81.74\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval** (479 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates the prolonged QT finding and its potential arrhythmic risk, consistent with knowledge."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low diastolic blood pressure** (48.54 mmHg) may suggest hypoperfusion or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low diastolic pressure is correctly linked to possible hypoperfusion or vasodilation."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated arterial stiffness** (SI=1.31, pat_ms=585 ms) may indicate vascular aging or hypertension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SI interpretation lacks a validated range and PAT prolongation suggests opposite of stiffness; the combined claim is only partially supported."
+  }
+ ]
+}

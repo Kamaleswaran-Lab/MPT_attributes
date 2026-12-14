@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=91.05 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated, possible tachycardia.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.05 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate and possible tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=183.67 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, potential risk of arrhythmias.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 183.67 ms, which is below the reference range of 350-450 ms. The bullet incorrectly states it as prolonged, when it is actually shortened. This contradicts the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=132 ms; typical: >50 ms. **\u2705 Normal HRV, suggesting adequate autonomic function.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 132 ms, which is above the reference range of >=50 ms. The interpretation of normal HRV is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=16.58 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea, may indicate distress.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.58 breaths/min, which is within the reference range of 12-20 breaths/min but near the upper limit. The interpretation of borderline tachypnea is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Inspiratory/Expiratory Time Ratio (RESP_insp_time / RESP_exp_time): 2.11 / 1.48; typical ratio varies but often close to 1. **\u26a0\ufe0f Increased inspiratory time, suggesting possible respiratory effort.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The inspiratory/expiratory time ratio is 2.11/1.48, which is not a standard reference range. The interpretation of increased inspiratory time is plausible but lacks a specific reference range for comparison."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=90.77 bpm; compare with ECG_HR_bpm. **\u2705 Concordant pulse rate with ECG.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.77 bpm and ECG_HR_bpm is 91.05 bpm, which are within 1 bpm of each other. The interpretation of concordant pulse rate is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=7.44; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated SI, suggesting increased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 7.44, but the knowledge base states that PPG_SI has no validated reference range and is not height-normalized. The interpretation of elevated SI is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Prolonged QTc interval and elevated heart rate may warrant further investigation for potential arrhythmia risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The concern about prolonged QTc interval is incorrect because the QTc is actually shortened. The interpretation is based on a contradictory value and is therefore unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Borderline tachypnea and increased inspiratory time suggest possible respiratory distress, requiring closer monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about borderline tachypnea and increased inspiratory time is supported by the data and is a reasonable interpretation."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Normal HRV indicates adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of normal HRV is accurate based on the SDNN value of 132 ms, which is well above the reference range of >=50 ms."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 91.32 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Suggests tachycardia, possibly due to stress, anxiety, or underlying pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and implying tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 390.93 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged QTc may indicate risk for arrhythmias; further evaluation needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 390.93\u202fms lies inside the reference 350\u2011450\u202fms; calling it prolonged and a arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 23.8 ms (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV suggests diminished autonomic variability, possibly due to sympathetic overactivity or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is below the \u226550\u202fms normal range, correctly described as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: Mean = 3.08% (low vs typical resting range) \u26a0\ufe0f \u2013 Low parasympathetic activity; may indicate reduced vagal tone or autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08% is below the \u22655\u202f% reference, appropriately noted as low."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 479 ms (elevated vs typical resting range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time suggests increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 479\u202fms exceeds the heuristic 150\u2011250\u202fms range (correctly flagged as elevated) but interpreting it as increased arterial stiffness exceeds the knowledge\u2011base caveat."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available \u2013 Unable to assess hemodynamic stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly states SBP not available and thus hemodynamic stability cannot be assessed."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 21.19 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbpm is above the 12\u201120\u202fbpm resting range; description of tachypnea is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.38 s (normal range) \u2705 \u2013 Inspiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.38\u202fs falls within physiological plausibility limits; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.46 s (normal range) \u2705 \u2013 Expiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.46\u202fs is within plausible limits; correctly called normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 21.05 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Respiratory rate estimated from ECG aligns with tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 21.05\u202fbpm exceeds the 12\u201120\u202fbpm range and is rightly labeled elevated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.03 (normal range) \u2705 \u2013 Suggests normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated normal range; stating it is \u2018normal\u2019 is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.32 (normal range) \u2705 \u2013 Indicates moderate peripheral resistance; no significant vascular stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG reflection index lacks a reference range; labeling it as \u2018normal\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 276 ms (normal range) \u2705 \u2013 Systolic duration within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic duration 276\u202fms lies within plausibility limits (50\u2011700\u202fms) and can be described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Median = 384 ms (normal range) \u2705 \u2013 Diastolic duration within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic duration 384\u202fms is within physiological limits; description of normal is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: Not available \u2013 Unable to assess vascular stiffness or pulse wave velocity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes the feature is unavailable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (390.93 ms) and **elevated heart rate** (91.32 bpm) suggest potential cardiac arrhythmia risk.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged and HR is not elevated; asserting arrhythmia risk constitutes an unsupported diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN = 23.8 ms, pNN50 = 3.08%) indicates possible autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 correctly interpreted as reduced HRV/autonomic dysfunction per knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea** (21.19 bpm) may indicate respiratory distress or metabolic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachypnea (21\u202fbpm) is accurately linked to possible respiratory distress without overreaching."
+  }
+ ]
+}

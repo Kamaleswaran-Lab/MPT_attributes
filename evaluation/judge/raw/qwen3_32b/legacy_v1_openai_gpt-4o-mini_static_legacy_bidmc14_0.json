@@ -1,0 +1,91 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc14|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 94.94 bpm, which is above the reference range of 60-100 bpm. The interpretation as tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms (prolonged vs typical range of 350-450 ms). Clinical significance: Prolonged QTc may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 502.93 ms, which is above the reference range of 350-450 ms. The interpretation of prolonged QTc and increased arrhythmia risk is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms (decreased vs typical >50 ms). Clinical significance: Suggests reduced autonomic variability, potentially indicating stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 10.3 ms, which is below the reference range of >=50 ms. The interpretation of reduced autonomic variability is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.06% (decreased vs typical 10-30% in healthy adults). Clinical significance: Low parasympathetic activity, indicating reduced heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 1.06%, which is below the reference range of >=5%. The interpretation of reduced parasympathetic activity is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm (normal vs typical resting range of 12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.26 bpm, which is within the reference range of 12-20 bpm. The interpretation as normal respiratory function is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 94.86 bpm, which is above the reference range of 60-100 bpm. The interpretation as tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Suggests increased arterial stiffness or reduced compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 526.00 ms, which is above the reference range of 150-250 ms. However, the knowledge base explicitly states that absolute PAT values from bedside monitors are not reliable and should not be interpreted as definite arterial compliance. The interpretation of increased arterial stiffness i"
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (94.94 bpm) and pulse rate (94.86 bpm) warrant further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The tachycardia insight is supported by the elevated ECG_HR_bpm and PPG_PR values, both of which are above the reference range. The recommendation for further investigation is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc interval of 502.93 ms poses a risk for arrhythmias; consider monitoring and potential intervention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc insight is supported by the ECG_qtc_interval_ms value of 502.93 ms, which is above the reference range. The recommendation for monitoring and potential intervention is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (10.3 ms) and pNN50 (1.06%) indicate possible autonomic dysfunction; further assessment may be needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The reduced HRV insight is supported by the low HRV_HRV_SDNN and HRV_HRV_pNN50 values, both of which are below their reference ranges. The recommendation for further assessment is appropriate."
+  }
+ ]
+}

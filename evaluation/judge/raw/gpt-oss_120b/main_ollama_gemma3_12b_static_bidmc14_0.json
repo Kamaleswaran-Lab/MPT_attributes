@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=94.94 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 94.94\u202fbpm is within the 60\u2011100\u202fbpm reference range, not slightly elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=502.93 ms (prolonged vs typical resting range ~350-450 ms) \u26a0\ufe0f - Prolonged QTc interval increases risk of arrhythmias; requires evaluation and potential medication review.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms heuristic range and is correctly flagged as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=10.3 ms (significantly decreased vs typical >50ms) \u26a0\ufe0f - Reduced SDNN suggests diminished overall heart rate variability, potentially indicating autonomic dysfunction or reduced resilience to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is well below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=14.9 ms (decreased vs typical ~20-50 ms) \u26a0\ufe0f - Low RMSSD indicates reduced short-term vagal activity; may reflect decreased parasympathetic influence on heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 14.9\u202fms falls below the 20\u201150\u202fms reference range, correctly described as decreased."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=0.162 (outside typical range of ~0.5-3) (uncertain) - Deviated LF/HF ratio suggests altered sympathovagal balance, interpretation requires further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.162 is outside the 0.5\u20113.0 heuristic range; interpretation as altered balance is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.26 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate appears normal at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=526.00 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Extended pulse arrival time suggests reduced arterial stiffness and slower pulse wave propagation; may be age related or reflect vascular changes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 526\u202fms exceeds the 150\u2011250\u202fms heuristic; longer PAT suggests slower wave propagation (more compliant arteries)."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='False' (categorical/sample) \u2705 - Absence of dicrotic notch is noted, but clinical significance requires further assessment with other markers.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent is reported accurately; no unsupported claim made."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** The combination of elevated heart rate, prolonged QTc interval, and significantly reduced HRV metrics (SDNN & RMSSD) raises concern for potential cardiac instability or autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet claims an elevated heart rate, but HR is within normal range; thus the primary concern is based on incorrect premise."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Secondary Concern:** Prolonged pulse arrival time suggests arterial stiffness changes that warrant further investigation to rule out vascular disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT interpretation and recommendation for further vascular assessment are consistent with knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Finding:** Respiratory rate appears within the normal range, suggesting no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is correctly identified as a normal finding."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation:** A comprehensive cardiovascular evaluation including a full 12-lead ECG, medication review (especially any QT prolonging drugs), and potentially autonomic function testing is recommended to further investigate these findings. **Note:** The limited data (n=1 for many HRV features",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Recommendation for full ECG and medication review is appropriate advice without overstepping the data."
+  }
+ ]
+}

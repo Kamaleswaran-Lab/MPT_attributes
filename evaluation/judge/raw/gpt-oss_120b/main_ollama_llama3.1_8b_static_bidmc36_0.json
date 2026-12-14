@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=72.82 bpm (within typical resting range of 60-100 bpm) - **Normal**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=437 ms (slightly prolonged, above typical range of 350-450 ms) - **Prolonged QT interval; may indicate risk of arrhythmia or electrolyte imbalance**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 437\u202fms lies inside the 350\u2011450\u202fms range; calling it prolonged is incorrect and implies risk without basis."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=466.99 ms (prolonged, above typical range of 350-450 ms) - **Prolonged corrected QT interval; may indicate risk of arrhythmia or electrolyte imbalance**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the 350\u2011450\u202fms reference, correctly noted as prolonged with possible arrhythmic risk."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=24.9 ms (lower than typical range >50 ms often seen in healthy adults) - **Decreased overall heart rate variability; may indicate reduced autonomic function**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 24.9\u202fms is below the \u226550\u202fms healthy benchmark, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan mmHg (uncertain) - **Uncertain systolic blood pressure reading**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is NaN; stating it is uncertain matches the data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.62 bpm (within typical resting range of 12-20 breaths/min) - **Normal**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.63 s (uncertain) - **Uncertain inspiratory time reading**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is provided (1.63\u202fs) but no reference range exists; labeling it uncertain is cautious but not strictly needed."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=72.82 bpm (matches ECG_HR_bpm; within typical resting range of 60-100 bpm) - **Normal**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and lies within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.58 (uncertain) - **Uncertain arterial stiffness reading**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=469 ms (slightly longer than typical range of 150-250 ms) - **Increased pulse arrival time; may indicate increased arterial stiffness**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms exceeds the 150\u2011250\u202fms heuristic range; interpretation of possible increased arterial stiffness is consistent with knowledge (with noted caveat)."
+  }
+ ]
+}

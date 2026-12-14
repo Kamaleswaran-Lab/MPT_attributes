@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=91.05 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=91.05 is within the reference range (60-100 bpm) and is physiologically plausible."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=183.67 (within typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=183.67 is well below the reference range (350-450 ms) and outside the lower physiological plausibility limit (250 ms). It is not within the typical range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=132 (low; may indicate reduced autonomic variability) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN mean=132 is within the reference range (>=50 ms) but is on the lower side, suggesting reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=191 (elevated; suggests increased vagal activity) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD mean=191 is above the reference range (20-50 ms), suggesting elevated beat-to-beat variability, which in a critically ill adult is more likely to reflect artifact or irregular rhythm than increased vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=455.00 (elevated; may indicate increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=455.00 is well above the reference range (150-250 ms) and outside the upper physiological plausibility limit (600 ms). It is not physiologically plausible and should not be interpreted as increased arterial stiffness."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_sbp is not available in the data and cannot be assessed."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=16.58 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=16.58 is within the reference range (12-20 breaths/min)."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=2.11 s (normal for resting breathing) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time median=2.11 s has no validated reference range and cannot be labeled as 'normal for resting breathing' without supporting data."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.48 s (normal for resting breathing) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time median=1.48 s has no validated reference range and cannot be labeled as 'normal for resting breathing' without supporting data."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available in the data and cannot be assessed."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=90.77 (matches ECG_HR_bpm; consistent) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=90.77 is close to ECG_HR_bpm median=91.05, indicating concordance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=7.44 (elevated; suggests increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=7.44 has no validated reference range and cannot be labeled as 'elevated' without supporting data."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=-0.00 (uncertain; may indicate abnormal peripheral resistance)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI median=-0.00 is at the lower limit of the unit range and may reflect a fiducial-point error. The interpretation is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (normal dicrotic notch present) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating a dicrotic notch was detected, which is consistent with normal physiology."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN=132)**: May indicate autonomic dysfunction or stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The claim of 'reduced HRV' is partially supported by SDNN=132, but the interpretation of autonomic dysfunction or stress is speculative and not directly supported by the data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated arterial stiffness (PPG_SI=7.44)**: Suggests potential vascular aging or hypertension risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI=7.44 has no validated reference range, so the interpretation of 'elevated arterial stiffness' is speculative."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and rhythm**: No immediate arrhythmia or tachycardia detected.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The claim of 'normal heart rate and rhythm' is not fully supported. While the heart rate is within range, the QTc is significantly prolonged, and the ECG features are not sufficient to confirm normal rhythm."
+  }
+ ]
+}

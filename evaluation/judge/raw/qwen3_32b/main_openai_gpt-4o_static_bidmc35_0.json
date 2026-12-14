@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 102.39 bpm, slightly elevated above typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates mild tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm and within the plausibility limits (25-250 bpm). The interpretation of mild tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 161 ms, prolonged compared to typical (~100-150 ms). \u26a0\ufe0f Suggests potential atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 161 ms, which is above the reference range of 100-150 ms and within the plausibility limits (40-400 ms). The interpretation of potential atrial conduction delay is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 292 ms, within typical range (~250-350 ms). \u2705 Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 292 ms, which is within the reference range of 250-350 ms and within the plausibility limits (150-700 ms). The interpretation of normal ventricular systole duration is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 63 ms, shortened compared to typical (~80-120 ms). \u26a0\ufe0f May indicate atrial conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 63 ms, which is below the reference range of 80-120 ms and within the plausibility limits (40-200 ms). The interpretation of possible atrial conduction abnormalities is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 401.64 ms, within typical range (~350-450 ms). \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is within the reference range of 350-450 ms and within the plausibility limits (250-700 ms). The interpretation of normal QTc interval is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 95 ms, above typical (>50 ms). \u2705 Indicates good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is above the reference range of >=50 ms and within the plausibility limits (1-250 ms). The interpretation of good autonomic variability is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 121 ms, elevated above typical (~20-50 ms). \u2705 Suggests strong vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 121 ms, which is above the reference range of 20-50 ms and within the plausibility limits (1-250 ms). However, the interpretation of 'strong vagal activity' is not supported, as high RMSSD in critically ill patients is more likely due to ectopy or irregular rhythm rather than high v"
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.43 breaths/min, within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 breaths/min, which is within the reference range of 12-20 breaths/min and within the plausibility limits (4-60 breaths/min). The interpretation of normal respiratory rate is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.43 bpm, consistent with respiratory rate. \u2705 Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 17.43 breaths/min, which matches the respiratory rate and is within the reference range of 12-20 breaths/min and within the plausibility limits (4-60 breaths/min). The interpretation of normal ECG-derived respiratory rate is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 102.39 bpm, matches ECG heart rate. \u26a0\ufe0f Confirms mild tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which matches the ECG heart rate and is above the reference range of 60-100 bpm and within the plausibility limits (25-250 bpm). The interpretation of mild tachycardia is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 480 ms, prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Suggests decreased arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480 ms, which is above the reference range of 150-250 ms and within the plausibility limits (80-600 ms). The interpretation of decreased arterial compliance is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.50, no typical range provided (uncertain). \ud83d\udccc Monitor for arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, and the knowledge base states that it has no validated reference range. The interpretation of 'uncertain' and the suggestion to monitor for arterial stiffness is accurate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Mild tachycardia with prolonged atrial systole and shortened P wave duration may indicate atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about mild tachycardia, prolonged atrial systole, and shortened P wave duration is supported by the data and the knowledge base. The interpretation of possible atrial conduction issues is accurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal**: QTc interval and HRV metrics suggest normal cardiac repolarization and autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement that QTc interval and HRV metrics suggest normal cardiac repolarization and autonomic function is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Prolonged pulse arrival time suggests decreased arterial compliance, warranting further vascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about prolonged pulse arrival time and the suggestion for further vascular assessment is supported by the data and the knowledge base."
+  }
+ ]
+}

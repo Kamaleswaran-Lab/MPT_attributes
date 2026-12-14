@@ -1,0 +1,155 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. Above range. This indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69 bpm is above the 60-100 reference range, correctly identified as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 127.00 ms. Within range. This suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 127\u202fms falls within the 100\u2011150\u202fms normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 283.00 ms. Within range. This indicates normal ventricular systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 283\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Within range. This suggests normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 102\u202fms lies inside the 80\u2011120\u202fms normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 170.50 ms. Within range. This indicates normal ventricular repolarization timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 170.5\u202fms is within the 160\u2011200\u202fms reference interval."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 126.00 ms. Below range. This suggests a short PR interval, which may indicate pre-excitation or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 126\u202fms is actually within the 120\u2011200\u202fms range; labeling it as below range is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 251.00 ms. Below range. This indicates a short ST interval, which may be rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 251\u202fms is below the 300\u2011400\u202fms normal range, correctly described as short."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338.00 ms. Below range. This indicates a short QT interval; however, it should be interpreted in the context of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the 350\u2011450\u202fms reference; interpretation notes heart\u2011rate dependence, which matches guidance."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 402.44 ms. Within range. This suggests a normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 402.44\u202fms falls within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 breaths/min. Within range. This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55 breaths/min is within the 12\u201120 range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.73 s. Descriptive only. This reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.68 s. Descriptive only. This reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively; aligns with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm. Above range. This indicates tachycardia in peripheral pulse rate, consistent with the ECG findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm exceeds the 60\u2011100 range, correctly identified as tachycardia and consistent with ECG HR."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43. Descriptive only. Negative values indicate potential fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI value is noted as a potential fiducial error, matching knowledge."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. This indicates the presence of a dicrotic notch, which is typically a sign of normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is factual; stating it \u2018typically indicates normal arterial function\u2019 goes beyond the knowledge base which says no validated range."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (101.69 bpm) suggests a physiological stress response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia may reflect physiological stress; this interpretation aligns with guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: The PR interval (126.00 ms) is below the normal range, indicating potential conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval is not short; the insight incorrectly labels it as below normal and suggests conduction issues."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short QT Interval**: The QT interval (338.00 ms) is below the normal range, necessitating careful interpretation in the context of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is indeed short; recommendation to interpret with heart rate follows guidance."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=76.53 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=470.26 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=28.1 ms; typical: >50 ms often seen in healthy adults. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms typical healthy threshold, so it is decreased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac Sympathetic Index (HRV_HRV_CSI): mean=0.753; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for CSI; stating uncertainty matches the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Systolic Blood Pressure (ABP_SBP): median=nan mmHg; typical adult resting: ~90-140 mmHg. **\u26a0\ufe0f Missing data.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan), correctly reported as unavailable."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=14.84 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Estimated Respiratory Rate from ECG (ECG_edr_rate_Bpm): median=19.45 breaths/min; similar to RESP_resp_rate_Bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.45\u202fbpm is within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=468.00 ms; typical: ~150-250 ms. **\u26a0\ufe0f Increased, suggesting increased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 468\u202fms is above the 150\u2011250\u202fms heuristic, but attributing it to arterial stiffness ignores the caveat that absolute PAT values are uncertain."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Amplitude of AC/pulsatile component of PPG (PPG_A_AC): median=0.21; no typical range provided. **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG AC amplitude; labeling as uncertain is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern:** Prolonged corrected QT interval (470.26 ms) may indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc is associated with arrhythmia risk per the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern:** Decreased heart rate variability (HRV_HRV_SDNN: 28.1 ms) suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN reflects reduced autonomic variability as described in the KB."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal:** Heart rate within typical resting range (76.53 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is within typical resting range."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**Recommendation:** Monitor ECG for signs of arrhythmia and consider further evaluation of decreased HRV. **\ud83d\udccc Consider cardiac monitoring or further testing.**",
+   "verdict": "SUPPORTED",
+   "overreach": true,
+   "reason": "Provides a clinical recommendation (monitor ECG, further testing), which exceeds the descriptive scope of the summary."
+  }
+ ]
+}

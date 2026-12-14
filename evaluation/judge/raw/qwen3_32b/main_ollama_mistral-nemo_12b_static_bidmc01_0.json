@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=91.32 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated heart rate, suggestive of tachycardia.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.32 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate as tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=390.93 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, may indicate risk for arrhythmias.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 390.93 ms, which is within the reference range of 350-450 ms but on the higher end. The interpretation of prolonged QTc as a potential risk for arrhythmias is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=23.8 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal HRV, suggesting adequate autonomic function.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 23.8 ms, which is below the reference range of >=50 ms. The bullet incorrectly states it as 'normal HRV' when it is actually reduced."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=21.19 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Elevated respiratory rate, suggestive of tachypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.19 breaths/min, which is above the reference range of 12-20 breaths/min. The interpretation of elevated respiratory rate as tachypnea is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=21.05 breaths/min. **\ud83d\udccc Consider further evaluation for potential respiratory distress.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 21.05 breaths/min, which is above the reference range of 12-20 breaths/min. The recommendation for further evaluation is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=91.32 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Discordance between PPG and ECG heart rates may indicate pulse deficit or artifact.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 91.32 bpm, which is close to ECG_HR_bpm (91.32 bpm). The bullet correctly notes the potential for pulse deficit or artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.03; higher values \u2192 stiffer arteries. **\u26a0\ufe0f Elevated stiffness index, suggestive of increased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.03, but the knowledge base states that PPG_SI has no validated reference range and is descriptive only. The interpretation of 'elevated stiffness index' is not supported."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Patient exhibits signs of tachycardia and tachypnea, warranting further investigation for potential underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly identifies the combination of tachycardia and tachypnea as a concern and recommends further investigation, which is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Heart rate variability within normal limits, suggesting adequate autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet states HRV is 'normal', but HRV_HRV_SDNN is 23.8 ms, which is below the reference range of >=50 ms. This is not normal and the statement is contradicted by the data."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\ud83d\udccc Recommendation**: Monitor ECG and respiratory parameters closely to ensure stability; consider further evaluation for pulse deficit or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "The bullet recommends monitoring and further evaluation, which is appropriate. However, it overreaches by suggesting a need for 'further evaluation for pulse deficit or artifact' without clear evidence of artifact in the data."
+  }
+ ]
+}

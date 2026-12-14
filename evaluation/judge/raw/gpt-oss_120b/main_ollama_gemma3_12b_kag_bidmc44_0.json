@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|kag|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "kag",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.05\u202fbpm falls within the 60\u2011100\u202fbpm reference and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 171.00 ms. above reference range. Long P-to-R timing; may accompany delayed AV conduction .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 171\u202fms is above the 100\u2011150\u202fms reference range but within plausibility limits; interpretation matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 40.00 ms. below reference range. Short P wave; delineation artifact on single-lead monitoring ECG is possible .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 40\u202fms is below the 80\u2011120\u202fms reference; note about possible delineation artifact aligns with guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 142\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 680.96 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 681\u202fms is within the 600\u20111000\u202fms reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132.50 ms. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 132\u202fms exceeds the \u226550\u202fms lower limit; statement correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191.11 ms. above reference range. High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 191\u202fms is above the 20\u201150\u202fms reference and the caution about ectopy/artifact follows guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.77 ratio. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.77 lies within the 0.5\u20113.0 reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 17.85 %. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f\u2248\u202f17.8\u202f% exceeds the \u22655\u202f% reference threshold."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 breaths/min. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm. within reference range. Within the adult resting reference range .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.77\u202fbpm falls inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period .",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms is above the 150\u2011250\u202fms heuristic; interpretation is correct but omits the required caution about device/filter delay."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG Concordance:** ECG heart rate and PPG pulse rate agree, supporting reliable beat detection in both channels .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <1\u202fbpm, satisfying concordance rule."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole & Short P Wave:** The atrial systole phase is above range while the P wave duration is below range; this warrants further investigation to rule out delayed AV conduction or delineation artifact .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Observation of prolonged atrial systole with short P\u2011wave matches the data; recommendation for further review is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PAT:** Pulse arrival time is elevated and should be interpreted with caution due to device/filter delays . DATA QUALITY FLAGS: ECG_ventSys_phase = 121.00 ms is outside plausibility limits; see F3. ECG_T_duration = 39.00 ms is outside plausibility limits; see F5. ECG_st_interval_ms = 97",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All listed features are indeed outside their physiological plausibility limits and the PAT caution aligns with the knowledge base."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm (elevated vs typical range of 60-100 bpm). Indicates mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 88.37\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and tachycardic is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms (normal vs typical range of 350-450 ms). QTc is within acceptable limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 423.3\u202fms lies inside the reference 350\u2011450\u202fms range; description as normal is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4 ms (low vs typical >50 ms). Suggests reduced overall heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 52.4\u202fms meets the \u226550\u202fms guideline; calling it low misrepresents the reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.52% (decreased vs typical 10-20% in middle-aged). Indicates low parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.52\u202f% is below the \u22655\u202f% typical threshold, so stating it is decreased is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms (shortened vs typical range of 80-120 ms). May indicate atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is shorter than the 80\u2011120\u202fms range; comment on possible atrial conduction issues aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm (normal vs typical range of 12-20 bpm). Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s (normal, but no typical range provided). Inspiratory time appears adequate.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range is provided for inspiratory time; stating it is \u2018normal\u2019 cannot be verified."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm (elevated vs typical range of 60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms (elevated vs typical range of 150-250 ms). Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 483\u202fms exceeds the heuristic 150\u2011250\u202fms range (correct), but attributing increased arterial stiffness goes beyond the data\u2019s certainty."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.47 (uncertain). Amplitude reflects peripheral perfusion but lacks comparative data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for AC amplitude; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Mild tachycardia (HR 88.37 bpm) and low HRV (SDNN 52.4 ms) may indicate stress or autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR is not tachycardic and SDNN is not low per guidelines; linking them to stress/autonomic dysfunction is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Shortened P wave duration (74.00 ms) could suggest atrial conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened P\u2011wave duration may suggest atrial conduction issues, which aligns with knowledge base cautions."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Respiratory rate is normal (18.89 bpm), indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits, supporting the statement of stable respiratory function."
+  }
+ ]
+}

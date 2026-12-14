@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Elevated (>60). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00\u00b0. Within normal range (80\u00b0-120\u00b0).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value (119\u202fms) lies within the 100\u2011150\u202fms reference; however the bullet uses incorrect units (\u00b0) and a slightly different normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00\u00b0. Elevated (>140\u00b0). Right bundle branch block suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase should be 250\u2011350\u202fms; 151\u202fms is low, not high, and RBBB inference is unsupported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 67.00 ms. Prolonged (>60 ms). First-degree atrioventricular block suggested (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration of 67\u202fms is short (reference 80\u2011120\u202fms) and does not indicate AV block; the claim is inaccurate and diagnostic."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 37.00 ms. Within normal range (40-50 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration reference is 160\u2011200\u202fms; 37\u202fms is markedly short, not within a claimed 40\u201150\u202fms normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. Prolonged (>120 ms). First-degree atrioventricular block suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval of 96\u202fms is below the 120\u2011200\u202fms reference; labeling it prolonged and as first\u2011degree AV block is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 99.00 ms. Elevated (>80 ms). Left bundle branch block suggested (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval reference is 300\u2011400\u202fms; 99\u202fms is low. Suggesting LBBB based on this value is unfounded."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 56.00 ms. Within normal range (<70 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment normal range is 80\u2011120\u202fms; 56\u202fms is below, so it is not within normal limits as stated."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 230.00 ms. Prolonged (>440 ms). Long QT syndrome suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 230\u202fms is short (reference 350\u2011450\u202fms); calling it prolonged and implying long QT syndrome is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. Elevated (>450 ms). Long QT syndrome suggested.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc of 279\u202fms is below the 350\u2011450\u202fms reference; describing it as elevated (>450\u202fms) and suggesting long QT syndrome is false."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.09 bpm. Within normal range (<30).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 19.09\u202fbpm falls within the 12\u201120\u202fbpm normal range; description is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 bpm. Decreased (<16). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm lies within the normal 12\u201120\u202fbpm range; labeling it as bradypnea (<16) is inaccurate."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.75 s. Prolonged (>1.5 s). Slow inhalation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time is provided in the knowledge base; calling 1.75\u202fs \u2018prolonged\u2019 is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Within normal range (1.2-1.8 s).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time of 1.67\u202fs is plausible, but the bullet cites a specific normal range not present in the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that ABP measurements are unavailable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 107.14 bpm, suggesting possible cardiac stress or disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia insight matches the HR value and stays within descriptive limits without making a diagnosis."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long QT Syndrome Suggested**: QTc interval is prolonged at 279.29 ms, indicating a potential risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; stating long QT syndrome is unsupported and diagnostic."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal Blood Pressure**: Although specific values are unavailable, the absence of any abnormal findings suggests normal blood pressure (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Blood\u2011pressure values are missing; asserting they are normal is unwarranted."
+  }
+ ]
+}

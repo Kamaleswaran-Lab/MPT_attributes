@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.89 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and lies within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 162 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval matches data and is within the cited reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 278.42 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 278\u202fms is below the 350\u2011450\u202fms reference; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 348 ms. Above reference range (>= 50 ms). Elevated overall heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is correct and above the minimum threshold, but labeling it as \"elevated\" HRV overstates interpretation given no upper reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 492 ms. Above reference range (20-50 ms). Elevated short-term (vagal) HRV.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD of 492\u202fms far exceeds normal range; high values usually reflect ectopy/artifact, not true elevated vagal HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.665. Within reference range (0.5-3.0). Normal LF/HF ratio.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio is within the cited reference interval."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 41.4%. Above reference range (>= 5%). Elevated vagal modulation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 of 41\u202f% is far above typical range; such high values in ICU often indicate irregular rhythm or artifact, not genuine vagal modulation."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.91 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate matches data and lies within normal reference limits."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.91 breaths/min. Within reference range (12-20). Concordant with RESP rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate equals RESP rate; concordance claim is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available. No data to assess PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG\u2011derived respiratory rate is indeed not present in the data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 74.26 bpm. Within reference range (60-100 bpm). Concordant with ECG HR.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within <5\u202fbpm; statement of concordance is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 463 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT of 463\u202fms exceeds the 150\u2011250\u202fms heuristic range; bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 393 ms. Descriptive only. Rate-dependent systolic time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Provides a descriptive statement without inference; value is present in data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 414.5 ms. Descriptive only. Prolonged diastolic time may suggest tachycardia or vascular changes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Diastolic time of ~415\u202fms is described as \"prolonged\" and linked to tachycardia, which contradicts knowledge that diastolic time shortens with higher rates."
+  }
+ ]
+}

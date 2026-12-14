@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within normal range (60-100 bpm). Mildly elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "77 bpm is within normal range; stating 'mildly elevated' is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 122.00\u00b0. Within normal range (90-150\u00b0). Normal atrial systole phase.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value is within reference range but unit/notation (\u00b0) is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 157.00\u00b0. Above normal range (360\u00b0 cycle). Prolonged ventricular systole phase, suggesting possible left bundle branch block or other conduction abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase of 157\u202fms is below normal; claim of prolongation and LBBB is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 69.00 ms. Within normal range (80-120 ms). Normal P wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 69\u202fms is below the 80\u2013120\u202fms reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 46.50 ms. Below normal range (100-130 ms). Shortened T wave duration, which could indicate hyperkalemia or other electrolyte imbalances.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 46.5\u202fms is far below the correct reference (160\u2013200\u202fms) and the suggested hyperkalaemia is speculative."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within normal range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 131\u202fms lies within the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 136.00 ms. Within normal range (80-150 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 136\u202fms is well below the correct reference (300\u2013400\u202fms); the stated range is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 93.50 ms. Above normal range (70-120 ms). Prolonged ST segment, which could indicate ischemia or other cardiac abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 93.5\u202fms is within the 80\u2011120\u202fms normal range; saying it is above normal is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 193.00 ms. Within normal range (360\u00b0 cycle). Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 193\u202fms is far below the 350\u2011450\u202fms reference; claim of normality is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Above normal range (450 ms for males). Prolonged QTc interval, suggesting possible risk of ventricular arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 217.6\u202fms is well below the 350\u2011450\u202fms range; stating it is prolonged is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.99 bpm. Within normal range (0-30 bpm). Normal EDR rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 18.99\u202fbpm falls within the 12\u201120\u202fbpm reference, but the reported normal range (0\u201130) is not from the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Below normal range (12-20 bpm for adults at rest). Decreased respiratory rate, suggesting possible hypoventilation or other respiratory abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm is within the 12\u201120\u202fbpm normal range; calling it below normal is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 s. Within normal range (1.5-2.5 s). Normal inspiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time in the knowledge base; the stated normal window is not sourced."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Within normal range (1.5-3 s). Normal expiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for expiratory time in the knowledge base; the claimed normal range is unsourced."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP SBP/DBP/MAP are missing (nan), so labeling them unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: Unavailable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP pulse pressure is unavailable as indicated by the data."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_CO**: Unavailable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP cardiac output surrogate is unavailable (nan) per the data."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Ventricular Conduction Abnormality**: Prolonged ventricular systole phase (ECG_ventSys_phase) and prolonged ST segment (ECG_st_segment_ms) suggest possible left bundle branch block or other conduction abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Neither ventricular systole phase nor ST segment are prolonged; suggesting a conduction abnormality is unfounded."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Potential Electrolyte Imbalance**: Shortened T wave duration (ECG_T_duration) could indicate hyperkalemia or other electrolyte imbalances.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Short T\u2011wave duration alone does not confirm electrolyte imbalance; the claim is speculative and reference range used is incorrect."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Possible Respiratory Abnormality**: Decreased respiratory rate (RESP_resp_rate_Bpm) suggests possible hypoventilation or other respiratory abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits; stating it is decreased is inaccurate."
+  }
+ ]
+}

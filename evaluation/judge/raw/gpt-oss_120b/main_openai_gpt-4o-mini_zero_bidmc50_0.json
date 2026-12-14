@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.53 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is below the normal 120\u2011200\u202fms range; claim of normal is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 434.00 ms. Within normal range. Indicates normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 434\u202fms falls within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.26 ms. Within normal range. Suggests no significant risk for prolonged QT syndrome.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the normal 350\u2011450\u202fms range; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 785 ms. (n=1) Uncertain interpretation due to limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 785\u202fms is within its reference (600\u20111000\u202fms); uncertainty due to n=1 is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 28.1 ms. (n=1) Uncertain interpretation due to limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms guideline but bullet only notes limited data, not mis\u2011stating range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 44.9 ms. (n=1) Uncertain interpretation due to limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 44.9\u202fms lies within the 20\u201150\u202fms reference; uncertainty due to single sample is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 14.84 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.08 s. Within normal range. Suggests adequate inspiratory duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; claiming it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.73 s. Within normal range. Suggests adequate expiratory duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range for expiratory time; stating it is normal lacks basis."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 468.00 ms. Uncertain interpretation due to lack of reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT has a heuristic reference (150\u2011250\u202fms) and plausibility limits; saying \u2018lack of reference range\u2019 is inaccurate, but uncertainty is reasonable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.21. Uncertain interpretation due to lack of reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG AC amplitude has no validated reference; noting uncertain interpretation is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate**: Heart rate is within normal limits, indicating cardiovascular stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is normal, so stating stability is justified without overreaching."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Limited Data Interpretation**: Several features have uncertain interpretations due to limited data availability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Acknowledges limited data for several features; no unsupported claims."
+  }
+ ]
+}

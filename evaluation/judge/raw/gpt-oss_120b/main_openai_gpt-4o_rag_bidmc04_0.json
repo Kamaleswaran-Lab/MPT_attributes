@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 94.04 bpm is within the 60-100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00 ms. Within reference range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 147\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 321.00 ms. Within reference range. Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 321\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 61.00 ms. Below reference range. Short P-wave duration; likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 61\u202fms is below the 80\u2011120\u202fms range; short values are usually artefactual on single\u2011lead ECGs."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Below reference range. Short PR interval; possible pre-excitation or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms lies within the 120\u2011200\u202fms reference range, not below it."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Above reference range. Prolonged QTc; increased risk of arrhythmia (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the 350\u2011450\u202fms heuristic range; prolonged QTc carries arrhythmia risk (stated as uncertain)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 97.3 ms. Above reference range. High heart rate variability; may reflect ectopic beats or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms is above the minimal \u226550\u202fms threshold but the knowledge base does not define an upper normal limit; calling it \u201cabove reference range\u201d is inaccurate, though the artefact comment is reasonable."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 142 ms. Above reference range. Elevated beat-to-beat variability; may indicate ectopic beats or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 142\u202fms exceeds the 20\u201150\u202fms normal range; high values may reflect ectopy or artefact as noted."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.19 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.19 breaths/min is within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.15 breaths/min falls inside the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.04 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 94.04\u202fbpm is within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 537.00 ms. Above reference range. Long pulse arrival time; suggests slower pulse-wave propagation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as uncertain slower propagation aligns with guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present. Indicates normal arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; stating it indicates normal arterial compliance overreaches the evidence."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09 ratio. Descriptive only. Reflects peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value is presented descriptively; reflects peripheral vascular tone as per knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The QTc interval is prolonged at 458.86 ms, which may increase the risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc risk consistent with bullet\u202f6 and the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension**: Systolic blood pressure is low at 75.19 mmHg, indicating potential hypoperfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the 90\u2011140\u202fmmHg range, indicating hypotension and possible hypoperfusion."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate**: Both heart rate and respiratory rate are within normal ranges, suggesting stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within their respective normal ranges."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=114.72 bpm; elevated vs typical resting range of 60-100 bpm \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the resting reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): median=201 ms; prolonged (>450 ms) \u26a0\ufe0f *Prolonged QT interval*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 201\u202fms is below, not above, the reference 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=249.16 ms; prolonged (>450 ms) \u26a0\ufe0f *Prolonged QTc interval*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 249.16\u202fms is below the reference 350\u2011450\u202fms; it is not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=6 ms; decreased vs typical range >50 ms \u26a0\ufe0f *Reduced HRV*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is well under the \u226550\u202fms typical range, indicating reduced HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=1.17; elevated \u26a0\ufe0f *Increased sympathetic activity*",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range for CSI; labeling it \u2018elevated\u2019 and inferring increased sympathetic activity is not supported."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=18.32 breaths/min; normal within typical range of 12-20 breaths/min \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbreaths/min falls within the normal 12\u201120\u202frange."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=114.72 bpm; elevated vs typical resting range of 60-100 bpm \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 114.72\u202fbpm exceeds the resting range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=5.72; elevated \u26a0\ufe0f *Increased arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness Index has no validated reference; calling it \u2018elevated\u2019 and implying increased arterial stiffness is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=315 ms; prolonged (>250 ms) \u26a0\ufe0f *Slower pulse wave propagation*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 315\u202fms is above the heuristic 150\u2011250\u202fms range (numeric claim correct), but interpreting it as slower pulse\u2011wave propagation exceeds the knowledge\u2011base caution."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Patient exhibits signs of tachycardia, prolonged QT interval, reduced HRV, increased sympathetic activity, and elevated arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The summary includes several incorrect statements (QT not prolonged, CSI and SI interpretations unsupported)."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal**: Respiratory rate within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within the normal range as stated."
+  }
+ ]
+}

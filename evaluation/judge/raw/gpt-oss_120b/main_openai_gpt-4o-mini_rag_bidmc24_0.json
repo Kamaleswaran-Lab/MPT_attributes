@@ -1,0 +1,179 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Above range (60-100 bpm). Indicates tachycardia, which may be due to various physiological stressors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00 ms. Within range (100-150 ms). Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 133\u202fms lies within the atrial systole reference (100\u2011150\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within range (250-350 ms). Indicates normal ventricular systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole 293\u202fms is inside the 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the 80\u2011120\u202fms range; artifact note aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 127.00 ms. Below range (160-200 ms). Indicates a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 127\u202fms is below the 160\u2011200\u202fms range; artifact comment appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below range (120-200 ms). Suggests a short PR interval, potentially indicating pre-excitation or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below 120\u2011200\u202fms; short PR may indicate pre\u2011excitation or artifact as described."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 241.00 ms. Below range (300-400 ms). Indicates a short ST interval, possibly rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 241\u202fms is below the 300\u2011400\u202fms range; explanation matches knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Within range (90-140 mmHg). Indicates normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.25\u202fmmHg falls within 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Below range (60-90 mmHg). Suggests low diastolic pressure, which may compromise coronary perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "DBP 62.17\u202fmmHg is within the 60\u201190\u202fmmHg range; stating it is below range and risky is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 80.77 mmHg. Below range (70-105 mmHg). Indicates low mean arterial pressure, which may suggest inadequate organ perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "MAP 80.77\u202fmmHg lies inside 70\u2011105\u202fmmHg; reporting it as below range is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 54.92 mmHg. Within range (30-50 mmHg). Indicates a wide pulse pressure, potentially reflecting arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse pressure 54.92\u202fmmHg exceeds the 30\u201150\u202fmmHg reference; claim of being within range conflicts with data."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 5.33 L/min. Within range (4-8 L/min). Suggests normal cardiac output surrogate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO surrogate 5.33\u202fL/min is within 4\u20118\u202fL/min."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Above range (12-20 breaths/min). Indicates tachypnoea, which may suggest respiratory distress or other physiological stressors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.60\u202fbreaths/min exceeds the 12\u201120\u202frange; tachypnoea label correct."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.28 s. Descriptive only. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented as descriptive only, matching guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.37 s. Descriptive only. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described descriptively, appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within range (60-100 bpm). Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm is within 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20 a.u.. Descriptive only. Suggests arterial stiffness but lacks a validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index given as descriptive only; no reference range required."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43. Descriptive only. Reflects wave reflection and peripheral vascular tone without a validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index described descriptively; aligns with knowledge."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 97.56 bpm, indicating potential physiological stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate 97.56\u202fbpm is not elevated relative to the reference range; labeling it tachycardia overreaches."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Pressure**: Diastolic blood pressure is low at 62.17 mmHg, which may compromise coronary perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Diastolic pressure 62.17\u202fmmHg is within normal limits; claim of low diastolic pressure is unfounded."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnoea**: Respiratory rate is elevated at 22.60 breaths/min, indicating possible respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.60\u202fbreaths/min is above reference range, correctly identified as tachypnoea."
+  }
+ ]
+}

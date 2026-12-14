@@ -1,0 +1,43 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Above range. Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 123.20\u202fbpm is above the adult resting reference (60\u2011100) and the listed possible causes are plausible without making a diagnosis."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 123.20 bpm. Above range. Elevated pulse rate may reflect increased sympathetic tone or peripheral vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.20\u202fbpm exceeds the reference range (60\u2011100) and the suggested physiologic explanations are appropriate and non\u2011diagnostic."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 breaths/min. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbreaths/min lies within the reference range (12\u201120); the bullet incorrectly labels it as 'Above range'."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50 ms. Within physiological plausibility limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 296.50\u202fms falls inside the physiological plausibility limits (80\u2011600\u202fms); statement is accurate."
+  }
+ ]
+}

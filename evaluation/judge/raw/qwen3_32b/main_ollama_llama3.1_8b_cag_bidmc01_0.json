@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.32 bpm, which is above the reference range of 60-100 bpm. The interpretation as tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 340.00 ms, which is below the reference range of 350-450 ms. The note about uncorrected QT being rate-dependent and the recommendation to interpret QTc instead is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 390.93 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 390.93 ms, which is above the reference range of 350-450 ms. The interpretation as prolonged QTc and the risk of torsade de pointes is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.05 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 21.05 bpm, which is below the reference range of 12-20 breaths/min. The interpretation as low surrogate respiratory rate is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 breaths/min. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.19 breaths/min, which is above the reference range of 12-20 breaths/min. The interpretation as low respiratory rate and the suggestion to consider sedation, opioids, or neurological depression is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported (no data).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pdr_rate_Bpm is not reported in the patient data, so the statement 'Not reported (no data)' is correct, but the bullet is unsupported as it does not provide any meaningful interpretation or comparison."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (below plausibility limit). Values outside are unreliable measurements and must not be interpreted.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is not reported in the patient data (median is nan), so the statement 'Unreliable measurement (below plausibility limit)' is unsupported as there is no value to compare."
+  }
+ ]
+}

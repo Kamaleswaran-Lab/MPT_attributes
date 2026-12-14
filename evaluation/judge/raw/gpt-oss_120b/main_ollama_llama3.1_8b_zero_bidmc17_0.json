@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=77.02 bpm. Within normal range for adults. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 77 bpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=122.00 ms. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range (100\u2011150\u202fms) exists; value 122\u202fms is within it, so claim of no reference and unreliability is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=157.00 ms. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference range (250\u2011350\u202fms) is provided; value 157\u202fms is below it but still plausible. Stating lack of reference and unreliability is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=69.00 ms. Within normal range for adults. Normal P-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 69\u202fms is below the 80\u2011120\u202fms reference; calling it normal is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=46.50 ms. Within normal range for adults. Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 46.5\u202fms is far below both reference (160\u2011200\u202fms) and plausibility limits (<50\u202fms); stating it is normal is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=131.00 ms. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval has a reference range (120\u2011200\u202fms); value 131\u202fms is within it. Claim of no reference and unreliability is false."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=136.00 ms. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval reference (300\u2011400\u202fms) exists; value 136\u202fms is below it but still plausible. Saying there is no reference is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=193.00 ms. Within normal range for adults. Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 193\u202fms is below the 350\u2011450\u202fms reference and below plausibility limit; labeling it normal is inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=217.60 ms. Within normal range for adults. Normal QTc interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 217.6\u202fms is well below the 350\u2011450\u202fms reference and below plausibility (250\u202fms); stating it is normal is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.32 bpm. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm lies within the 12\u201120\u202fbpm reference; claiming lack of reference and unreliability is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.86 seconds. (uncertain) Unreliable measurement due to lack of reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference range; noting uncertainty due to lack of reference is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan mmHg. Unreliable measurement due to missing value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); stating it is unreliable because of missing value is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=nan mmHg. Unreliable measurement due to missing value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is missing (nan); statement about unreliability due to missing data is accurate."
+  }
+ ]
+}

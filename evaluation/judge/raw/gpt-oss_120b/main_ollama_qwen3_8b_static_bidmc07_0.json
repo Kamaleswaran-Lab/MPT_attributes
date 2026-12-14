@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=90.09 (normal range: 60-100) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.09\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=422.00 (elevated vs typical 350-450) \u26a0\ufe0f (prolonged QT may indicate risk for arrhythmias)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 422\u202fms lies inside the 350\u2011450\u202fms reference; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=483.56 (elevated vs typical 350-450) \u26a0\ufe0f (prolonged QTc may indicate risk for torsades de pointes)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms range, correctly noted as prolonged with associated risk."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=2.41 (low vs typical >50 ms) \u26a0\ufe0f (reduced HRV may indicate autonomic dysfunction)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms reference, appropriately described as low HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=0 (low vs typical 10-20% in middle-aged) \u26a0\ufe0f (very low parasympathetic activity)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below typical values; interpretation of very low parasympathetic activity aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=444.00 (elevated vs typical 150-250) \u26a0\ufe0f (delayed pulse arrival time may indicate increased arterial stiffness)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 444\u202fms is above the 150\u2011250\u202fms heuristic, but claiming it indicates increased arterial stiffness overreaches the uncertainty caveat."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes SBP not available; no unsupported claim."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=20.07 (elevated vs typical 12-20) \u26a0\ufe0f (tachypnea may indicate respiratory distress)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is marginally above the upper limit of 20\u202fbpm, reasonably described as elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.56 s (normal range: ~1-2 s) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.56\u202fs falls within typical bedside range (~1\u20112\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.44 s (normal range: ~1-2 s) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.44\u202fs is within the usual range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.58 (elevated vs typical 12-20) \u26a0\ufe0f (discrepancy between ECG and respiratory rate may indicate artifact or misalignment)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG\u2011derived respiratory rate 19.58\u202fbpm is within the 12\u201120\u202fbpm reference; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.69 (elevated vs typical 1-2) \u26a0\ufe0f (increased stiffness index may indicate arterial stiffness)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference range; stating it is elevated versus a typical 1\u20112 is unfounded."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.31 (normal range: 0.2-0.5) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index 0.31 lies within the informal normal band 0.2\u20110.5."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=339.00 (normal range: ~200-400) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 339\u202fms is within physiological plausibility limits (50\u2011700\u202fms)."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=328.00 (normal range: ~200-400) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time 328\u202fms is also within plausibility limits."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence (True) is a normal observation."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (483.56 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc risk; consistent with bullet\u202f3 and knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV** (SDNN=2.41 ms, pNN50=0) may indicate autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises low HRV findings appropriately without overreaching."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea** (RR=20.07 bpm) may indicate respiratory distress or metabolic disturbance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Notes tachypnea based on RR\u202f20.07\u202fbpm, matching the data and reference."
+  }
+ ]
+}

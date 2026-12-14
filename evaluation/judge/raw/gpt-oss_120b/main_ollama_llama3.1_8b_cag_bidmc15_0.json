@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG heart rate 107.91\u202fbpm is above the 60\u2011100\u202fbpm reference range, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202fbpm resting range, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. Below range (short mean NN). Fast heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN interval 557\u202fms is below the 600\u20111000\u202fms reference, indicating a fast heart rate as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. Below range (reduced overall HRV). Low autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is well below the \u226550\u202fms reference, correctly described as reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 bpm. Above range. Tachypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG\u2011derived respiratory rate 15.84\u202fbpm lies within the 12\u201120\u202fbpm normal range, not above it; labeling as tachypnoea is incorrect and implies a diagnosis."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. Above range. Tachypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 15.19\u202fbpm is within the normal 12\u201120\u202fbpm range, so calling it above range and tachypnoea is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: 15.84 bpm. Above range. Tachypnoea.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG-derived respiratory rate value is not present in the patient data; the statement about it being above range cannot be verified."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ECG_edr_rate_Bpm** is not a direct measure of vascular health, but its value is used in the calculation of HRV features.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is a respiratory\u2011rate surrogate, not used in HRV calculations; the claim about its role in HRV is inaccurate."
+  }
+ ]
+}

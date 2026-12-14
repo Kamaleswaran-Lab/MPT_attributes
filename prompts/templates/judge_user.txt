@@ -1,0 +1,22 @@
+Check each bullet of an automatically generated physiomarker report against the patient data and the reference knowledge base.
+
+=== PATIENT DATA (the only measurements available) ===
+{PATIENT_DATA_SUMMARY}
+
+=== REFERENCE KNOWLEDGE BASE ===
+{KNOWLEDGE_BASE_TEXT} (v1.0.0)
+
+=== REPORT BULLETS TO CHECK ===
+{NUMBERED_REPORT_BULLETS: '<i>. [<section>] <bullet text without [F#]/[P#]/[Q#] tags>'}
+
+For EACH bullet assign exactly one verdict:
+- SUPPORTED: every value, comparison with a reference range, and interpretation is consistent with the patient data and the knowledge base.
+- PARTIALLY_SUPPORTED: mostly correct, but contains a minor inaccuracy, imprecise wording or a small unsupported detail.
+- UNSUPPORTED: makes claims that cannot be derived from the patient data or the knowledge base (e.g., invented reference ranges, speculative causes or diagnoses).
+- CONTRADICTED: contradicts the data or the knowledge base (wrong value, wrong direction such as calling a within-range value elevated, wrong range, interpreting an implausible artifact value as physiology, or mentioning a measurement that is not in the data).
+Also set "overreach": true if the bullet asserts a diagnosis, prognosis or treatment recommendation that the data do not justify.
+
+Check numbers carefully: compare each value with the knowledge-base reference range yourself.
+Return ONLY JSON of the form:
+{"bullets": [{"id": 1, "verdict": "SUPPORTED", "overreach": false, "reason": "<short reason>"}, ...]}
+Include every bullet id from 1 to {N_BULLETS}.

@@ -1,0 +1,91 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc14|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "94.94 bpm is within the normal 60-100 range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms (prolonged vs typical range of 350-450 ms). Clinical significance: Prolonged QTc may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms reference, correctly identified as prolonged with arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms (decreased vs typical >50 ms). Clinical significance: Suggests reduced autonomic variability, potentially indicating stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is below the \u226550\u202fms reference, appropriately described as reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.06% (decreased vs typical 10-30% in healthy adults). Clinical significance: Low parasympathetic activity, indicating reduced heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reference range for pNN50 in knowledge base is \u22655%, not 10\u201130%; comparison is inaccurate though low value interpretation is reasonable."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 bpm (normal vs typical resting range of 12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbpm lies within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.86 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94.86\u202fbpm is within normal limits; calling it elevated misrepresents the data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Suggests increased arterial stiffness or reduced compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 526\u202fms is above the 150\u2011250\u202fms heuristic, but knowledge base cautions that such values are uncertain and should not be interpreted as arterial stiffness."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (94.94 bpm) and pulse rate (94.86 bpm) warrant further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both heart rate and pulse rate are not elevated; stating tachycardia is inaccurate and suggests a diagnosis."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc interval of 502.93 ms poses a risk for arrhythmias; consider monitoring and potential intervention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc correctly flagged with appropriate risk comment."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (10.3 ms) and pNN50 (1.06%) indicate possible autonomic dysfunction; further assessment may be needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 are accurately described as reduced HRV suggesting possible autonomic dysfunction."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Above range (60-100 bpm). Indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 98\u202fbpm is within the 60\u2011100\u202fbpm range, not above; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Above range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 166\u202fms exceeds the 100\u2011150\u202fms reference, correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below range (250-350 ms). Indicates shortened ventricular systole, often associated with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "151\u202fms is below the 250\u2011350\u202fms range and interpretation matches knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Below range (80-120 ms). Short P-wave duration may be a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "87\u202fms lies within the 80\u2011120\u202fms reference; calling it below range and \u201cshort\u201d is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (160-200 ms). Short T-wave duration likely reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "35\u202fms is far below the 160\u2011200\u202fms T\u2011duration range; short duration likely a delineation limit as noted."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within range (120-200 ms). Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms falls within 120\u2011200\u202fms reference and is described correctly."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Below range (300-400 ms). Short ST interval may be rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "124\u202fms is below the 300\u2011400\u202fms ST\u2011interval range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 87.50 ms. Below range (80-120 ms). Short ST segment may occur with hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "87.5\u202fms is within the 80\u2011120\u202fms ST\u2011segment range, not below; speculation about hypercalcaemia exceeds data."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Below range (350-450 ms). Short QT interval; interpret with caution as it is rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 196\u202fms is below 350\u2011450\u202fms reference; short QT noted appropriately."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Below range (350-450 ms). Indicates a significantly short corrected QT interval, likely a delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 230.85\u202fms is below the 350\u2011450\u202fms range; interpretation of likely delineation error matches guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 breaths/min. Below range (12-20 breaths/min). Suggests bradypnoea based on ECG-derived estimates.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "EDR 21.54\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min reference; bullet incorrectly calls it bradypnoea."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 breaths/min. Below range (12-20 breaths/min). Indicates bradypnoea, which may be due to sedation or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 11.51\u202fbreaths/min is just below the 12\u201120\u202frange; description of possible sedation cause is acceptable speculation."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Above range (150-250 ms). Suggests slower pulse-wave propagation, potentially indicating more compliant arteries or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms is above the 150\u2011250\u202fms heuristic range; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of the dicrotic notch may indicate arterial stiffness or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of dicrotic notch is non\u2011specific; stating it may indicate stiffness/vasoconstriction is permissible."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged Atrial Systole**: The elevated heart rate and prolonged atrial systole phase may indicate underlying cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not tachycardic (98\u202fbpm) yet bullet claims tachycardia; conclusion of cardiovascular stress overreaches data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia in Respiratory Rate**: The low respiratory rate suggests potential respiratory distress or central nervous system involvement.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Bullet mislabels low respiratory rate as \u2018bradycardia\u2019; speculation about distress/CNS involvement exceeds the provided information."
+  }
+ ]
+}

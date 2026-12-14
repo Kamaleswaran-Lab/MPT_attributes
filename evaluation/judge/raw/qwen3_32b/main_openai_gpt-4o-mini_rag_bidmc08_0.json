@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Above range (60-100 bpm). This indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 99.83 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00 ms. Above range (100-150 ms). This suggests a prolonged atrial systole phase, potentially indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 141.00 ms, which is above the reference range of 100-150 ms. The interpretation of prolonged atrial systole phase is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 269.00 ms. Within physiological plausibility limits (250-350 ms). This value is consistent with normal ventricular systolic duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 269.00 ms, which is within the reference range of 250-350 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Within reference range (80-120 ms). This indicates normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 102.00 ms, which is within the reference range of 80-120 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Below range (160-200 ms). This suggests a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_T_duration is 122.00 ms, which is below the reference range of 160-200 ms. The interpretation of short T-wave duration is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Below range (120-200 ms). This indicates a short PR interval, which may suggest pre-excitation or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 127.00 ms, which is below the reference range of 120-200 ms. The interpretation of short PR interval is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Above range (350-450 ms). This prolonged QTc increases the risk of torsade de pointes and warrants further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 470.03 ms, which is above the reference range of 350-450 ms. The interpretation of prolonged QTc is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: Median value not available. Unable to assess mean arterial pressure.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is reported as 'Median value not available' in the patient data. The bullet incorrectly states it is 'within physiological plausibility limits' when the value is not available."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 breaths/min. Above range (12-20 breaths/min). This indicates tachypnoea, which may suggest respiratory distress or other underlying issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.31 breaths/min, which is above the reference range of 12-20 breaths/min. The interpretation of tachypnoea is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Above range (60-100 bpm). This indicates an elevated peripheral pulse rate, which may correlate with the tachycardia observed in the ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 99.83 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated peripheral pulse rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. The presence of a dicrotic notch suggests normal arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating the presence of a dicrotic notch. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms. Within physiological plausibility limits (150-250 ms). This indicates a normal pulse arrival time, suggesting adequate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 442.00 ms, which is outside the reference range of 150-250 ms. The bullet incorrectly states it is 'within physiological plausibility limits'."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged QTc**: The elevated heart rate and prolonged QTc are concerning and may require further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The combination of tachycardia and prolonged QTc is correctly identified as concerning and consistent with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Distress**: The elevated respiratory rate indicates potential respiratory distress, necessitating clinical attention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The elevated respiratory rate is correctly identified as indicating potential respiratory distress, consistent with the knowledge base."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Above reference range (350-450 ms). Prolonged QTc, increases torsade risk; review drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 423.30\u202fms is within the 350\u2011450\u202fms range, not above it; stating it is prolonged and urging drug/electrolyte review is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4 ms. Within reference range (\u226550 ms). Suggests moderate overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms meets the \u226550\u202fms reference threshold."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.3 ms. Above reference range (20-50 ms). Elevated short-term variability, may reflect ectopy or irregular rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 75.3\u202fms exceeds the 20\u201150\u202fms range; interpretation of possible ectopy aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.643. Within reference range (0.5-3.0). Suggests balanced sympathovagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.643 lies within the 0.5\u20113.0 reference range, indicating balanced sympathovagal activity."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbreaths/min is inside the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 breaths/min. Within reference range (12-20). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.5\u202fbreaths/min falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. No reference range; descriptive. Inspiratory time consistent with normal breathing pattern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no formal reference; description as consistent with normal breathing is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. No reference range; descriptive. Expiratory time consistent with normal breathing pattern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no formal reference; description as consistent with normal breathing is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. Below reference range (150-250 ms). Shortened pulse arrival time; suggests increased arterial stiffness or higher blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 483\u202fms is above the 150\u2011250\u202fms heuristic range, not below; labeling it as shortened and implying stiffness is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). PPG pulse rate agrees with ECG HR within 10 bpm; no discordance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm matches ECG HR (difference <10\u202fbpm), confirming concordance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.47 a.u. No reference range; descriptive. Pulsatile amplitude within expected range for perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; stating it is within expected range for perfusion is acceptable."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc05|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm (elevated vs typical resting range of ~60-100 bpm). Indicates tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range; calling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms (prolonged vs typical range of ~350-450 ms). Suggests significant risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 230.85\u202fms is far below the 350\u2011450\u202fms reference; labeling it prolonged and risky is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms (decreased vs typical >50 ms). Indicates reduced autonomic variability, potentially reflecting stress or health issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.03\u202fms is well below the \u226550\u202fms reference, correctly described as reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (decreased vs typical ~10-30%). Suggests low parasympathetic activity, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the typical \u22655\u202f% range, appropriately noted as low parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm (normal vs typical resting range of ~12-20 bpm). Indicates bradypnea, which may require further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is slightly below the 12\u201120\u202fbpm normal range (bradypnea); bullet inconsistently calls it \u2018normal\u2019."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm (consistent with ECG_HR_bpm). Confirms heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (both 98.2\u202fbpm), correctly confirming consistency."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms (elevated vs typical range of ~150-250 ms). Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 484\u202fms exceeds the 150\u2011250\u202fms heuristic, but absolute values are uncertain; stating increased arterial stiffness overreaches the data."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** and **prolonged QTc** interval are concerning for potential cardiac complications.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both tachycardia and prolonged QTc are not present in the data; the warning is unfounded."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** and **low parasympathetic activity** indicate possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV metrics (low SDNN, RMSSD, pNN50) legitimately suggest possible autonomic dysfunction."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Respiratory rate** is within normal limits, but bradypnea should be monitored.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is below normal (bradypnea), yet bullet claims it\u2019s within normal limits while advising monitoring; mixed statement."
+  }
+ ]
+}

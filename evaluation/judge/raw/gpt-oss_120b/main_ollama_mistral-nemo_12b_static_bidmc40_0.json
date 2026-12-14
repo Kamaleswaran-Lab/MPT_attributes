@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=110.29 bpm; *elevated* vs typical resting range (~60-100 bpm) \u26a0\ufe0f **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the resting reference 60\u2011100\u202fbpm, correctly labeled elevated/tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "QT Interval (ECG_qt_interval_ms): median=292 ms; *prolonged* (>450 ms) \u26a0\ufe0f **Prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 292\u202fms is below the reference range (350\u2011450\u202fms); bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=122 ms; *decreased* vs typical range (>50 ms) \u26a0\ufe0f **Reduced overall HRV**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 122\u202fms exceeds the \u226550\u202fms normal threshold; bullet wrongly describes it as decreased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: median=nan mmHg; *not available*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan), so stating not available is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=16.36 bpm; *normal* vs typical resting range (~12-20 breaths/min) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm lies within the normal resting range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Inspiratory/Expiratory Time: RESP_insp_time/RESP_exp_time not available",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory times are not present in the data; bullet correctly notes unavailability."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: median=nan; *not available*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is available (16.36\u202fbpm); stating it is nan is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=109.89 bpm; *elevated* vs ECG_HR_bpm \u26a0\ufe0f **Differential pulse rate**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (109.89) is essentially equal to ECG HR (110.29); not elevated nor a differential >10\u202fbpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.48; *normal*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; labeling it \u2018normal\u2019 is unsupported but the numeric value itself is reported correctly."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=449 ms; *prolonged* (>250 ms) \u26a0\ufe0f **Slower pulse wave propagation**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 449\u202fms exceeds the heuristic 150\u2011250\u202fms range, but guidance advises treating such values as uncertain; interpreting it as slower wave propagation overreaches."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Tachycardia and prolonged QT interval** suggest potential arrhythmia risk \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval is not prolonged; linking tachycardia and a non\u2011existent QT prolongation to arrhythmia risk is false."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Reduced HRV** may indicate autonomic dysfunction \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HRV metrics (SDNN 122\u202fms, RMSSD 173\u202fms) are high, not reduced; claim of autonomic dysfunction is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**Differential pulse rate** warrants further investigation into pulse oximetry accuracy \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No meaningful pulse\u2011rate discordance exists (difference <1\u202fbpm); suggesting investigation of oximetry accuracy is unwarranted."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "**Slower pulse wave propagation** suggests increased arterial stiffness \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT value cannot be interpreted as arterial stiffness per guidance; stating increased stiffness overreaches the data."
+  }
+ ]
+}

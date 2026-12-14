@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. Above reference range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the 60\u2011100\u202fbpm reference range, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms lies within the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 240.00 ms. Below reference range. Shortened ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 240\u202fms is below the 250\u2011350\u202fms reference range, correctly described as shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms. Below reference range. Short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the 80\u2011120\u202fms reference range; short P\u2011wave noted correctly."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range. Short PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms reference range; short PR correctly reported."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 134.50 ms. Above reference range. Long ST segment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 134.5\u202fms exceeds the 80\u2011120\u202fms reference range, correctly labeled long."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.18\u202fms falls within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122.09 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms meets the \u226550\u202fms reference criterion."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173.41 ms. Above reference range. Elevated beat-to-beat variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms is above the 20\u201150\u202fms reference range; described as elevated variability which matches knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.04 %. Below reference range. Low pNN50 (reduced vagal modulation).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.04\u202f% is below the \u22655\u202f% reference, correctly noted as low."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. Above reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. Above reference range. Long pulse arrival time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above the 150\u2011250\u202fms heuristic range; correctly described as long."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Irregular Rhythm Suspected**: High heart rate (110.29 bpm) with short RR intervals (552.27 ms), short PR interval (99.00 ms), and elevated beat-to-beat variability (RMSSD: 173.41 ms). Consider possible ectopic beats, atrial fibrillation or detection artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The insight links tachycardia and high RMSSD to possible irregular rhythm, which is plausible per rules but the data do not confirm ectopy or atrial fibrillation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal Pulse Arrival Time**: Long pulse arrival time (449.00 ms) suggests slower propagation or long pre-ejection period; interpret with caution due to device and pre-ejection delays in absolute PAT measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Long PAT interpretation includes appropriate caution about device delays, matching rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory rate is within reference range at 16.36 breaths/min, with good agreement between RESP-derived and ECG-derived rates (concordance within 2 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate (16.36) and ECG\u2011derived EDR (18.23) differ by <2\u202fbreaths/min, satisfying concordance rule."
+  }
+ ]
+}

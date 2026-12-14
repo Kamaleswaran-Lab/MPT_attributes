@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 94.94 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 94.94\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 339 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 339\u202fms is inside the normal range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 111 ms. Slightly shortened compared to typical range (120-200 ms). \u26a0\ufe0f May indicate pre-excitation or other conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the typical 120\u2011200\u202fms; the note that it may indicate pre\u2011excitation aligns with the knowledge base caveats."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 502.93 ms. Prolonged compared to typical range (350-450 ms). \u26a0\ufe0f Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 502.93\u202fms exceeds the normal 350\u2011450\u202fms and crosses the >500\u202fms high\u2011risk threshold."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 10.3 ms. Significantly lower than typical (>50 ms). \u26a0\ufe0f Reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 1.06%. Lower than typical range (~10-30%). \u26a0\ufe0f Indicates reduced parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.06\u202f% is low; however the knowledge base cites a typical lower limit of \u22655\u202f%, not ~10\u201130\u202f% as stated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 13.26 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbreaths/min lies within the reference range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 94.86 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 94.86\u202fbpm agrees with ECG HR (difference <10\u202fbpm)."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 526 ms. Longer than typical range (150-250 ms). \u26a0\ufe0f Suggests increased arterial compliance or potential measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 526\u202fms is above the heuristic 150\u2011250\u202fms; interpretation as increased compliance or possible artifact matches the knowledge base caveats."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Increased risk of arrhythmias; consider further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (>500\u202fms) carries arrhythmia risk per the reference rules."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Indicates decreased autonomic variability; potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV indices (SDNN, RMSSD, pNN50) indicate reduced autonomic variability as described in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: No immediate concerns regarding respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits; no concern indicated."
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Above range (tachycardia). Possible fever, pain, hypovolaemia, sepsis or anaemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94.04 is within normal range, not tachycardia"
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00 ms. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 147\u202fms lies in reference 100\u2011150\u202fms"
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 321.00 ms. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "321\u202fms is within 250\u2011350\u202fms range"
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 61.00 ms. Below range (short P-wave duration). Unlikely to be clinically meaningful in isolation and likely a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "61\u202fms below 80\u2011120\u202fms reference; note about artifact matches guidance"
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 73.00 ms. Above range (prolonged T-wave duration). May accompany repolarisation abnormality or QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "73\u202fms is far below the T\u2011duration reference (160\u2011200\u202fms), not prolonged"
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "125\u202fms within PR interval range 120\u2011200\u202fms"
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 282.00 ms. Below range (short ST interval). Rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "282\u202fms below ST interval reference 300\u2011400\u202fms"
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 201.00 ms. Above range (long ST segment). May occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "201\u202fms above ST segment reference 80\u2011120\u202fms"
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "395\u202fms within QT interval range 350\u2011450\u202fms"
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Above range (prolonged QTc). Increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds heuristic upper limit (450\u202fms)"
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.19 bpm. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "19.19\u202fbpm within respiratory rate range 12\u201120"
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 breaths/min. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "17.15 breaths/min within 12\u201120 range"
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time is provided (1.70\u202fs)"
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 s. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Expiratory time is provided (1.75\u202fs)"
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.04 bpm. Above range (elevated pulse rate). Discordant with ECG heart rate; suggests arrhythmia with pulse deficit or PPG artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate equals ECG HR; not elevated nor discordant"
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.35 a.u.. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index value is present (1.35)"
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09 ratio. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index value is present (0.09)"
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 327.00 ms. Within range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for Tsys; stating 'within range' unsupported"
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 312.00 ms. Within range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for Tdias; 'within range' cannot be confirmed"
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 537.00 ms. Above range (long pulse arrival time). Absolute PAT from bedside monitors includes device/filter delays between ECG and PPG channels; interpret absolute values as uncertain and prefer within-patient trends.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds heuristic 150\u2011250\u202fms and caveat matches guidance"
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (dicrotic notch present).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present as reported"
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.10 a.u.. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Amplitude value is provided (0.10)"
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 4.18 a.u.. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Maximum upslope value is provided (4.18)"
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.42 a.u.. Not available in the data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "AC amplitude value is provided (0.42)"
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with hypotension**: Tachycardia combined with systolic hypotension suggests haemodynamic instability (possible shock physiology).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90 and SBP <90 satisfy tachycardia\u2011hypotension rule"
+  },
+  {
+   "bullet": 25,
+   "section": "insights",
+   "text": "\u2705 **Markedly prolonged QTc**: QTc exceeds 500 ms, a high-risk threshold for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 458.86\u202fms is below the 500\u202fms threshold for markedly prolonged QTc"
+  }
+ ]
+}

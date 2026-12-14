@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc44|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm (elevated vs typical range of 60-100 bpm). Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.05 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms (prolonged vs typical range of 350-450 ms). Suggests significant risk for arrhythmias; urgent assessment recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 183.67 ms, which is below the reference range of 350-450 ms. The bullet incorrectly states it as 'prolonged' and suggests significant risk, which is not supported by the data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms (elevated vs typical >50 ms). Indicates good overall heart rate variability, suggesting healthy autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 132 ms, which is above the reference range of >=50 ms. The interpretation of elevated HRV and good autonomic function is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191 ms (elevated vs typical 20-50 ms). Reflects strong vagal activity, indicating good parasympathetic control.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 191 ms, which is above the reference range of 20-50 ms. The interpretation of strong vagal activity is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 bpm (normal vs typical range of 12-20 bpm). Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.58 bpm, which is within the reference range of 12-20 bpm. The interpretation of stable respiratory function is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 2.11 s, but the knowledge base does not provide a reference range. The bullet correctly states 'uncertain' but lacks specific guidance for interpretation."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm (normal vs typical range of 60-100 bpm). Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.77 bpm, which is within the reference range of 60-100 bpm. The interpretation of consistency with heart rate findings is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44 (elevated; typical values not provided). Suggests increased arterial stiffness, which may indicate cardiovascular risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 7.44, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of 'elevated' and 'increased arterial stiffness' is speculative and unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 455.00 ms, which is above the reference range of 150-250 ms. The bullet correctly identifies it as elevated, but the interpretation of 'arterial compliance issues' is not supported by the knowledge base, which notes that absolute PAT is uncertain due to device delays."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and prolonged QTc**: Immediate evaluation needed to assess potential arrhythmia risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The bullet asserts 'immediate evaluation needed' for tachycardia and prolonged QTc. While tachycardia is supported, the QTc is not prolonged and the recommendation for 'immediate evaluation' is an overreach not justified by the data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness**: May indicate cardiovascular risk; consider lifestyle modifications or further cardiovascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The bullet interprets PPG_SI as indicating 'increased arterial stiffness' and recommends lifestyle modifications or further assessment. However, the knowledge base states that PPG_SI has no validated reference range and should be interpreted as uncertain. This is speculative and overreaching."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Good heart rate variability**: Suggests healthy autonomic function, which is a positive indicator for overall cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly interprets elevated HRV_HRV_SDNN and HRV_HRV_RMSSD as indicators of good autonomic function, consistent with the knowledge base."
+  }
+ ]
+}

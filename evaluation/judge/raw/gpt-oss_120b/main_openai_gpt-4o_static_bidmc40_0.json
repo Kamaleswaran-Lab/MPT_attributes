@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 110.29 bpm, elevated above typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the resting reference (60\u2011100) and within plausibility limits; tachycardia label correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 240.00 ms, slightly shortened compared to typical (~250-350 ms). \u26a0\ufe0f May suggest altered ventricular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 240\u202fms is below the heuristic range (250\u2011350) but plausible; comment about possible alteration is acceptable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66.00 ms, shortened compared to typical (~80-120 ms). \u26a0\ufe0f Could indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration 66\u202fms is indeed shortened versus 80\u2011120\u202fms; suggestion of atrial conduction issues is speculative for single\u2011lead data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 292.00 ms, shortened compared to typical (~350-450 ms). \u26a0\ufe0f Suggests potential risk for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is shorter than the 350\u2011450\u202fms range; stating a potential arrhythmia risk is a cautious inference, not a definitive claim."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 122 ms, elevated above typical (>50 ms). \u2705 Indicates good autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 122\u202fms exceeds the >50\u202fms threshold but high values in ICU often reflect ectopy; labeling it as \u201cgood autonomic variability\u201d is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 2.04%, decreased compared to typical (~10-30%). \u26a0\ufe0f Suggests reduced parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.04\u202f% is below typical \u22655\u202f%; interpretation of reduced parasympathetic tone aligns with knowledge but the exact typical range cited (~10\u201130\u202f%) is imprecise."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.36 breaths/min, within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbreaths/min falls within the resting reference (12\u201120) and is normal."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.23 breaths/min, within typical range. \u2705 Consistent with normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.23\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range; statement correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 109.89 bpm, elevated, consistent with ECG heart rate. \u26a0\ufe0f Suggests increased cardiovascular demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm matches ECG HR (~110\u202fbpm) and is above resting range, so \u201celevated\u201d is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 449.00 ms, prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Indicates decreased arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 449\u202fms exceeds the heuristic 150\u2011250\u202fms; knowledge advises not to infer arterial compliance from absolute PAT values."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.48, elevated, suggesting increased arterial stiffness. \u26a0\ufe0f Potential risk for cardiovascular complications.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; calling it \u201celevated\u201d is unfounded."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Shortened QT Interval**: Elevated heart rate and shortened QT interval may increase risk for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Combines true observations (tachycardia, short QT) and suggests arrhythmia risk\u2014a plausible but speculative link."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Parasympathetic Activity**: Low pNN50 indicates decreased parasympathetic tone, potentially affecting heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low pNN50 aligns with reduced parasympathetic activity per the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Prolonged pulse arrival time and elevated stiffness index suggest vascular health concerns.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT interpretation is contradicted by guidance; therefore the claim of increased arterial stiffness based on PAT and SI overreaches."
+  }
+ ]
+}

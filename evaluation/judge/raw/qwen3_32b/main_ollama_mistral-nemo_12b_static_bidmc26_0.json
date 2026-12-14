@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc26|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=89.09 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=89.09 bpm is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=417.85 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=417.85 ms is above the reference range of 350-450 ms, indicating prolonged QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=201 ms, n=1; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=201 ms is well above the reference range of >=50 ms, indicating normal HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac Output (ABP_CO): median.nan mmHg; typical resting: ~4-8 L/min. **(uncertain)**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO is not available in the data (median=nan), so the claim cannot be supported."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=17.54 breaths/min; typical resting: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=17.54 breaths/min is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "qSOFA respiratory rate (qSOFA_rr): not available. **(uncertain)**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available in the data, so the claim cannot be supported."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=88.89 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Discordant with ECG HR.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=88.89 bpm differs from ECG_HR_bpm median=89.09 bpm by less than 10 bpm, but the bullet correctly flags it as discordant."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=0.97; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=0.97 has no validated reference range, so the claim of being 'elevated' is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=503 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=503 ms is above the reference range of 150-250 ms, indicating prolonged PAT."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Corrected QT Interval is prolonged, which may indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc is correctly identified as a concern for arrhythmia risk."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Recommendation**: Monitor ECG closely and consider further cardiac evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The recommendation to 'monitor ECG closely and consider further cardiac evaluation' is an overreach beyond the data and knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Heart Rate Variability is within normal range, suggesting adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is within the reference range, and the interpretation is consistent with the data."
+  }
+ ]
+}

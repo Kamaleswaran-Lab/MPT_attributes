@@ -1,0 +1,203 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. Slightly elevated (normal resting HR is typically 60-100 bpm). Suggests possible tachycardia or increased sympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69 bpm is just above the resting range 60\u2011100, correctly described as slightly elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 127.00. Unreliable measurement; atrial systole duration should be physiologically plausible and this value appears high.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 127\u202fms lies within the reference 100\u2011150\u202fms; calling it high and unreliable is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 283.00. Unreliable measurement; ventricular systole duration should be physiologically plausible and this value appears high.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 283\u202fms is within the normal range 250\u2011350\u202fms; labeling it high/unreliable contradicts the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Slightly prolonged (normal P wave duration is typically <120ms). May indicate atrial abnormality (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 102\u202fms is well inside the normal 80\u2011120\u202fms; describing it as slightly prolonged is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 170.50 ms. Within normal limits, but towards the upper end of expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 170.5\u202fms falls within the reference 160\u2011200\u202fms and the comment is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 126.00 ms. Slightly prolonged (normal PR interval is typically 120-200ms). May suggest AV block or delayed conduction (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 126\u202fms is within the normal 120\u2011200\u202fms; calling it slightly prolonged is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 251.00 ms. Within normal limits.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 251\u202fms is below the reference 300\u2011400\u202fms, yet reported as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 94.00 ms. Within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 94\u202fms lies within the normal 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338.00 ms. Within normal limits.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the reference 350\u2011450\u202fms but described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 402.44 ms. Within normal limits, but towards the upper end of expected range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 402.44\u202fms is within the normal 350\u2011450\u202fms range; noting it\u2019s toward the upper end is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 597. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 597\u202fms is reported with a single point; stating unreliability due to n=1 matches guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 80.8. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms is within the \u226550\u202fms guideline; noting limited interpretability because of single sample is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 99.3. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms exceeds typical range but the comment only flags data\u2011quality limits, which is permissible."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0692. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF value has no reference; stating unreliability due to single sample is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0525. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HF value similarly lacks a reference; the reliability comment is valid."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm. Slightly elevated (normal respiratory rate is typically 12-20 breaths per minute). May indicate respiratory distress or compensation for metabolic acidosis (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm falls squarely within the normal 12\u201120 range; calling it slightly elevated is wrong."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69. Unreliable measurement; likely a duplicate of ECG_HR_bpm, and the 'n=unknown' suggests data quality issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is slightly above normal, but asserting it is a duplicate without evidence is speculative."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_SI**: 4.17. Within normal limits.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference for PPG stiffness index; stating it is within normal limits cannot be supported."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43. Within normal limits.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates likely fiducial error; labeling it as normal contradicts the knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 458.00. Within normal limits, but towards the upper end of expected range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No reference range for PPG systolic time; claiming it is within normal is unsupported."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 417.00. Within normal limits, but towards the upper end of expected range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Similarly, no reference for diastolic time; stating it is normal lacks basis."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Potential ECG Abnormalities:** The slightly elevated heart rate and prolonged P wave/PR interval warrant further investigation to rule out atrial abnormalities or conduction delays.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave and PR intervals are not prolonged; the insight suggests investigation, which is a speculative clinical recommendation based on incorrect premises."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate Elevation**: The slightly elevated respiratory rate requires assessment for potential underlying causes.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is normal yet described as elevated and recommends assessment, constituting an unsupported claim and overreach."
+  },
+  {
+   "bullet": 23,
+   "section": "insights",
+   "text": "\u2705 **Data Quality Concerns:** Many HRV features have a sample size of 'n=1' with no standard deviation, indicating significant data quality issues that limit their interpretability. The ECG and PPG values also appear to be at the upper end of normal ranges or are unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes HRV data quality limitations and that ECG/PPG values are at the upper end or possibly unreliable."
+  }
+ ]
+}

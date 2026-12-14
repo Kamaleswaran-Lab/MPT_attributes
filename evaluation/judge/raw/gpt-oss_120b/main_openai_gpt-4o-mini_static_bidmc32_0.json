@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.41 bpm (normal range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.41\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 347 ms (typical range: 350-450 ms) \u2014 Slightly shortened QT interval; monitor for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 347\u202fms is slightly below the 350\u2011450\u202fms heuristic range, indicating a short QT."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.2 ms (typical: >50 ms) \u2014 Decreased overall heart rate variability; may indicate reduced autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is well below the \u226550\u202fms reference, correctly described as decreased HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 74.6% (typical: ~10-30% in adults) \u2014 Elevated parasympathetic activity; may reflect good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "pNN50 of 74.6\u202f% is extremely high; knowledge base warns this likely reflects ectopy/irregular rhythm, not good vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP values are NaN, so they are indeed missing."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 24.79 bpm (normal range: 12-20 bpm) \u2014 Elevated respiratory rate; may indicate tachypnea or distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.79\u202fbpm exceeds the 12\u201120\u202fbpm normal range, correctly labeled elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.19 bpm (normal range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.19\u202fbpm falls within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.82 (typical: varies) \u2014 Arterial stiffness is within expected range; further assessment may be needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SI has no validated normal range; stating it is \u2018within expected range\u2019 cannot be supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 565 ms (typical: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 565\u202fms is far above the 150\u2011250\u202fms heuristic and should be treated as uncertain, not as evidence of increased stiffness."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased HRV**: Low SDNN indicates potential autonomic dysfunction; consider further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN does indicate reduced overall HRV and possible autonomic dysfunction per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate**: Tachypnea may require immediate clinical assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate correctly flagged as tachypnea requiring review."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Suggests increased arterial stiffness; monitor cardiovascular health closely.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Interpretation of prolonged PAT as increased arterial stiffness contradicts guidance that such values are uncertain."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=85.11 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=85.11 is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=483.56 (prolonged, >450 ms) \u26a0\ufe0f *Prolonged QTc may indicate risk for arrhythmias*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=483.56 is above the reference range of 350-450 ms, indicating prolonged QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=19.5 (low, <50 ms) \u26a0\ufe0f *Reduced HRV suggests decreased autonomic variability*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN mean=19.5 is below the reference range of >=50 ms, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=30.3 (low, <20 ms) \u26a0\ufe0f *Low RMSSD indicates reduced vagal activity*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD mean=30.3 is below the reference range of 20-50 ms, indicating reduced vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=500.00 (elevated, >250 ms) \u26a0\ufe0f *Prolonged pulse arrival time suggests increased arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=500.00 is above the reference range of 150-250 ms, but the interpretation of 'increased arterial stiffness' is not supported by the knowledge base, which states that absolute PAT is uncertain due to device delays."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (missing data) \ud83d\udccc *Blood pressure data not available for assessment*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP/DBP/MAP data are missing (nan), so the statement is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=16.86 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=16.86 is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.67 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time median=1.67 s is within the physiological plausibility limits of 0.3-10 s."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.86 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time median=1.86 s is within the physiological plausibility limits of 0.3-15 s."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=16.71 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median=16.71 is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: missing (no data) \ud83d\udccc *Respiratory rate estimated from PPG not available*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pdr_rate_Bpm is missing, so the statement is accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.86 (elevated, >1.5) \u26a0\ufe0f *Increased stiffness index suggests arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=1.86 is labeled as 'elevated', but the knowledge base states that PPG_SI has no validated reference range and is not a reliable indicator of arterial stiffness without further context."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=-0.63 (low, <0) \u26a0\ufe0f *Negative RI may indicate increased peripheral resistance or measurement error*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI median=-0.63 is below zero, which the knowledge base notes may indicate measurement error or increased peripheral resistance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=297.00 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms median=297.00 is within the physiological plausibility limits of 50-700 ms."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=105.00 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tdias_ms median=105.00 is within the physiological plausibility limits of 50-1500 ms."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: missing (no data) \ud83d\udccc *Pulse wave velocity not assessed*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Delta_T_sd is missing, so the statement is accurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (483.56 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged QTc interval (483.56 ms) is correctly identified as a potential risk for arrhythmias."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=19.5, RMSSD=30.3) suggests decreased autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The reduced HRV (SDNN=19.5, RMSSD=30.3) is correctly identified as indicating decreased autonomic variability."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (500 ms) suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of 'increased arterial stiffness' based on PPG_pat_ms=500 ms is not supported by the knowledge base, which states that absolute PAT is uncertain due to device delays."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Above range. This indicates tachycardia, which may reflect physiological stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 99.83\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00 ms. Above range. This prolonged atrial systole phase may suggest delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Atrial systole phase 141\u202fms falls inside the normal 100\u2011150\u202fms range; calling it prolonged is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 269.00 ms. Within range. This value is consistent with normal ventricular systolic duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 269\u202fms lies within the reference 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 102.00 ms. Within range. This duration is typical for atrial depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 102\u202fms is within the normal 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Below range. This shortened T-wave duration may reflect delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122\u202fms is below the 160\u2011200\u202fms reference; note about delineation limits matches caveat."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 127.00 ms. Above range. This prolonged PR interval is consistent with first-degree atrioventricular block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 127\u202fms is within the normal 120\u2011200\u202fms range; describing it as prolonged first\u2011degree AV block is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 215.00 ms. Above range. This prolonged ST interval may contribute to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval 215\u202fms is below the 300\u2011400\u202fms reference, not above; statement is opposite of knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 396.00 ms. Within range. This QT interval is within normal limits but should be interpreted in the context of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 396\u202fms lies within the normal 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms. Above range. This prolonged QTc increases the risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the 350\u2011450\u202fms reference, indicating prolonged QTc as noted."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 breaths/min. Above range. This elevated respiratory rate indicates tachypnoea, which may suggest respiratory distress or other physiological stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbreaths/min is above the 12\u201120\u202frange, correctly flagged as tachypnoea."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Above range. This elevated pulse rate aligns with the tachycardia observed in the ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 99.83\u202fbpm is within the normal range; labeling it above range is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.70 a.u.. Descriptive only. This stiffness index suggests arterial stiffness but lacks a validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; description as descriptive only matches guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.21 ratio. Descriptive only. This reflection index indicates wave reflection and peripheral vascular tone but lacks a validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; stating it is descriptive only aligns with knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms. Above range. This prolonged pulse arrival time suggests slower propagation, possibly indicating more compliant arteries or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 442\u202fms exceeds the 150\u2011250\u202fms heuristic, correctly interpreted as prolonged suggesting slower propagation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged QTc**: The patient exhibits tachycardia and a prolonged QTc, which may increase the risk of arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc prolongation is correct, but HR is not tachycardic (99.83\u202fbpm within normal); mixed accuracy."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate**: The elevated respiratory rate indicates potential respiratory distress, warranting further clinical evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate correctly identified; no diagnostic overreach."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=102.39 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, infection, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the resting range 60\u2011100\u202fbpm, correctly described as elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=401.64 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged QTc may increase risk of arrhythmias; further evaluation needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 401.64\u202fms lies within the normal 350\u2011450\u202fms range; labeling it prolonged is incorrect and implies unwarranted risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=95 ms (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 95\u202fms exceeds the low\u2011HRV threshold (\u226550\u202fms) and is not low; the bullet mischaracterises it as reduced."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=121 ms (elevated vs typical resting range) \u2705 \u2013 Suggests increased vagal activity, possibly due to parasympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 121\u202fms is above the typical 20\u201150\u202fms range, but high values can reflect ectopy/artifact; the vagal\u2011tone interpretation is plausible yet not certain."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=480 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may indicate increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 480\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly noted as prolonged with appropriate cautious interpretation."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.43 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may suggest hypoxia, anxiety, or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it elevated is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=17.43 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Concordant with respiratory rate; may indicate respiratory distress or hypoxia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.43\u202fbpm is normal; describing it as elevated is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.50 (elevated vs typical resting range) \u26a0\ufe0f \u2013 Increased stiffness index may indicate arterial stiffness or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference range; stating it is elevated cannot be supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.08 (low vs typical resting range) \u26a0\ufe0f \u2013 Low reflection index may suggest decreased peripheral resistance or increased arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index lacks a reference range; labeling the value as low is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=329 ms (elevated vs typical resting range) \u26a0\ufe0f \u2013 Prolonged systolic duration may indicate vascular stiffness or reduced cardiac output.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated resting range exists for PPG systolic time; calling it elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (401.64 ms) and **elevated heart rate** (102.39 bpm) suggest potential cardiac arrhythmia risk.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged and the combined risk statement implies a diagnosis not justified by the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV_SDNN** (95 ms) and **prolonged PPG_pat_ms** (480 ms) may indicate autonomic imbalance and arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN is not reduced; linking it with autonomic imbalance is incorrect despite correct PAT observation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Elevated RMSSD** (121 ms) suggests increased vagal tone, possibly compensating for sympathetic overactivity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is elevated, which may suggest increased vagal tone, but could also reflect artifact; the statement is plausible but not definitive."
+  }
+ ]
+}

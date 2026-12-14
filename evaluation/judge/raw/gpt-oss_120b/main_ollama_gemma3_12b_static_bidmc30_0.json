@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=88.37 bpm; within typical resting range (60-100 bpm) \u2705. Indicates normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=74.00 ms; slightly shortened compared to typical 80-120ms (uncertain). May warrant further investigation if clinically significant.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is below the 80\u2011120\u202fms heuristic; wording reflects uncertainty appropriately."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=423.30 ms; within the typical range (350-450 ms) \u2705. Suggests normal ventricular repolarization time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 423.3\u202fms lies within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=52.4 ms; borderline low compared to >50ms, potentially indicating reduced overall HRV (uncertain). \u26a0\ufe0f Requires further assessment with longitudinal data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms is above the \u226550\u202fms threshold; describing it as borderline low is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=75.3 ms; appears elevated relative to typical range of ~20-50ms. May reflect increased vagal tone or influence from activity/stress.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 75.3\u202fms exceeds the typical 20\u201150\u202fms range, but attributing it to increased vagal tone ignores knowledge that high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.643; within a typical approximate range (0.5-3). Suggests balanced sympathovagal modulation, but context dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.643 falls within the approximate 0.5\u20113 range; balanced interpretation is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.89 bpm; within the normal resting range (12-20 breaths/min) \u2705. Indicates a typical respiratory rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbpm is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available in data summary. Assessment of respiratory distress requires further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component not present in data; statement correctly notes missing information."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=88.24 bpm; consistent with ECG-derived heart rate, validating measurement accuracy \u2705.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm matches ECG HR (difference <5\u202fbpm), confirming concordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=483.00 ms; prolonged compared to typical range (150-250 ms). \u26a0\ufe0f Suggests increased arterial stiffness and slower pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 483\u202fms is above the 150\u2011250\u202fms heuristic, but concluding increased arterial stiffness exceeds the knowledge\u2011base caveat about uncertainty."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.47; within a reasonable range, suggesting adequate peripheral perfusion \u2705.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range for AC amplitude; stating it is \u2018reasonable\u2019 and implies adequate perfusion is not supported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness:** The prolonged PPG Pulse Arrival Time (pat_ms) is the most concerning finding, indicating potential arterial stiffness and increased cardiovascular risk. Further investigation with pulse wave velocity measurement may be warranted.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Claims arterial stiffness based on prolonged PAT and recommends PWV measurement; knowledge base flags PAT as uncertain and does not support a diagnostic inference."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate & Rhythm:** ECG parameters generally indicate a normal heart rate and rhythm at rest.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is normal, but rhythm cannot be confirmed from the data; stating \u2018normal rhythm\u2019 is slightly beyond available evidence."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\ud83d\udccc **HRV Assessment:** The borderline low SDNN warrants longitudinal monitoring of HRV to assess autonomic function changes over time. **Note:** The limited data (n=1 for many features) significantly restricts the reliability of these interpretations. A larger dataset is needed for more robust conclu",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mentions borderline low SDNN despite value being within normal range; overall comment about needing more data is appropriate but contains an inaccurate characterization."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. **Within range**. PR interval within normal limits; no significant conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms lies within the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 bpm. **Below range** (bradypnoea). Low surrogate respiratory rate; may reflect sedation, opioid use, or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.84\u202fbpm is inside the 12\u201120\u202fbpm reference; bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. **Below range** (short mean NN). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 557\u202fms is below the 600\u20111000\u202fms normal range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. **Below range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is far below the \u226550\u202fms reference; statement is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.19 ms. **Below range** (reduced short-term HRV). Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms range; interpretation matches knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0%. **Below range** (low pNN50). pNN50 below ~5% is common in older adults and in autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference; bullet correctly labels it low."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. **Within range**. Pulse rate agrees with ECG heart rate within ~10 bpm, supporting reliable beat detection.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202fbpm normal range, yet bullet says \u201cWithin range.\u201d"
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 375.00 ms. **Within range**. Pulse arrival time within normal limits; no significant vascular stiffness or pre-ejection delay.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms is above the 150\u2011250\u202fms heuristic; bullet incorrectly states it is within normal limits."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**PPG_RI**: 0.47. **Within range**. RI reflects wave reflection and peripheral vascular tone; no significant abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for RI; claiming \u201cWithin range\u201d is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**PPG_SI**: 2.47 a.u. **Uncertain**. SI is not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated range; uncertainty disclaimer matches knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. **Below range** (bradypnoea). Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.19\u202fbpm is within the 12\u201120\u202fbpm reference; bullet incorrectly labels it below range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 bpm. **Below range** (bradypnoea). Low surrogate respiratory rate; may reflect sedation, opioid use, or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Same error as bullet\u202f3: EDR rate is within normal range, not below."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**R_RESP_EDR_DISCORDANCE**: RESP-derived and ECG-derived respiratory rates differ by more than 5 breaths/min; the RESP-channel value is preferred and the surrogate is likely unreliable.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Difference between RESP (15.19) and EDR (15.84) is <5\u202fbpm; rule R_RESP_EDR_DISCORDANCE does not apply."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; absence is non-specific, but presence is expected in healthy adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present; statement aligns with knowledge that presence is expected."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 305.00 ms. **Uncertain**. No validated reference range; rate-dependent and descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for systolic time; uncertainty label is appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 253.00 ms. **Uncertain**. No validated reference range; shortens markedly with tachycardia; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a validated range; uncertainty description matches knowledge."
+  }
+ ]
+}

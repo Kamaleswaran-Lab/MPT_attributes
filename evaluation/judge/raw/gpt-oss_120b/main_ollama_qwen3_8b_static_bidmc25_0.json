@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 124.74 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74 bpm is above the resting range 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 422.65 ms (prolonged vs typical resting range) \u26a0\ufe0f \u2013 Prolonged QTc may increase risk of arrhythmias; further evaluation needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65 ms lies within the normal reference 350-450 ms; labeling it prolonged is incorrect and implies risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 33.4 ms (low vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms resting threshold, correctly described as low."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 56.3 ms (elevated vs typical resting range) \u2705 \u2013 Suggests increased vagal activity, possibly due to parasympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD 56.3\u202fms exceeds the typical 20\u201150\u202fms range, but interpreting it as increased vagal activity is unreliable in critically ill patients; could reflect ectopy."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 9.00 ms (shorter than typical range) \u26a0\ufe0f \u2013 Shorter pulse arrival time may indicate increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 9\u202fms is far below physiological plausibility (80\u2011600\u202fms); it should be flagged as artifact, not stiffness."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: Missing data (uncertain) \u2013 Incomplete blood pressure data limits assessment of hemodynamic status.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan), so the statement about incomplete data is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 15.96 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it elevated is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.61 s (normal range) \u2705 \u2013 Inspiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.61\u202fs falls within physiological plausibility limits; described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 2.12 s (normal range) \u2705 \u2013 Expiratory time within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.12\u202fs is physiologically plausible and reasonable to call normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 17.20 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Discrepancy between ECG and respiratory rate may suggest artifact or misalignment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.20\u202fbpm is within the normal 12\u201120\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 125.52 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Pulse rate higher than ECG HR; may indicate arrhythmia or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 125.52\u202fbpm is above resting range, but it is not meaningfully higher than ECG HR (124.74\u202fbpm); the arrhythmia/artifact suggestion is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 0.76 (normal range) \u2705 \u2013 Suggests moderate arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; stating it is normal is acceptable."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.14 (normal range) \u2705 \u2013 Indicates lower peripheral resistance and better arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index also lacks a reference range; calling it normal is permissible."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 267.50 ms (elevated vs typical range) \u26a0\ufe0f \u2013 Prolonged systolic duration may indicate vascular stiffness or reduced compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No resting reference for PPG systolic time; describing the value as elevated is unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated heart rate (124.74 bpm)** and **prolonged QTc (422.65 ms)** suggest potential arrhythmia or electrolyte imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged and no diagnosis can be inferred; the insight speculates arrhythmia/electrolyte imbalance without basis."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea (15.96 bpm)** and **elevated PPG_PR** may indicate respiratory distress or cardiac decompensation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm is not tachypneic; the combined claim with elevated PPG PR is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal PPG_RI** and **HRV_RMSSD** suggest preserved parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PPG_RI normal is fine, but RMSSD interpretation as preserved parasympathetic activity is uncertain in this context."
+  }
+ ]
+}

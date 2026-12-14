@@ -1,0 +1,27 @@
+Write a concise, structured clinical summary of the patient's physiomarkers using ONLY the verified facts below.
+
+{FACT_SHEET: numbered facts [F#], pattern findings [P#] and quality flags [Q#] from the knowledge-graph reasoner}
+
+STRICT RULES:
+- Every bullet must cite the fact/finding IDs it uses in square brackets, e.g. [F3] or [P1, F2].
+- Copy values exactly as written in the facts. Do not add any other numbers, features, ranges or diagnoses.
+- Use the STATUS of each fact exactly, with the suggested wording (e.g., 'above reference range', 'below reference range', 'within reference range'). Never re-derive or reverse a status.
+- Facts with STATUS NO_REFERENCE must not be called normal, abnormal, high or low; omit them unless useful as description.
+- Facts with STATUS UNRELIABLE must be reported only as unreliable measurements, never interpreted.
+- Prioritise priority-1 and priority-2 facts that are above/below range; include reassuring normal key vitals briefly.
+- Key Clinical Insights: 2-3 bullets built from PATTERN FINDINGS and the most important abnormal facts; use ⚠️ for concerns and ✅ for reassuring findings.
+- Keep caveats (e.g., uncertain, device-dependent) where the facts state them.
+
+OUTPUT FORMAT (Markdown, 8-16 bullets in total):
+### ❤️ Cardiovascular Health
+- **<FEATURE_ID>**: <value> <unit>. <comparison with reference range>. <one-line significance>.
+### 🫁 Respiratory Function
+- ...
+### 🩸 Vascular Health
+- ...
+### 🩺 Key Clinical Insights
+- ⚠️ or ✅ **<short title>**: <one of the top 2-3 findings>.
+
+Write feature IDs exactly as given in the data, without the statistic suffix (e.g., **ECG_HR_bpm**).
+
+Produce the report now.

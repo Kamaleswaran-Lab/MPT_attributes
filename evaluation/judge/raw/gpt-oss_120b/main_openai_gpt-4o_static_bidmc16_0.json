@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 110.09 bpm, elevated above typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110\u202fbpm is above the 60\u2011100\u202fbpm resting range and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 158 ms, slightly prolonged compared to typical (~100-150 ms). (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the 100\u2011150\u202fms heuristic range but is physiologically plausible."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 280 ms, within typical range (~250-350 ms). \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 280\u202fms lies within the 250\u2011350\u202fms normal window."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 65 ms, shortened compared to typical (~80-120 ms). \u26a0\ufe0f May indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration is indeed shortened (65\u202fms <80\u202fms), but attributing it to atrial conduction issues is speculative; could be artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 81 ms, shortened compared to typical (~120-200 ms). \u26a0\ufe0f Suggests possible pre-excitation or conduction abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PR interval 81\u202fms is short, yet suggesting pre\u2011excitation or conduction abnormality goes beyond the data."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 482.99 ms, prolonged above typical range (~350-450 ms). \u26a0\ufe0f Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483\u202fms exceeds the 350\u2011450\u202fms range; noting increased arrhythmia risk is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 104 ms, higher than typical (>50 ms). \u2705 Indicates good autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 104\u202fms is high but knowledge cautions that high values in ICU often reflect ectopy, not necessarily good autonomic variability."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 4.66%, lower than typical (~10-30%). \u26a0\ufe0f Suggests reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 4.66% is below the \u22655% heuristic and aligns with reduced parasympathetic tone."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.33 breaths/min, within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.3\u202fbreaths/min falls within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.18 breaths/min, consistent with RESP_resp_rate_Bpm. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.2\u202fbreaths/min is consistent with the RESP rate and within normal limits."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 110.29 bpm, elevated, consistent with ECG_HR_bpm. \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110\u202fbpm matches ECG HR and is above resting range, indicating tachycardia."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 446 ms, prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Suggests decreased arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of reduced compliance is consistent with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.41, reflects moderate peripheral perfusion. (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for AC amplitude; stating it reflects moderate perfusion lacks basis in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart and pulse rates suggest increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated HR and pulse rate logically suggest increased cardiac workload or stress."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Increased risk of arrhythmias; requires monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc warrants monitoring for arrhythmia risk per the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Parasympathetic Activity**: Low HRV_HRV_pNN50 indicates potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low pNN50 aligns with possible autonomic dysfunction as described in the reference."
+  }
+ ]
+}

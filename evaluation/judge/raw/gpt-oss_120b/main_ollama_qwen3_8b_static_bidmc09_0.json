@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 76.82 bpm \u2705 (within normal range; resting heart rate).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median = 485 ms \u26a0\ufe0f (prolonged; >450 ms; may indicate risk for arrhythmias).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 485\u202fms exceeds the 350\u2011450\u202fms heuristic range, correctly flagged as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 526.47 ms \u26a0\ufe0f (prolonged; >450 ms; corrected QT prolongation may suggest drug effect or electrolyte imbalance).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms is above the 350\u2011450\u202fms reference, appropriately noted as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: Median = 167.89 mmHg \u26a0\ufe0f (elevated; >140 mmHg; suggests hypertension).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg exceeds the 90\u2011140\u202fmmHg range, correctly described as elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: Median = 100.26 mmHg \u26a0\ufe0f (elevated; >50 mmHg; may indicate stiff arteries or increased pulse pressure).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 100.26\u202fmmHg is above the 30\u201150\u202fmmHg range, correctly flagged as high."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 28.1 ms \u26a0\ufe0f (low; <50 ms; reduced autonomic variability; may indicate sympathetic dominance or autonomic dysfunction).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms guideline, appropriately described as low."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 19.97 bpm \u26a0\ufe0f (tachypnea; >20 bpm; may indicate respiratory distress or metabolic acidosis).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm is within the 12\u201120\u202fbpm normal range; labeling it tachypnea (>20) is incorrect and implies a clinical concern."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.53 s \u2705 (within normal range; inspiratory time is not abnormal).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.53\u202fs has no defined reference but is physiologically plausible."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.46 s \u2705 (within normal range; expiratory time is not abnormal).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.46\u202fs is physiologically plausible with no specific abnormal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not provided (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that qSOFA respiratory component was not provided."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.08 \u26a0\ufe0f (elevated; >1.0; may indicate increased arterial stiffness).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated range; saying >1.0 is \u2018elevated\u2019 is speculative but loosely consistent with the knowledge caveat."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 438 ms \u26a0\ufe0f (elevated; >250 ms; may indicate slower pulse wave propagation, possibly due to increased arterial compliance or systemic hypertension).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PAT 438\u202fms exceeds the heuristic 150\u2011250\u202fms range; the knowledge base warns that absolute values are uncertain and should not be interpreted as slower wave propagation."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 76.73 bpm \u2705 (matches ECG HR; consistent).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within expected tolerance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.28 \u2705 (within normal range; suggests moderate peripheral resistance).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no reference; stating it is \u2018within normal range\u2019 is an unsubstantiated claim."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (526.47 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (526\u202fms) correctly linked to potential arrhythmia risk per knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated systolic blood pressure** (167.89 mmHg) suggests hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated SBP is accurately described as hypertension\u2011consistent."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea** (19.97 bpm) may indicate respiratory distress or metabolic derangement.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 19.97\u202fbpm is not tachypneic; the insight incorrectly labels it and suggests pathology."
+  }
+ ]
+}

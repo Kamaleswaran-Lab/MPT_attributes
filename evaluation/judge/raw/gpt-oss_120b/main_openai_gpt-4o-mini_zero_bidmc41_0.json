@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within normal range. Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.19\u202fbpm is within the 60\u2011100\u202fbpm reference range and description matches KB."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 416.00 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 416\u202fms falls in the 350\u2011450\u202fms normal range; interpretation aligns with KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Elevated. May indicate a prolonged QT interval, which can be associated with increased risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the 350\u2011450\u202fms normal range; KB notes prolonged QTc raises arrhythmia risk."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg. Within normal range. Reflects adequate systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 121.18\u202fmmHg is within the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Low. Suggests potential hypotension or measurement error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 37.44\u202fmmHg is below the 60\u201190\u202fmmHg normal range; KB links low DBP to hypotension or possible artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 63.03 mmHg. Low. Indicates possible inadequate perfusion pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 63.03\u202fmmHg is below the 70\u2011105\u202fmmHg reference and under ICU perfusion threshold (65\u202fmmHg)."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 bpm. Within normal range. Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.99\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.95 s. Within normal range. Suggests normal inspiratory duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is plausible (0.3\u201110\u202fs) but KB provides no normal reference; saying \u2018within normal range\u2019 is imprecise."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.26 s. Within normal range. Suggests normal expiratory duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is within plausibility limits but KB lacks a defined normal range; claim of normality is vague."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Within normal range. Indicates normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80\u202fbpm fits the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.21. Within normal range. Suggests normal systemic vascular resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SI has no validated normal range; stating \u2018within normal range\u2019 and implying normal systemic vascular resistance is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.29. Within normal range. Indicates normal reflection index.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RI also lacks a reference range; claiming it is within normal range is not supported by KB."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: The elevated **ECG_qtc_interval_ms** may indicate a risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc risk statement matches KB guidance on elevated QTc."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: The low **ABP_DBP** and **ABP_MAP** could suggest potential hypotension or measurement error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP and MAP potentially indicate hypotension or measurement error, consistent with KB."
+  }
+ ]
+}

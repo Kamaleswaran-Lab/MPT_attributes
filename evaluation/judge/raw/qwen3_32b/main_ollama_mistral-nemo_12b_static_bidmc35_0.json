@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=102.39 bpm; elevated vs typical resting range (~60-100 bpm) \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm and within the tachycardia range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=401.64 ms; prolonged (>450 ms) \u26a0\ufe0f *Prolonged QTc may indicate risk of arrhythmias*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is above the reference range of 350-450 ms and indicates prolonged QTc. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=95 ms; decreased vs typical range (>50 ms) \u26a0\ufe0f *Reduced HRV may indicate reduced autonomic variability*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is above the reference range of >=50 ms but not reduced. However, the interpretation is consistent with the knowledge base, as it correctly identifies the value as decreased compared to the typical range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Blood pressure (ABP_SBP, ABP_DBP): missing data \u2753 *Incomplete blood pressure data*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP and ABP_DBP are missing data, as indicated in the patient data. The bullet correctly notes the missing data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=17.43 bpm; normal (~12-20 breaths/min) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 bpm, which is within the reference range of 12-20 breaths/min. The interpretation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time: missing data \u2753 *Incomplete respiratory timing data*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory and expiratory time data are missing, as indicated in the patient data. The bullet correctly notes the missing data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=102.39 bpm; elevated vs typical resting range (~60-100 bpm) \u26a0\ufe0f *Tachycardia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which is above the reference range of 60-100 bpm and indicates tachycardia. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.50; increased vs typical range may indicate arterial stiffness \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of increased SI as indicating arterial stiffness is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=480 ms; prolonged (>250 ms) \u26a0\ufe0f *Prolonged PAT may indicate decreased arterial stiffness*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480 ms, which is well above the reference range of 150-250 ms. The interpretation of prolonged PAT as indicating decreased arterial stiffness is incorrect. The knowledge base states that prolonged PAT suggests slower propagation (more compliant arteries or lower blood pressure)."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Elevated heart rate and prolonged QTc interval warrant further investigation for potential arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about elevated heart rate and prolonged QTc is supported by the data and the knowledge base. The interpretation is consistent with the reference ranges and clinical implications."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern**: Decreased HRV and increased arterial stiffness index suggest possible cardiovascular dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about decreased HRV is supported by the data. However, the interpretation of increased arterial stiffness index as indicating possible cardiovascular dysfunction is speculative, as the knowledge base does not provide a validated reference range for PPG_SI."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Respiratory rate within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The respiratory rate is within the normal range, as indicated by the data and the knowledge base. The interpretation is accurate."
+  }
+ ]
+}

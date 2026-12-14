@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=91.05 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=91.05 is within the reference range (60-100 bpm) and correctly labeled as 'uncertain' due to the lack of diagnostic 12-lead ECG. Interpretation as 'normal heart rate' is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=160.00 (uncertain) - slightly prolonged (>350 ms) + Clinical significance: potential for arrhythmia or electrolyte imbalance",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms median=160.00 is well below the reference range (350-450 ms). The bullet incorrectly states it as 'slightly prolonged' and suggests potential arrhythmia or electrolyte imbalance, which is not supported by the data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=132 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: potential for decreased heart rate adaptability",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=132 is above the reference range (>=50 ms), but the bullet's interpretation is imprecise. While it correctly notes low autonomic variability, it does not mention that high SDNN in critically ill patients may reflect ectopy or irregular rhythm rather than reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: uncertain blood pressure status",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (median=nan), and the bullet correctly states it as 'uncertain' with no clinical significance derived. No unsupported claims are made."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.58 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=16.58 is within the reference range (12-20 breaths/min). Interpretation as 'normal respiratory rate' is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.11 (uncertain) - slightly increased (>1.5 s) + Clinical significance: potential for respiratory muscle fatigue",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time median=2.11 is within the physiological plausibility limits (0.3-10 s), but there is no validated reference range. The bullet's claim of 'slightly increased' and 'potential for respiratory muscle fatigue' is speculative and unsupported by the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=90.77 (uncertain) - within typical range (~80-120 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=90.77 is within the reference range (60-100 bpm). Interpretation as 'normal pulse rate' is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=7.44 (uncertain) - slightly increased (>5) + Clinical significance: potential for arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=7.44 is described as 'slightly increased (>5)', but the knowledge base states that PPG_SI has no validated reference range and is amplitude-dependent. The interpretation of 'potential for arterial stiffness' is speculative and unsupported."
+  }
+ ]
+}

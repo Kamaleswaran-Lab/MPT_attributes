@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09 bpm is above the 60-100 reference range and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms lies within the 350\u2011450\u202fms reference range, not below it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference range, indicating prolongation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553 ms. Below range (uncertain). Short mean NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 553\u202fms is below the 600\u20111000\u202fms reference range as stated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. Below range. Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the lower limit of \u226550\u202fms; it is not below the reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 bpm. Above range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.18\u202fbpm is just above the 12\u201120\u202fbpm range, correctly labeled as above range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Below range (uncertain). Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 19.33\u202fbpm falls within the 12\u201120\u202fbpm reference; it is not below range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Below range (uncertain). Short pulse arrival time suggests faster pulse-wave propagation (stiffer arteries or higher blood pressure) and/or short pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 446\u202fms exceeds the 150\u2011250\u202fms heuristic, so it is above, not below, the range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_CO**: unreliable measurement. Values outside are unreliable measurements and must not be interpreted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_CO is missing (nan); stating it is unreliable follows guidance."
+  }
+ ]
+}

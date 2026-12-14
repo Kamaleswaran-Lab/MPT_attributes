@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 416.00 ms. Above reference range (350-450 ms). Prolonged QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 416.00 ms, which is above the reference range of 350-450 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Above reference range (350-450 ms) and plausibility limit (250-700 ms). Markedly prolonged QTc interval (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is above the reference range of 350-450 ms and within the plausibility limit of 250-700 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg. Below reference range (90-140 mmHg). Hypotension.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 121.18 mmHg, which is within the reference range of 90-140 mmHg, not below."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Below reference range (60-90 mmHg). Low diastolic pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 37.44 mmHg, which is below the reference range of 60-90 mmHg, but it is also below the plausibility limit of 15-200 mmHg, making it an unreliable measurement."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 48.68 bpm. Below reference range (12-20 breaths/min) and plausibility limit (4-60 breaths/min). Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 48.68 bpm, which is below the reference range of 12-20 breaths/min and outside the plausibility limit of 4-60 breaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.99 breaths/min, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.00 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 63.03 mmHg. Below reference range (70-105 mmHg) and plausibility limit (25-250 mmHg). Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP_MAP is 63.03 mmHg, which is below the reference range of 70-105 mmHg but within the plausibility limit of 25-250 mmHg, not below it."
+  }
+ ]
+}

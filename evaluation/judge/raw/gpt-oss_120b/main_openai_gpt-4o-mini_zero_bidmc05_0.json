@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Elevated compared to normal resting heart rate (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 98.2\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it as tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within normal range (120-200 ms). Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms lies within the reference 120\u2011200\u202fms and indicates normal AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Shortened compared to normal range (typically > 350 ms). May indicate a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 196\u202fms is below the 350\u2011450\u202fms reference; description of shortening and uncertain arrhythmia risk matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Significantly shortened compared to normal range (typically > 450 ms). May indicate increased risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 230.85\u202fms is well below the 350\u2011450\u202fms normal range; noting possible arrhythmic risk (uncertain) aligns with guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 612 ms. Within normal range for healthy individuals (typically > 500 ms). Suggests good autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 612\u202fms falls within the 600\u20111000\u202fms reference, supporting good autonomic regulation."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms. Low compared to normal range (typically > 50 ms). Indicates reduced heart rate variability, which may suggest stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.03\u202fms is far below the \u226550\u202fms normal threshold, correctly described as reduced HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.988. Within normal range (typically 1-2). Suggests balanced autonomic nervous system activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.988 is within the 0.5\u20113.0 reference; stating a typical range of 1\u20112 is slightly imprecise but not wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm. Low compared to normal resting respiratory rate (12-20 bpm). May indicate bradypnea or respiratory depression (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is just below the 12\u201120\u202fbpm normal range; description of possible bradypnoea is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.23 s. Within normal range (typically 1.5-2.5 s). Suggests normal inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated inspiratory\u2011time reference; stating it falls within a typical clinical window is acceptable but not directly sourced."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.64 s. Within normal range (typically 2-3 s). Suggests normal expiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Similarly, expiratory time lacks a formal range; the comment is reasonable but not explicitly backed by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Within normal range (typically 400-600 ms). Indicates normal pulse transit time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 484\u202fms exceeds the reference heuristic 150\u2011250\u202fms (though within plausibility limits); calling it \u2018normal\u2019 contradicts the defined normal range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (98.20 bpm) may indicate underlying stress or cardiovascular issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate of 98.2\u202fbpm is not elevated; labeling it as tachycardia and implying pathology is inaccurate and overreaches."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Intervals**: Both ECG_qt_interval_ms (196.00 ms) and ECG_qtc_interval_ms (230.85 ms) are significantly shortened, raising concerns for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both QT and QTc are markedly shortened; noting potential arrhythmic concern aligns with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Heart Rate Variability**: Low HRV_SDNN (9.03 ms) suggests potential autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly interpreted as reduced HRV suggesting possible autonomic dysfunction."
+  }
+ ]
+}

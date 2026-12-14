@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.19 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 98.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 98.00 ms, which is below the reference range of 120-200 ms, consistent with a short PR interval."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 489.73 ms, which is above the reference range of 350-450 ms, not within range as claimed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 144 ms. Above reference range (>= 50 ms). Suggests reduced overall HRV; may indicate autonomic dysfunction or illness severity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 144 ms, which is above the reference range of >= 50 ms, but the interpretation is incorrect. High SDNN in critically ill patients often reflects ectopy or irregular rhythm, not reduced HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 225 ms. Above reference range (20-50 ms). Elevated short-term HRV; may reflect ectopy or irregular rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 225 ms, which is above the reference range of 20-50 ms, consistent with elevated short-term HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.524. Within reference range (0.5-3.0). Normal LF/HF ratio; no clear sympathovagal bias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.524, which is within the reference range of 0.5-3.0."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is 121.18 mmHg, which is within the reference range of 90-140 mmHg."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Below reference range (60-90 mmHg). Low diastolic pressure; may suggest vasodilation or compromised coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 37.44 mmHg, which is below the reference range of 60-90 mmHg."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 63.03 mmHg. Below reference range (70-105 mmHg). Low mean arterial pressure; may indicate inadequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is 63.03 mmHg, which is below the reference range of 70-105 mmHg."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 86.70 mmHg. Above reference range (30-50 mmHg). Wide pulse pressure; may suggest arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_PP_ABP is 86.70 mmHg, which is above the reference range of 30-50 mmHg."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea; may indicate sedation, opioid use, or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 13.99 breaths/min, which is below the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.95 s. No reference range; descriptive. Inspiratory time within normal range for spontaneous breathing.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.95 s, which is within the physiological plausibility limits of 0.3-10 s, but the statement 'within normal range for spontaneous breathing' is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.26 s. No reference range; descriptive. Expiratory time within normal range for spontaneous breathing.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 2.26 s, which is within the physiological plausibility limits of 0.3-15 s, but the statement 'within normal range for spontaneous breathing' is not supported by the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Below reference range (60-100 bpm). Low pulse rate; may suggest bradycardia or PPG artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 80.00 bpm, which is below the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 508.00 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 508.00 ms, which is above the reference range of 150-250 ms, not within range as claimed."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; suggests normal arterial wave propagation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating a dicrotic notch is present."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.29. No reference range; descriptive. Low reflection index; may suggest reduced wave reflection or vasodilation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.29, which is within the physiological plausibility limits, but the interpretation 'low reflection index' is not supported by the knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.21. No reference range; descriptive. Suggests moderate arterial stiffness; higher values may indicate stiffer vessels.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.21, which is within the physiological plausibility limits, but the interpretation 'suggests moderate arterial stiffness' is not supported by the knowledge base."
+  }
+ ]
+}

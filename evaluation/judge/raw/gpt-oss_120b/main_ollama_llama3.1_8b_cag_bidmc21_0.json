@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 123.2\u202fbpm exceeds the reference range (60\u2011100) and is within plausibility limits, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 123.20 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR at 123.2\u202fbpm, above the reference range and correctly described as tachycardia."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Below range. Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG\u2011derived respiratory rate 16.71\u202fbpm lies within the normal range (12\u201120); bullet incorrectly calls it below range and labels bradypnoea."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489 ms. Below range. Short mean NN (fast rate).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below the reference (600\u20111000\u202fms), correctly described as short mean NN indicating fast rate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48 ms. Below range. Reduced overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is well below the \u226550\u202fms reference, appropriately noted as reduced overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73 ms. Below range. Reduced short-term (vagal) HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms falls below the 20\u201150\u202fms reference range, correctly interpreted as reduced short\u2011term vagal HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Above range. Tachypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 18.43\u202fbpm is within the normal range (12\u201120); bullet incorrectly states it is above range and calls it tachypnoea."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Below range. Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Same ECG\u2011derived respiratory rate as bullet\u202f3; value is normal, not below range, so bradypnoea label is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is indeed not reported in the data; statement matches available information."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement. Above plausibility limit.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ABP systolic pressure is missing (nan); cannot claim it is above plausibility limits, making the assertion unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement. Above plausibility limit.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ABP diastolic pressure is missing; stating it is unreliable and above plausibility limit is unfounded."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_MAP**: Unreliable measurement. Above plausibility limit.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Mean arterial pressure is missing; the claim of unreliability due to being above plausibility limits is not supported by data."
+  }
+ ]
+}

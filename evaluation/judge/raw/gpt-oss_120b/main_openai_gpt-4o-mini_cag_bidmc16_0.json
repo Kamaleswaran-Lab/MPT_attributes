@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Above range. This tachycardia may indicate physiological stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range and described as tachycardia, which matches the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. Above range. This prolonged atrial systole phase may suggest delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms exceeds the 100\u2011150\u202fms heuristic range; interpretation of possible delayed AV conduction is consistent with the knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280.00 ms. Within range. This ventricular systole phase duration is within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 280\u202fms lies within the 250\u2011350\u202fms reference; statement correctly says it is within expected limits."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below range. This shortened P-wave duration may be a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the 80\u2011120\u202fms range; noting a likely delineation artifact aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 135.00 ms. Below range. This shortened T-wave duration likely reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 135\u202fms is below the 160\u2011200\u202fms range; attributing it to delineation limits matches the guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below range. This short PR interval may indicate a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms range; describing it as possibly a delineation artifact follows the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Above range. This prolonged QTc may increase the risk of torsade de pointes; further evaluation is warranted.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms is above the 350\u2011450\u202fms heuristic range, but risk of torsade de pointes is usually emphasized for >500\u202fms; the statement slightly overstates risk."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. Below range. This low ECG-derived respiratory rate suggests bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.18\u202fbreaths/min is just above the upper limit (12\u201120), not below; the bullet incorrectly labels it as bradypnoea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. Within range. This respiratory rate is within expected limits for an adult at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 19.33\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range; description is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. Above range. This elevated pulse rate may indicate peripheral stress or increased cardiac output.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm range; interpretation as elevated peripheral pulse rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Above range. This long pulse arrival time suggests slower pulse-wave propagation, possibly indicating more compliant arteries or lower blood pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is well above the 150\u2011250\u202fms heuristic range; while the bullet suggests physiological meaning, the knowledge base cautions that absolute PAT values are uncertain and should not be interpreted definitively."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. The absence of a dicrotic notch may indicate non-specific factors such as arterial stiffness or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of a dicrotic notch is described as non\u2011specific, matching the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged QTc**: The elevated heart rate and prolonged QTc warrant further clinical evaluation for potential cardiac risks.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight correctly flags tachycardia and prolonged QTc as reasons for further clinical review without making a diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave and PR Interval**: The shortened P-wave and PR interval may indicate potential delineation artifacts that require confirmation with a 12-lead ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened P\u2011wave and PR interval are linked to possible delineation artifacts and the recommendation for a 12\u2011lead ECG aligns with guidance."
+  }
+ ]
+}

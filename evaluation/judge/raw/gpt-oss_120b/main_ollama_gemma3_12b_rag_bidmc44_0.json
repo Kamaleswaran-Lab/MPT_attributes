@@ -1,0 +1,211 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.05\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 171.00 ms. Within plausible limits (40-400 ms), but outside the heuristic range (100-150ms) - uncertain significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 171\u202fms is inside plausibility limits but outside heuristic 100\u2011150\u202fms; uncertainty noted correctly."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 121.00 ms. Below reference range (250-350 ms). May be rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 121\u202fms is below the 250\u2011350\u202fms reference range; explanation appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 40.00 ms. Below plausible limits (40-200ms) and heuristic range (80-120ms). Likely a delineation artifact; treat as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 40\u202fms at lower plausibility bound and below heuristic range; artifact comment correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 39.00 ms. Below plausible limits (50-400 ms) and heuristic range (160-200 ms). Usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 39\u202fms is below the 50\u2011400\u202fms plausibility limits; statement matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. Within plausible limits (60-400 ms), but below the heuristic reference range (120-200 ms). Could indicate pre-excitation or a delineation artifact; confirm on 12-lead ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 142\u202fms lies within the 120\u2011200\u202fms reference range, but bullet claims it is below that range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 97.00 ms. Below plausible limits (100-600 ms) and heuristic range (300-400 ms). Rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 97\u202fms is below plausibility limits (100\u2011600\u202fms) and heuristic range; description accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 57.00 ms. Below plausible limits (0-300 ms) and heuristic range (80-120 ms). May occur with tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 57\u202fms is within the 0\u2011300\u202fms plausibility limits, yet bullet says it is below them."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 160.00 ms. Below plausible limits (200-700 ms). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 160\u202fms is below the 200\u2011700\u202fms plausibility range; comment correct."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms. Below plausible limits (250-700 ms) and heuristic range (350-450 ms). Likely delineation error on monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 183.67\u202fms is below both plausibility (250\u2011700) and heuristic (350\u2011450) ranges; interpretation appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.73 bpm. Within reference range (12-20 breaths/min). Suggests a normal surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.73\u202fbpm falls within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 breaths/min. Within reference range (12-20 breaths/min). Suggests a normal surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 16.58\u202fbpm is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time provided as descriptive only; no reference needed."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.48 s. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described correctly; no reference range required."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm. Within plausible limits (25-250 bpm), but below the heuristic reference range (60-100 bpm). Should agree with ECG heart rate within ~10 bpm; discordance suggests arrhythmia or PPG artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.77\u202fbpm is within the 60\u2011100\u202fbpm heuristic range, but bullet says it is below that range and suggests discordance."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index reported as descriptive only; no reference range needed."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.00 ratio. Negative values indicate fiducial-point errors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI correctly flagged as fiducial\u2011point error."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=nan, n=unknown. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time is NaN; statement of unreliability matches data."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. Within plausible limits (80-600 ms), but above the heuristic reference range (150-250 ms). Suggests slower pulse-wave propagation or a long pre-ejection period; absolute PAT is uncertain due to device delays.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms within plausibility limits but above heuristic range; uncertainty note appropriate."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a binary descriptive feature."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.06 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of dicrotic notch reported descriptively; no reference needed."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 9.48 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope given as descriptive metric."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.84 a.u.. Descriptive only; compare within the same patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude described correctly; no reference range required."
+  },
+  {
+   "bullet": 23,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Findings**: The shortened ventricular systole phase and PR interval warrant further investigation, potentially with a 12-lead ECG to rule out underlying cardiac abnormalities or artifacts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "VentSys phase is short (correct) but PR interval is actually within normal range; recommendation for a 12\u2011lead ECG is reasonable but the PR comment is inaccurate."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u2705 **Respiratory Rate**: Surrogate respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate (both channels) is within normal limits as stated."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=91.74 bpm; typical resting range: ~60-100 bpm \u26a0\ufe0f*Elevated*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Tachycardia may indicate stress or anxiety.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia is not present; linking HR to stress/anxiety is speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=20.4 ms; typical healthy adults often >50 ms \u26a0\ufe0f*Decreased*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f20.4\u202fms is below the typical \u226550\u202fms threshold, correctly labeled decreased."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Lower values may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced SDNN can indicate lower autonomic variability per knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: not available (NA)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not provided in the data; statement is factual."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.37 bpm; typical resting range: ~12-20 breaths/min \u26a0\ufe0f*Elevated*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm lies within the normal 12\u201120\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Clinical significance: Tachypnea may indicate distress or anxiety.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Tachypnea is not present; attributing it to distress/anxiety is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: NA",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component unavailable, matching the data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=91.60 bpm; compare with ECG_HR_bpm \u26a0\ufe0f*Divergence*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (91.60) and ECG HR (91.74) differ by <1\u202fbpm, so there is concordance, not divergence."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Clinical significance: Discrepancy between PPG and ECG pulse rates may indicate artifact or measurement error.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No real discrepancy exists; claim of artifact is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=451 ms; typical range: ~150-250 ms \u26a0\ufe0f*Prolonged*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly labeled prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical significance: Longer time may indicate slower pulse wave propagation, increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Longer PAT can reflect slower wave propagation or increased arterial stiffness per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f*Concern*: Elevated heart rate and respiratory rate suggest possible anxiety or stress. Consider further evaluation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Both HR and RR are within normal limits; attributing them to anxiety is speculative diagnosis."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705*Normal*: Atrial and ventricular systole phases within typical ranges.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase (211\u202fms) is below the normal 250\u2011350\u202fms range, so not within typical ranges."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc*Recommendation*: Monitor ECG and PPG trends for any sudden changes in pulse rates or propagation times.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General recommendation to monitor trends is appropriate and does not overstep data."
+  }
+ ]
+}

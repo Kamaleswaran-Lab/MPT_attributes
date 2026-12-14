@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "85.11 bpm is within the 60-100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 150.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "150\u202fms lies inside the 100\u2011150\u202fms atrial systole reference."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 337.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "337\u202fms is within the 250\u2011350\u202fms ventricular systole range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 62.00 ms. Below reference range. Short P-wave duration, potentially an artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "62\u202fms is below the 80\u2011120\u202fms P\u2011wave reference; short duration likely artifact on single\u2011lead ECG."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Below reference range. Short T-wave duration, likely a delineation limit rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "122\u202fms is below the 160\u2011200\u202fms T\u2011wave reference; short T\u2011wave usually a delineation limit."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 102.00 ms. Below reference range. Short PR interval, may indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "102\u202fms is below the 120\u2011200\u202fms PR interval range; short PR can indicate pre\u2011excitation or artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 155.00 ms. Above reference range. Long ST segment, may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "155\u202fms exceeds the 80\u2011120\u202fms ST segment reference; long ST may be seen with hypocalcaemia."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; consider QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms is above the 350\u2011450\u202fms range; prolonged QTc warrants review of drugs/electrolytes."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.55 ms. Below reference range. Low SDNN indicates reduced overall autonomic variability, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN \u224819.5\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.14 %. Below reference range. Low pNN50 suggests reduced vagal modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.14\u202f% is below the \u22655\u202f% reference, suggesting lower vagal modulation."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86 breaths/min falls within the 12\u201120 range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. Within reference range. Surrogate estimate, preferred over RESP-derived rate when available.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR value is within range, but guidance states RESP rate is preferred over ECG\u2011derived respiration when both are available."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Within reference range. Agrees with ECG heart rate within ~5 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 84.99\u202fbpm is within reference and matches ECG HR within ~5\u202fbpm."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PAT_ms**: 500.00 ms. Above reference range. Long pulse arrival time suggests slower propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the 150\u2011250\u202fms heuristic; knowledge cautions that absolute values are uncertain, so suggesting slower propagation is speculative."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular concerns**: Prolonged QTc, reduced autonomic variability (SDNN), and potential arrhythmia (short PR interval).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Observations of prolonged QTc and low SDNN are supported; linking short PR to a potential arrhythmia is speculative without rhythm confirmation."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Reliable heart rate measurement**: ECG-PPG rate concordance supports reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011PPG rates agree within ~5\u202fbpm, satisfying the concordance rule and indicating reliable detection."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caution**: Pulse arrival time is above the 150-250 ms heuristic range, so this value should be interpreted with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT above the heuristic range triggers the caution rule; interpretation is appropriately limited."
+  }
+ ]
+}

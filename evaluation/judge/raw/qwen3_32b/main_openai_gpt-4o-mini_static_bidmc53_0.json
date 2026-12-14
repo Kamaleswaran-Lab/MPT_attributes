@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.74 bpm (elevated vs typical resting range of ~60-100 bpm). Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 92.74 bpm, which is above the reference range of 60-100 bpm. This is correctly interpreted as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms (decreased vs typical range of ~80-120 ms). Suggests potential atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 66.00 ms, which is below the reference range of 80-120 ms. This is correctly interpreted as a potential atrial conduction issue."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353.00 ms (decreased vs typical range of ~350-450 ms). Indicates a borderline shortened QT interval.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 353.00 ms, which is at the lower end of the reference range of 350-450 ms. The statement 'borderline shortened' is reasonable, but the reference range is not exceeded."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 118 ms (elevated vs typical >50 ms). Suggests good overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 118 ms, which is above the reference range of >=50 ms. This is correctly interpreted as elevated HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 66.1% (elevated vs typical ~10-20% in middle-aged). Indicates high parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 66.1%, which is above the reference range of ~10-20% for middle-aged adults. This is correctly interpreted as high parasympathetic activity."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.52 bpm (within typical range of ~12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 19.52 bpm, which is within the reference range of 12-20 bpm. This is correctly interpreted as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s (uncertain). Requires further context for clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.44 s, but the knowledge base does not provide a reference range. The statement 'uncertain' is accurate, but the bullet lacks specific guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 93.17 bpm (elevated vs typical resting range of ~60-100 bpm). Consistent with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 93.17 bpm, which is above the reference range of 60-100 bpm. This is correctly interpreted as tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 12.21 (elevated; typical values not provided). Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 12.21, but the knowledge base does not provide a reference range. The interpretation 'suggests increased arterial stiffness' is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 494.00 ms (elevated vs typical range of ~150-250 ms). Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 494.00 ms, which is well above the reference range of 150-250 ms. The knowledge base states that values above 250 ms are outside the plausibility limits and should not be interpreted. The statement is therefore contradicted."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (92.74 bpm) and pulse rate (93.17 bpm) warrant further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia is supported by the elevated ECG_HR_bpm and PPG_PR values."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction**: Decreased P wave duration (66.00 ms) may indicate atrial conduction abnormalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about atrial conduction is supported by the decreased ECG_P_duration."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Good HRV**: Elevated SDNN (118 ms) and pNN50 (66.1%) suggest robust autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about good HRV is supported by the elevated HRV_HRV_SDNN and HRV_HRV_pNN50 values."
+  }
+ ]
+}

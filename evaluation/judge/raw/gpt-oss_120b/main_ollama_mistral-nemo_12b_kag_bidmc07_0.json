@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.1 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.1\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 151 ms. Above reference range. Prolonged atrial systole phase may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 151\u202fms is just above the 100\u2011150\u202fms heuristic range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 114 ms. Below reference range. Short PR interval can indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 114\u202fms is below the 120\u2011200\u202fms reference; short PR explanation matches the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.6 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.6\u202fms exceeds the 350\u2011450\u202fms range; statement about torsade risk follows the guideline."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 2.41 ms. Below reference range. Low SDNN indicates reduced overall autonomic variability, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms reference and indicates reduced variability as described."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 2.17 ms. Below reference range. Low RMSSD suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 2.17\u202fms is below the 20\u201150\u202fms range; low parasympathetic tone interpretation is consistent."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.1 breaths/min. Above reference range. Tachypnoea is a sensitive early marker of deterioration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbreaths/min is just above the 12\u201120\u202frange; tachypnoea comment matches knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.56 s. No validated reference range; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive note is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm lies within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 444 ms. Above reference range. Long pulse arrival time suggests slower propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms is above the 150\u2011250\u202fms heuristic, but knowledge cautions that absolute values are uncertain; physiological inference is tentative."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **SIRS criteria met**: Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR >90\u202fbpm and RR >20\u202fbreaths/min meet the SIRS rule R_SIRS_HR_RR."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Very low SDNN and RMSSD satisfy rule R_GLOBAL_LOW_HRV for globally reduced HRV."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by <5\u202fbpm, fulfilling concordance rule R_HR_PR_CONCORDANCE."
+  }
+ ]
+}

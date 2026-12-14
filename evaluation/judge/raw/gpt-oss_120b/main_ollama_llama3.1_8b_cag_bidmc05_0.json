@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Value 98.2\u202fbpm is within the 60\u2011100\u202fbpm reference range but bullet calls it above range and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Below range (uncertain). Shortened atrial systole phase may accompany short PR interval or delineation error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference for atrial systole phase is 100\u2011150\u202fms; value 166\u202fms is above, not below as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below range (uncertain). Shortened ventricular systole phase often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "151\u202fms is below the 250\u2011350\u202fms reference and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Below range. Short P-wave duration; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 87\u202fms lies within the 80\u2011120\u202fms range; bullet incorrectly labels it below range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range. Short T-wave duration; usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "35\u202fms is well below the 160\u2011200\u202fms T\u2011duration reference; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Above range (uncertain). Prolonged PR interval consistent with first-degree atrioventricular block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms is within the 120\u2011200\u202fms range; bullet incorrectly says it is above range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Below range. Short ST interval; rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "124\u202fms is below the ST\u2011interval reference (300\u2011400\u202fms) and interpretation is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Above range (uncertain). Prolonged QT interval; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 196\u202fms is below the 350\u2011450\u202fms reference; bullet incorrectly claims it is above range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Above range. Markedly prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 230.85\u202fms is below the 350\u2011450\u202fms reference yet bullet calls it markedly prolonged and warns of torsade risk."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 bpm. Below range (uncertain). Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR rate 21.54\u202fbpm is slightly above the 12\u201120\u202fbpm range; bullet incorrectly labels it below range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm. Below range. Bradypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is just below the 12\u201120\u202fbpm reference; description of bradypnoea matches knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.23 s. Above range (uncertain). Prolonged inspiration can accompany airflow obstruction.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; stating it is \u2018above range\u2019 and linking to obstruction is not supported by the KB."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Above range. Fast peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 98.20\u202fbpm falls within the 60\u2011100\u202fbpm reference; bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.24 a.u.. No reference range available; compare only within a patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes lack of reference range and advises intra\u2011patient comparison only."
+  }
+ ]
+}

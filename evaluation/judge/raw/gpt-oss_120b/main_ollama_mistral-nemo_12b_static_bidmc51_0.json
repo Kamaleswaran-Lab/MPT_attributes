@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=89.69 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.69\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=403.55 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 403.55\u202fms lies inside the 350\u2011450\u202fms reference; labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=15.6 ms; typical: >50 ms often seen in healthy adults. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.6\u202fms is well below the >50\u202fms typical healthy range, so decreased HRV is correctly stated."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=18.13 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.13\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference; normal label is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Estimated Respiratory Rate from ECG (ECG_edr_rate_Bpm): median=21.57 breaths/min; higher values may indicate distress. **\u26a0\ufe0f Elevated.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 21.57\u202fbreaths/min exceeds the upper limit of 20, so elevated description is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=486 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged, suggesting decreased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms is above the 150\u2011250\u202fms heuristic (prolonged), but knowledge cautions that absolute PAT values are uncertain for stiffness inference; the claim of decreased arterial stiffness overreaches the data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.92; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG Stiffness Index has no validated reference range; stating it is elevated cannot be derived from the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged corrected QT interval (403.55 ms) may increase risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; asserting increased arrhythmia risk is both factually wrong and a clinical inference beyond the data."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Decreased heart rate variability (HRV_HRV_SDNN: 15.6 ms) suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly interpreted as reduced autonomic variability per knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate within typical resting range (89.69 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate within typical resting range is accurately reported as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\ud83d\udccc Recommendation:** Monitor ECG for arrhythmias and consider further evaluation of decreased HRV. **Uncertainty Note:** Some features had limited data points (n=unknown or n=1), which may affect the accuracy of median values and ranges. Therefore, some interpretations are marked as \"(uncertain)\".",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Suggesting monitoring and further evaluation is a clinical recommendation that goes beyond descriptive summarisation; the statement is reasonable but exceeds the scope of data\u2011only interpretation."
+  }
+ ]
+}

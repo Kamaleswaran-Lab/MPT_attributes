@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.42\u202fbpm is within the reference range (60\u2011100) and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 329.00 ms. Above reference range (350-450 ms). Uncorrected QT interval is rate-dependent; prefer QTc for clinical interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 329\u202fms is below, not above, the reference range (350\u2011450\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 375.29 ms. Within physiological plausibility limits (200-700 ms); however, above reference range (350-450 ms). Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms lies within the reference range (350\u2011450\u202fms); bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.39 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 17.39\u202fbpm is within both reference (12\u201120) and plausibility limits."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.13\u202fbpm is within the reference range (12\u201120) and plausibility limits."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm falls inside the reference range (60\u2011100) and plausibility limits."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement; outside physiological plausibility limits (40-300 mmHg).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (nan); cannot claim it is outside plausibility limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement; outside physiological plausibility limits (15-200 mmHg).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is missing (nan); the statement about unreliability and being out of range is not supported."
+  }
+ ]
+}

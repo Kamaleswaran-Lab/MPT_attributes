@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=85.11 bpm; within typical resting range (60-100 bpm) \u2705. Indicates normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 85.11\u202fbpm is within the reference range 60\u2011100\u202fbpm and description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=62.00 ms; shortened compared to typical 80-120ms range (uncertain). May indicate atrial abnormalities, further investigation needed (uncertain). \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 62\u202fms is below the 80\u2011120\u202fms range; noting possible atrial abnormality is speculative but not contradictory."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=483.56 ms; borderline prolonged QTc interval (typical 350-450ms) \u2705. Requires monitoring and consideration of potential drug interactions or electrolyte imbalances.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 483.6\u202fms exceeds the 350\u2011450\u202fms heuristic, so \u2018borderline prolonged\u2019 is correct; recommending monitoring and drug/electrolyte review goes beyond data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=19.5 ms; significantly decreased compared to typical >50ms. Suggests reduced overall HRV, potentially indicating autonomic dysfunction or poor fitness (uncertain). \u26a0\ufe0f",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SDNN 19.5\u202fms is below the \u226550\u202fms reference, indicating reduced HRV; attributing it to autonomic dysfunction or poor fitness adds unsupported causal speculation."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=30.3 ms; below the typical range of ~20-50ms. Reflects diminished parasympathetic activity and may indicate stress or underlying health issues (uncertain). \u26a0\ufe0f",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 30.3\u202fms lies within the 20\u201150\u202fms reference range, yet bullet claims it is below typical values."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.86 bpm; within the typical resting range of 12-20 breaths/min \u2705. Indicates normal respiratory rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbpm falls inside the 12\u201120\u202fbpm resting range; statement is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=16.71 bpm; consistent with RESP_resp_rate_Bpm, reinforcing a normal respiratory rate. \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 16.71\u202fbpm matches the RESP value and is within the normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.86; within typical range (uncertain). Provides limited information on arterial stiffness at this value.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference range; stating it is \u2018within typical range\u2019 is unfounded."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=500.00 ms; significantly prolonged compared to the typical 150-250ms, suggesting reduced arterial compliance and potentially increased pulse wave velocity. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the 150\u2011250\u202fms heuristic, indicating prolonged arrival time consistent with reduced arterial compliance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True; presence of a dicrotic notch is normal. \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is recorded as True; absence would be notable, so statement is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV:** The significantly decreased SDNN and RMSSD values are concerning, suggesting impaired autonomic function. Further investigation into potential causes (stress, underlying medical conditions) is warranted.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Low SDNN and RMSSD do reflect reduced HRV, but labeling it \u2018impaired autonomic function\u2019 and calling for further investigation exceeds the data alone."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended PPG_pat_ms suggests arterial stiffness, which may be associated with increased cardiovascular risk. Lifestyle modifications or further assessment of vascular health should be considered.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged PAT suggests possible arterial stiffness, yet recommending lifestyle changes or risk assessment is beyond the measured physiomarker."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udccc **Shortened P Wave Duration:** The shortened P wave duration warrants further investigation to rule out atrial abnormalities. A repeat ECG and potentially an echocardiogram could be beneficial. **Note:** Many features have \"n=unknown\" which limits the reliability of summary statistics. The ranges ",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Short P\u2011wave duration is noted; suggesting echocardiogram and further work\u2011up adds speculative clinical action not justified by the single\u2011lead data alone."
+  }
+ ]
+}

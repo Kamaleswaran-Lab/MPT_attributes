@@ -1,0 +1,171 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Above range (60-100 bpm). Indicates tachycardia, which may be a response to various physiological stressors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94 bpm is within the 60-100 range, not above; tachycardia claim incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00 ms. Above range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 147\u202fms lies inside the 100\u2011150\u202fms reference, not above."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 321.00 ms. Above range (250-350 ms). Indicates prolonged ventricular systole, which may be associated with QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 321\u202fms is within the 250\u2011350\u202fms range, not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 61.00 ms. Below range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 61\u202fms is below the 80\u2011120\u202fms reference; artifact note appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 73.00 ms. Below range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 73\u202fms is below the 160\u2011200\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Below range (120-200 ms). Suggests a short PR interval, which can indicate pre-excitation or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms falls within the normal 120\u2011200\u202fms range; stating it is below range is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Above range (350-450 ms). Indicates prolonged QTc, which increases the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the upper limit of 450\u202fms; prolonged QTc risk statement aligns with KB."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 75.19 mmHg. Below range (90-140 mmHg). Indicates hypotension, which may suggest inadequate perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the 90\u2011140\u202fmmHg range; hypotension interpretation correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 36.54 mmHg. Below range (60-90 mmHg). Indicates low diastolic pressure, which can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36.54\u202fmmHg is below the 60\u201190\u202fmmHg reference; low diastolic comment appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 49.37 mmHg. Below range (70-105 mmHg). Indicates low mean arterial pressure, suggesting inadequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 49.37\u202fmmHg is below the 70\u2011105\u202fmmHg range; low MAP interpretation correct."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 3.63 L/min. Below range (4-8 L/min). Indicates low cardiac output surrogate, suggesting reduced flow.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO surrogate 3.63\u202fL/min is below the 4\u20118\u202fL/min heuristic; low output comment matches KB."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 breaths/min. Within range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15 breaths/min lies within 12\u201120 range; normal statement correct."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Descriptive only. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented as descriptive only, matching guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 s. Descriptive only. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described descriptively, consistent with KB."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.04 bpm. Above range (60-100 bpm). Indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94\u202fbpm is within the normal range; labeling it as above range/tachycardia is incorrect."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a normal finding; statement aligns with KB."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 537.00 ms. Above range (150-250 ms). Suggests slower pulse-wave propagation, potentially indicating more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the 150\u2011250\u202fms heuristic, indicating slower propagation/compliance as described."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension and Low Perfusion Risk**: Multiple blood pressure metrics (SBP, DBP, MAP) indicate hypotension, raising concerns for inadequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Multiple low BP values justify a hypotension/perfusion risk insight without overreaching."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Prolonged QTc**: The elevated heart rate and prolonged QTc increase the risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; claiming tachycardia with prolonged QTc misrepresents data."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Atrial and Ventricular Phases**: Abnormal durations in atrial and ventricular phases suggest potential conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Atrial and ventricular phase durations are within normal ranges; stating they are shortened is inaccurate."
+  }
+ ]
+}

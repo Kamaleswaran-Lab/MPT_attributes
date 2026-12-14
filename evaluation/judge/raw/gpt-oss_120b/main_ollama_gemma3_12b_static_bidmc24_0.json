@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=97.56 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - May indicate tachycardia; further investigation warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 97.56\u202fbpm is within the reference range (60\u2011100) but described as elevated/tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=41.00 ms (shortened vs typical 80-120ms) (uncertain) - Potential atrial abnormality, requires review of full ECG waveform.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the reference 80\u2011120\u202fms and correctly noted as shortened with uncertainty."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=89.1 ms (within lower end of typical range >50ms) (uncertain) - Suggests potentially reduced overall HRV; may reflect autonomic dysfunction or decreased fitness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.1\u202fms exceeds the lower limit (>50\u202fms) but is not at the lower end; wording is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=127 ms (elevated vs typical 20-50ms) (uncertain) \u2013 May indicate increased parasympathetic activity, but data quality is limited.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 127\u202fms is clearly above the reference 20\u201150\u202fms, but attributing it to increased parasympathetic activity ignores guidance that high values often reflect ectopy/artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=117.25 mmHg (within typical range ~90-140 mmHg) \u2705 - Systolic blood pressure appears normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.25\u202fmmHg lies within the normal reference range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=22.60 bpm (elevated vs typical resting range ~12-20 breaths/min) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress or underlying condition; requires further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm exceeds the resting reference 12\u201120\u202fbpm, correctly identified as elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=20.03 bpm (within typical range ~12-20 bpm) \u2705 - Respiratory rate estimated from ECG appears normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.03\u202fbpm falls within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=453.00 ms (prolonged vs typical 150-250 ms) \u26a0\ufe0f \u2013 Suggests slower pulse wave propagation and potentially increased arterial stiffness; warrants further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms is above the heuristic 150\u2011250\u202fms; interpretation of slower wave propagation/possible stiffness aligns with knowledge base caveats."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.20 (within a plausible range, but interpretation uncertain without context) - Arterial stiffness index requires comparison to age/condition norms.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value has no validated range; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' \u2705 \u2013 Dicrotic notch present, indicating some degree of arterial reflection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present as indicated; description matches knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Tachypnea:** The combination of a slightly elevated heart rate and increased respiratory rate is concerning and warrants further investigation to rule out underlying cardiac or pulmonary issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate is not elevated (within normal range), so the combined concern is mischaracterized."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The significantly prolonged pulse arrival time suggests arterial stiffness, which could be related to age, hypertension, or other vascular conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT suggests arterial stiffness per knowledge base; statement is consistent."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\ud83d\udccc **Limited Data & Quality:** The \"n=unknown\" and limited data range for many features severely restricts interpretation; a more complete dataset is needed for accurate assessment. **Disclaimer:** This analysis is based solely on the provided data summary and context. A full clinical evaluation incl",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately notes limited data and includes appropriate disclaimer without unsupported claims."
+  }
+ ]
+}

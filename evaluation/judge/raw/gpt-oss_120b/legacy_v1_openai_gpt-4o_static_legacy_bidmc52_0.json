@@ -1,0 +1,123 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc52|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 114.72 bpm, elevated above typical resting range (60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.7\u202fbpm is above the resting reference 60\u2011100\u202fbpm; tachycardia label matches."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 153.00 ms, shortened compared to typical (250-350 ms). \u26a0\ufe0f Suggests potential ventricular conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 153\u202fms is below the typical 250\u2011350\u202fms, but attributing it to conduction issues is speculative; could be rate\u2011related."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 42.00 ms, significantly shortened from typical (160-200 ms). \u26a0\ufe0f May indicate abnormal repolarization.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Short T duration (42\u202fms) is likely a delineation artifact; stating it indicates abnormal repolarisation is not supported by the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 249.16 ms, shortened from typical (350-450 ms). \u26a0\ufe0f Suggests potential risk for arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QTc 249\u202fms is below the normal range; short QTc is usually an artefact and does not imply arrhythmia risk."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 6 ms, significantly lower than typical (>50 ms). \u26a0\ufe0f Indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is far below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: Mean 0.0639, lower than typical (~0.5-3). \u26a0\ufe0f Suggests altered sympathovagal balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0639 is below the typical 0.5\u20113 range, suggesting altered sympathovagal balance."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.32 breaths/min, within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbreaths/min falls within the resting reference 12\u201120."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.55 breaths/min, consistent with RESP rate. \u2705 Confirms normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.55\u202fbreaths/min matches the RESP value and lies in the normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 114.72 bpm, elevated, consistent with ECG_HR_bpm. \u26a0\ufe0f Indicates increased pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate equals ECG HR (\u2248115\u202fbpm) and is above the resting reference; description of increased pulse rate is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 5.72, elevated, suggesting increased arterial stiffness. \u26a0\ufe0f Potential vascular health concern.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG stiffness index has no validated reference range; labeling it \u2018elevated\u2019 and linking to arterial stiffness is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 315.00 ms, longer than typical (150-250 ms). \u26a0\ufe0f Suggests more compliant arteries, possibly age-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms exceeds the heuristic 150\u2011250\u202fms, consistent with a longer arrival time suggesting more compliant arteries."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Shortened QTc**: Elevated heart rate and shortened QTc interval may increase arrhythmia risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Short QTc does not increase arrhythmia risk; the statement reverses the known relationship."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV and Altered Sympathovagal Balance**: Low HRV and LF/HF ratio indicate autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN/RMSSD and very low LF/HF ratio together indicate reduced HRV and altered autonomic balance."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Elevated PPG_SI suggests potential vascular health issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Because PPG_SI lacks a reference range, claiming increased arterial stiffness is speculative."
+  }
+ ]
+}

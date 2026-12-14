@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within the reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value matches data and is within the normal reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4 ms. Within normal range. Reflects normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value matches data and meets the \u226550\u202fms guideline."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.3 ms. Elevated. Suggests increased parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is indeed elevated, but attributing it to increased parasympathetic activity contradicts guidance that high RMSSD in critically ill often reflects ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate matches data and lies within the normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for inspiratory time; claiming it is \u2018within normal range\u2019 cannot be verified."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for expiratory time; the statement of normality is not supported."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches data and falls within the adult resting heuristic range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. No reference range provided. Interpretation uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "A reference range for PAT (150\u2011250\u202fms) is provided in the knowledge base; stating none exists contradicts it."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated RMSSD**: The elevated HRV_HRV_RMSSD suggests increased parasympathetic activity, which may indicate a state of relaxation or recovery (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Linking elevated RMSSD to relaxation or increased parasympathetic tone is speculative and not justified by the data or guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most cardiovascular and respiratory markers are within normal ranges, indicating stable physiological function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Most markers are within normal limits, but some (e.g., inspiratory/expiratory times, RMSSD) lack clear reference or have uncertain interpretation, so the blanket statement of stability is only partially supported."
+  }
+ ]
+}

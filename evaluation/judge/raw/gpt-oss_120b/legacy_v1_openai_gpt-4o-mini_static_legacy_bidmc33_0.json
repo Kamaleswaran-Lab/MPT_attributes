@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc33|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=84.27 bpm; within typical range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 84.27\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=146.00 ms; elevated (typical: 100-150 ms). Potentially indicates delayed atrial contraction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase 146\u202fms is inside the normal 100\u2011150\u202fms range, not elevated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=355.00 ms; elevated (typical: 250-350 ms). Suggests prolonged ventricular contraction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase 355\u202fms exceeds the upper limit of 350\u202fms, correctly described as elevated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: mean=128 ms; elevated (typical: >50 ms). Indicates good overall heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN 128\u202fms is above the \u226550\u202fms lower reference, but labeling it as \"good\" HRV over\u2011interprets the value."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: mean=81.2%; elevated (typical: ~10-20% in middle-aged). Suggests high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_pNN50 of 81.2\u202f% is far above typical values and likely reflects rhythm irregularity, not high parasympathetic tone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP metrics are NaN, correctly reported as missing/uncertain."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=13.23 bpm; within typical range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate 13.23\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=2.61 s; within normal limits (uncertain without typical range). Normal inspiratory time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No normal inspiratory\u2011time reference is provided; stating it is normal is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.89 s; within normal limits (uncertain without typical range). Normal expiratory time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No normal expiratory\u2011time reference is given; claiming it is normal is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=86.08 bpm; within typical range (compared to ECG_HR). Consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 86.08\u202fbpm is within the typical range and concordant with ECG HR (difference <5\u202fbpm)."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.69; elevated (typical: lower values indicate better compliance). Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference; calling it elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=506.00 ms; elevated (typical: 150-250 ms). Indicates slower pulse wave propagation, suggesting arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms 506\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly described as elevated and suggesting slower wave propagation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated atrial and ventricular systolic phases** may indicate potential cardiac dysfunction or conduction delays.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular phase is elevated, but atrial phase is not; the insight mixes correct and incorrect statements."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness** (PPG_SI and PPG_pat_ms) could be a risk factor for cardiovascular events.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT supports increased stiffness, but PPG_SI lacks a reference; overall claim is only partially justified."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate** suggest stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal resting ranges, supporting the statement of stability."
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00 ms. Within reference range (100-150 ms). Indicates a typical atrial systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 133\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within reference range (250-350 ms). Suggests a normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below reference range (80-120 ms). This value is implausible and should be considered an unreliable measurement due to potential delineation artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 41\u202fms is below the heuristic P\u2011wave range but still above plausibility limit; calling it outright implausible overstates the evidence."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 127.00 ms. Within plausible limits (50-400ms), but outside the heuristic range (160-200ms) - interpret with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 127\u202fms is within physiological limits yet outside the 160\u2011200\u202fms heuristic range; caution is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below reference range (120-200 ms). This value is implausible and should be considered an unreliable measurement, potentially due to delineation artifact or pre-excitation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is short relative to the reference but still plausible; labeling it implausible is slightly overstated."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 241.00 ms. Within plausible limits (100-600ms), but outside the heuristic range (300-400ms) - interpret with caution.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 241\u202fms lies within plausibility limits though below heuristic range; interpretation with caution matches guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 113.00 ms. Within reference range (80-120 ms). Suggests a normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 113\u202fms is inside the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 620 ms. Within plausible limits (240-2400 ms), corresponding to a heart rate of approximately 97 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 620\u202fms is within limits and corresponds to ~97\u202fbpm heart rate."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.1 ms. Within reference range (>50 ms). Suggests moderate overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.1\u202fms exceeds the \u226550\u202fms reference, indicating moderate HRV."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 127 ms. Above heuristic range (20-50ms), but may reflect artifact or irregular rhythm rather than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 127\u202fms is far above the 20\u201150\u202fms heuristic and likely reflects artifact/irregular rhythm as noted in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.449. Within plausible limits (0.01-100). Interpretation is uncertain without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.449 falls within plausible limits; uncertainty is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 64.8 %. Above heuristic range (<5%). This value may reflect artifact or irregular rhythm rather than increased vagal modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 64.8\u202f% far exceeds the typical \u22655\u202f% range and likely reflects artifact/irregular rhythm."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Slightly above the resting heuristic range (12-20 breaths/min). May warrant further investigation, but consider potential artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm is slightly above the 12\u201120\u202fbpm resting range; suggestion to review is reasonable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within reference range (60-100 bpm). Suggests a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20. No validated reference range exists; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; description is correct."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43. No validated reference range exists; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated reference; statement matches knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 352.00 ms. No validated reference range exists; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference range; descriptive note is appropriate."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 453.00 ms. No validated reference range exists; descriptive only.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Knowledge base provides a heuristic PAT range (150\u2011250\u202fms); saying no validated range exists contradicts that."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Delineation Artifacts**: Several ECG features (P wave duration, PR interval) are implausible and likely represent delineation artifacts. A 12-lead ECG is recommended for accurate assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Identifies likely ECG delineation artifacts and correctly recommends a 12\u2011lead ECG."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate & MAP**: The heart rate and mean arterial pressure are within reasonable ranges, suggesting adequate perfusion at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and MAP are within reasonable ranges, supporting the statement of adequate perfusion without overreaching."
+  }
+ ]
+}

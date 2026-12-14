@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 66.82 bpm. Below range (60-100 bpm). Indicates bradycardia, which may reflect high vagal tone or other factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 66.82\u202fbpm is within the 60\u2011100\u202fbpm reference range, not below it; labeling as bradycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186.00 ms. Above range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the 100\u2011150\u202fms heuristic range, correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330.00 ms. Above range (250-350 ms). Indicates prolonged ventricular systole, which may be associated with QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular systole phase 330\u202fms lies within the 250\u2011350\u202fms reference; calling it above range and linking to QT prolongation is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 72.00 ms. Below range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 72\u202fms is below the 80\u2011120\u202fms range; short duration likely a delineation artifact as noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 134.00 ms. Below range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 134\u202fms is below the 160\u2011200\u202fms range; interpretation as likely delineation limit matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 166.50 ms. Within range (120-200 ms). Indicates normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms falls within the 120\u2011200\u202fms reference; described as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 299.00 ms. Below range (300-400 ms). Suggests a short ST interval, potentially rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 299\u202fms is just below the lower bound of 300\u202fms; correctly called short and possibly rate\u2011related."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 166.00 ms. Above range (80-120 ms). Indicates a long ST segment, which may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 166\u202fms exceeds the 80\u2011120\u202fms range; long ST segment may be seen with hypocalcaemia per knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.43 breaths/min. Within range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbreaths/min is within the 12\u201120\u202fbpm reference; described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.39 s. Descriptive only. Reflects the duration of the inspiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported descriptively matches available value."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Descriptive only. Reflects the duration of the expiratory phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported descriptively matches available value."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.74 bpm. Below range (60-100 bpm). Indicates a low peripheral pulse rate, potentially consistent with bradycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 66.74\u202fbpm is within the 60\u2011100\u202fbpm range; stating it is below range and indicating bradycardia is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms. Above range (150-250 ms). Suggests a long pulse arrival time, indicating slower pulse-wave propagation or more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of longer PAT as slower propagation/compliance aligns with knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is typically associated with normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is factual, but claiming it is typically associated with normal arterial function goes beyond the KB which says it is non\u2011specific."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: The heart rate is below the normal range, which may indicate underlying issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate is not below normal; labeling as bradycardia constitutes an unjustified diagnosis."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial and Ventricular Phases**: Both atrial and ventricular systolic phases are prolonged, suggesting potential conduction abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Atrial phase is prolonged but ventricular phase is within range; stating both are prolonged and suggesting conduction abnormality is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P-wave and T-wave Durations**: These findings may reflect delineation artifacts rather than significant pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both P\u2011wave and T\u2011wave durations are shortened; noting they may reflect delineation artifacts matches the knowledge base."
+  }
+ ]
+}

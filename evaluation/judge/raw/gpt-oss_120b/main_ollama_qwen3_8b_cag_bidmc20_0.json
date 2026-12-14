@@ -1,0 +1,187 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 87.98 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 87.98\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 145.00 ms. Within reference range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 145\u202fms falls inside the reference range 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 138.50 ms. Below reference range (250-350 ms). Shortened ventricular systole phase; may reflect rate-related shortening.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 138.5\u202fms is below the reference range 250\u2011350\u202fms; description of shortening is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 59.00 ms. Below reference range (80-120 ms). Short P-wave duration; likely a delineation artifact on single-lead monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 59\u202fms is below the reference range 80\u2011120\u202fms; note about possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 121\u202fms lies within the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 115.00 ms. Below reference range (300-400 ms). Short ST interval; may be rate-related or a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 115\u202fms is below the reference range 300\u2011400\u202fms; interpretation is consistent with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 81.50 ms. Below reference range (80-120 ms). Short ST segment; may occur with hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 81.5\u202fms is actually within the reference range 80\u2011120\u202fms, not below it."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 188.50 ms. Below reference range (350-450 ms). Short QT interval; QT is rate-dependent; interpret corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 188.5\u202fms is below the reference range 350\u2011450\u202fms; short QT comment is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 214.61 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Corrected QTc 214.61\u202fms is below the reference range 350\u2011450\u202fms, yet bullet claims it is within range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.98 bpm. Below reference range (12-20 bpm). Bradypnoea (ECG-derived); may reflect sedation or reduced respiratory drive.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.98\u202fbpm falls inside the reference range 12\u201120\u202fbpm; bullet incorrectly labels it as below range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. Below reference range (12-20 bpm). Bradypnoea; consider sedation, opioids, or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 15.19\u202fbpm is within 12\u201120\u202fbpm, not below the reference range as stated."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.80 s. No validated reference range. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; descriptive statement is acceptable."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.10 s. No validated reference range. Descriptive; prolonged expiration may accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no validated reference; description is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_PR**: 87.85 bpm. Within reference range (60-100 bpm). Normal pulse rate; should agree with ECG heart rate within ~10 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 87.85\u202fbpm lies within 60\u2011100\u202fbpm and the concordance comment follows guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500.00 ms. Within reference range (150-250 ms). Normal pulse arrival time; may reflect moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 500\u202fms exceeds the heuristic reference range 150\u2011250\u202fms; bullet incorrectly says it is within that range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 464.00 ms. No validated reference range. Descriptive; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time has no validated reference; descriptive comment is permissible."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 348.00 ms. No validated reference range. Descriptive; shortens with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time lacks a reference range; description is acceptable."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; may be absent with age, arterial stiffness, or vasoconstriction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence noted correctly; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_RI**: 1.04. No validated reference range. Descriptive; sensitive to vasomotor tone and probe site.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value reported with appropriate caveat about lack of reference range."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.23. No validated reference range. Descriptive; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index reported with correct uncertainty disclaimer."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole Phase**: ECG_ventSys_phase is below reference range; may reflect rate-related shortening or conduction abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight restates the shortened ventricular systole phase finding consistent with bullet\u202f3."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnoea (ECG-derived)**: ECG_edr_rate_Bpm is below reference range; may indicate sedation, opioid use, or neurological depression.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Bradypnoea claim is unsupported because ECG\u2011derived respiratory rate is within normal range; the cause speculation lacks data support."
+  }
+ ]
+}

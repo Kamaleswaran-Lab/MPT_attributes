@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 85.11 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 102 ms. Within reference range (120-200 ms). Slightly shortened PR interval; may reflect delineation artifact or mild pre-excitation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 102 ms, which is below the reference range of 120-200 ms. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 483.56 ms, which is above the reference range of 350-450 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 19.5 ms. Below reference range (\u226550 ms). Reduced overall HRV; associated with illness severity or autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 19.5 ms, which is below the reference range of >=50 ms. The bullet correctly identifies this, but the interpretation is misleading as it suggests illness severity without justification."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 30.3 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV; suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 30.3 ms, which is within the reference range of 20-50 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.134. Below reference range (0.5-3.0). Low LF/HF ratio; relative predominance of HF power (often respiratory-linked).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.134, which is below the reference range of 0.5-3.0. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 breaths/min. Within reference range (12-20 breaths/min). Normal resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.86 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 breaths/min. Within reference range (12-20 breaths/min). Concordant with RESP-derived rate; no significant discordance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 16.71 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Below reference range (60-100 bpm). Low peripheral pulse rate; may reflect bradycardia or peripheral vascular issue.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_PR is 84.99 bpm, which is within the reference range of 60-100 bpm. The bullet incorrectly states it is below range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63. Negative value; indicates fiducial-point error or artifact. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is -0.63, which is a negative value. The interpretation is correct, as negative values indicate fiducial-point error or artifact."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 500 ms, which is above the reference range of 150-250 ms. The bullet incorrectly states it is within range."
+  }
+ ]
+}

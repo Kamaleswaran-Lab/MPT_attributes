@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=107.14 (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14\u202fbpm is above the resting range 60\u2011100 and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=230.00 (prolonged vs typical range of 350-450 ms) - **prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 230\u202fms is below the reference 350\u2011450\u202fms; the report incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=88.6 (lower values may indicate reduced autonomic variability) - **reduced HRV**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms exceeds the lower reference of \u226550\u202fms, so HRV is not reduced as claimed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **unknown systolic blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); stating it is unknown matches the data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.86 (decreased vs typical resting range of 12-20 breaths/min) - **bradypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm lies within the normal range 12\u201120; the report incorrectly labels it decreased/bradypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.75 (uncertain) - **unknown inspiratory time**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time is provided (1.75\u202fs); claiming it unknown is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=106.95 (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds the resting range and is within plausibility limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=7.36 (increased vs typical range) - **increased arterial stiffness**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is increased lacks basis."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=465.00 (uncertain) - **unknown pulse arrival time**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time value (465\u202fms) is provided; labeling it unknown is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: prolonged QT interval and reduced HRV may indicate autonomic dysfunction or cardiac risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Both premises (prolonged QT, reduced HRV) are incorrect; the causal inference exceeds the data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Normal: respiratory rate is within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 15.86\u202fbpm is within normal range, matching the statement."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Recommendation: further investigation of cardiovascular and autonomic function is recommended.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommendation for further cardiovascular/autonomic investigation is a clinical suggestion not directly supported by the limited data."
+  }
+ ]
+}

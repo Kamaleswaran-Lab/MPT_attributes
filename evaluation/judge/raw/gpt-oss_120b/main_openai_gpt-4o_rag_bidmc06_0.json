@@ -1,0 +1,163 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 ms. Above reference range. Prolonged atrial systole phase suggests delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the 100\u2011150\u202fms heuristic range; interpretation of delayed AV conduction aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 ms. Below reference range. Shortened ventricular systole phase, often rate-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 185\u202fms is below the 250\u2011350\u202fms range; short phase and rate\u2011related comment are consistent."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 37.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms falls below plausibility limit (40\u202fms); flagged as unreliable per knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below reference range. Short PR interval may indicate pre-excitation or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms range; short PR and possible pre\u2011excitation/artifact match guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above reference range. Prolonged QT interval; assess QTc for clinical interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms range; prolonged QT note with QTc follow\u2011up is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 112 ms. Above reference range. Elevated overall heart rate variability, possibly due to ectopic beats or irregular rhythm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference for SDNN is a lower bound (\u226550\u202fms); stating it is \"above reference range\" is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 185 ms. Above reference range. Elevated beat-to-beat variability, often reflects ectopic beats or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 185\u202fms is above the 20\u201150\u202fms heuristic; interpretation of possible ectopy aligns with guidance."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min lies within 12\u201120\u202frange; described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 breaths/min. Above reference range. High surrogate respiratory rate (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.47\u202fbreaths/min is just above the 12\u201120\u202frange; flagged as high surrogate correctly."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm falls within 60\u2011100\u202fbpm range and noted as normal."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 373.00 ms. Descriptive only. No validated reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time has no validated reference; described as descriptive only."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Above reference range. Long pulse arrival time suggests slower propagation or compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of slower propagation/compliance matches knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Within reference range. Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.40\u202fmmHg is within 90\u2011140\u202fmmHg range; described as normal."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below reference range. Low diastolic pressure suggests vasodilation or aortic run-off.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; vasodilation/aortic run\u2011off explanation aligns with knowledge."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Above reference range. Wide pulse pressure, common with arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.68\u202fmmHg exceeds 30\u201150\u202fmmHg range; wide PP interpretation is consistent."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: The ECG_atrialSys_phase is prolonged, suggesting delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight repeats bullet 2\u2019s finding; correctly states prolonged atrial systole suggests delayed AV conduction."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Pressure**: The ABP_DBP is below the reference range, indicating potential vasodilation or aortic run-off.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight repeats bullet 15\u2019s finding; low diastolic pressure interpretation matches knowledge."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: The ECG_qt_interval_ms is prolonged, warranting further assessment of QTc for clinical interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight repeats bullet 6\u2019s finding; prolonged QT interval and need to assess QTc are appropriate."
+  }
+ ]
+}

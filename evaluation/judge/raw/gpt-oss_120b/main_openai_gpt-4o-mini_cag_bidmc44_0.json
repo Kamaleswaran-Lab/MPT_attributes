@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. Above range (60-100 bpm). Indicates tachycardia, which may reflect physiological stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91.05\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above; stating tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 171.00 ms. Above range (100-150 ms). Suggests prolonged atrial systole, potentially indicating delayed AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 171\u202fms exceeds the 100\u2011150\u202fms heuristic range, correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 121.00 ms. Below range (250-350 ms). Indicates shortened ventricular systole, often rate-related due to tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 121\u202fms is below the 250\u2011350\u202fms range, but linking it to tachycardia is not supported because HR is normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 40.00 ms. Below range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 40\u202fms is below the 80\u2011120\u202fms range; artifact explanation is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 39.00 ms. Below range (160-200 ms). Indicates a short T-wave duration, likely reflecting delineation limits rather than disease (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 39\u202fms is below the 160\u2011200\u202fms range; interpretation as likely delineation limit is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. Above range (120-200 ms). Suggests a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 142\u202fms lies within the 120\u2011200\u202fms reference; calling it prolonged is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 160.00 ms. Below range (350-450 ms). Indicates a short QT interval; true short-QT syndrome is rare, suggesting a delineation error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 160\u202fms is below the 350\u2011450\u202fms range; short QT noted with appropriate caution about artifact."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 183.67 ms. Below range (350-450 ms). Indicates a markedly short QTc, which is unusual and likely reflects measurement artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 183.67\u202fms is below the 350\u2011450\u202fms range; description of likely artifact is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 breaths/min. Within range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbreaths/min falls within the 12\u201120\u202fbpm reference; normal statement is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 s. No validated reference range. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive comment is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.48 s. No validated reference range. Descriptive; prolonged expiration can accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a reference; generic description is permissible."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm. Within range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.77\u202fbpm is within the 60\u2011100\u202fbpm range; normal interpretation is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. Above range (150-250 ms). Suggests a long pulse arrival time, indicating slower propagation, possibly due to more compliant arteries or lower blood pressure (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms exceeds the 150\u2011250\u202fms heuristic; uncertainty noted aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch, which is typically a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present is a typical finding; statement is accurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Prolonged Atrial Systole**: The elevated heart rate and prolonged atrial systole may indicate underlying cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not tachycardic (91\u202fbpm within normal); linking it to stress is unsupported."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Measurement Artifacts**: Several ECG features suggest potential measurement artifacts, particularly the short QT and P-wave durations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short QT and P\u2011wave durations are correctly flagged as likely measurement artifacts."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: The prolonged PR interval may indicate first-degree AV block, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval is not prolonged; suggesting first\u2011degree AV block is inaccurate."
+  }
+ ]
+}

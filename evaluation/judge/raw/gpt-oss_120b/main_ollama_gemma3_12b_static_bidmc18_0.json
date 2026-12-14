@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90.23 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - May indicate mild tachycardia; further investigation warranted if symptomatic.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HR value is within normal range; describing it as slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=409.17 ms (within typical range ~350-450 ms) \u2705 - QTc interval appears normal, but requires consideration of heart rate dependency.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 409\u202fms lies inside the reference 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=5.43 ms (significantly decreased vs typical >50ms) \u26a0\ufe0f - Suggests reduced overall HRV; potential indicator of autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 5.43\u202fms is far below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=6.97 ms (markedly decreased vs typical ~20-50 ms) \u26a0\ufe0f - Indicates low short-term vagal activity, potentially linked to reduced parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 6.97\u202fms is markedly lower than the typical 20\u201150\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_pNN50: mean=0% (very low vs typical range of 20-30%) \u26a0\ufe0f - Further supports decreased parasympathetic influence on heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0\u202f% is low; however the knowledge base cites \u22655\u202f% as typical, not a 20\u201130\u202f% range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.01 bpm (slightly elevated vs typical resting ~12-20 breaths/min) \u26a0\ufe0f - May indicate mild respiratory distress or compensatory mechanism; requires further assessment.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18\u202fbpm falls within the 12\u201120\u202fbpm reference; calling it slightly elevated is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=21.12 bpm (slightly elevated vs typical resting ~12-20 bpm) \u26a0\ufe0f - ECG derived respiratory rate is slightly elevated, consistent with the RESP_resp_rate_Bpm finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 21.12\u202fbpm exceeds the upper limit of the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=488.00 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Suggests slower pulse wave velocity, potentially indicating reduced arterial compliance and increased stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms is above the heuristic 150\u2011250\u202fms range, but the knowledge base cautions that absolute values are uncertain due to device delay."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.05 (within range but trending higher than ideal) \u2013 Arterial stiffness index is elevated; may reflect age or underlying vascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; stating it is within range or elevated lacks support."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_RI: median=0.36 (within typical range, but requires context) \u2705 - Reflection Index appears normal, but interpretation depends on other vascular markers.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI also has no validated normal range; claiming it is normal is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant HRV reduction:** The markedly decreased SDNN, RMSSD, and pNN50 values are concerning and warrant further investigation to rule out autonomic dysfunction or underlying medical conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The summary correctly notes the markedly reduced HRV indices and suggests further review."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate & Prolonged Pulse Arrival Time:** The slightly elevated respiratory rate combined with a prolonged pulse arrival time suggests potential respiratory distress and arterial stiffness; correlation with clinical presentation is crucial.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is not clearly elevated; PAT prolongation is correct, but linking both to distress mixes a supported and an unsupported claim."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **ECG Rhythm appears stable (based on limited data):** While heart rate is mildly elevated, the P wave duration, PR interval, ST segment, and T wave duration appear within expected ranges based on available data. \ud83d\udccc **Recommendation:** A comprehensive cardiovascular assessment including a detailed ",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST segment (152.5\u202fms) exceeds its reference range, so stating all ECG intervals are within expected limits is false; the bullet also gives a clinical recommendation beyond data."
+  }
+ ]
+}

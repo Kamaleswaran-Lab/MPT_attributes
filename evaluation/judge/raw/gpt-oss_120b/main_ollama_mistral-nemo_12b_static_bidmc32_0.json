@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=81.41 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.4\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=383.81 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 383.8\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=15.2 ms; typical: >50 ms often seen in healthy adults. **\u26a0\ufe0f Decreased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is well below the \u226550\u202fms typical healthy value, indicating decreased HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=24.79 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Tachypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.8\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min resting range, i.e., tachypnea."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=25.65 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Tachypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 25.7\u202fbreaths/min is above the normal 12\u201120\u202frange, indicating tachypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=81.19 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.2\u202fbpm matches ECG HR (81.4) within a few bpm; therefore normal concordance."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=0.82; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference range; calling it elevated is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=565.00 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 565\u202fms exceeds the heuristic 150\u2011250\u202fms range; described as prolonged relative to that range."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**Concern**: Prolonged corrected QT interval (383.81 ms) may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 383.8\u202fms is normal; suggesting arrhythmia risk is unfounded and speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Decreased HRV (HRV_HRV_SDNN: 15.2 ms) suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN reflects reduced autonomic variability per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Normal**: Heart rate within typical range (81.41 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate of 81.4\u202fbpm is within the typical resting range."
+  }
+ ]
+}

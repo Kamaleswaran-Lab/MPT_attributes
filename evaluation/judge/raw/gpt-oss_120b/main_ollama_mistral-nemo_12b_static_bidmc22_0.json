@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=81.2 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 81.2\u202fbpm is within the 60\u2011100\u202fbpm reference range and correctly labeled normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=459 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 459\u202fms exceeds the 350\u2011450\u202fms heuristic range; labeling it prolonged matches the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=27.4 ms; typical value: >50 ms. **\u26a0\ufe0f Decreased, suggesting reduced autonomic variability.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 27.4\u202fms is below the \u226550\u202fms reference, correctly interpreted as decreased autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Systolic Blood Pressure (ABP_SBP): median=129 mmHg; typical resting range: ~90-140 mmHg. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129\u202fmmHg lies within the 90\u2011140\u202fmmHg range and is appropriately described as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=18.3 bpm; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Elevated, suggesting tachypnea.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.3\u202fbpm is inside the 12\u201120\u202fbpm range; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Estimated Respiratory Rate from ECG (ECG_edr_rate_Bpm): median=20.8 bpm; consistent with RESP_resp_rate_Bpm. **\u26a0\ufe0f Elevated.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.8\u202fbpm is marginally above the normal upper limit, but the claim that it is consistent with the RESP rate (which is normal) is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=81.0 bpm; consistent with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81\u202fbpm agrees with ECG HR and falls within normal range; statement is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=0.64; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated, suggesting increased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness Index has no validated reference; labeling it elevated is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=487 ms; typical range: ~150-250 ms. **\u26a0\ufe0f Prolonged, suggesting slower pulse wave propagation.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 487\u202fms exceeds plausibility limits (150\u2011250\u202fms); the knowledge base advises against physiological interpretation, yet the bullet infers slower wave propagation."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged corrected QT interval (ECG_qtc_interval_ms) may indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc can increase arrhythmia risk; the caution aligns with the knowledge base without overreaching."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Decreased heart rate variability (HRV_HRV_SDNN) suggests reduced autonomic nervous system function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Decreased SDNN suggests reduced autonomic function, consistent with the reference guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate and blood pressure within typical ranges.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "While heart rate is normal, diastolic BP (51\u202fmmHg) is below the 60\u201190\u202fmmHg range; stating blood pressure is normal is incorrect."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 76.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 131\u202fms falls inside the reference range 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may suggest risk for torsade de pointes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms exceeds the reference range 350\u2011450\u202fms; statement of prolongation is consistent with knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Above reference range (90-140 mmHg). Elevated systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg is above the reference range 90\u2011140\u202fmmHg, correctly described as elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 101.04 mmHg. Within reference range (70-105 mmHg). Normal mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 101.04\u202fmmHg lies within the reference range 70\u2011105\u202fmmHg."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 100.26 mmHg. Above reference range (30-50 mmHg). Wide pulse pressure, possibly due to arterial stiffness or vasodilation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 100.26\u202fmmHg is above the reference range, but attributing it to arterial stiffness or vasodilation is speculative and not directly supported by data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbreaths/min falls within the reference range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 breaths/min. Within reference range (12-20 breaths/min). Concordant with RESP rate (within 1 breath/min), suggesting reliable respiratory estimate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.83\u202fbreaths/min is slightly above the upper limit of the reference range (12\u201120), so stating it is within range is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that PPG-derived respiratory rate was not provided."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 438 ms. Above reference range (150-250 ms). Long pulse arrival time, possibly indicating more compliant arteries or lower blood pressure (uncertain due to device delay).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 438\u202fms exceeds the reference range 150\u2011250\u202fms; interpretation as long and uncertain due to device delay matches guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_CO**: 7.70 L/min. Within reference range (4-8 L/min). Normal cardiac output surrogate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Cardiac output surrogate 7.70\u202fL/min is within the reference range 4\u20118\u202fL/min."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.08 a.u. No validated reference range. Descriptive only; higher values loosely suggest stiffer arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; description as descriptive only aligns with knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: 526.47 ms (above reference range). May indicate risk for torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc and notes potential torsade risk, which is consistent with the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Mean Arterial Pressure**: 101.04 mmHg (within reference range). Suggests adequate perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates that MAP is within normal range, matching the data."
+  }
+ ]
+}

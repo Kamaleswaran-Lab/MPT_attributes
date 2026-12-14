@@ -1,0 +1,107 @@
+{
+ "key": "main|template:none|template|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "template:none",
+ "strategy": "template",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qtc_interval_ms**: 480.10 ms, above reference range (350-450 ms); prolonged QTc. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 480.10 ms, which is above the reference range of 350-450 ms. The interpretation aligns with the knowledge base, noting prolonged QTc and the associated risk."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ABP_DBP**: 49.23 mmHg, below reference range (60-90 mmHg); low diastolic pressure. Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_DBP is 49.23 mmHg, which is below the reference range of 60-90 mmHg. The interpretation aligns with the knowledge base, noting low diastolic pressure and possible causes."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ABP_MAP**: 69.57 mmHg, below reference range (70-105 mmHg); low mean arterial pressure. MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is 69.57 mmHg, which is below the reference range of 70-105 mmHg. The interpretation aligns with the knowledge base, noting low MAP and its clinical significance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ECG_qt_interval_ms**: 474.50 ms, above reference range (350-450 ms); prolonged QT interval. Long QT; assess QTc because QT is strongly rate-dependent. (uncertain)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 474.50 ms, which is above the reference range of 350-450 ms. The interpretation is correct but the note about QTc being rate-corrected is accurate, though the 'uncertain' tag is unnecessary as the QT interval is clearly prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **ABP_PP_ABP**: 60.86 mmHg, above reference range (30-50 mmHg); wide pulse pressure. Wide pulse pressure is common with arterial stiffness in older adults, and with vasodilation or aortic regurgitation. (uncertain)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_PP_ABP is 60.86 mmHg, which is above the reference range of 30-50 mmHg. The interpretation is correct but the 'uncertain' tag is unnecessary as the wide pulse pressure is clearly above the reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "\u2705 **RESP_resp_rate_Bpm**: 18.01 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.01 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "\u2705 **ECG_edr_rate_Bpm**: 18.73 breaths/min, within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 18.73 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **PPG_pat_ms**: 486.00 ms, above reference range (150-250 ms); long pulse arrival time. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period. (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 486.00 ms, which is above the reference range of 150-250 ms. The interpretation aligns with the knowledge base, noting the uncertainty due to device and pre-ejection delays."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "\u2705 **PPG_PR**: 62.11 bpm, within reference range (60-100 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 62.11 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about irregular rhythm or ectopy is supported by the high beat-to-beat variability in HRV features. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Absolute PAT caveat**: Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about the absolute PAT caveat is supported by the knowledge base, noting the uncertainty due to device and pre-ejection delays."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about ECG-PPG rate concordance is supported by the data and the knowledge base, noting the agreement within 5 bpm."
+  }
+ ]
+}

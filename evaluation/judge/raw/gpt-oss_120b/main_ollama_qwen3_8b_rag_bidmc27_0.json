@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 107 ms. Within reference range (120-200 ms). Slightly shortened PR interval; may reflect delineation artifact or mild pre-excitation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 107\u202fms is below the 120\u2011200\u202fms reference; bullet incorrectly says it is within range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms lies inside the 350\u2011450\u202fms reference; bullet claims it is above and prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 73.9 ms. Above reference range (\u226550 ms). Increased overall HRV; may reflect improved autonomic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms exceeds the \u226550\u202fms threshold; interpretation of higher HRV is consistent with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 104 ms. Above reference range (20-50 ms). Elevated short-term (vagal) HRV; may reflect increased parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is above the 20\u201150\u202fms range; statement about elevated vagal activity aligns with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.859. Within reference range (0.5-3.0). Balanced sympathovagal activity; no clear dominance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.859 falls within the 0.5\u20113.0 reference and description of balanced sympathovagal tone is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea; consider sedation, opioids, or neurological depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbreaths/min is below the 12\u201120\u202frange; bradypnoea comment follows knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 3.46 s. Descriptive; prolonged inspiratory time may suggest increased respiratory effort or ventilatory support.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 3.46\u202fs is within plausibility limits but no reference range exists; calling it \u2018prolonged\u2019 is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.93 s. Descriptive; normal expiration time; no evidence of airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.93\u202fs is within plausible limits and described as normal, which is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Below reference range (60-100 bpm). Low pulse rate; may reflect bradycardia or peripheral vascular insufficiency.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm lies inside the 60\u2011100\u202fbpm range; bullet incorrectly states it is below reference."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 409 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 409\u202fms exceeds the 150\u2011250\u202fms heuristic; bullet wrongly claims it is within normal range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.17. Descriptive; low reflection index; may suggest reduced wave reflection or increased peripheral vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated reference; describing it as low is tentative but not fully supported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 322 ms. Descriptive; rate-dependent systolic time; no clear clinical significance without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 322\u202fms lacks a reference range; descriptive comment about rate\u2011dependence is appropriate."
+  }
+ ]
+}

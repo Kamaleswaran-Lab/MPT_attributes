@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=76.82 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=526.47 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms exceeds the 350\u2011450\u202fms heuristic range, correctly labeled prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=28.1 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms reference; labeling it normal is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Blood Pressure (ABP_SBP): median=167.89 mmHg; typical adult resting SBP: ~90-140 mmHg. **\u26a0\ufe0f Elevated.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg is above the 90\u2011140\u202fmmHg range, correctly identified as elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: 1, indicating hemodynamic instability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "qSOFA sbp component is 1 only when SBP \u2264100\u202fmmHg; here SBP is high, so value should be 0."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=19.97 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: 0, indicating no respiratory dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is 0 because RR <22\u202fbreaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=76.73 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within a few bpm; concordance is normal."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.08; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference range; calling it elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=438 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 438\u202fms exceeds the heuristic 150\u2011250\u202fms range and is correctly described as prolonged (caveated)."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged corrected QT interval (ECG_qtc_interval_ms) may indicate risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (>500\u202fms) is a known risk factor for torsades; the concern is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Elevated blood pressure (ABP_SBP) requires monitoring and management.",
+   "verdict": "SUPPORTED",
+   "overreach": true,
+   "reason": "Statement that elevated SBP requires monitoring/management is correct but constitutes a treatment recommendation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate variability within normal range suggests adequate autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV SDNN is low; claiming HRV is normal and indicates adequate autonomic function is inaccurate."
+  }
+ ]
+}

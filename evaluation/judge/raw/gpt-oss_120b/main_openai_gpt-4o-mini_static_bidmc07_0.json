@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm (elevated vs typical range of 60-100 bpm). Indicates possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 90.09\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated; labeling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms (prolonged vs typical range of 350-450 ms). Increased risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms reference, correctly identified as prolonged with associated risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 2.41 ms (decreased vs typical >50 ms). Suggests reduced autonomic variability, potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 2.41\u202fms is far below the \u226550\u202fms reference, appropriately described as decreased variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.23 (elevated). Indicates a sympathetic dominance in autonomic balance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.23 lies within the normal 0.5\u20113.0 range; calling it elevated and indicating sympathetic dominance is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.07 bpm (elevated vs typical range of 12-20 bpm). May indicate mild tachypnea or distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbpm is just above the upper limit of 12\u201120\u202fbpm, correctly noted as elevated/mild tachypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm (consistent with ECG HR). Confirms heart rate stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR within <1\u202fbpm, supporting stable heart\u2011rate measurement."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 (uncertain). Suggests potential arterial stiffness; further evaluation needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; stating it may suggest stiffness is speculative but not outright wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 444.00 ms (elevated vs typical range of 150-250 ms). Indicates slower pulse wave propagation, possibly more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly interpreted as longer arrival time indicating more compliant arteries."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate may require further investigation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; asserting tachycardia is false and adds a diagnostic implication."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Increased risk for arrhythmias; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc correctly linked to increased arrhythmia risk."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Suggests autonomic dysfunction; consider further assessment of autonomic health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics (SDNN) support the claim of reduced autonomic variability."
+  }
+ ]
+}

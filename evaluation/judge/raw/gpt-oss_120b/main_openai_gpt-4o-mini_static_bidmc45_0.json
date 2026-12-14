@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 63.46 bpm (decreased) \u2014 Below typical resting range (60-100 bpm); indicates bradycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "63.46\u202fbpm is within the 60\u2011100\u202fbpm reference range, not below it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 451.50 ms (elevated) \u2014 Slightly above typical range (350-450 ms); potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT of 451.5\u202fms is slightly above the 350\u2011450\u202fms heuristic range; description matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.83 ms (elevated) \u2014 Prolonged QTc (>450 ms); may increase risk for torsades de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms exceeds the 350\u2011450\u202fms normal range and is correctly flagged as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 186 ms (elevated) \u2014 Suggests good overall HRV; typically >50 ms in healthy adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 186\u202fms is well above the \u226550\u202fms healthy threshold; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.39 (elevated) \u2014 Indicates a sympathetic dominance; may suggest stress or reduced parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 2.39 lies within the normal 0.5\u20113.0 range; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.85 bpm (normal) \u2014 Within typical resting range (12-20 bpm); indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbpm falls inside the 12\u201120\u202fbpm resting range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.92 s (normal) \u2014 Suggests adequate inspiratory effort; typical values support normal respiratory mechanics.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; stating it is typical is acceptable descriptive wording."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.82 bpm (normal) \u2014 Comparable to ECG_HR; indicates consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.82\u202fbpm matches ECG HR (difference <5\u202fbpm), indicating consistency."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.07 (elevated) \u2014 Suggests increased arterial stiffness; may indicate vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; labeling it 'elevated' is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 527.00 ms (elevated) \u2014 Longer pulse arrival time; may indicate reduced arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 527\u202fms exceeds the 150\u2011250\u202fms heuristic range, consistent with reduced arterial compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: ECG_HR_bpm is below normal range; consider further evaluation for underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG HR is not below normal; bradycardia claim is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Elevated ECG_qtc_interval_ms; monitor for potential arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc prolongation correctly identified and linked to arrhythmia risk per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Rate**: RESP_resp_rate_Bpm is within normal limits; indicates no immediate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits, indicating no immediate distress."
+  }
+ ]
+}

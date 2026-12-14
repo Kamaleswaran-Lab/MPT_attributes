@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. **Below range** (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms reference; short PR interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. **Above range** (prolonged QTc). Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms range; prolonged QTc comment is consistent with guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553 ms. **Below range** (short mean NN (fast rate)). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 553\u202fms is below the 600\u20111000\u202fms reference, indicating fast rate as described."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. **Above range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the lower limit (\u226550\u202fms) and not indicative of reduced HRV; claim of \u201cabove range (reduced HRV)\u201d is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 148 ms. **Above range** (elevated beat-to-beat variability). High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms exceeds the 20\u201150\u202fms reference; high value and caution about ectopy match knowledge."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.726. **Within range** (LF/HF ratio). Ratio of low- to high-frequency HRV power; a contested index of sympathovagal balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.726 falls within the 0.5\u20113.0 reference range; statement is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 breaths/min. **Within range** (normal). Respiratory rate within adult resting heuristic range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 breaths/min. **Within range** (normal). Surrogate respiratory rate within adult resting heuristic range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.18\u202fbreaths/min is marginally above the 12\u201120\u202frange; described as within range is slightly inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. **Above range** (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm reference; elevated description is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. **Within range** (normal). Delay from ECG R peak to PPG pulse onset; within adult resting heuristic range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms is far above the 150\u2011250\u202fms heuristic range; stating it is within range is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.41 a.u. (uncertain). Amplitude of the pulsatile PPG component; depends on monitor gain and probe placement; compare only within a patient.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG AC amplitude noted as uncertain and device\u2011dependent aligns with knowledge."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Prolonged QTc**: ECG_HR_bpm is above range (tachycardia) and ECG_qtc_interval_ms is above range (prolonged QTc), increasing risk of torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Combines tachycardia (true) with prolonged QTc (true) but cites >500\u202fms high\u2011risk threshold while QTc is <500\u202fms; risk statement is somewhat overstated."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Overall HRV**: HRV_HRV_SDNN is above range (reduced overall HRV), indicating low autonomic variability and potential illness severity. Confirm on a 12-lead ECG if clinically relevant.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Based on SDNN misinterpretation; claim of reduced HRV contradicts the data and knowledge."
+  }
+ ]
+}

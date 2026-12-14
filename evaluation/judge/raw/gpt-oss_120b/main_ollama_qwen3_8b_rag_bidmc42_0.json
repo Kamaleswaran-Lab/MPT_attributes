@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 83.80\u202fbpm is within the 60\u2011100\u202fbpm reference range and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 163.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 163\u202fms falls inside the 120\u2011200\u202fms reference range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may reflect drug or electrolyte effect).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 433.51\u202fms is within the 350\u2011450\u202fms range, not above it; labeling it prolonged and attributing drug/electrolyte effect is unsupported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 83.68 bpm. Below reference range (60-100 bpm). Low pulse rate; may suggest bradycardia or PPG artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 83.68\u202fbpm lies within the 60\u2011100\u202fbpm range; stating it is below reference and implying bradycardia is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 428.00 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 428\u202fms exceeds the 150\u2011250\u202fms heuristic range; claiming it is within normal range contradicts the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence matches the data and is described as a normal finding."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea (ECG-derived); may reflect sedation or opioid effect.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 17.38\u202fbreaths/min is within the 12\u201120\u202frange; describing it as below range and bradypnoea (ECG-derived) is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.32 breaths/min. Below reference range (12-20 breaths/min). Concordant with RESP-derived rate; no discordance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.32\u202fbreaths/min is within the reference range; stating it is below range is wrong despite correct concordance comment."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.09 a.u. No reference range; descriptive only. May suggest arterial stiffness (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for SI; providing a descriptive comment with uncertainty aligns with knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.15 ratio. No reference range; descriptive only. Reflects wave reflection and vascular tone (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no reference range; the neutral description is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 373.00 ms. No reference range; descriptive only. Systolic time (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time lacks a reference range; descriptive statement is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 345.00 ms. No reference range; descriptive only. Diastolic time (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference range; description matches knowledge base."
+  }
+ ]
+}

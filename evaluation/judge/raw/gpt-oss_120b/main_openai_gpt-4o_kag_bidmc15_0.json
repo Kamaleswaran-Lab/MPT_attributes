@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above reference range. Fast ventricular rate; consider tachycardia causes such as fever, pain, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.91\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits; comment on possible tachycardia causes is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 129.00 ms. Within reference range. Confirms normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms lies within the 120\u2011200\u202fms reference range; statement of normal AV conduction matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.74 ms. Below reference range. Indicates reduced overall autonomic variability, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.74\u202fms is well below the \u226550\u202fms reference; reduced overall HRV and its link to illness severity are documented."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.19 ms. Below reference range. Suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.19\u202fms is below the 20\u201150\u202fms range; interpretation of reduced parasympathetic modulation aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.41 ratio. Below reference range. Indicates relative predominance of HF power, often respiratory-linked.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.41 is below the 0.5\u20113.0 reference; indicating HF predominance matches the described meaning."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Within reference range. Normal adult resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range; description as normal is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 breaths/min. Within reference range. Supports reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.84\u202fbreaths/min is within the reference range and supports a reliable estimate per the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above reference range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.72\u202fbpm exceeds the 60\u2011100\u202fbpm range; labeling it as fast peripheral pulse rate is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 375.00 ms. Above reference range. Long pulse arrival time suggests slower propagation; interpret with caution due to device and pre-ejection delays.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 375\u202fms is above the 150\u2011250\u202fms heuristic range, but the knowledge base cautions that absolute values are uncertain; stating it \u2018suggests slower propagation\u2019 goes beyond the allowed interpretation."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG rates are above reference range, indicating a fast heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are above reference ranges, correctly identified as tachycardia without making a diagnosis."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally Reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN and RMSSD are both reduced; the claim of globally reduced HRV aligns with the rule R_GLOBAL_LOW_HRV."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Rate Concordance**: ECG and PPG rates agree within 5 bpm, supporting reliable beat detection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates differ by <5\u202fbpm, satisfying the concordance rule; interpretation is appropriate."
+  }
+ ]
+}

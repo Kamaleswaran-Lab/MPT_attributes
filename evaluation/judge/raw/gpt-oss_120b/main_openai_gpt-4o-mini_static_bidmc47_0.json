@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.57 bpm is within the reference range 60-100 and correctly described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 266 ms (typical range: 350-450 ms) \u2014 Prolonged QT interval; potential risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval of 266\u202fms is below the reference range (350\u2011450\u202fms); the report incorrectly calls it prolonged and infers arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms (typical range: 350-450 ms) \u2014 Significantly prolonged QTc; warrants further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc of 296.67\u202fms is below the reference range (350\u2011450\u202fms); the report wrongly labels it significantly prolonged and suggests further evaluation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 108.23 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 108.23\u202fmmHg lies within the normal adult resting range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 56.65 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure; may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 56.65\u202fmmHg is below the reference range 60\u201190\u202fmmHg; interpretation of possible hemodynamic instability aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 34.9 ms (typical: >50 ms) \u2014 Decreased overall HRV; may suggest reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 34.9\u202fms is less than the \u226550\u202fms reference, correctly described as decreased overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm (typical range: 12-20 bpm) \u2014 Elevated respiratory rate; may indicate distress or hyperventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbpm exceeds the 12\u201120\u202fbpm range; description of elevation and possible distress is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.57 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (83.57\u202fbpm) and falls within normal range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 105 ms (typical range: 150-250 ms) \u2014 Shortened pulse arrival time; may suggest increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 105\u202fms is below the heuristic 150\u2011250\u202fms range; short PAT can suggest increased arterial stiffness per knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QT and QTc intervals indicate potential arrhythmia risk; further cardiac evaluation is recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both QT and QTc are not prolonged; stating they are prolonged and implying arrhythmia risk is inaccurate and overreaches."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased diastolic blood pressure may suggest hemodynamic instability; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Decreased diastolic pressure may indicate hemodynamic instability, consistent with the data and knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Elevated respiratory rate could indicate distress; consider further assessment of respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate can indicate distress; this follows from the measured value and standard interpretation."
+  }
+ ]
+}

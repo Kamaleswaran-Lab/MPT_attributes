@@ -1,0 +1,123 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc43|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 89.42 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 89.42\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 288 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 288\u202fms falls inside the normal range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 329 ms. Shortened compared to typical range (350-450 ms). \u26a0\ufe0f May indicate shortened repolarization phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 329\u202fms is below the reference 350\u2011450\u202fms; statement correctly notes shortening."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 375.29 ms. Within typical range. \u2705 Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms lies within the normal range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 77.5 ms. Above typical threshold (>50 ms). \u2705 Indicates good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms exceeds the \u226550\u202fms threshold, indicating adequate overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 104 ms. Elevated compared to typical (20-50 ms). \u26a0\ufe0f Suggests high short-term vagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is indeed above the typical 20\u201150\u202fms range, but attributing it to high vagal activity ignores the knowledge\u2011base caution that high RMSSD in critically ill may reflect ectopy or artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 6.64%. Below typical for young adults (20-30%). \u26a0\ufe0f Reduced parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 6.64\u202f% is above the \u22655\u202f% minimal reference; claiming reduced parasympathetic activity is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.13 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbreaths/min is within the normal range 12\u201120."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 89.69 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm matches ECG HR (difference <5\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 2.39. No typical range provided (uncertain). \ud83d\udccc Monitor for arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for SI; the note correctly reflects uncertainty and suggests monitoring."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 461 ms. Prolonged compared to typical (150-250 ms). \u26a0\ufe0f Suggests increased arterial compliance or delayed pulse wave propagation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PAT 461\u202fms is above the heuristic 150\u2011250\u202fms range, but the interpretation that it indicates increased arterial compliance contradicts the knowledge base (prolonged PAT may reflect device delay or longer pre\u2011ejection, not necessarily higher compliance)."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: ECG_qt_interval_ms is below typical range, which may require further evaluation for potential repolarization issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates the shortened QT interval and appropriately suggests further evaluation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Parasympathetic Activity**: Low HRV_HRV_pNN50 suggests decreased parasympathetic modulation, which may impact autonomic balance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Conclusion of reduced parasympathetic activity is based on pNN50 interpretation that is not supported by the reference data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Overall Cardiovascular and Respiratory Function**: Heart rate, respiratory rate, and corrected QT interval are within normal ranges, indicating stable cardiovascular and respiratory health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall heart rate, respiratory rate and QTc are within normal ranges; no diagnostic claim is made."
+  }
+ ]
+}

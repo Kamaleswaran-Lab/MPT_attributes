@@ -1,0 +1,131 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc09|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm (normal range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 485 ms (typical range: 350-450 ms) \u2014 Prolonged QT interval, potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 485\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms (typical range: 350-450 ms) \u2014 Significantly prolonged QTc, increased risk for cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms is well above the 350\u2011450\u202fms range and >500\u202fms high\u2011risk threshold."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 167.89 mmHg (normal range: 90-140 mmHg) \u2014 Elevated systolic blood pressure, potential hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg is above the 90\u2011140\u202fmmHg reference, i.e., elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 67.63 mmHg (normal range: 60-90 mmHg) \u2014 Normal diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 67.63\u202fmmHg falls within the 60\u201190\u202fmmHg range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 7.70 L/min (normal range: 4-8 L/min) \u2014 Elevated cardiac output, may indicate increased workload.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "CO 7.70\u202fL/min lies inside the 4\u20118\u202fL/min normal range; calling it elevated is incorrect and adds speculative interpretation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 bpm (normal range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm is within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.53 s (uncertain) \u2014 Inspiratory time within expected limits (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.53\u202fs is within plausibility limits (0.3\u201110\u202fs); uncertainty noted appropriately."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s (uncertain) \u2014 Expiratory time within expected limits (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.46\u202fs is within plausibility limits; uncertainty noted."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.73 bpm (normal range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.73\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.08 (uncertain) \u2014 Arterial stiffness index, interpretation uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.28 (uncertain) \u2014 Reflection index, interpretation uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; uncertainty noted correctly."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Significantly prolonged QTc interval (526.47 ms) poses a risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (526\u202fms) is a recognized arrhythmia risk per knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated SBP**: Systolic blood pressure at 167.89 mmHg indicates potential hypertension, requiring monitoring and management.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SBP elevation is factual, but recommending monitoring/management exceeds the scope of data\u2011only interpretation."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate**: Heart rate and respiratory rate are within normal limits, indicating stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR and respiratory rate are within normal ranges, supporting a stable description."
+  }
+ ]
+}

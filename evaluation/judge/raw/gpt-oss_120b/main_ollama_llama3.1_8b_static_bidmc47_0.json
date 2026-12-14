@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=83.57 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG heart rate 83.6\u202fbpm lies within the reference range 60\u2011100\u202fbpm; stating it is normal is consistent."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=266.00 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 266\u202fms is below, not above, the reference range (350\u2011450\u202fms); claiming prolongation and arrhythmia risk is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=34.9 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: possible decreased parasympathetic activity",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 34.9\u202fms is below the \u226550\u202fms reference, correctly interpreted as reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=108.23 (uncertain) - elevated (>140 mmHg) + Clinical significance: potential hypertension",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SBP 108\u202fmmHg is within the normal range (90\u2011140\u202fmmHg); labeling it elevated and hypertensive is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=21.99 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22\u202fbpm is slightly above the typical resting heuristic (12\u201120) but still within plausibility; stating it is within the typical range is marginally inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.35 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.35\u202fs falls within physiological limits (0.3\u201110\u202fs); no reference range needed."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=83.57 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.6\u202fbpm is within the 60\u2011100\u202fbpm reference; description as normal is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=105.00 (uncertain) - within typical range (~150-250 ms) + Clinical significance: normal pulse arrival time",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Pulse arrival time 105\u202fms is below the heuristic range (150\u2011250\u202fms); claiming it is within the typical range and normal is incorrect."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Elevated compared to typical resting heart rate ranges (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 88.37\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Within normal limits (typically < 440 ms for males, < 460 ms for females). Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms falls inside the reference 350\u2011450\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.43 ms. Within normal limits (typically < 450 ms for males, < 460 ms for females). Indicates normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is within the normal 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 73.9 ms. Normal range (typically > 50 ms). Reflects good autonomic regulation of heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms exceeds the \u226550\u202fms lower limit for normal HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.859. Elevated compared to typical values (often < 1). Suggests a predominance of sympathetic activity over parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.859 is within the typical 0.5\u20113.0 range; describing it as elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.16 bpm. Low compared to normal resting respiratory rates (12-20 bpm). May indicate bradypnea or respiratory depression.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbpm is below the normal 12\u201120\u202fbpm range, consistent with bradypnoea."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 3.46 seconds. Prolonged compared to typical inspiratory times (usually < 2 seconds). Suggests potential respiratory inefficiency.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory time; claiming it is prolonged lacks basis in the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Elevated compared to typical resting heart rates (60-100 bpm). Indicates potential tachycardia or increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within normal limits, not elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42. Within normal limits (typically 1-2). Suggests adequate peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; stating it is within normal limits is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.17. Low compared to typical values (often > 0.5). May indicate reduced vascular tone or peripheral resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a validated reference range; labeling the value as low is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (ECG_HR_bpm) and PPG_PR suggest increased sympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are normal; calling it tachycardia is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Concerns**: Low respiratory rate (RESP_resp_rate_Bpm) and prolonged inspiratory time (RESP_insp_time) may indicate respiratory depression.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low respiratory rate is correct, but the claim of prolonged inspiratory time is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Vascular Tone**: Low PPG_RI may reflect reduced vascular resistance, warranting further investigation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for PPG_RI; inferring reduced vascular resistance from a low value is not justified."
+  }
+ ]
+}

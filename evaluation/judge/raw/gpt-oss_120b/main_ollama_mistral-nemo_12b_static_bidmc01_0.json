@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=91.32 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated heart rate, suggestive of tachycardia.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 91.3\u202fbpm is within the normal resting range (60\u2011100) but the bullet labels it as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=390.93 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, may indicate risk for arrhythmias.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 390.9\u202fms lies within the reference range (350\u2011450\u202fms); calling it prolonged and implying arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=23.8 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal HRV, suggesting adequate autonomic function.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 23.8\u202fms is below the normal >50\u202fms threshold; the bullet incorrectly states HRV is normal and suggests adequate autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=21.19 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Elevated respiratory rate, suggestive of tachypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.2\u202fbpm exceeds the resting range (12\u201120) and correctly flags tachypnea."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=21.05 breaths/min. **\ud83d\udccc Consider further evaluation for potential respiratory distress.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "EDR 21.05\u202fbpm is slightly above normal, but the bullet only notes the value and adds a recommendation to evaluate respiratory distress, which goes beyond the data."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=91.32 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Discordance between PPG and ECG heart rates may indicate pulse deficit or artifact.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (91.32\u202fbpm) matches ECG heart rate; there is no discordance, contrary to the bullet\u2019s claim."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.03; higher values \u2192 stiffer arteries. **\u26a0\ufe0f Elevated stiffness index, suggestive of increased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference range; labeling it as elevated and suggesting increased arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Patient exhibits signs of tachycardia and tachypnea, warranting further investigation for potential underlying causes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "The bullet cites tachycardia, which is not present (HR is normal), making the concern inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Heart rate variability within normal limits, suggesting adequate autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV SDNN is low; stating HRV is normal contradicts the data and reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\ud83d\udccc Recommendation**: Monitor ECG and respiratory parameters closely to ensure stability; consider further evaluation for pulse deficit or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Monitoring recommendations are reasonable but constitute a clinical suggestion beyond pure data description."
+  }
+ ]
+}

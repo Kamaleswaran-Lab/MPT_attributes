@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc37|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc37",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=90.36 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated, may indicate tachycardia.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 90.36\u202fbpm is within the reference range (60\u2011100) yet described as elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=449.54 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, may warrant further investigation.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 449.54\u202fms falls inside the reference range (350\u2011450\u202fms); labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=6.93 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal HRV, suggesting adequate autonomic variability.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 6.93\u202fms is far below the typical >50\u202fms; stating it is normal HRV is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=19.27 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Elevated, may indicate tachypnea.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.27\u202fbreaths/min lies within the reference range (12\u201120); it is not elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Inspiratory/Expiratory Time Ratio (RESP_insp_time / RESP_exp_time): median=1.44 / 1.72 s; normal ratio varies but often ~1:1.5. **\u2705 Normal respiratory pattern.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for inspiratory/expiratory times; claiming a normal pattern cannot be substantiated."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=90.23 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Discordance between PPG and ECG pulse rates may warrant further investigation.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (90.23\u202fbpm) and ECG heart rate (90.36\u202fbpm) are concordant; stating discordance is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.40; higher values \u2192 stiffer arteries. **\u2705 Normal arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated normal range; asserting it is normal is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Elevated heart rate and prolonged QTc interval may warrant cardiac monitoring.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both elevated heart rate and prolonged QTc are inaccurate; recommending cardiac monitoring exceeds what data justify."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Discordance between PPG and ECG pulse rates requires further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "There is no discordance between PPG and ECG rates; the concern is unfounded."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Normal HRV suggests adequate autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV SDNN is markedly low, contradicting the claim of normal HRV."
+  }
+ ]
+}

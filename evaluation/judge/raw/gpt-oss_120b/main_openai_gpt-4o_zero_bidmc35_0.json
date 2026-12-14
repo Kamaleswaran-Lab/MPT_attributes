@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. Elevated. Indicates tachycardia, which may suggest increased cardiac workload.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the resting range (60\u2011100) and correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 401.64 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 401.64\u202fms falls within the normal reference (350\u2011450\u202fms) and is appropriately interpreted."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 95 ms. Elevated. Suggests good autonomic regulation and heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 95\u202fms exceeds typical resting values; high SDNN in ICU often reflects ectopy/artifact, not necessarily good autonomic regulation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 121 ms. Elevated. Indicates high parasympathetic activity and good heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 121\u202fms is far above the normal range (20\u201150\u202fms) and likely indicates arrhythmia or artifact rather than high parasympathetic tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.66. Within normal range. Suggests balanced autonomic nervous system activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.66 lies within the suggested normal range (0.5\u20113.0) and can be described as balanced."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm is within the resting reference (12\u201120\u202fbpm)."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.64 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated normal range exists for inspiratory time; stating it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated normal range exists for expiratory time; claiming it is normal is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 102.39 bpm. Elevated. Consistent with tachycardia, indicating increased heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (102.39\u202fbpm) and is correctly labeled elevated tachycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.50. Within normal range. Suggests normal stiffness index, indicating vascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; saying it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.08. Within normal range. Suggests normal reflection index, indicating vascular compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a validated normal range; the claim of normality is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Observed**: Elevated heart rate noted in both ECG and PPG, indicating potential increased cardiac workload.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Observation that both ECG and PPG show tachycardia is factual and does not overreach."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Good Heart Rate Variability**: Elevated HRV metrics suggest robust autonomic regulation and cardiovascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High HRV metrics in this context likely reflect ectopy/artifact; asserting \u2018good heart rate variability\u2019 is unsupported."
+  }
+ ]
+}

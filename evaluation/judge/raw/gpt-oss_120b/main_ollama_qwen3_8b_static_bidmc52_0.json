@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 114.72 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the resting reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 249.16 ms (within normal range) \u2705 \u2013 QTc is within typical range, suggesting no significant prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 249\u202fms is below the normal range (350\u2011450\u202fms), not within it."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Mean = 6 ms (decreased vs typical resting range) \u26a0\ufe0f \u2013 Reduced HRV may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f6\u202fms is far below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Mean = 7.78 ms (decreased vs typical resting range) \u26a0\ufe0f \u2013 Low RMSSD suggests reduced vagal activity, possibly due to stress or autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD\u202f7.78\u202fms is below the 20\u201150\u202fms reference, consistent with low vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 315 ms (elevated vs typical range) \u26a0\ufe0f \u2013 Prolonged pulse arrival time may indicate increased arterial stiffness or reduced peripheral perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms exceeds the heuristic 150\u2011250\u202fms range, but absolute values are uncertain; statement about stiffness is plausible yet caveated."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.32 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachypnea may suggest respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm lies within the normal 12\u201120\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median = 18.55 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Respiratory rate estimated from ECG also elevated, reinforcing potential respiratory compromise.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.55\u202fbpm is also within the normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 5.72 (elevated vs typical range) \u26a0\ufe0f \u2013 Increased stiffness index suggests arterial stiffness, possibly due to hypertension or aging.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; calling it elevated is not supported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 303 ms (elevated vs typical range) \u26a0\ufe0f \u2013 Prolonged systolic duration may indicate vascular stiffness or impaired arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for PPG systolic duration; labeling it elevated is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: Sample = True (normal finding) \u2705 \u2013 Dicrotic notch present, indicating normal arterial function and wave reflection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch (True) is the expected finding."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** (ECG_HR_bpm) and **elevated respiratory rate** (RESP_resp_rate_Bpm) suggest potential hemodynamic instability or distress.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia is correct but respiratory rate is not elevated; overall insight is only partly accurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (HRV_SDNN, HRV_RMSSD) and **increased arterial stiffness** (PPG_SI, PPG_pat_ms) indicate possible autonomic dysfunction and vascular aging.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV is supported; claim of increased arterial stiffness relies on an unsupported SI elevation."
+  }
+ ]
+}

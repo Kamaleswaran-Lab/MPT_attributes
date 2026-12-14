@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Within reference range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 98.20\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00 ms. Above reference range. Suggests delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "166\u202fms exceeds the atrial systole reference (100\u2011150\u202fms) and is correctly linked to delayed AV conduction."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00 ms. Below reference range. Suggests rate-related shortening, possibly due to tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "151\u202fms is below the ventricular systole reference (250\u2011350\u202fms); attributing it to tachycardia is speculative because HR\u224898\u202fbpm is not clearly tachycardic."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Within reference range. Normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "87\u202fms lies within the P\u2011wave duration reference (80\u2011120\u202fms) and is described as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "35\u202fms is below the physiological plausibility limit (50\u2011400\u202fms); correctly flagged as unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Within reference range. Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "160\u202fms falls within PR interval reference (120\u2011200\u202fms) and is called normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Below reference range. May be rate-related or due to delineation error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "124\u202fms is below ST interval reference (300\u2011400\u202fms); explanation of possible rate\u2011related or delineation error is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Below reference range. Suggests rate-related shortening.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "196\u202fms is below QT interval reference (350\u2011450\u202fms) and described as rate\u2011related shortening."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Below physiological plausibility limits. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "230.85\u202fms is below QTc plausibility limit (250\u2011700\u202fms); correctly marked unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 breaths/min. Above reference range. Indicates tachypnoea (ECG-derived).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "21.54 breaths/min exceeds ECG\u2011derived respiratory reference (12\u201120) and is labeled tachypnoea."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 breaths/min. Below reference range. Suggests bradypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "11.51 breaths/min is below RESP reference (12\u201120) and correctly noted as bradypnoea."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Within reference range. Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "98.20\u202fbpm lies within PPG pulse rate reference (60\u2011100\u202fbpm) and is described as normal."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Above reference range. Suggests slower pulse-wave propagation or longer pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "484\u202fms exceeds PAT reference (150\u2011250\u202fms); interpretation of slower propagation or longer pre\u2011ejection period fits the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absence of dicrotic notch; non-specific finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "False dicrotic notch presence is a non\u2011specific finding as stated."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: ECG_T_duration and ECG_qtc_interval_ms are below physiological plausibility limits and should not be interpreted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates that ECG_T_duration and QTc are below plausibility limits; consistent with earlier assessment."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Delayed Atrial Conduction**: Prolonged ECG_atrialSys_phase suggests delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrialSys_phase correctly linked to delayed AV conduction."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart and Pulse Rate**: Both ECG_HR_bpm and PPG_PR are within normal ranges, indicating stable heart and peripheral pulse rates.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG heart rate and PPG pulse rate are within normal ranges; statement of stability is accurate."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.57\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as stable."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms falls inside the 120\u2011200\u202fms normal range; interpretation of normal AV conduction is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 266.00 ms. Below range. May indicate a shortened QT interval, which could be associated with increased risk of arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT 266\u202fms is below the 350\u2011450\u202fms reference, but stating it increases arrhythmia risk adds speculative implication."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 296.67 ms. Below range. Suggests a shortened corrected QT interval, which may have implications for cardiac risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 296.67\u202fms is below the 350\u2011450\u202fms range; linking it to cardiac risk is somewhat speculative."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 108.23 mmHg. Within normal range. Reflects adequate systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 108.23\u202fmmHg lies within the 90\u2011140\u202fmmHg normal range; description of adequate pressure is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 56.65 mmHg. Below range. Indicates low diastolic blood pressure, which may affect coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 56.65\u202fmmHg is below the 60\u201190\u202fmmHg range and may affect coronary perfusion as noted in the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 73.83 mmHg. Within normal range. Suggests adequate mean arterial pressure for organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 73.83\u202fmmHg falls within the 70\u2011105\u202fmmHg normal range; statement of adequacy is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 4.35 L/min. Within normal range. Indicates normal cardiac output.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "CO surrogate 4.35\u202fL/min is near the 4\u20118\u202fL/min heuristic but the knowledge base cautions that absolute values are uncertain; saying it is normal is only partially justified."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 bpm. Elevated. Suggests possible mild tachypnea, which may indicate respiratory distress or increased metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbpm exceeds the 12\u201120\u202fbpm range, correctly identified as elevated/tachypnea."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.35 s. Within normal range. Indicates normal inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.35\u202fs is within physiological plausibility limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.38 s. Within normal range. Indicates normal expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.38\u202fs lies within plausibility limits; statement of normal duration is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.83. Within normal range. Suggests good arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No reference range exists for PPG_A_AC; claiming it is within normal and indicates good arterial compliance is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: ECG_qt_interval_ms and ECG_qtc_interval_ms are below range, indicating potential cardiac risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened QT/QTc are correctly identified, but attributing cardiac risk is speculative beyond the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: ABP_DBP is below range, which may affect coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP may affect coronary perfusion; this aligns with knowledge base guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate**: ECG_HR_bpm is within normal range, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate within normal range is correctly described as stable."
+  }
+ ]
+}

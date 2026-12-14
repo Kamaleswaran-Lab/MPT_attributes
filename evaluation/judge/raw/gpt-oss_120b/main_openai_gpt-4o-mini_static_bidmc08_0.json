@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 99.83\u202fbpm is within the 60\u2011100\u202fbpm reference range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 470.03 ms (elevated vs typical range of 350-450 ms). Clinical significance: Prolonged QTc interval, which may increase the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the 350\u2011450\u202fms reference; prolonged QTc risk statement aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 13.3 ms (decreased vs typical >50 ms). Clinical significance: Suggests reduced autonomic variability, potentially indicating stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.3\u202fms is below the \u226550\u202fms typical range, indicating reduced overall HRV as described."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 80.6% (elevated vs typical range of 10-30%). Clinical significance: High parasympathetic activity, which may indicate good vagal tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "pNN50 value (\u224880\u202f%) is correctly reported as high, but interpreting it as \u2018good vagal tone\u2019 ignores the caveat that high pNN50 in critically ill patients may reflect ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm (elevated vs typical range of 12-20 bpm). Clinical significance: Indicates mild tachypnea, which may suggest respiratory distress or anxiety.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbpm is slightly above the 12\u201120\u202fbpm range; describing it as mild tachypnea is accurate, but attributing anxiety or distress is speculative."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 99.83\u202fbpm falls within the normal 60\u2011100\u202fbpm range; labeling it elevated/tachycardia is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.70 (elevated; typical values not specified). Clinical significance: Suggests increased arterial stiffness, which may be a risk factor for cardiovascular events.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is \u2018elevated\u2019 and implies increased stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 442.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Indicates slower pulse wave propagation, suggesting arterial compliance issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 442\u202fms exceeds the heuristic 150\u2011250\u202fms range, so the value is elevated, but the knowledge base warns that absolute PAT values are uncertain and should not be interpreted as arterial compliance."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (99.83 bpm) and prolonged QTc (470.03 ms) warrant further investigation for potential cardiac issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate 99.83\u202fbpm is not elevated; stating tachycardia and linking it to QTc prolongation mischaracterizes the data."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN (13.3 ms) indicates decreased autonomic variability, which may reflect stress or underlying health concerns.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN correctly identified as reduced HRV, matching knowledge base guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Mild Tachypnea**: Elevated respiratory rate (21.31 bpm) suggests possible respiratory distress that should be monitored.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate slightly above normal is accurately described as mild tachypnea."
+  }
+ ]
+}

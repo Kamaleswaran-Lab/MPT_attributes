@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 75.95\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase (ECG_ventSys_phase)**: 191.00 ms. Below reference range. May indicate tachycardia or other cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 191\u202fms is below the 250\u2011350\u202fms reference range but within plausibility limits; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 72.00 ms. Below reference range. Short PR interval can indicate pre-excitation or junctional/ectopic atrial rhythm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 72\u202fms is below the 120\u2011200\u202fms reference; short PR explanation aligns with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.09\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.98 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiration 18.98\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.05\u202fbpm lies inside the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Short QT interval (ECG_qt_interval_ms)**: 314.50 ms. Below reference range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 314.5\u202fms is below the 350\u2011450\u202fms reference; note to use QTc aligns with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u2705 **Normal cardiovascular health**: ECG_HR_bpm, PPG_PR within normal ranges.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "While ECG_HR_bpm and PPG_PR are within normal ranges, stating overall \"Normal cardiovascular health\" goes beyond the available data."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase and short PR interval**: May indicate cardiac issues or tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ventricular systole phase and short PR interval may indicate tachycardia or cardiac issues as described in the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High beat-to-beat variability (HRV_HRV_RMSSD)**: More likely reflects ectopic beats, atrial fibrillation, or detection artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High RMSSD is interpreted per the knowledge base as likely reflecting ectopy, AFib, or artifact rather than high vagal tone."
+  }
+ ]
+}

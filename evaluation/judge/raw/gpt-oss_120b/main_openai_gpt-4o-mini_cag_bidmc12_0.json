@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Above range (60-100 bpm). This indicates tachycardia, which may reflect physiological stress or other underlying conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 91.74\u202fbpm is within the reference range (60\u2011100) but bullet says it is above and indicates tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Below range (100-150 ms). This suggests a shortened atrial systole phase, potentially indicating a delineation error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase of 106\u202fms lies inside the reference range (100\u2011150\u202fms); bullet incorrectly labels it as below range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Below range (250-350 ms). This indicates a shortened ventricular systole phase, often related to tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value (211\u202fms) is correctly identified as below the ventricular systole reference (250\u2011350\u202fms). Linking it to tachycardia is speculative because HR is not tachycardic."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below range (80-120 ms). This suggests a short P-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration of 63\u202fms is below the reference range (80\u2011120\u202fms) and artifact explanation matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (160-200 ms). This indicates a short T-wave duration, typically reflecting delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_T_duration of 35\u202fms is below the reference (160\u2011200\u202fms); interpretation as delineation limit follows knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below range (120-200 ms). This suggests a short PR interval, which can indicate pre-excitation or a delineation artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is correctly noted as below range; suggesting pre\u2011excitation is speculative, but artifact note is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Below range (300-400 ms). This indicates a short ST interval, which may be rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is below the reference (300\u2011400\u202fms) and rate\u2011related explanation aligns with guidance."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 125.00 ms. Above range (80-120 ms). This suggests a prolonged ST segment, which may occur with hypocalcaemia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 125\u202fms is slightly above reference (80\u2011120\u202fms); attributing it to hypocalcaemia is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 breaths/min. Within range (12-20 breaths/min). This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate 18.37\u202fbreaths/min falls within normal range; statement is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Descriptive only; no validated reference range. This duration is within plausible limits for inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time described as plausible; no reference range needed."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Descriptive only; no validated reference range. This duration is within plausible limits for expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time described as plausible; matches guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60 bpm. Above range (60-100 bpm). This indicates tachycardia, consistent with the ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG_PR of 91.60\u202fbpm is within the normal range (60\u2011100) but bullet claims it is above and denotes tachycardia."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Above range (150-250 ms). This suggests a long pulse arrival time, indicating slower propagation, possibly due to more compliant arteries or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms exceeds reference (150\u2011250\u202fms); interpretation of longer PAT as slower propagation follows the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The patient exhibits tachycardia with both ECG and PPG heart rates above normal ranges.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both ECG and PPG rates are within normal limits; bullet incorrectly declares tachycardia."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Phases**: Multiple ECG features indicate shortened atrial and ventricular systolic phases, which may reflect underlying issues or measurement artifacts.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is not shortened (106\u202fms is within range); claim of multiple shortened phases is inaccurate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Delineation Artifacts**: Several ECG measurements are below reference ranges, suggesting potential delineation errors rather than true physiological changes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Several ECG measurements are below reference ranges, supporting possible delineation artifacts, but not all cited features are abnormal (atrial phase)."
+  }
+ ]
+}

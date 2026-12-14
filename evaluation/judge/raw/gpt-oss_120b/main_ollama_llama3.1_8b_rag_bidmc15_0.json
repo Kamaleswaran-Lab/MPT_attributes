@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.91 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the adult resting range (60\u2011100) and within plausibility limits, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 107.72 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 107.7\u202fbpm exceeds the reference range and is appropriately described as tachycardia."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.84 breaths/min. Below range. Bradypnoea (ECG-derived).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG\u2011derived respiratory rate 15.84\u202fbreaths/min lies within the normal range (12\u201120); calling it below range and bradypnoea is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 breaths/min. Below range. Bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 15.19\u202fbreaths/min is within the normal range; labeling it below range and bradypnoea is false."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**HRV_HRV_MeanNN**: 557 ms. Above range. Long mean NN interval corresponds to heart rate below ~60 bpm.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Mean NN of 557\u202fms is below the reference (600\u20111000\u202fms), indicating faster heart rate, not a long interval or bradycardia as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.47 a.u.. No validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated range; the note correctly flags uncertainty while mentioning higher values may suggest stiffness."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.47 ratio. No validated reference range; sensitive to vasomotor tone, probe site and filtering.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index lacks a reference range; the statement accurately reflects this and notes its sensitivity to tone and probe factors."
+  }
+ ]
+}

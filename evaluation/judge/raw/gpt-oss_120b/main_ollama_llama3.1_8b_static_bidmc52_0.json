@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=114.72 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm exceeds the resting reference range 60\u2011100\u202fbpm and is within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=201.00 (prolonged vs typical range of 350-450 ms) - **Prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 201\u202fms is below, not above, the reference range 350\u2011450\u202fms; claim of prolongation is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=6 (low, typically >50 ms in healthy adults) - **Reduced autonomic variability**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is far below the \u226550\u202fms healthy reference, indicating reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Uncertain systolic blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP value is missing (nan); stating it is uncertain matches the data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.32 (elevated vs typical resting range of 12-20 breaths/min) - **Tachypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm lies within the normal 12\u201120\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.71 (uncertain, typically around 2 seconds in healthy adults) - **Uncertain inspiratory time**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for inspiratory time in KB; stating uncertainty is correct, but adding a typical 2\u202fs value is not sourced."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=114.72 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 114.72\u202fbpm exceeds the resting range 60\u2011100\u202fbpm; tachycardia label is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=5.72 (uncertain, typically around 3-4 in healthy adults) - **Uncertain arterial stiffness**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; noting uncertainty is correct, but quoting a typical 3\u20114 range is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=315.00 (longer than typical range of 150-250 ms) - **Increased pulse wave propagation time**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms exceeds the heuristic 150\u2011250\u202fms range, suggesting longer propagation, yet KB cautions that such values are uncertain due to device delay; interpretation lacks needed caveat."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Elevated heart rate and prolonged QT interval may indicate cardiac stress or arrhythmia.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QT interval is not prolonged; linking elevated HR and a non\u2011prolonged QT to cardiac stress or arrhythmia is speculative."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate is within normal limits, but inspiratory time is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits; inspiratory time uncertainty aligns with lack of reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Recommendation: Further investigation into cardiovascular health and potential cardiac stress or arrhythmia.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommending further cardiovascular investigation and implying possible arrhythmia exceeds what the data alone justify."
+  }
+ ]
+}

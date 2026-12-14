@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm. Within reference range. Normal heart rate at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.09\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval**: 483.56 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 288.00 ms. Within reference range. Normal ventricular systole phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 288\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "\u26a0\ufe0f **Tachypnoea**: 20.07 breaths/min. Above reference range. Raised respiratory rate is a sensitive early marker of deterioration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbreaths/min is marginally above the 12\u201120\u202fbpm heuristic; calling it tachypnoea is borderline."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.58 breaths/min. Within reference range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.58\u202fbreaths/min falls within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm. Within reference range. PPG pulse rate agrees with ECG heart rate within 10 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is in range and differs from ECG HR by <1\u202fbpm (<10\u202fbpm)."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Long PAT**: 444.00 ms. Above reference range. Long pulse arrival time suggests slower propagation and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 444\u202fms exceeds the 150\u2011250\u202fms heuristic; the knowledge base advises treating such values as uncertain, not as evidence of slower wave propagation."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Globally reduced HRV**: Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN (2.41\u202fms) and RMSSD (2.17\u202fms) are far below their respective normal thresholds, indicating reduced HRV."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u2705 **Normal ECG-HR concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR and PPG PR differ by ~0.1\u202fbpm, well within the \u22645\u202fbpm concordance rule."
+  }
+ ]
+}

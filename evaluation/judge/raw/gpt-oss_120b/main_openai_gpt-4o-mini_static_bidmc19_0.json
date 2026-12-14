@@ -1,0 +1,99 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.53 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within normal reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 294.50 ms (typical range: 350-450 ms) \u2014 **Decreased QT interval**, potential risk for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is below the reference range, but interpretation should rely on QTc; risk statement is plausible but not fully justified."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 21.7 ms (typical: >50 ms) \u2014 **Low HRV**, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value is below the >50\u202fms guideline, indicating low HRV as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 3.29 (typical: ~0.5-3) \u2014 **Elevated LF/HF ratio**, suggesting sympathetic dominance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio exceeds typical upper bound and suggests sympathetic dominance per knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.99 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within the normal reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.27 s (uncertain) \u2014 Inspiratory time appears prolonged; further evaluation may be needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference for inspiratory time; 2.27\u202fs is within plausibility limits and cannot be labeled 'prolonged'."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 73.71 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches data and lies in normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 509.00 ms (typical range: 150-250 ms) \u2014 **Prolonged Pulse Arrival Time**, indicating potential arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is above the heuristic range, but absolute values are uncertain due to device delay; stating possible stiffness without caveat is incomplete."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased QT interval** may increase arrhythmia risk; monitor closely.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Adds a monitoring recommendation and implies clinical risk beyond what data alone justify."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV** suggests reduced autonomic function; consider further evaluation for stress or health issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Suggests further evaluation for stress/health issues\u2014a clinical recommendation not derivable from the raw values alone."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time** indicates potential vascular stiffness; assess cardiovascular health further.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommends cardiovascular assessment based on PAT; this is a treatment/diagnostic suggestion beyond the data."
+  }
+ ]
+}

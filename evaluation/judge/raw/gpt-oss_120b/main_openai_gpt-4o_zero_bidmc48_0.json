@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. Elevated. Indicates tachycardia, which may suggest increased cardiac workload.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69 bpm is above the 60-100 reference range and correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 402.44 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 402.44\u202fms falls within the 350\u2011450\u202fms normal range and interpretation is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 80.8 ms. Normal range. Reflects healthy autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms lower limit; described as normal is consistent with reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 99.3 ms. Normal range. Indicates good parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms is above the 20\u201150\u202fms normal range; stating it is normal contradicts the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.32. Normal range. Suggests balanced autonomic nervous system activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.32 lies within the 0.5\u20113.0 reference interval and interpretation is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm. Normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.73 seconds. Normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.73\u202fs is within physiological plausibility limits; describing it as normal is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.68 seconds. Normal range. Suggests normal expiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.68\u202fs is within plausibility limits; description as normal is reasonable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm. Elevated. Consistent with tachycardia, indicating increased heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm exceeds the 60\u2011100\u202fbpm range and correctly labeled elevated."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 4.17. Normal range. Suggests normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; claiming it is within normal range is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43. Unreliable measurement. Negative value is physiologically implausible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI (-0.43) is physiologically implausible and correctly flagged as unreliable."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Detected**: Elevated heart rate observed in both ECG and PPG, indicating potential increased cardiac workload.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG show elevated rates; noting tachycardia and possible increased workload is appropriate without overreaching."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Autonomic Function**: HRV parameters suggest balanced autonomic nervous system activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD is out of normal range and HRV interpretation requires sinus rhythm; claiming normal autonomic function is inaccurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable PPG_RI Measurement**: Negative value suggests potential measurement error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates the negative RI issue correctly as an unreliable measurement."
+  }
+ ]
+}

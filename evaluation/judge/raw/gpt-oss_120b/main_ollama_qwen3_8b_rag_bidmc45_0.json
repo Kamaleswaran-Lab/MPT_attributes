@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 63.46 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 63.46\u202fbpm is within the 60\u2011100\u202fbpm reference range and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 466.83 ms. Above reference range (350-450 ms). Prolonged QTc (uncertain, may reflect drug or electrolyte effect).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms exceeds the 350\u2011450\u202fms heuristic range; description of prolonged QTc with uncertainty is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 417 ms. Within reference range (250-350 ms). Normal ventricular systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 417\u202fms is above the reference range (250\u2011350\u202fms); bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 224 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 224\u202fms exceeds the 80\u2011120\u202fms reference; bullet wrongly states it is within range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 186 ms. Below reference range (>= 50 ms). Reduced overall HRV (uncertain, may reflect illness or artifact).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 186\u202fms is well above the \u226550\u202fms lower limit, not below; interpretation of reduced HRV is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 201 ms. Within reference range (20-50 ms). Normal short-term HRV (uncertain, may reflect sinus rhythm).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 201\u202fms far exceeds the 20\u201150\u202fms reference range; bullet incorrectly labels it normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.39. Within reference range (0.5-3.0). Normal LF/HF ratio (uncertain, may reflect autonomic balance).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.39 lies within the 0.5\u20113.0 reference range; description is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.85 breaths/min. Within reference range (12-20). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbreaths/min is within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.92 s. No reference range. Descriptive; inspiratory time appears within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference; descriptive comment is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.85 s. No reference range. Descriptive; expiratory time appears within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no reference; descriptive comment is acceptable."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.67 breaths/min. Within reference range (12-20). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.67\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.82 bpm. Above reference range (60-100 bpm). Elevated peripheral pulse rate (uncertain, may reflect arrhythmia or artifact).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.82\u202fbpm is inside the 60\u2011100\u202fbpm reference; bullet incorrectly calls it elevated."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 527 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 527\u202fms exceeds the 150\u2011250\u202fms heuristic range; bullet wrongly states it is normal."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 432 ms. No reference range. Descriptive; systolic time appears within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference; descriptive statement is permissible."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.37. No reference range. Descriptive; reflection index appears within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; description is acceptable."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_SI**: 6.07. No reference, reference range. Descriptive; stiffness index appears within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; descriptive comment is appropriate."
+  }
+ ]
+}

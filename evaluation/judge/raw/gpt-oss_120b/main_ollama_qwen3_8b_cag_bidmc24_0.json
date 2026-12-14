@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below the 120\u2011200\u202fms reference; comment about possible pre\u2011excitation or artifact aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 113.00 ms. Below reference range (80-120 ms). Short ST segment; may occur with hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 113\u202fms lies within the 80\u2011120\u202fms range, but bullet incorrectly labels it as below reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.25\u202fmmHg is inside the 90\u2011140\u202fmmHg reference; description of normal pressure is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Within reference range (60-90 mmHg). Normal diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 62.17\u202fmmHg falls within the 60\u201190\u202fmmHg range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 80.77 mmHg. Within reference range (70-105 mmHg). Normal mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 80.77\u202fmmHg is within the 70\u2011105\u202fmmHg reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 54.92 mmHg. Within reference range (30-50 mmHg). Normal pulse pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse pressure 54.92\u202fmmHg exceeds the 30\u201150\u202fmmHg range but bullet claims it is normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm is within the 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 453.00 ms. Within reference range (150-250 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms is above the heuristic 150\u2011250\u202fms range; bullet incorrectly states it is normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; absence is non-specific, but presence is expected in healthy adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present (True) matches data; statement about expectation is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Above reference range (12-20 breaths/min). Tachypnoea; may indicate respiratory distress, sepsis, or metabolic acidosis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.60\u202fbreaths/min exceeds the 12\u201120\u202fbpm range; tachypnoea comment aligns with knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.03\u202fbreaths/min is marginally above the upper limit of 20; bullet says within range, a slight inaccuracy."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. Respiratory rate estimated from PPG is not available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate not provided matches data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20 a.u. No validated reference range. Descriptive only; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value reported with correct disclaimer of no validated range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43 ratio. No validated reference range. Descriptive only; sensitive to vasomotor tone and probe site.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value reported with appropriate descriptive note."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 269.00 ms. No validated reference range. Descriptive only; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time given; no reference range needed, description matches knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 352.00 ms. No validated reference range. Descriptive only; shortens markedly with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time reported with correct descriptive caveat."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.23 a.u. No validated reference range. Descriptive only; depends on monitor gain and probe placement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude reported with appropriate disclaimer."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnoea**: Respiratory rate of 22.60 breaths/min is above the reference range, suggesting potential respiratory distress, sepsis, or metabolic acidosis. Clinical review is warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates tachypnoea finding; consistent with data and knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular Parameters**: ECG heart rate, systolic and diastolic blood pressures, and mean arterial pressure are within normal ranges. No immediate signs of hypotension or hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "States ECG HR, SBP, DBP, MAP are within normal ranges, which is accurate despite other abnormal markers."
+  }
+ ]
+}

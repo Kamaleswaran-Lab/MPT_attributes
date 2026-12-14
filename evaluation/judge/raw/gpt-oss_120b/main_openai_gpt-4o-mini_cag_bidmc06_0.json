@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, which may accompany delayed AV conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "162\u202fms exceeds the atrial systole reference (100\u2011150\u202fms) and interpretation matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 ms. Above reference range (250-350 ms). Indicates prolonged ventricular systole phase, potentially paralleling QT prolongation (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is 185\u202fms, which is below the 250\u2011350\u202fms reference; bullet incorrectly states it is above."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 37.00 ms. Below reference range (80-120 ms). Suggests a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms is below the 80\u2011120\u202fms range; artifact note aligns with guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below reference range (120-200 ms). Indicates a short PR interval, which can suggest pre-excitation or be a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms reference; interpretation matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above reference range (350-450 ms). Suggests prolonged QT interval, necessitating assessment of QTc and potential risk factors (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms range; note to assess QTc is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Within reference range (90-140 mmHg). Indicates normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg lies within 90\u2011140\u202fmmHg reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below reference range (60-90 mmHg). Suggests low diastolic pressure, which may compromise coronary perfusion (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; statement matches knowledge."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Below reference range (70-105 mmHg). Indicates low mean arterial pressure, potentially inadequate for organ perfusion (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.8\u202fmmHg is just below the 70\u2011105\u202fmmHg reference; wording is consistent."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min falls within 12\u201120\u202frange."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 breaths/min. Above reference range (12-20 breaths/min). Suggests tachypnoea (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.47\u202fbreaths/min is slightly above the 12\u201120\u202frange; interpretation as possible tachypnoea follows guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm is within 60\u2011100\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31 a.u.. No validated reference range. Descriptive only; higher values may suggest stiffer arteries but are uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated range; description correctly notes uncertainty."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Above reference range (150-250 ms). Suggests long pulse arrival time, indicating slower propagation or compliance issues (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms exceeds the heuristic 150\u2011250\u202fms range; caveat about uncertainty is given but physiological suggestion is tentative."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: QT interval of 479 ms indicates potential risk; further assessment needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT 479\u202fms is prolonged relative to reference but below high\u2011risk QTc threshold; risk comment is cautious."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Pressure**: Diastolic pressure of 48.54 mmHg may compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low diastolic pressure may compromise coronary perfusion per knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Mean Arterial Pressure**: MAP of 68.80 mmHg suggests potential inadequate organ perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "MAP is slightly below reference but above the ICU target of 65\u202fmmHg; statement about potential inadequate perfusion is cautious but not fully justified."
+  }
+ ]
+}

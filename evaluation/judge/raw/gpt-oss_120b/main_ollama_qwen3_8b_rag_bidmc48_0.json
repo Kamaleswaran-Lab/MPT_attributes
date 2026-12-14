@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. **Above range (tachycardia)**. Suggests increased sympathetic drive or compensatory response to stress or illness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the 60\u2011100\u202fbpm reference range; tachycardia label correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 126.00 ms. **Within range**. Normal AV conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 126\u202fms falls within 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 402.44 ms. **Above range (prolonged QTc)**. Increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 402.44\u202fms is within the 350\u2011450\u202fms reference; labeling it prolonged and warning of torsade is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 80.8 ms. **Within range**. Suggests moderate overall autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms meets the \u226550\u202fms normal criterion."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 99.3 ms. **Above range (elevated beat-to-beat variability)**. May reflect ectopic beats or artifact rather than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms exceeds the 20\u201150\u202fms range; interpretation of possible ectopy aligns with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.32 ratio. **Within range**. Suggests balanced sympathovagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.32 lies within the 0.5\u20113.0 reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 breaths/min. **Below range (bradypnoea)**. May indicate sedation, opioid use, or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 17.55\u202fbpm is within the 12\u201120\u202fbpm normal range; calling it bradypnoea and speculating causes is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.76 breaths/min. **Within range**. Suggests agreement with RESP-derived rate, supporting reliability of ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.76\u202fbpm matches RESP rate (\u224817.55) and is within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm. **Within range**. Agrees with ECG HR, suggesting no pulse deficit or arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate equals ECG HR (101.69\u202fbpm) showing concordance, but it is slightly above the 60\u2011100\u202fbpm normal range, so stating \u2018within range\u2019 is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 463.00 ms. **Above range (long pulse arrival time)**. Suggests slower pulse-wave propagation, possibly due to more compliant arteries or lower blood pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 463\u202fms exceeds the 150\u2011250\u202fms heuristic, but physiological interpretation ignores the device\u2011delay caveat; value classification correct, inference overreaches."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43 ratio. **Negative value**. Indicates fiducial-point error or artifact in PPG signal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial\u2011point error as described in the knowledge base."
+  }
+ ]
+}

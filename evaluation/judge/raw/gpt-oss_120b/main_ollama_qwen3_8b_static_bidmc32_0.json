@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 81.41 bpm \u2705 (within normal resting range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.41\u202fbpm is within the 60\u2011100\u202fbpm resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 383.81 ms \u26a0\ufe0f (elevated vs typical resting range; may indicate prolonged QTc, possibly due to medication or electrolyte imbalance)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 383.8\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it elevated is incorrect and speculative."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 15.2 ms \u26a0\ufe0f (low; reduced overall HRV; may indicate reduced autonomic variability or sympathetic overactivity)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 15.2\u202fms is well below the \u226550\u202fms reference, indicating low overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Median = 25.4 ms \u26a0\ufe0f (low; reduced vagal activity; may indicate autonomic dysfunction or stress)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 25.4\u202fms falls within the normal 20\u201150\u202fms range; describing it as low is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**RESP_resp_rate_Bpm**: Median = 24.79 bpm \u26a0\ufe0f (elevated; tachypnea; may indicate respiratory distress, anxiety, or metabolic acidosis)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.8\u202fbpm exceeds the 12\u201120\u202fbpm resting range, indicating tachypnoea."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not present in data; statement correctly notes unavailability."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 24.79 bpm \u26a0\ufe0f (elevated; tachypnea; may indicate respiratory distress, anxiety, or metabolic acidosis)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Same as bullet\u202f5 \u2013 respiratory rate is elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.18 s \u2705 (within normal range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.18\u202fs lies within physiological plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.22 s \u2705 (within normal range)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.22\u202fs is within plausibility limits."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component not available; statement is factual."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median = 81.19 bpm \u2705 (matches ECG HR; consistent)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.19\u202fbpm matches ECG HR within 5\u202fbpm, indicating concordance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 0.82 \u26a0\ufe0f (elevated; increased arterial stiffness; may indicate vascular aging or hypertension)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; calling it elevated is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 565 ms \u26a0\ufe0f (elevated; prolonged pulse arrival time; may indicate increased arterial stiffness or reduced peripheral perfusion)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 565\u202fms exceeds the heuristic 150\u2011250\u202fms range and should be treated as uncertain; interpreting it as pathology overreaches."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.28 \u2705 (within normal range; suggests moderate peripheral resistance)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; stating it is \u2018within normal\u2019 is speculative."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated QTc interval** (383.81 ms) may indicate prolonged QTc, possibly due to medication or electrolyte imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Same error as bullet\u202f2 \u2013 QTc is not elevated; claim of prolonged QTc is inaccurate and speculative."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (24.79 bpm) suggests tachypnea, which may indicate respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate interpretation matches knowledge base."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN = 15.2 ms, RMSSD = 25.4 ms) may indicate reduced autonomic variability or sympathetic overactivity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN supports reduced HRV, but RMSSD is within normal range; overall claim is only partially justified."
+  }
+ ]
+}

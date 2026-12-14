@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the 60\u2011100\u202fbpm reference range and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. **Below range** (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms range; explanation aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. **Within range**. QTc is within the adult resting heuristic range; no specific concern unless in the context of other QT-prolonging factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.18\u202fms falls within the 350\u2011450\u202fms reference; statement is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 552 ms. **Below range** (short mean NN (fast rate)). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 552\u202fms is below the 600\u20111000\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. **Within range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms is within the \u226550\u202fms reference, but bullet incorrectly labels it as \u2018reduced overall HRV\u2019."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173 ms. **Above range** (elevated beat-to-beat variability). High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms exceeds the 20\u201150\u202fms range; interpretation follows knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.39 ratio. **Within range** (LF/HF ratio). Ratio of low- to high-frequency HRV power; a contested index of sympathovagal balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.39 is within the 0.5\u20113.0 reference; statement is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. **Above range** (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm lies inside the 12\u201120\u202fbpm range; bullet incorrectly calls it tachypnoea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.23 breaths/min. **Within range** (tachypnoea (ECG-derived)). High surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.23\u202fbpm is within normal range, yet bullet labels it as tachypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. No data to assess.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Bullet correctly notes that no PPG\u2011derived respiratory rate was provided."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. **Above range** (long pulse arrival time). Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation matches knowledge base (long PAT)."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.48 a.u. (uncertain). Not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value is reported as uncertain with appropriate caveats per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.25 ratio. **Within range** (reflection index). Sensitive to vasomotor tone, probe site and filtering; no validated reference range for bedside PPG.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated reference range; stating it is \u2018within range\u2019 is not supported, though the rest of the description is correct."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Tachypnoea**: Concurrent tachycardia and tachypnoea indicate increased cardiorespiratory demand and warrant clinical review.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Patient has tachycardia but respiratory rate is not tachypnoeic; insight is inaccurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short PR Interval**: Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short PR interval interpretation aligns with data and knowledge base."
+  }
+ ]
+}

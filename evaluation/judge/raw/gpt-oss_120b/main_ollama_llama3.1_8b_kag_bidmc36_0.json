@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc36|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 72.82 bpm. Within reference range. Adult resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval**: 466.99 ms. Above reference range. Increases risk of torsade de pointes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the 350\u2011450\u202fms heuristic range, but risk of torsade is only strongly supported above 500\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 368.00 ms. Above reference range. Long electrical systole; parallels QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 368\u202fms is above the 250\u2011350\u202fms reference and correctly described as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. Below reference range. Short PR interval; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is below the 120\u2011200\u202fms range; short PR noted with appropriate artifact caveat."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.62 breaths/min. Within reference range. Adult resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbreaths/min falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.72 breaths/min. Within reference range. Surrogate estimate of respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.72\u202fbreaths/min is within the 12\u201120\u202fbpm range and correctly labeled as a surrogate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 469.00 ms. Above reference range. Long pulse arrival time; suggests slower propagation and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of slower propagation is plausible but knowledge notes uncertainty for absolute values."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**ECG_qt_interval_ms**: 437.00 ms. Within reference range. Adult resting QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 437\u202fms lies within the 350\u2011450\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval**: Increases risk of torsade de pointes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats QTc prolongation risk; same limitation that high torsade risk is mainly >500\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate**: Both within adult resting ranges, supporting reliable beat detection in both channels and a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within normal ranges, supporting reliable detection without making diagnostic claims."
+  }
+ ]
+}

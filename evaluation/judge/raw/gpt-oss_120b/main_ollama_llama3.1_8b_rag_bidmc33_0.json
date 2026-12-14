@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=84.27 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.27\u202fbpm is within the reference range 60\u2011100\u202fbpm and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: median=86.08 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=13.23 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbreaths/min is inside the 12\u201120\u202fbreaths/min reference range, not below it."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=23.63 breaths/min. Above reference range (12-20 breaths/min). Tachypnoea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 23.63\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min reference range, indicating tachypnoea."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=506.00 ms. Within physiological plausibility limits (80-600 ms). Normal pulse arrival time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 506\u202fms is outside the heuristic normal range (150\u2011250\u202fms); calling it \u201cnormal\u201d contradicts the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP value is missing (nan), so the statement that the measurement is unreliable due to missing data is correct."
+  }
+ ]
+}

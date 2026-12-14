@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=66.82 bpm (slightly below typical resting range). \u2705 Mild bradycardia; may be benign or warrant further investigation if symptomatic.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "66.82\u202fbpm is within the normal 60\u2011100\u202fbpm range; it is not slightly below typical resting range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=186 ms (within typical range). \u2705 Normal atrial systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 186\u202fms exceeds the reference 100\u2011150\u202fms; it is not within the typical range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=330 ms (within typical range). \u2705 Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase of 330\u202fms falls inside the reference 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_PR_interval_ms: median=166.5 ms (within typical range). \u2705 Normal PR interval, indicating normal AV node conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 166.5\u202fms is within the normal 120\u2011200\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=16.7 ms (significantly decreased). \u26a0\ufe0f Very low SDNN suggests reduced overall HRV and potential autonomic dysfunction; requires further assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 16.7\u202fms is far below the \u226550\u202fms reference, indicating markedly reduced overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=27.2 ms (slightly below typical range). \ud83d\udccc May indicate reduced parasympathetic influence, but limited data makes interpretation uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 27.2\u202fms lies within the normal 20\u201150\u202fms range; it is not slightly below typical range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.0387 (within a plausible range, but context dependent). \u2705 Sympathovagal balance within expected bounds; clinical significance depends on overall patient status.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0387 is well below the heuristic 0.5\u20113.0 range; stating it is within expected bounds is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.43 bpm (slightly elevated). \u26a0\ufe0f Mild tachypnea, potentially indicating respiratory distress or anxiety; requires further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbpm is inside the normal 12\u201120\u202fbpm range, not slightly elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=19.83 bpm (slightly elevated). \u2705 Respiratory rate estimated from ECG is consistent with the direct measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.83\u202fbpm matches the direct RESP measurement and falls within the normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_PR: median=66.74 bpm (consistent with ECG HR). \u2705 Pulse rate corroborates heart rate assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 66.74\u202fbpm agrees with ECG heart rate (difference <1\u202fbpm), satisfying concordance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=479 ms (prolonged). \u26a0\ufe0f Increased pulse arrival time suggests arterial stiffness; may be age-related or indicative of underlying vascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT of 479\u202fms is above the heuristic 150\u2011250\u202fms range, but the knowledge base cautions that absolute PAT values are uncertain and should not be interpreted as a definitive marker of arterial stiffness."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' (dicrotic notch present). \u2705 Presence of dicrotic notch is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is normal; no issue indicated."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV:** The significantly reduced SDNN warrants further investigation to rule out autonomic dysfunction or underlying medical conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN indeed warrants further assessment for possible autonomic dysfunction."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Respiratory Rate & Prolonged Pulse Arrival Time:** The combination of mild tachypnea and increased pulse arrival time suggests potential respiratory compromise and arterial stiffness, requiring further assessment.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate is not elevated (19.43\u202fbpm) and PAT interpretation is uncertain; the combined claim is inaccurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Heart Rate within Acceptable Range:** While slightly bradycardic, the heart rate is not acutely concerning given the other findings. **Note:** Many features have \"nan\" or \"unknown\" values, limiting a comprehensive interpretation. The small sample size (n=1 for many HRV metrics) severely restrict",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 66\u202fbpm is normal, not slightly bradycardic; however the comment on limited data and need for more information is appropriate."
+  }
+ ]
+}

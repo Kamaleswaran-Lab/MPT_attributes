@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Prolonged. May suggest risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 479\u202fms exceeds the 350\u2011450\u202fms heuristic range; description of prolongation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 112 ms. Elevated. Suggests good autonomic function and heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Value 112\u202fms is above the lower normal limit but high SDNN does not reliably indicate good autonomic function per guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 185 ms. Elevated. Indicates high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 185\u202fms is far above the 20\u201150\u202fms range; knowledge states high RMSSD in ICU often reflects ectopy, not parasympathetic tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 seconds. Within normal range. Indicates normal inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.44\u202fs is within physiological plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 seconds. Within normal range. Suggests normal expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is within physiological plausibility limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.74 bpm. Within normal range. Reflects normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 81.74\u202fbpm matches ECG HR and lies in the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31. Within normal range. Suggests normal stiffness index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is within normal range is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09. Within normal range. Indicates normal reflection index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI also lacks a defined normal range; stating it is normal is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Within normal range. Suggests normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg is within the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Low. May indicate hypotension (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.5\u202fmmHg is below the 60\u201190\u202fmmHg normal range; description of low pressure is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Within normal range. Suggests adequate mean arterial pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 68.8\u202fmmHg is slightly below the heuristic normal lower bound (70\u202fmmHg), so saying it is within normal range is marginally inaccurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: ECG_qt_interval_ms is prolonged, which may suggest a risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats correct statement that QT interval is prolonged."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Good Heart Rate Variability**: HRV_HRV_SDNN and HRV_HRV_RMSSD are elevated, indicating good autonomic function and high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Combines SDNN and RMSSD interpretations; RMSSD claim is contradicted by guidance, making the overall insight inaccurate."
+  }
+ ]
+}

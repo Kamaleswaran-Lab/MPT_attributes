@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 92.74 bpm. Above reference range of 60-100 bpm. Tachycardia, likely due to physical exertion or stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HR 92.74\u202fbpm is within the reference range 60\u2011100\u202fbpm; report incorrectly calls it above range and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 137.00\u00b0. Within normal range of 120\u00b0-150\u00b0. Normal atrial depolarization.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Feature is in ms (reference 100\u2011150\u202fms); report uses degrees and an incorrect normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 308.00\u00b0. Above normal range of 270\u00b0-300\u00b0. Prolonged ventricular depolarization, suggestive of right bundle branch block (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase reference is 250\u2011350\u202fms; report misstates units and claims it exceeds a wrong range, suggesting bundle branch block without data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66.00 ms. Within normal range of 50-120 ms. Normal P wave duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the reference 80\u2011120\u202fms; report incorrectly labels it normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 139.00 ms. Above normal range of 80-120 ms. Prolonged QRS complex, suggestive of ventricular conduction delay (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 139\u202fms is below the reference 160\u2011200\u202fms; report says it is prolonged and confuses it with QRS width."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124.00 ms. Within normal range of 120-200 ms. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 124\u202fms lies within the reference 120\u2011200\u202fms and interpretation as normal is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 263.00 ms. Above normal range of 80-150 ms. Prolonged ST segment, suggestive of ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 263\u202fms is below the reference 300\u2011400\u202fms; report incorrectly calls it prolonged and suggests ischemia."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 121.50 ms. Within normal range of 70-140 ms. Normal ST segment duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 121.5\u202fms is just above the reference upper limit (80\u2011120\u202fms); stating it is within normal is a minor inaccuracy."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 353.00 ms. Above normal range of 300-450 ms. Prolonged QT interval, suggestive of prolonged ventricular repolarization or electrolyte imbalance (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 353\u202fms falls inside the reference 350\u2011450\u202fms; report incorrectly labels it above normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.09 ms. Above normal range of 360-480 ms. Prolonged QTc interval, suggestive of increased risk for ventricular arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.09\u202fms is within the reference 350\u2011450\u202fms; report uses an incorrect range and calls it prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.61 bpm. Within normal range of 5-25 bpm. Normal heart rate variability due to breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 18.61\u202fbpm lies within both plausibility (4\u201160) and reference (12\u201120) ranges; description is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.52 bpm. Within normal range of 12-20 bpm. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbpm is within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Within normal range of 1-3 s. Normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.44\u202fs is plausible; no contradictory reference range provided."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.60 s. Within normal range of 1-5 s. Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.60\u202fs is plausible; no contradictory reference range provided."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, and **ABP_MAP** are unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP SBP/DBP/MAP are missing (nan); stating they are unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: Unavailable data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP pulse pressure data unavailable; report correctly notes this."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_CO**: Unavailable data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP cardiac output surrogate unavailable; statement is accurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate of 92.74 bpm, likely due to physical exertion or stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "HR 92.74\u202fbpm does not meet tachycardia criteria (>100\u202fbpm); labeling it tachycardia is speculative."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT interval**: QTc interval of 409.09 ms, suggestive of increased risk for ventricular arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms is within normal limits; calling it prolonged and a risk for arrhythmias is unsupported."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal ECG findings**: Prolonged ST segment and QRS complex duration, suggestive of ischemia or other cardiac abnormalities (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Data do not show prolonged ST segment or QRS duration; suggesting ischemia or other abnormalities is unfounded."
+  }
+ ]
+}

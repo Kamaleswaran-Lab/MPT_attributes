@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=102.39 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the resting reference 60\u2011100\u202fbpm, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=401.64 ms (prolonged vs typical range of 350-450 ms) - **prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 401.64\u202fms lies within the 350\u2011450\u202fms reference; calling it prolonged is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=95 ms (lower values may indicate reduced autonomic variability) - **reduced HRV**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 95\u202fms exceeds the lower limit (\u226550\u202fms); it does not indicate reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan mmHg (uncertain) - **unknown systolic blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan), so stating unknown systolic pressure is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.43 bpm (elevated vs typical resting range of 12-20 breaths/min) - **tachypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.43\u202fbpm is within the normal 12\u201120\u202fbpm range; labeling it elevated/tachypnea is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.64 s (uncertain) - **unknown inspiratory time**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is provided (1.64\u202fs); claiming it is unknown misrepresents available data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_exp_time: median=1.67 s (uncertain) - **unknown expiratory time**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time is provided (1.67\u202fs); stating it is unknown is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=102.39 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 102.39\u202fbpm exceeds the 60\u2011100\u202fbpm reference, correctly identified as tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.50 (uncertain) - **unknown arterial stiffness index**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "A numeric stiffness index (1.50) is reported; calling it unknown ignores the available value."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=480.00 ms (longer time indicates more compliant arteries, often normal in young/healthy individuals) - **normal pulse arrival time**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 480\u202fms exceeds the heuristic normal range (150\u2011250\u202fms); labeling it normal is wrong and violates PAT caveat."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: prolonged QT interval and reduced HRV may indicate autonomic dysfunction or cardiac risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Both QTc and HRV are within normal limits; asserting prolonged QT and reduced HRV as cardiac risk overreaches the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 Normal: pulse arrival time is within normal range for a healthy individual.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Pulse arrival time is outside the normal heuristic range; stating it is normal misrepresents the measurement and implies an unwarranted conclusion."
+  }
+ ]
+}

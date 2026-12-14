@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=110.29 bpm (elevated vs typical resting range). \u26a0\ufe0f Tachycardia may indicate underlying stress or cardiac issue; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110 bpm is above the resting range 60-100 and labeled as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=119.00 ms (within typical range, n=unknown).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms falls within the reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=240.00 ms (slightly shortened vs typical range). (uncertain) May reflect altered ventricular function; clinical significance unclear without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 240\u202fms is below the reference 250\u2011350\u202fms (shortened)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=66.00 ms (shortened vs typical range). \u26a0\ufe0f Possible atrial abnormality, requires review of full ECG tracing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is shorter than the reference 80\u2011120\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=357.18 ms (within typical range).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357\u202fms lies within the reference 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=122 ms (appears low based on limited data; n=1). \u26a0\ufe0f Reduced HRV may indicate autonomic dysfunction or decreased resilience to stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms is above the low\u2011HRV threshold (\u226550\u202fms); the report incorrectly calls it low."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=173 ms (appears high, but with very limited data; n=1). (uncertain) Interpretation is difficult given the single sample.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms exceeds the typical range, correctly noted as high with uncertainty."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "PPG_PR: median=109.89 bpm (consistent with elevated heart rate from ECG).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate ~110\u202fbpm matches the elevated ECG HR."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.36 bpm (within typical range). \u2705 Normal respiratory rate observed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm is within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available - unable to assess for respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component not present in data; statement correctly notes unavailability."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.48 (within typical range, n=unknown).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is within typical range is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=449.00 ms (prolonged vs typical range). \u26a0\ufe0f Suggests slower pulse wave velocity and potentially increased arterial stiffness; age-dependent interpretation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms exceeds the heuristic 150\u2011250\u202fms, correctly described as prolonged."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True (dicrotic notch present). \u2705 Indicates a normal pulse morphology component.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is a factual observation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Shortened P Wave:** The tachycardia and shortened P wave are concerning and warrant further cardiac evaluation, including a full ECG review and potentially cardiology consultation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines observed tachycardia and short P\u2011wave; recommendation for further review is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV:** The low SDNN suggests reduced autonomic variability, which could be related to underlying stress or medical conditions; longitudinal monitoring is recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN is high, not low; the claim of reduced HRV is incorrect."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\ud83d\udcc8 **Prolonged Pulse Arrival Time:** The extended PPG pulse arrival time indicates potential arterial stiffness, requiring consideration of cardiovascular risk factors and lifestyle modifications. **\ud83d\udccc Recommendation:** A comprehensive clinical assessment including a full review of the patient's histo",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged PAT is factual, but the recommendation for extensive clinical work\u2011up exceeds what the data justify."
+  }
+ ]
+}

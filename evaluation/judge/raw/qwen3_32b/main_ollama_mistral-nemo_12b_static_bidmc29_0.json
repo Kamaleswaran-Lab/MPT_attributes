@@ -1,0 +1,91 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=90.36 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated, possible tachycardia.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 90.36 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate as possible tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=439.45 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval may indicate risk of arrhythmias.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 439.45 ms, which is at the upper limit of the reference range (350-450 ms). The interpretation of prolonged QTc interval is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=96.8 ms, n=1; typical >50 ms. **\u2705 Normal HRV, suggesting adequate autonomic function.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 96.8 ms, which is within the reference range (>50 ms). The interpretation of normal HRV is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=19.10 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea may indicate distress.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 19.10 breaths/min, which is near the upper limit of the reference range (12-20 breaths/min). The interpretation of borderline tachypnea is reasonable, but the statement 'may indicate distress' is speculative without additional context."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "qSOFA respiratory rate (qSOFA_rr): 1; score \u22652 indicates respiratory dysfunction. **\u26a0\ufe0f Possible respiratory dysfunction.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not a feature in the patient data. The bullet references a feature that is not present in the data."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Rate (PPG_PR): median=90.36 bpm; compare with ECG_HR_bpm. **\u2705 Concordant pulse rate suggests accurate measurement.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.36 bpm, which is consistent with ECG_HR_bpm (90.36 bpm). The interpretation of concordant pulse rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.81; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated SI may suggest increased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.81, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of elevated SI as suggesting increased arterial stiffness is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Prolonged QTc interval and possible tachycardia warrant further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about prolonged QTc interval and possible tachycardia is supported by the data and consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Borderline tachypnea and possible respiratory dysfunction require close monitoring.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about borderline tachypnea is supported by the data, but the statement about possible respiratory dysfunction is speculative without additional context."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Normal HRV suggests adequate autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about normal HRV is supported by the data and consistent with the knowledge base."
+  }
+ ]
+}

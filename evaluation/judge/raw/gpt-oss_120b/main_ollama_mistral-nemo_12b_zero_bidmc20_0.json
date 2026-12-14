@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 87.98 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 145.00\u00b0. Above normal range (<120\u00b0). Possible right bundle branch block (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Uses wrong units (degrees) and incorrect reference; RBBB speculation unsupported."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 138.50\u00b0. Within normal range (60-120\u00b0). Normal ventricular activation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value far below the correct ms reference range; interpretation is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 59.00 ms. Above normal range (<40 ms). Prolonged P wave duration, possible first-degree atrioventricular block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011duration is below normal range, not above; statement mischaracterizes it as prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 36.00 ms. Within normal range (28-44 ms). Normal T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration reference is 160\u2013200\u202fms; reported value is far low and interpretation is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 121.00 ms. Above normal range (<120 ms). Prolonged PR interval, possible first-degree atrioventricular block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval of 121\u202fms lies within normal range (120\u2013200\u202fms); claim of prolongation is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 115.00 ms. Within normal range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval reference is 300\u2013400\u202fms; value is well below and interpretation is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 81.50 ms. Above normal range (<40 ms). Prolonged ST segment, possible ischemia (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment of 81.5\u202fms is within the 80\u2011120\u202fms reference; statement that it is prolonged is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 188.50 ms. Within normal range (320-440 ms). Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval reference is 350\u2013450\u202fms; reported value is low, not normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 214.61 ms. Above normal range (<450 ms). Prolonged QTc interval, possible increased risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 214.6\u202fms is below the 350\u2011450\u202fms range; claim of prolongation is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 15.98 bpm. Within normal range (0-30 bpm). Normal ectopic beat rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "EDR rate is a respiratory estimate (12\u201320\u202fbpm); description as ectopic beat rate is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.19 bpm. Below normal range (>12 bpm). Decreased respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 15.19\u202fbpm lies within normal range; statement that it is below normal is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.80 s. Within normal range (1.5-3 s). Normal inspiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for inspiratory time in knowledge base; claim of normality cannot be verified."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.10 s. Within normal range (1.5-3 s). Normal expiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for expiratory time in knowledge base; claim of normality cannot be verified."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are missing (nan) as indicated in patient data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Cardiovascular Abnormalities**: Prolonged ECG intervals (PR, ST segment) and QTc interval suggest possible conduction abnormalities and increased risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Based on multiple incorrect interval interpretations; overall claim of conduction abnormalities is unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Rate Decreased**: Low respiratory rate may indicate hypoventilation or respiratory insufficiency.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate is not decreased; statement is inaccurate and speculative."
+  }
+ ]
+}

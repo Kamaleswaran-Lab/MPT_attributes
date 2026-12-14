@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. Elevated. Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the adult resting range (60\u2011100) and within plausibility limits, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357\u202fms falls inside the reference 350\u2011450\u202fms range; interpretation of normal repolarisation is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. Elevated. Suggests increased heart rate variability (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the minimum normal (\u226550\u202fms) but the knowledge base provides no upper\u2011limit reference, so calling it \u201celevated\u201d is not fully supported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173 ms. Elevated. Indicates high parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 173\u202fms is above the 20\u201150\u202fms normal range, but attributing it to high parasympathetic activity is uncertain; the statement mixes a supported numeric claim with a speculative interpretation."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm lies within the adult resting range (12\u201120) and plausibility limits."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.69 seconds. Within normal range. Indicates normal inspiratory duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for inspiratory time; stating it is \u201cwithin normal range\u201d cannot be derived from the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.97 seconds. Within normal range. Suggests normal expiratory duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Similarly, expiratory time lacks a reference range, so claiming it is normal is unsupported."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. Elevated. Consistent with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the 60\u2011100\u202fbpm resting range and is within plausibility limits; description as elevated/tachycardia is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.48. Elevated. May indicate increased arterial stiffness (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; labeling it \u201celevated\u201d is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.25. Within normal range. Suggests normal vascular resistance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index also lacks a reference range; stating it is within normal range cannot be justified."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Detected**: Elevated ECG_HR_bpm and PPG_PR suggest increased heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG rates are elevated, so noting tachycardia detection is accurate and does not constitute a diagnosis."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: RESP_resp_rate_Bpm, RESP_insp_time, and RESP_exp_time are within normal ranges.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal, but inspiratory/expiratory times have no reference; overall claim of \u201cnormal respiratory function\u201d is only partially supported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Heart Rate Variability**: Elevated HRV_HRV_SDNN and HRV_HRV_RMSSD suggest increased autonomic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated SDNN and RMSSD are observed, yet interpreting them as increased autonomic activity is uncertain; the statement mixes supported data with speculative inference."
+  }
+ ]
+}

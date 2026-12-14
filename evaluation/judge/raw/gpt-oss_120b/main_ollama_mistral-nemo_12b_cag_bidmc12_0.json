@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Above range (>150 ms). Prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms is within the 100\u2011150\u202fms range, not above it as stated."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Above range (>350 ms). Prolonged ventricular systole phase, suggesting prolonged QT interval or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 211\u202fms is below the 250\u2011350\u202fms reference, not >350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below range (<80 ms). Shortened P-wave duration; may reflect delineation error on single-lead monitoring ECG (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the 80\u2011120\u202fms range; short duration noted correctly."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (<160 ms). Short T-wave duration; likely artifact or delineation limit.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms is well below the 160\u2011200\u202fms reference; short duration appropriately flagged."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms range, yet described as within range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Below range (<300 ms). Short ST interval; rate-related or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is below the 300\u2011400\u202fms reference; description matches."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 125.00 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 125\u202fms exceeds the upper limit of 120\u202fms, but reported as within range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Not available (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is not available (nan) as reflected in the data."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Not available (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc interval is not available (nan) matching the data."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 bpm. Within reference range (12-20 bpm). Normal respiratory rate from ECG.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 20.37\u202fbpm is slightly above the upper reference limit of 20\u202fbpm; claim of being within range is marginally inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm. Within reference range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm lies within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. Not available in knowledge base; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time not covered by knowledge base; statement correctly labels it descriptive only."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.67 s. Not available in knowledge base; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time likewise not in KB; description is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.60 bpm. Within reference range (60-100 bpm). Normal pulse rate from PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.60\u202fbpm falls within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Above range (>250 ms). Long pulse arrival time; may reflect slow propagation due to compliant arteries or long pre-ejection period (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation as possibly due to compliance or pre\u2011ejection delay is consistent with guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Artifact Suspected**: Prolonged ventricular systole phase and short T-wave duration suggest artifact or delineation error.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Artifact claim relies on a prolonged ventricular systole phase, which is not present (value is below reference)."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Rhythm**: ECG heart rate within normal range, with no significant abnormalities in atrial or ventricular depolarization/repolarization phases.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Statement of no significant atrial/ventricular abnormalities contradicts several measured deviations (short PR, short P\u2011wave, short T\u2011wave, ST segment out of range)."
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Below range (60-100 bpm). This indicates bradycardia, which may reflect high vagal tone or other factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 62.18\u202fbpm is within the 60\u2011100\u202fbpm range, not below; calling it bradycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 137.00 ms. Within range (100-150 ms). Atrial systole duration is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 137\u202fms lies inside the 100\u2011150\u202fms reference range and is described as normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 434.00 ms. Above range (250-350 ms). Prolonged ventricular systole phase may suggest delayed electrical conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 434\u202fms exceeds the 250\u2011350\u202fms heuristic; interpretation matches knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 90.00 ms. Below range (80-120 ms). Short P-wave duration is often a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration 90\u202fms is within 80\u2011120\u202fms; stating it is below range and implying artifact is wrong direction."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 159.00 ms. Below range (160-200 ms). Short T-wave duration may reflect delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 159\u202fms is just below the 160\u2011200\u202fms range; description is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Above range (120-200 ms). Prolonged PR interval suggests first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 148\u202fms is within 120\u2011200\u202fms; labeling it prolonged and suggesting AV block is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 405.00 ms. Above range (300-400 ms). Long ST interval may contribute to QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 405\u202fms exceeds the 300\u2011400\u202fms range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 474.50 ms. Above range (350-450 ms). Prolonged QT interval requires assessment of QTc for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 474.5\u202fms is above 350\u2011450\u202fms; note about QTc assessment is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Above range (350-450 ms). Prolonged QTc increases the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 480.1\u202fms exceeds the 350\u2011450\u202fms range and risk statement matches knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 breaths/min. Within range (12-20 breaths/min). Respiratory rate is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbreaths/min is within 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Descriptive only. Inspiratory time is within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.70\u202fs is within physiological plausibility limits; descriptive wording correct."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.63 s. Descriptive only. Expiratory time is within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.63\u202fs is within plausible limits; description appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm. Below range (60-100 bpm). This indicates a low peripheral pulse rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 62.11\u202fbpm lies inside the 60\u2011100\u202fbpm range; calling it below range is wrong."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.88 a.u.. Descriptive only. Stiffness index is not validated but suggests arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it \u2018suggests arterial stiffness\u2019 is speculative but not outright false."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.06 ratio. Descriptive only. Reflection index indicates wave reflection and peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value reported descriptively; no reference range required."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 671.00 ms. Descriptive only. Systolic time is within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time 671\u202fms is within plausibility limits; description correct."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 383.00 ms. Descriptive only. Diastolic time is within plausible limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time 383\u202fms is within plausibility limits; description correct."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 486.00 ms. Above range (150-250 ms). Long pulse arrival time suggests slower wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms exceeds heuristic range; knowledge cautions uncertainty, so definitive statement about slower propagation overreaches the data."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradycardia**: Heart rate is below the normal range, indicating potential underlying issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate is not below normal; labeling it bradycardia is inaccurate and diagnostic."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: QTc is prolonged, increasing the risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 480.1\u202fms is above reference range; risk comment aligns with knowledge."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: Diastolic pressure is significantly below the normal range, which may compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic BP 49.23\u202fmmHg is below the 60\u201190\u202fmmHg range; statement about possible coronary perfusion compromise matches knowledge."
+  }
+ ]
+}

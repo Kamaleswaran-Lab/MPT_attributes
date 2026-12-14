@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc30|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm (elevated vs typical resting range of 60-100 bpm). Indicates mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 88.37\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms (normal, typical range ~350-450 ms). QTc is within acceptable limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 423.30\u202fms lies inside the reference 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 52.4 ms (low, typical >50 ms). Suggests reduced autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 52.4\u202fms meets the \u226550\u202fms normal threshold; describing it as low is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.3 ms (elevated, typical ~20-50 ms). Indicates increased short-term vagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 75.3\u202fms exceeds the 20\u201150\u202fms reference (elevated), but attributing it to increased vagal activity may be misleading in critical care."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.52% (decreased, typical ~10-20% in middle-aged). Suggests low parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.52% is below the \u22655% typical range, correctly described as decreased."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm (normal, typical resting range ~12-20 bpm). Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s (uncertain). Inspiratory time is within expected range but lacks comparative data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported without a reference; statement of uncertainty is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm (elevated vs typical resting range of 60-100 bpm). Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within normal limits, not elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms (elevated, typical range ~150-250 ms). Suggests increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 483\u202fms exceeds the 150\u2011250\u202fms heuristic (elevated), but interpretation of arterial stiffness should be qualified due to device delay caveat."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Mild tachycardia** indicated by elevated heart rate (88.37 bpm) and pulse rate (88.24 bpm).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Both heart and pulse rates are normal; labeling them as mild tachycardia is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced autonomic variability** with low HRV_SDNN (52.4 ms) and low HRV_pNN50 (2.52%).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 is low, but SDNN is not low; the overall claim of reduced variability is only partially supported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory rate** (18.89 bpm) suggests stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal, correctly indicating stable respiratory function."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=92.74 (uncertain) - **elevated vs typical resting range**; clinical significance: tachycardia",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.74\u202fbpm is within the normal resting range (60\u2011100) but the bullet labels it elevated and tachycardic."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=409.09 (uncertain) - **prolonged**; clinical significance: increased risk of arrhythmias and cardiac events",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 409\u202fms falls inside the reference range (350\u2011450\u202fms); the bullet incorrectly calls it prolonged and implies arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=118 (uncertain) - **low**; clinical significance: reduced autonomic variability, potential for cardiovascular disease",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 118\u202fms exceeds the lower limit (\u226550\u202fms) and is not low; the bullet mischaracterises it as reduced variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); stating inability to determine is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.52 (uncertain) - **elevated vs typical resting range**; clinical significance: tachypnea, potential respiratory distress",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 19.52\u202fbpm lies within the normal range (12\u201120) yet the bullet calls it elevated and tachypneic."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.44 (uncertain) - unable to determine due to missing data",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is provided, but no validated reference range exists; saying 'unable to determine due to missing data' misstates the reason."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=93.17 (uncertain) - **elevated vs typical resting range**; clinical significance: increased pulse rate, potential for cardiovascular disease",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 93.17\u202fbpm is within normal limits (60\u2011100) yet the bullet labels it elevated and suggests cardiovascular disease."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=12.21 (uncertain) - unable to determine due to missing data",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index value is present but lacks a reference range; stating 'unable to determine due to missing data' incorrectly cites missing data."
+  }
+ ]
+}

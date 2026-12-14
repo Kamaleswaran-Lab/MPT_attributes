@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=99.83 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm of 99.83\u202fbpm is within the reference range (60\u2011100) but bullet calls it slightly elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=470.3 ms (near upper limit of typical range ~350-450 ms) (uncertain) \u2013 QTc prolongation could suggest electrolyte imbalance or medication effect, requires monitoring.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 470.3\u202fms exceeds the typical upper limit (450\u202fms); bullet describes it as near the upper limit, which is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=13.3 ms (significantly decreased vs typical >50ms) \u26a0\ufe0f - Reduced overall HRV suggests autonomic dysfunction; potential indicator of reduced resilience to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f13.3\u202fms is well below the \u226550\u202fms reference, correctly interpreted as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=20.8 ms (low vs typical ~20-50 ms) \u26a0\ufe0f \u2013 Low RMSSD indicates diminished parasympathetic activity, potentially linked to decreased vagal tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD\u202f20.8\u202fms lies at the lower edge of the 20\u201150\u202fms range; bullet calls it low, which is borderline."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_LFHF: mean=0.149 (very low vs typical ~0.5-3) - Suggests a shift towards sympathetic dominance; requires further context for interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.149 is very low; bullet incorrectly suggests sympathetic dominance (high LF/HF)."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=21.31 bpm (slightly elevated vs typical resting range ~12-20 breaths/min) \u26a0\ufe0f - Mild tachypnea may indicate respiratory distress or underlying condition; requires assessment of oxygen saturation and work of breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 21.31\u202fbpm is slightly above the 12\u201120\u202fbpm range and described appropriately."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=21.19 bpm (slightly elevated vs typical resting range ~12-20 bpm) \u2013 Consistent with RESP_resp_rate_Bpm, reinforces potential respiratory concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiration 21.19\u202fbpm is similarly slightly elevated; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=442 ms (prolonged vs typical ~150-250 ms) \u26a0\ufe0f - Increased pulse arrival time suggests arterial stiffness and slower pulse wave propagation; may indicate vascular aging or hypertension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 442\u202fms is above the heuristic 150\u2011250\u202fms range, but knowledge cautions that absolute PAT is uncertain for stiffness inference."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.70 (elevated vs typical range, unknown) \u2013 Elevated Stiffness Index supports the finding of increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference; stating it is elevated is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_RI: median=0.21 (within expected range, but context dependent) - Peripheral resistance appears normal; further assessment needed to rule out isolated arterial stiffening.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for PPG_RI; claiming it is within expected range cannot be derived."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Primary Concern:** The combination of elevated heart rate, reduced HRV metrics (SDNN, RMSSD), and prolonged pulse arrival time suggests potential cardiovascular stress and/or autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Synthesis of elevated HR, low HRV and prolonged PAT is reasonable, but the PAT interpretation is uncertain."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Respiratory Distress:** Mild tachypnea warrants further investigation to rule out respiratory compromise or underlying pulmonary issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mild tachypnea noted; recommendation for further assessment is appropriate without overreaching."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 PPG_DN_exists: Presence of dicrotic notch is a positive finding indicating normal arterial function. \ud83d\udccc Recommend comprehensive assessment including blood pressure measurement, oxygen saturation monitoring, and review of medication list. **Note:** The data summary indicates \"n=unknown\" for many fea",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; bullet claims it indicates normal arterial function and adds management advice, which exceeds the data."
+  }
+ ]
+}

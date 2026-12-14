@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. Above reference range (60-100 bpm). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR value matches data and is correctly identified as above resting range (tachycardia)."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase value exceeds reference range and is correctly labeled prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below reference range (80-120 ms). Short P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below the resting heuristic range; statement matches data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 82.00 ms. Below reference range (160-200 ms). Short T-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration is below reference range; correctly described as short."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 182.00 ms. Above reference range (80-120 ms). Long ST segment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment length exceeds heuristic range and is accurately called long."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 335.00 ms. Below reference range (350-450 ms). Short QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is below the resting range; short QT noted correctly."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 591.90 ms. Below reference range (600-1000 ms). Short mean NN (fast rate).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN is slightly below reference; description of fast rate is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 121.22 ms. Above reference range (20-50 ms). Elevated beat-to-beat variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD far exceeds normal range; elevated variability correctly reported."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.66 ratio. Within reference range (0.5-3.0 ratio).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio lies within the stated reference interval."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 9.15 %. Within reference range (\u22655 %).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 meets the \u22655\u202f% guideline; statement is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 breaths/min. Within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate falls within the normal range as per data."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 102.39 bpm. Above reference range (60-100 bpm). Elevated pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is above resting range; correctly labeled elevated."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 480.00 ms. Above reference range (150-250 ms). Long pulse arrival time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is indeed >250\u202fms, but knowledge base cautions that absolute PAT is uncertain; labeling it simply as \u201clong\u201d omits this caveat."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is above the normal range, which could indicate fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General list of possible tachycardia causes aligns with knowledge; no specific diagnosis made."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short QT interval**: Uncorrected QT interval is below the normal range. Interpret the corrected QTc instead for accurate assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Advises using QTc for assessment, matching guidance on short QT intervals."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory rate**: Respiratory rate is within the normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits as reported."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Above range. May reflect fever, pain, hypovolaemia, sepsis, anaemia, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110\u202fbpm is above the 60\u2011100\u202fbpm reference range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value is within physiological plausibility but slightly above the 100\u2011150\u202fms reference; omission of that nuance makes statement only partially correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "280\u202fms lies inside both reference (250\u2011350\u202fms) and plausibility limits."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Below range. Rarely clinically meaningful in isolation; delineation artifact possible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "65\u202fms is below the 80\u2011120\u202fms reference; note of possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 135.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "135\u202fms is below the T\u2011duration reference (160\u2011200\u202fms); stating only \u2018within plausible limits\u2019 omits that it is low relative to normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below range. Short PR interval can indicate pre-excitation or junctional/ectopic atrial rhythm; delineation artifact possible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "81\u202fms is below PR interval reference (120\u2011200\u202fms) and interpretation matches knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 245.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "245\u202fms is within plausibility limits; being below the ST reference does not require further comment."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "395\u202fms falls inside QT interval reference (350\u2011450\u202fms)."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms reference; saying \u2018within plausible limits\u2019 ignores that it is prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 bpm. Within plausible limits. No immediate clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "20.18\u202fbpm lies within plausibility (4\u201160) and near upper end of normal range; no extra claim made."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 110.29 bpm. Above range. May reflect fever, pain, hypovolaemia, sepsis, anaemia, or arrhythmia. Should agree with ECG heart rate within ~10 bpm; discordance suggests arrhythmia with pulse deficit or PPG artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm is above the 60\u2011100\u202fbpm reference and concordance note follows rule R_HR_PR_DISCORDANCE guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Within plausible limits. No immediate clinical significance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the heuristic 150\u2011250\u202fms range (though within plausibility); statement omits that it is unusually long."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Within plausible limits. No immediate clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm is within normal 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 s. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated range; descriptive statement appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 s. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated range; descriptive statement appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.41 a.u.. No validated reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude has no reference; description matches guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The ECG and PPG heart rates are elevated (110 bpm), suggesting potential physiological stress or underlying arrhythmia. Further investigation is warranted to determine the cause of tachycardia, including rhythm assessment and consideration of potential contributing factor",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated HR observation is factual; suggestion to investigate is a reasonable clinical prompt without making a diagnosis."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "84.27\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 93.00 ms. Below normal range (shortened). May suggest pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 93\u202fms is below the normal 120\u2011200\u202fms range; interpretation as shortened and uncertain is consistent with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 735 ms. Within normal range. Reflects normal average NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 735\u202fms lies within the reference 600\u20111000\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 128 ms. Elevated. Suggests high heart rate variability, which can be a sign of good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 128\u202fms is above the typical resting range and may reflect ectopy; stating it indicates good autonomic function is not supported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 196 ms. Elevated. Indicates high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 196\u202fms far exceeds the normal 20\u201150\u202fms and likely reflects artifact/arrhythmia; claiming high parasympathetic activity is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbpm is within the reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.61 seconds. Within normal range. Indicates normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.61\u202fs is within physiological plausibility limits but no validated normal range exists; stating \u2018normal\u2019 is imprecise."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.89 seconds. Within normal range. Reflects normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.89\u202fs is physiologically plausible yet lacks a defined normal range; claim of \u2018normal\u2019 is vague."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm. Within normal range. Suggests normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm falls within the reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69. Within normal range. Indicates normal stiffness index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated normal range; stating it is \u2018within normal range\u2019 cannot be derived from data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.30. Within normal range. Reflects normal reflection index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Reflection index lacks a reference range; claim of normality is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 397.00 ms. Within normal range. Suggests normal systolic time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG systolic time has no reference range; asserting it is normal is not supported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened PR Interval**: The ECG_pr_interval_ms is shortened, which may suggest pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats the correct interpretation of a shortened PR interval."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **High Heart Rate Variability**: Elevated HRV_HRV_SDNN and HRV_HRV_RMSSD indicate good autonomic function and high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "High SDNN and RMSSD do not reliably indicate good autonomic function in critically ill patients; claim is unsupported and overreaches."
+  }
+ ]
+}

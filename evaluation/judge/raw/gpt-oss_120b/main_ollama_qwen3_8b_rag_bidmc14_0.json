@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc14|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc14",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.94 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 94.94\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111 ms. Slightly below reference range (120-200 ms). Short PR interval; may reflect delineation artifact or pre-excitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms range; short PR may be artifact or pre\u2011excitation as noted in knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 502.93 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 502.93\u202fms exceeds the 350\u2011450\u202fms range (prolonged), but recommending drug/electrolyte review is a clinical action beyond data."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 10.3 ms. Below reference range (\u226550 ms). Reduced overall HRV; associated with illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 10.3\u202fms is below \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 14.9 ms. Below reference range (20-50 ms). Reduced short-term (vagal) HRV; suggests reduced parasympathetic modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 14.9\u202fms is below the 20\u201150\u202fms range, reflecting reduced vagal HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.06%. Below reference range (\u22655%). Low pNN50; common in older adults or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.06\u202f% is below the \u22655\u202f% reference, consistent with low parasympathetic modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 431 ms. Within reference range (350-450 ms). Normal QT interval; interpret with caution due to rate dependency.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 431\u202fms lies within the 350\u2011450\u202fms range; statement correctly notes normality with rate\u2011dependency caveat."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.26 breaths/min. Within reference range (12-20 breaths/min). Normal resting respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.26\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 15.78 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate; no significant discordance with RESP rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 15.78\u202fbreaths/min is within range and close to RESP rate (difference <5), so no discordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 526 ms. Within reference range (150-250 ms). Normal pulse arrival time; suggests moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 526\u202fms exceeds the heuristic reference (150\u2011250\u202fms); claiming it is normal is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absent dicrotic notch; may reflect age, arterial stiffness, or vasoconstriction; non-specific finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch absent (False) is reported; interpretation as non\u2011specific aligns with knowledge base."
+  }
+ ]
+}

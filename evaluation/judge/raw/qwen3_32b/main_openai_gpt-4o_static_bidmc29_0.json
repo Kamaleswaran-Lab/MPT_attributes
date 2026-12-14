@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 90.36 bpm, within typical resting range (~60-100 bpm). Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 90.36 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 160 ms, slightly prolonged compared to typical (~100-150 ms). May suggest delayed atrial contraction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 160 ms, which is slightly prolonged compared to the reference range of 100-150 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 333 ms, within typical range (~250-350 ms). Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 333 ms, which is within the reference range of 250-350 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 47 ms, shortened compared to typical (~80-120 ms). May indicate abnormal atrial conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 47 ms, which is shortened compared to the reference range of 80-120 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 439.45 ms, within typical range (~350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 439.45 ms, which is within the reference range of 350-450 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 96.8 ms, above typical (>50 ms). Indicates good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 96.8 ms, which is above the reference range of >=50 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 147 ms, elevated compared to typical (~20-50 ms). Suggests high short-term vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 147 ms, which is elevated compared to the reference range of 20-50 ms. However, the interpretation of 'high short-term vagal activity' is not supported, as high RMSSD in critically ill patients often reflects ectopy or artifact, not high vagal tone."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.10 breaths/min, within typical resting range (~12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 19.10 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 19.63 breaths/min, consistent with RESP_resp_rate_Bpm. Confirms normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 19.63 breaths/min, which is consistent with RESP_resp_rate_Bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 90.36 bpm, consistent with ECG_HR_bpm. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.36 bpm, which is consistent with ECG_HR_bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.81, no typical range provided. Interpretation uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range, and the interpretation of 'interpretation uncertain' is correct."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 506 ms, prolonged compared to typical (~150-250 ms). Suggests more compliant arteries (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 506 ms, which is prolonged compared to the reference range of 150-250 ms. However, the interpretation of 'suggests more compliant arteries' is not supported, as absolute PAT is affected by device delays and should not be interpreted as a direct measure of arterial compliance."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Rhythm**: Both ECG and PPG heart rates are within normal ranges, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight is supported by the data: both ECG and PPG heart rates are within normal ranges."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Suggests increased arterial compliance, but clinical significance is uncertain without additional context.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight is partially correct but overstates the clinical significance of prolonged pulse arrival time. The interpretation of 'suggests increased arterial compliance' is not supported, as absolute PAT is affected by device delays and should not be interpreted as a direct measure of arterial compl"
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Good Autonomic Variability**: Elevated HRV metrics indicate healthy autonomic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight is not supported. While HRV metrics are elevated, the interpretation of 'healthy autonomic function' is not valid in critically ill patients, as high HRV in this context often reflects ectopy or artifact, not healthy vagal tone."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the adult resting range (60\u2011100) and within plausibility limits, so \u201ctachycardia\u201d is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 201.00 ms. Below range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 201\u202fms is below the reference range (350\u2011450\u202fms); note about rate\u2011dependence and using QTc aligns with knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP_resp_rate_Bpm = 18.32\u202fbpm lies within the normal range (12\u201120); the bullet incorrectly labels it \u201cabove range\u201d and implies pathology."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 bpm. Above range. High surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_edr_rate_Bpm = 18.55\u202fbpm is within the normal respiratory\u2011rate range (12\u201120); calling it \u201cabove range\u201d and a \u201chigh surrogate respiratory rate\u201d is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 114.72 bpm. Above range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR = 114.72\u202fbpm exceeds the resting reference (60\u2011100) and is within plausibility limits, so \u201cfast peripheral pulse rate\u201d is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: unreliable measurement (outside physiological plausibility limits). Must not be interpreted clinically.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP value is missing (nan); the statement that it is outside physiological plausibility cannot be verified from the data."
+  }
+ ]
+}

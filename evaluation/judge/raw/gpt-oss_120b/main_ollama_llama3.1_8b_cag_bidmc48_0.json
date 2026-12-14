@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the 60\u2011100\u202fbpm reference range and within plausibility limits, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 338\u202fms is below the 350\u2011450\u202fms reference; note about rate dependence and using QTc is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 402.44 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 402.44\u202fms lies within the 350\u2011450\u202fms reference range, not above it; stating it is prolonged and urging drug/electrolyte review is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.76 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.76\u202fbpm falls within the 12\u201120\u202fbpm reference range, not below it."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.55\u202fbpm is within the normal 12\u201120\u202fbpm range; labeling it as below range is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported (no data).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate is not present in the data; stating it is not reported is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (below plausibility limit). Values outside are unreliable measurements and must not be interpreted.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ABP systolic pressure is missing (nan); cannot claim it is below plausibility limits or unreliable without a value."
+  }
+ ]
+}

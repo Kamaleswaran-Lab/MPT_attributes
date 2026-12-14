@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|kag|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "kag",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. Above reference range. Fast ventricular rate; consider tachycardia causes .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the 60\u2011100\u202fbpm reference and within plausibility limits; description of tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 128.00 ms. Within reference range. Normal PR interval .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 128\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.00 ms. Below reference range. Indicates reduced overall autonomic variability .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is below the \u226550\u202fms reference, indicating reduced overall variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.78 ms. Below reference range. Suggests reduced parasympathetic modulation .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.78\u202fms is below the 20\u201150\u202fms reference, consistent with reduced parasympathetic modulation."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.0639 ratio. Below reference range. Relative predominance of HF power .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.0639 is below the 0.5\u20113.0 reference, indicating relative HF predominance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0 %. Below reference range. Reduced vagal modulation .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0\u202f% is below the \u22655\u202f% reference, reflecting reduced vagal modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 42.00 ms. Unreliable measurement (outside plausibility limits; not interpreted) .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 42\u202fms lies outside plausibility limits (50\u2011400\u202fms); flagged as unreliable."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 96.00 ms. Unreliable measurement (outside plausibility limits; not interpreted) .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 96\u202fms is below plausibility limits (100\u2011600\u202fms); correctly marked unreliable."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 249.16 ms. Unreliable measurement (outside plausibility limits; not interpreted) .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 249.16\u202fms is below plausibility limit of 250\u202fms; appropriately flagged as unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 breaths/min. Within reference range. Normal respiratory rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbreaths/min is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 breaths/min. Within reference range. Normal respiratory rate estimate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.55\u202fbreaths/min falls within the 12\u201120\u202fbpm reference."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 114.72 bpm. Above reference range. Elevated pulse rate .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 114.72\u202fbpm exceeds the 60\u2011100\u202fbpm reference but is plausible; description of elevation is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 315.00 ms. Above reference range. Long pulse arrival time; interpret with caution .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms is above the 150\u2011250\u202fms heuristic range yet within plausibility limits; caution noted appropriately."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia and Reduced HRV**: Elevated heart rate with globally reduced heart rate variability, indicating potential illness severity .",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combines tachycardia with globally low HRV (SDNN & RMSSD), matching knowledge\u2011base rule for illness severity without making a diagnosis."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate Concordance**: Consistent respiratory rate estimates from both RESP and ECG, supporting reliable measurement . ```",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP and ECG\u2011derived rates differ by <2\u202fbreaths/min, satisfying concordance rule; statement of reliability is justified."
+  }
+ ]
+}

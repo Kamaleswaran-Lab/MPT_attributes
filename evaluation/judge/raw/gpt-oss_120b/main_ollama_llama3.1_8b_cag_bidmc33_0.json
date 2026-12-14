@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=84.27 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.27\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=146.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "146\u202fms lies inside the 100\u2011150\u202fms reference; bullet incorrectly states it is above the range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=355.00 ms. Below reference range (250-350 ms). Shortened ventricular systole phase.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "355\u202fms exceeds the upper limit (350\u202fms); bullet wrongly calls it shortened and below range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=36.00 ms. Below reference range (80-120 ms). Short P-wave duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "36\u202fms is below physiological plausibility limits (40\u2011200\u202fms); interpretation as a short P\u2011wave is not justified."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=145.00 ms. Within reference range (160-200 ms). Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "145\u202fms is below the T\u2011duration reference (160\u2011200\u202fms); bullet incorrectly claims it is normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=93.00 ms. Below reference range (120-200 ms). Short PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "93\u202fms is below the PR interval reference (120\u2011200\u202fms) and correctly described as short."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=305.00 ms. Above reference range (300-400 ms). Prolonged ST interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "305\u202fms falls within the ST interval reference (300\u2011400\u202fms); bullet incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: median=23.63 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "23.63\u202fbpm exceeds the ECG\u2011derived respiratory rate reference (12\u201120\u202fbpm); bullet wrongly says it is normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=13.23 bpm. Below reference range (12-20 breaths/min). Low respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "13.23\u202fbpm lies within the RESP respiratory rate reference (12\u201120\u202fbpm); bullet incorrectly calls it low."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=23.63 bpm. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Same error as bullet\u00a08 \u2013 value is above reference but described as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=86.08 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "86.08\u202fbpm is within the pulse\u2011rate reference (60\u2011100\u202fbpm)."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.69 a.u.. No validated reference range. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.30 ratio. No validated reference range. Uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_RI; bullet correctly notes uncertainty."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Elevated. Indicates tachycardia, which may suggest increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 110.09\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms normal range; labeling it prolonged with uncertain arrhythmia risk matches the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. Normal range. Reflects normal heart rate variability, indicating balanced autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms is above the \u226550\u202fms normal threshold, but asserting balanced autonomic function ignores the caveat that HRV requires sinus rhythm."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 148 ms. Elevated. Suggests high parasympathetic activity or potential measurement artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is well above the 20\u201150\u202fms reference; description of elevation and possible artifact aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.59 seconds. Normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.59\u202fs is within physiological plausibility limits; stating it as normal is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.58 seconds. Normal range. Suggests normal expiratory phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.58\u202fs is within plausibility limits; describing it as normal is reasonable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 110.29 bpm. Elevated. Consistent with tachycardia, may indicate increased sympathetic activity or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the 60\u2011100\u202fbpm reference and correctly labeled elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Normal range. Suggests normal pulse arrival time, indicating normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 446\u202fms is above the normal 150\u2011250\u202fms range; calling it normal is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia Observed**: Elevated ECG_HR_bpm and PPG_PR suggest increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and PPG PR are elevated, supporting the insight of tachycardia without making a diagnosis."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: ECG_qtc_interval_ms is prolonged, indicating potential arrhythmia risk (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc is prolonged; noting potential arrhythmia risk (uncertain) matches the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: RESP_resp_rate_Bpm, RESP_insp_time, and RESP_exp_time are within normal ranges, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate and timing values are within normal limits, justifying the statement of stable respiratory function."
+  }
+ ]
+}

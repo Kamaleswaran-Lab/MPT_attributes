@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 97.56 bpm, within typical range (~60-100 bpm). Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 133 ms, within typical range (~100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 133\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 293 ms, within typical range (~250-350 ms). Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the 250\u2011350\u202fms reference interval."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 41 ms, below typical range (~80-120 ms). \u26a0\ufe0f Shortened P wave duration, may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the 80\u2011120\u202fms range, but attributing it to atrial conduction issues is speculative; single\u2011lead P\u2011wave measurements are unreliable."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 92 ms, below typical range (~120-200 ms). \u26a0\ufe0f Shortened PR interval, potential pre-excitation syndrome.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PR interval 92\u202fms is short (<120\u202fms), but labeling it as a pre\u2011excitation syndrome is a diagnostic suggestion beyond the data."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 89.1 ms, above typical (>50 ms). Indicates good autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.1\u202fms exceeds the \u226550\u202fms reference, indicating relatively good autonomic variability."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Median SBP 117.25 mmHg, DBP 62.17 mmHg, within typical ranges. Normal blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117\u202fmmHg and DBP 62\u202fmmHg lie within adult resting ranges (90\u2011140 / 60\u201190\u202fmmHg)."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 22.60 breaths/min, above typical resting range (~12-20 bpm). \u26a0\ufe0f Tachypnea, may indicate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbreaths/min is above the 12\u201120\u202fbpm reference, correctly flagged as tachypnea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.03 bpm, within typical range (~12-20 bpm). Normal respiratory rate estimation from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.03\u202fbpm falls within the 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 97.64 bpm, consistent with ECG heart rate. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm matches ECG HR (difference <5\u202fbpm), indicating normal pulse rate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.20, no typical range provided (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for PPG_SI; the bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 453 ms, above typical range (~150-250 ms). \u26a0\ufe0f Prolonged pulse arrival time, suggests increased arterial compliance or potential vascular issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms is well above the 150\u2011250\u202fms heuristic; longer PAT suggests greater arterial compliance, not vascular pathology as stated."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened PR Interval**: Potential pre-excitation syndrome, warrants further investigation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Short PR interval is factual, but suggesting a pre\u2011excitation syndrome is a diagnostic claim beyond the measurement."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnea**: Elevated respiratory rate, consider evaluating for respiratory distress or underlying conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Tachypnea flag is appropriate; recommendation to evaluate is reasonable without overreaching."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Blood Pressure and Heart Rate**: Cardiovascular parameters are within normal ranges, indicating stable hemodynamics.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both blood pressure and heart rate are within normal resting ranges, supporting the statement of stable hemodynamics."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=81.19 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 81.19\u202fbpm falls within the adult resting reference range (60\u2011100\u202fbpm) and is correctly described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=416.00 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 416\u202fms is within the reference range (350\u2011450\u202fms); the bullet incorrectly labels it as prolonged (>450\u202fms)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=489.73 (uncertain) - prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the reference upper limit (450\u202fms), so describing it as prolonged and a potential arrhythmia risk is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=144 (uncertain) - lower values may indicate reduced autonomic variability + Clinical significance: potential concern for decreased heart rate variability",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 144\u202fms is well above the lower reference limit (\u226550\u202fms); the bullet\u2019s generic note about low values is correct, but stating a concern for decreased HRV is inaccurate for this high value."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=121.18 (uncertain) - elevated (>140 mmHg) + Clinical significance: potential risk of hypertension",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 121.18\u202fmmHg lies within the normal range (90\u2011140\u202fmmHg); labeling it as elevated (>140\u202fmmHg) is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=13.99 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.99\u202fbreaths/min is within the adult resting range (12\u201120) and correctly described as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.95 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.95\u202fs falls inside plausibility limits (0.3\u201110\u202fs); stating it is typical is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=80.00 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80\u202fbpm is within the reference range (60\u2011100\u202fbpm) and correctly described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.21 (uncertain) - higher values often seen in better peripheral perfusion + Clinical significance: potential concern for decreased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The knowledge base provides no validated reference range for PPG stiffness index; claims about higher values indicating better perfusion or decreased arterial stiffness are not supported."
+  }
+ ]
+}

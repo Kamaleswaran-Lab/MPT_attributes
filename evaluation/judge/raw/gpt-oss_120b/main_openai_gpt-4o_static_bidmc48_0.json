@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 101.69 bpm. Elevated above typical resting range (60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the resting reference 60\u2011100\u202fbpm and within plausibility limits, indicating tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 402.44 ms. Within typical range (350-450 ms). \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 402.44\u202fms falls inside the reference range 350\u2011450\u202fms; normal QTc."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 80.8 ms. Above typical threshold (>50 ms). \u2705 Suggests healthy autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms threshold for healthy variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 99.3 ms. Elevated compared to typical (20-50 ms). \u26a0\ufe0f Indicates high short-term vagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 99.3\u202fms is above the typical 20\u201150\u202fms range, but the knowledge base cautions that high values may reflect ectopy rather than true vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 1.8%. Below typical range for young adults (20-30%). \u26a0\ufe0f Suggests reduced parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reference for pNN50 was misquoted (20\u201130\u202f% for young adults); the correct reference is \u22655\u202f%. The statement about reduced parasympathetic activity is plausible, but the cited range is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 17.55 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbreaths/min lies within the resting reference 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.76 breaths/min. Consistent with RESP_resp_rate_Bpm. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.76\u202fbreaths/min matches RESP rate and is within the normal 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 101.69 bpm. Matches ECG_HR_bpm, confirming tachycardia. \u26a0\ufe0f Elevated pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm mirrors ECG HR and exceeds the resting reference, confirming tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 4.17. Elevated, suggesting increased arterial stiffness. \u26a0\ufe0f Indicates potential vascular health concern.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range; labeling it \u2018elevated\u2019 and linking it to stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 463.00 ms. Longer than typical (150-250 ms). \u26a0\ufe0f Suggests more compliant arteries, but context-dependent (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 463\u202fms exceeds the heuristic 150\u2011250\u202fms range, suggesting longer transit (more compliant arteries) but the statement notes uncertainty, matching the guidance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart and pulse rates suggest increased cardiovascular demand or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated heart and pulse rates logically imply increased cardiovascular demand; this is a factual insight."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Parasympathetic Activity**: Low HRV_HRV_pNN50 indicates potential autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low pNN50 (1.8\u202f%) aligns with the knowledge base indicating reduced parasympathetic modulation."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Elevated PPG_SI may indicate vascular health issues; further evaluation recommended.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Claims of increased arterial stiffness based on PPG_SI are unsupported (no reference range) and adds a clinical recommendation, exceeding the scope of the data."
+  }
+ ]
+}

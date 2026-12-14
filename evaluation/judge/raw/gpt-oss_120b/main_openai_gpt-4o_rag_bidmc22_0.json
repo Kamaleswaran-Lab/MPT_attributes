@@ -1,0 +1,179 @@
+{
+ "key": "main|openai:gpt-4o|rag|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "rag",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.19\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 132.00 ms. Within reference range. Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 132\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 371.00 ms. Above reference range. Prolonged ventricular systole phase, may indicate QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 371\u202fms exceeds the 250\u2011350\u202fms reference, indicating prolongation."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 96.00 ms. Within reference range. Normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 96\u202fms is within the 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 141.00 ms. Within reference range. Normal atrioventricular conduction time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 141\u202fms lies in the 120\u2011200\u202fms normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 414.00 ms. Within reference range. Normal QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 414\u202fms is within the 350\u2011450\u202fms reference."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 459.07 ms. Above reference range. Prolonged QTc, increased risk of torsade de pointes (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 459.07\u202fms exceeds the 350\u2011450\u202fms range; prolonged QTc can increase torsade risk (uncertain)."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 736 ms. Within reference range. Normal mean NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 736\u202fms is within the 600\u20111000\u202fms reference."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 27.4 ms. Below reference range. Reduced overall heart rate variability, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 27.4\u202fms is below the \u226550\u202fms guideline, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 15.1 ms. Below reference range. Reduced short-term vagal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 15.1\u202fms is below the 20\u201150\u202fms range, reflecting reduced short\u2011term vagal HRV."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 breaths/min. Above reference range. High surrogate respiratory rate (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.83\u202fbreaths/min is just above the 12\u201120\u202frange; described as high surrogate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.28 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.28\u202fbreaths/min lies within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.97 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.97\u202fbpm is inside the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 487.00 ms. Above physiological plausibility limits. Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 487\u202fms is within plausibility limits (80\u2011600\u202fms); stating it is above limits is incorrect and overstates unreliability."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 129.02 mmHg. Within reference range. Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129.02\u202fmmHg falls in the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 51.72 mmHg. Below reference range. Low diastolic blood pressure, may suggest vasodilation or aortic run-off.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 51.72\u202fmmHg is below the 60\u201190\u202fmmHg range; interpretation as possible vasodilation is appropriate."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 77.51 mmHg. Within reference range. Normal mean arterial pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 77.51\u202fmmHg lies within the 70\u2011105\u202fmmHg normal range."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 77.35 mmHg. Above reference range. Wide pulse pressure, common with arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 77.35\u202fmmHg exceeds the 30\u201150\u202fmmHg reference but is physiologically plausible; explanation fits knowledge base."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The QTc interval is prolonged at 459.07 ms, which may increase the risk of torsade de pointes (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates QTc prolongation risk consistent with bullet\u00a07 and knowledge base."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Heart Rate Variability**: Both SDNN and RMSSD are below reference ranges, indicating reduced autonomic variability and potential illness severity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and RMSSD are below their reference ranges, indicating reduced HRV and possible illness severity."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Wide Pulse Pressure**: The pulse pressure is wide at 77.35 mmHg, which may indicate arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Wide pulse pressure interpretation matches the data and knowledge base."
+  }
+ ]
+}

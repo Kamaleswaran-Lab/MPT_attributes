@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc41|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc41",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 81.19\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 98.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 98\u202fms is below the 120\u2011200\u202fms range; short PR can indicate pre\u2011excitation or artifact per knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 489.73 ms. Above reference range (350-450 ms). Prolonged QTc; increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 489.73\u202fms exceeds the 350\u2011450\u202fms heuristic range and is correctly flagged as prolonged with a recommendation to review drugs/electrolytes."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 121.18 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 121.18\u202fmmHg lies within the 90\u2011140\u202fmmHg reference; described as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 37.44 mmHg. Below reference range (60-90 mmHg). Low diastolic blood pressure; may suggest vasodilation or compromised coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 37.44\u202fmmHg is below the 60\u201190\u202fmmHg range; low DBP interpretation matches knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 63.03 mmHg. Below reference range (70-105 mmHg). Low mean arterial pressure; may indicate inadequate organ perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 63.03\u202fmmHg is below the 70\u2011105\u202fmmHg range and correctly linked to possible inadequate perfusion."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 86.70 mmHg. Above reference range (30-50 mmHg). Wide pulse pressure; may reflect arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 86.70\u202fmmHg exceeds the 30\u201150\u202fmmHg range; wide PP interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.99 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea; consider sedation, opioids, or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 13.99\u202fbreaths/min is within the 12\u201120\u202frange, not below; labeling as bradypnoea is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 48.68 breaths/min. Below reference range (12-20 breaths/min). Bradypnoea (ECG-derived); may indicate respiratory depression or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 48.68\u202fbreaths/min is far above the 12\u201120\u202frange; bullet incorrectly states it is below and suggests bradypnoea."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.00 bpm. Below reference range (60-100 bpm). Low peripheral pulse rate; may suggest hypoperfusion or bradycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 80\u202fbpm falls within the 60\u2011100\u202fbpm range; describing it as below reference and implying hypoperfusion is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 508.00 ms. Above reference range (150-250 ms). Long pulse arrival time; may suggest slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 508\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of longer PAT is consistent with knowledge base caveats."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.29. No validated reference range. Descriptive; sensitive to vasomotor tone and probe site.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated reference; bullet correctly notes this and provides a descriptive comment."
+  }
+ ]
+}

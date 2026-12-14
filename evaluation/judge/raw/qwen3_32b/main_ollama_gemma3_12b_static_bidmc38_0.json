@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=80.54 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 80.54 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=176.00 ms (slightly prolonged vs. typical 100-150ms) \u26a0\ufe0f - Prolonged atrial systole may indicate diastolic dysfunction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 176.00 ms, which is prolonged compared to the reference range of 100-150 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=144.00 ms (shortened vs. typical 250-350ms) \u26a0\ufe0f - Shortened ventricular systole could suggest reduced contractility or altered cardiac cycle timing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 144.00 ms, which is shortened compared to the reference range of 250-350 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=230.42 ms (shortened vs. typical ~350-450 ms) \u2705 - QT interval is shortened, which may be related to medication effects or underlying conditions; requires further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 230.42 ms, which is within the reference range of 350-450 ms, not shortened."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=122 ms \u2705 - Overall HRV appears within a reasonable range, but limited data (n=1).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 122 ms, which is within the reference range of >=50 ms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=183 ms \u2705 - Short-term vagal activity is elevated, potentially indicating parasympathetic dominance; limited data.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 183 ms, which is above the reference range of 20-50 ms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.498 (within typical range ~0.5-3) \u2705 - Sympathovagal balance appears normal, but interpretation is context dependent and with limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_LFHF is 0.498, which is within the reference range of 0.5-3.0."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.83 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.83 bpm, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.13 (uncertain) \u2013 Arterial stiffness index value requires comparison to age and population norms for clinical significance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 2.13, which is correctly labeled as uncertain due to lack of validated reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=447.00 ms (prolonged vs. typical 150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests reduced arterial compliance, potentially indicating increased stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 447.00 ms, which is prolonged compared to the reference range of 150-250 ms."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 \u2013 Dicrotic notch present, a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is True, indicating a normal finding."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern:** The shortened ventricular systole and prolonged atrial systole warrant further investigation to assess cardiac function (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about shortened ventricular systole and prolonged atrial systole is valid, but the interpretation is labeled as uncertain, which is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern:** The prolonged pulse arrival time suggests arterial stiffness, which may be age-related or indicative of underlying vascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about prolonged pulse arrival time is valid, but the interpretation is labeled as uncertain, which is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal:** Heart rate and respiratory rate are within expected ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and respiratory rate are correctly labeled as normal."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation:** Repeat ECG and PPG measurements with a larger sample size to confirm findings and assess trends. Consider further cardiac evaluation if symptoms warrant it. **Note:** The limited data (n=1 for many HRV features) significantly restricts the reliability of these interpretations. ",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The recommendation to repeat measurements is reasonable, but the note about ABP values is correct as they are missing."
+  }
+ ]
+}

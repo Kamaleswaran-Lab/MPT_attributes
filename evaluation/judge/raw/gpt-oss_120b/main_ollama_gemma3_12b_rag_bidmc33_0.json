@@ -1,0 +1,211 @@
+{
+ "key": "main|ollama:gemma3:12b|rag|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "rag",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 84.27\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 146.00 ms. Within reference range (100-150 ms). Indicates a typical atrial systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "146\u202fms lies inside the atrial systole reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 355.00 ms. Within reference range (250-350 ms). Suggests a normal ventricular systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "355\u202fms exceeds the ventricular systole reference upper limit of 350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 36.00 ms. Below reference range (80-120 ms). This is an unreliable measurement and should not be interpreted due to being outside physiological plausibility limits (40-200ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "36\u202fms is below both the reference (80\u2011120\u202fms) and plausibility lower bound (40\u202fms), correctly flagged as unreliable."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 145.00 ms. Within plausible limits (50-400 ms), but no reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration is within plausible limits; no reference range exists, so descriptive wording is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 93.00 ms. Below reference range (120-200 ms). This is an unreliable measurement and should not be interpreted due to being outside physiological plausibility limits (60-400ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 93\u202fms is within physiological plausibility (60\u2011400\u202fms); labeling it outside plausibility is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 305.00 ms. Within plausible limits (100-600 ms), but no reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval is within plausible limits; no reference range required."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 159.00 ms. Within plausible limits (0-300 ms), but no reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment falls inside plausibility limits; description is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 735 ms. Within reference range (600-1000 ms). Corresponds to a heart rate of approximately 85 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 735\u202fms is within the reference 600\u20111000\u202fms and corresponds to ~85\u202fbpm."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 128 ms. Below reference range (>50 ms), suggesting reduced overall autonomic variability, which is associated with illness severity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 128\u202fms is above the \u226550\u202fms reference; stating it is below reference is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 196 ms. Within plausible limits (1-250ms), but no reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 196\u202fms lies within plausible limits; no reference range needed."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.471. Below the typical resting heuristic range (0.5-3.0). Suggests a relative predominance of high-frequency power, which may reflect respiratory influence or autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.471 is slightly below the heuristic 0.5\u20113.0 range, correctly interpreted."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 81.2 %. Above reference range (>5%). This is an unreliable measurement and should not be interpreted due to being outside physiological plausibility limits (0-100 %).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 81.2\u202f% is within physiological plausibility (0\u2011100\u202f%) and the statement that it is outside limits is wrong."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 breaths/min. Within reference range (12-20 breaths/min). Suggests a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbreaths/min falls inside reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 14,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.61 s. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no reference; descriptive only is appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.89 s. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; description is fine."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm. Within reference range (60-100 bpm). Suggests a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 a.u.. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; descriptive wording is correct."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.30. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index also lacks a reference; description is appropriate."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 397.00 ms. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference; descriptive only is suitable."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 297.00 ms. No reference range available; descriptive only.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a reference; description is fine."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. No reference range available; descriptive only.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time has a heuristic reference (150\u2011250\u202fms); stating no reference is inaccurate and the value 506\u202fms exceeds it."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: The low SDNN suggests reduced overall autonomic variability, which is associated with illness severity and warrants further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 128\u202fms is not low; claiming reduced HRV is unsupported."
+  },
+  {
+   "bullet": 23,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate & Respiratory Rate**: ECG heart rate and RESP respiratory rate are within their respective reference ranges, indicating a stable baseline.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG heart rate and RESP respiratory rate are within their respective reference ranges."
+  },
+  {
+   "bullet": 24,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable P Wave Duration & PR Interval Measurements:** The values for these features fall outside of physiological plausibility limits, suggesting potential measurement artifacts that should not be interpreted clinically.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is implausible, but PR interval is within plausibility; blanket statement of unreliability is only half correct."
+  }
+ ]
+}

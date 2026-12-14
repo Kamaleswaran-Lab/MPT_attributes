@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110 bpm. Above range (tachycardia). Possible fever, pain, hypovolaemia, sepsis or anaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110 bpm is above the reference range 60-100 and tachycardia description matches knowledge."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119 ms. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "119\u202fms lies within atrial systole phase reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 240 ms. Within range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "240\u202fms is below the ventricular systole reference 250\u2011350\u202fms; bullet incorrectly says within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66 ms. Within range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "66\u202fms is below P\u2011wave duration reference 80\u2011120\u202fms; bullet claims within range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 42 ms. Below range (short T-wave). Usually reflects delineation limits rather than disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "42\u202fms is below T\u2011wave duration plausibility limit (50\u2011400\u202fms) and reference 160\u2011200\u202fms; bullet notes short but does not flag implausibility."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99 ms. Within range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "99\u202fms is below PR interval reference 120\u2011200\u202fms; bullet says within range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 192 ms. Within range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "192\u202fms is below ST interval reference 300\u2011400\u202fms; bullet incorrectly states within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 134.5 ms. Within range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "134.5\u202fms exceeds ST segment reference 80\u2011120\u202fms; bullet says within range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 292 ms. Above range (prolonged QT). May accompany repolarisation abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below reference 350\u2011450\u202fms; bullet claims prolonged QT."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357 ms. Above range (prolonged QTc). Increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 357\u202fms falls within reference 350\u2011450\u202fms; bullet incorrectly labels it prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18 bpm. Within range (bradypnoea).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR rate 18\u202fbpm is within normal range 12\u201120\u202fbpm; bullet calls it bradypnoea, which implies below range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16 bpm. Within range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16\u202fbpm lies within reference 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109 bpm. Above range (elevated pulse rate). Fast peripheral pulse rate; may reflect increased cardiac output or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109\u202fbpm exceeds reference 60\u2011100\u202fbpm; interpretation is consistent with knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.48 a.u.. No reference range available; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for SI; bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.25 ratio. No reference range available; device-dependent arbitrary units.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated reference; bullet appropriately states device\u2011dependence."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449 ms. Above range (long pulse arrival time). Slower pulse-wave propagation and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 449\u202fms is above the heuristic range 150\u2011250\u202fms and within plausibility limits; interpretation matches knowledge."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with prolonged QTc**: Tachycardia combined with prolonged QTc suggests increased cardiorespiratory demand and possible haemodynamic instability. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged (357\u202fms) yet bullet claims prolonged QTc and suggests clinical actions, which is unsupported."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **ECG-PPG rate discordance**: ECG heart rate and PPG pulse rate differ by more than 10 bpm, suggesting an arrhythmia with pulse deficit or a detection artifact in one channel.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG HR 110\u202fbpm vs PPG PR 109\u202fbpm differ by only 1\u202fbpm, not >10\u202fbpm; discordance claim is false."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 89.42\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 375.29 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 375.29\u202fms is inside the normal heuristic range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 77.5 ms. Normal range is typically 50-150 ms. Indicates normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 77.5\u202fms meets the guideline that values \u226550\u202fms are considered normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 104 ms. Normal range is typically 20-50 ms. Elevated; suggests high parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is above the typical 20\u201150\u202fms range, but attributing it to high parasympathetic tone is not justified by the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 bpm. Normal range is 12-20 bpm. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.13\u202fbpm lies within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 seconds. No standard reference provided; appears typical for normal breathing cycle.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no formal reference; description as typical is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.65 seconds. No standard reference provided; appears typical for normal breathing cycle.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no formal reference; description as typical is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm. Within normal range. Consistent with normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.69\u202fbpm is within the normal range and matches ECG HR."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.39. No standard reference provided; typically used to assess arterial stiffness (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index value reported with appropriate caveat of uncertainty."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.39. No standard reference provided; typically used to assess vascular resistance (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value reported with appropriate caveat of uncertainty."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Parasympathetic Activity**: HRV_HRV_RMSSD is elevated, suggesting increased parasympathetic tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Elevated RMSSD does not reliably indicate increased parasympathetic activity in critically ill patients; the claim is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: ECG and RESP parameters are within normal ranges, indicating stable cardiovascular and respiratory health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Most parameters are within normal ranges, but stating overall stable health exceeds what can be concluded from the limited data."
+  }
+ ]
+}

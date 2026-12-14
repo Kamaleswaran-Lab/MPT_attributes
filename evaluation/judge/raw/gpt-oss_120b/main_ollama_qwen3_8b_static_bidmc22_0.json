@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=81.19 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "81.19\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=459.07 (elevated vs typical resting range) \u26a0\ufe0f (prolonged QTc may indicate risk for arrhythmias)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 459\u202fms exceeds the normal upper limit (\u2264450\u202fms) and the knowledge base notes prolonged QTc may increase arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=27.4 (low vs typical range) \u26a0\ufe0f (reduced HRV may indicate reduced autonomic variability)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 27.4\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: median=129.02 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129\u202fmmHg lies within the normal range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: median=77.35 (elevated vs typical range) \u26a0\ufe0f (increased pulse pressure may indicate stiff arteries or aortic regurgitation)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 77.35\u202fmmHg is above the typical 30\u201150\u202fmmHg range; interpretation as possible arterial stiffness aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.28 (elevated vs typical resting range) \u26a0\ufe0f (tachypnea may indicate respiratory distress or metabolic acidosis)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 18.28\u202fbpm is within the normal 12\u201120\u202fbpm range, yet bullet calls it elevated and suggests tachypnoea."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=20.83 (elevated vs typical range) \u26a0\ufe0f (discrepancy between ECG and respiratory rate may indicate artifact or misalignment)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 20.83\u202fbreaths/min is slightly above the typical 12\u201120\u202fbreaths/min range; labeling as elevated matches reference."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=487.00 (elevated vs typical range) \u26a0\ufe0f (prolonged pulse arrival time may indicate increased arterial stiffness)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 487\u202fms exceeds the heuristic 150\u2011250\u202fms range, but knowledge base cautions that absolute values are uncertain for stiffness assessment; the bullet\u2019s implication is tentative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=0.64 (normal vs typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI has no validated reference range; stating it is \u2018normal\u2019 cannot be derived from the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.21 (normal vs typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI also lacks a validated reference range; claiming it is \u2018normal\u2019 is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc** (459.07 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc finding and associated arrhythmia risk, consistent with knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=27.4 ms) may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates reduced HRV (low SDNN) and its implication, matching the reference information."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated pulse pressure** (77.35 mmHg) may indicate increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates elevated pulse pressure and possible arterial stiffness, which aligns with the knowledge base."
+  }
+ ]
+}

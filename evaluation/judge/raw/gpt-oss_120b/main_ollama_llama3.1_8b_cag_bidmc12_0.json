@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 106.00 ms. Below range (shortened atrial systole phase). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms lies inside the 100\u2011150\u202fms reference range; it is not below range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Below range (shortened ventricular systole phase). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 211\u202fms is below the 250\u2011350\u202fms reference range, correctly described as shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below range (short P-wave duration). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the 80\u2011120\u202fms reference range, correctly noted as short."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below range (short T-wave duration). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms falls outside physiological plausibility limits (50\u2011400\u202fms); it should be flagged unreliable rather than interpreted as short."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Below range (short PR interval). Uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is below the 120\u2011200\u202fms reference range, correctly described as short."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 174.00 ms. Above range (long ST interval). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 174\u202fms is below (not above) the 300\u2011400\u202fms reference range; the bullet misstates direction."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 bpm. Below range (bradypnoea). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.37\u202fbpm is slightly above the 12\u201120\u202fbpm range, not below."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 bpm. Below range (bradypnoea). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 18.37\u202fbpm lies within the 12\u201120\u202fbpm reference range, not below it."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 bpm. Below range (bradypnoea). Uncertain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Same ECG\u2011derived respiratory rate error as bullet\u00a08; it is above, not below, the normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The report correctly notes that PPG\u2011derived respiratory rate was not reported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (below plausibility limit).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic pressure is missing (nan); the bullet cannot claim it is below plausibility limits."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unreliable measurement (below plausibility limit).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP diastolic pressure is missing (nan); the bullet cannot assert unreliability due to low value."
+  }
+ ]
+}

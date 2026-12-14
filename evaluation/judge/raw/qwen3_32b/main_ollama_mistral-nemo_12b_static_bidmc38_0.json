@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=80.54 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=80.54 bpm is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): median=208 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms median=208 ms is well below the reference range of 350-450 ms, so it is not prolonged. The interpretation is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=230.42 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=230.42 ms is well below the reference range of 350-450 ms, so it is not prolonged. The interpretation is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=122 ms, n=1; typical value >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=122 ms is well above the reference range of >=50 ms, indicating normal HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=16.83 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=16.83 breaths/min is within the reference range of 12-20 breaths/min, but near the upper limit, so 'borderline tachypnea' is a reasonable description."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time ratio (RESP_insp_time/RESP_exp_time): median=1.44; typical value ~1 indicates balanced breathing. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The inspiratory/expiratory time ratio is 1.44, which is close to the typical value of ~1, indicating balanced breathing."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=80.54 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=80.54 bpm matches ECG_HR_bpm median=80.54 bpm, indicating normal agreement."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=2.13; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated vs typical resting range.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_SI median=2.13 is not compared to a valid reference range. The knowledge base states that PPG_SI has no validated reference range, so the claim of 'elevated vs typical resting range' is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=447 ms; typical range: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=447 ms is well above the reference range of 150-250 ms, so it is not 'prolonged' but 'significantly prolonged'."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Prolonged QT interval and corrected QT interval may indicate risk of arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The claim of 'prolonged QT interval and corrected QT interval' is incorrect based on the data. Both values are well below the reference range, so the concern is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Recommendation**: Monitor ECG continuously for any rhythm abnormalities, especially during stress or exercise. **\ud83d\udccc Consider cardiac consultation.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The recommendation to 'monitor ECG continuously' and 'consider cardiac consultation' is an overreach. The data do not justify these specific clinical actions."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Heart rate variability within normal range suggests preserved autonomic function. **Uncertainty Note**: Some features have limited data points (n=1), which may affect the precision of the reported median values and ranges.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about HRV being within normal range is supported. However, the note about 'limited data points (n=1)' is imprecise, as it refers to HRV_HRV_SDNN but not all features. Also, the uncertainty note is reasonable but could be more specific."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc09|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc09",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 76.82 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.82\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 526.47 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 526.47\u202fms exceeds the 350\u2011450\u202fms normal range; labeling it prolonged and noting uncertain arrhythmia risk matches the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 28.1 ms. Low. Indicates reduced heart rate variability, which may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.273. Low. Suggests parasympathetic dominance or reduced sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.273 is below the 0.5\u20113.0 range; interpretation as relative parasympathetic dominance aligns with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.97 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.97\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.53 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for inspiratory time; claiming it is \u2018within normal range\u2019 cannot be verified."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.73 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.73\u202fbpm lies within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.08. Within normal range. Suggests normal stiffness index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The stiffness index has no validated normal range; stating it is \u2018within normal range\u2019 is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 167.89 mmHg. Elevated. Indicates hypertension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 167.89\u202fmmHg exceeds the 90\u2011140\u202fmmHg reference, correctly described as elevated/hypertensive."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 67.63 mmHg. Within normal range. Suggests normal diastolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 67.63\u202fmmHg is within the 60\u201190\u202fmmHg normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 101.04 mmHg. Elevated. Suggests increased mean arterial pressure, which may indicate cardiovascular strain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 101.04\u202fmmHg falls inside the 70\u2011105\u202fmmHg reference; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged, which may indicate a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats the QTc finding; prolonged QTc and uncertain arrhythmia risk are consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypertension**: Elevated ABP_SBP and ABP_MAP suggest hypertension, which requires monitoring and potential intervention.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "While SBP is elevated, MAP is not; stating both indicate hypertension is inaccurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate**: ECG_HR_bpm and RESP_resp_rate_Bpm are within normal ranges, indicating stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both heart rate and respiratory rate are within their respective normal ranges."
+  }
+ ]
+}

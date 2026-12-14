@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Within reference range (120-200 ms). Slightly shortened PR interval, possibly a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the stated reference range (120\u2011200\u202fms); claim of being within range is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above reference range (350-450 ms). Prolonged QT interval; assess QTc for clinical interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 479\u202fms exceeds the 350\u2011450\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Within reference range (90-140 mmHg). Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 109.40\u202fmmHg lies within 90\u2011140\u202fmmHg normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below reference range (60-90 mmHg). Low diastolic blood pressure, possibly indicating vasodilation or compromised coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; comment on possible vasodilation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Within reference range (70-105 mmHg). Slightly below ICU perfusion target (65 mmHg), warranting clinical review.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 68.80\u202fmmHg is below the reference lower limit (70\u202fmmHg) yet described as within range; also it is above the ICU target of 65\u202fmmHg, so \u201cslightly below target\u201d is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Above reference range (30-50 mmHg). Wide pulse pressure, possibly due to arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.68\u202fmmHg exceeds the 30\u201150\u202fmmHg range; description is consistent."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min falls within 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 breaths/min. Within reference range (12-20 breaths/min). Concordant with RESP-derived rate, suggesting reliable respiratory estimate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.47\u202fbreaths/min is slightly above the 12\u201120\u202frange; claim of being within range is inaccurate, though concordance statement is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. No data to assess.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG-derived respiratory rate was provided; statement correctly reflects missing data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Within reference range (150-250 ms). Slightly prolonged pulse arrival time, possibly indicating slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms is far above the 150\u2011250\u202fms heuristic range; claim of being within range is wrong."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.31 a.u. No validated reference range. Descriptive only; higher values loosely suggest stiffer arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; description as descriptive only is appropriate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.09 ratio. No validated reference range. Descriptive only; reflects wave reflection and peripheral vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI has no validated range; statement is factual and non\u2011diagnostic."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch detected, suggesting normal arterial wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is factual, but inferring \u2018normal arterial wave propagation\u2019 adds an interpretive claim not directly supported by the data alone."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: ECG_qt_interval_ms 479.00 ms (above reference range). Prolonged QT may indicate risk of torsade de pointes; QTc should be assessed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates QT prolongation; consistent with bullet\u202f3 and knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm 19.96 breaths/min (within reference range). Concordant with ECG-derived rate, suggesting reliable estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within range and concordant between channels as described."
+  }
+ ]
+}

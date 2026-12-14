@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90.36 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The value of 90.36 bpm is above the reference range of 60-100 bpm for ECG_HR_bpm. The bullet incorrectly states it is 'within typical resting range' and labels it as 'normal heart rate', which is misleading. The correct interpretation is that it is elevated (tachycardia)."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=439.45 (uncertain) - slightly prolonged (>450 ms) + Clinical significance: potential risk of arrhythmia or cardiac conduction delay",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The value of 439.45 ms is below the reference range of 350-450 ms for ECG_qtc_interval_ms. The bullet incorrectly states it is 'slightly prolonged (>450 ms)', which is factually incorrect. The correct interpretation is that it is within the reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=96.8 (uncertain) - within typical range (>50 ms often seen in healthy adults) + Clinical significance: normal heart rate variability",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value of 96.8 ms is within the reference range of >=50 ms for HRV_HRV_SDNN. The bullet correctly states it is within the typical range and labels it as 'normal heart rate variability'."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: uncertain blood pressure reading",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value is 'nan', indicating missing data. The bullet correctly states it is 'uncertain' and that the clinical significance is 'uncertain blood pressure reading'."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.10 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value of 19.10 breaths/min is within the reference range of 12-20 breaths/min for RESP_resp_rate_Bpm. The bullet correctly states it is within the typical resting range and labels it as 'normal respiratory rate'."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.62 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The reference knowledge base does not provide a validated reference range for RESP_insp_time. The bullet incorrectly states it is 'within typical range' without a basis in the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=90.36 (uncertain) - matches ECG_HR_bpm, within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The value of 90.36 bpm matches ECG_HR_bpm and is within the reference range of 60-100 bpm for PPG_PR. The bullet correctly states it is within the typical resting range and labels it as 'normal pulse rate'."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.81 (uncertain) - slightly elevated (>1) + Clinical significance: potential increased arterial stiffness",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The reference knowledge base does not provide a validated reference range for PPG_SI. The bullet incorrectly states it is 'slightly elevated (>1)' without a basis in the knowledge base."
+  }
+ ]
+}

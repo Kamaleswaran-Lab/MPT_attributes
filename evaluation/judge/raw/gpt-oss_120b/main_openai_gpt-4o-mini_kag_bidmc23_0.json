@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o-mini|kag|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "kag",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 62.18\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 111.51 mmHg. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 111.51\u202fmmHg is within the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 49.23 mmHg. Below reference range. Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 49.23\u202fmmHg is below the 60\u201190\u202fmmHg range; the suggested mechanisms match the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 69.57 mmHg. Below reference range. MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 69.57\u202fmmHg is just below the 70\u2011105\u202fmmHg reference range; the statement about the 65\u202fmmHg ICU threshold is a general comment."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_CO**: 3.80 L/min. Below reference range. Low surrogate value; trend-only indicator of reduced flow.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CO 3.80\u202fL/min is below the 4\u20118\u202fL/min reference range; interpretation aligns with KB."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 434.00 ms. Above reference range. Long electrical systole; parallels QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 434\u202fms exceeds the 250\u2011350\u202fms range and the link to QT prolongation is in the KB."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 405.00 ms. Above reference range. Long ST interval; contributes to QT prolongation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 405\u202fms is above the 300\u2011400\u202fms reference; interpretation matches KB."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 241.00 ms. Above reference range. Long ST segment; may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 241\u202fms exceeds the 80\u2011120\u202fms range; explanation fits KB."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 474.50 ms. Above reference range. Long QT; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 474.5\u202fms is above the 350\u2011450\u202fms reference; statement correct."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Above reference range. Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 480.1\u202fms exceeds the 350\u2011450\u202fms range; note about >500\u202fms being high risk is accurate and does not overstate risk for this value."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 breaths/min. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbreaths/min lies within the 12\u201120\u202frange."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm. Within reference range. Within the adult resting reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 62.11\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 486.00 ms. Above reference range. Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation aligns with KB."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic and Mean Arterial Pressure**: ABP_DBP is 49.23 mmHg and ABP_MAP is 69.57 mmHg, indicating potential inadequate organ perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "DBP is low but MAP (69.57\u202fmmHg) is above the 65\u202fmmHg perfusion threshold; stating \u2018potential inadequate organ perfusion\u2019 overreaches the data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: ECG_qtc_interval_ms is 480.10 ms, increasing the risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc prolongation (480\u202fms) does increase torsade risk; recommendation to review drugs/electrolytes follows KB guidance."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Blood Pressure**: ECG_HR_bpm is 62.18 bpm and ABP_SBP is 111.51 mmHg, both within reference ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR and SBP are within their respective reference ranges as reported."
+  }
+ ]
+}

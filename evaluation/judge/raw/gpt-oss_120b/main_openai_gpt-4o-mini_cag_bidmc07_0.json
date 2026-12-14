@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|cag|bidmc07|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "cag",
+ "record": "bidmc07",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.09 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.09\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 151.00 ms. Above reference range (100-150 ms). Suggests prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 151\u202fms is just above the 100\u2011150\u202fms heuristic range; interpretation of prolonged phase is consistent with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 288.00 ms. Within reference range (250-350 ms). Reflects a normal ventricular systolic phase duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 288\u202fms falls within the 250\u2011350\u202fms reference range and is described as normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 82.00 ms. Below reference range (80-120 ms). Indicates a short P-wave duration, likely a delineation artifact (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 82\u202fms is inside the 80\u2011120\u202fms range, not below it as stated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 126.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely reflecting delineation limits rather than disease (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 126\u202fms is below the 160\u2011200\u202fms reference; wording about delineation limits matches knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 114.00 ms. Below reference range (120-200 ms). Indicates a short PR interval, which can suggest pre-excitation or be a delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 114\u202fms is below the 120\u2011200\u202fms range; short PR interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 422.00 ms. Within reference range (350-450 ms). Reflects a normal QT interval duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 422\u202fms lies within the 350\u2011450\u202fms reference and is correctly called normal."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above reference range (350-450 ms). Indicates a prolonged QTc, which may increase the risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms exceeds the 350\u2011450\u202fms range; labeling it prolonged and noting torsade risk follows the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 20.07 breaths/min. Above reference range (12-20 breaths/min). Indicates tachypnoea, which may suggest increased respiratory demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 20.07\u202fbreaths/min is just above the upper limit of 12\u201120; described as tachypnoea correctly."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.96 bpm. Within reference range (60-100 bpm). Indicates a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 89.96\u202fbpm is within the 60\u2011100\u202fbpm range and noted as normal."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 444.00 ms. Above reference range (150-250 ms). Suggests a long pulse arrival time, indicating slower pulse-wave propagation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 444\u202fms exceeds the 150\u2011250\u202fms heuristic; interpretation of slower propagation (uncertain) matches knowledge."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch detected, which is indicative of normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is reported, but stating it indicates normal arterial function overstates the evidence; presence is not definitively normal."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: QTc exceeds 480 ms, indicating a potential risk for torsade de pointes; review medications and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc >480\u202fms is flagged as potential torsade risk; consistent with guidance that prolonged QTc warrants review."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnoea**: Respiratory rate is elevated, suggesting increased cardiorespiratory demand; warrants clinical review.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate is correctly identified as tachypnoea and a trigger for clinical review."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole**: Atrial systole phase is prolonged, which may indicate delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase may suggest delayed AV conduction; aligns with knowledge base."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc31|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=84.03 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 84.03\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Atrial systole phase (ECG_atrialSys_phase): median=170.00 ms; typical: ~100-150 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 170\u202fms exceeds the 100\u2011150\u202fms heuristic range, correctly described as increased."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Ventricular systole phase (ECG_ventSys_phase): median=301.00 ms; typical: ~250-350 ms. **\u26a0\ufe0f Increased.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 301\u202fms lies within the 250\u2011350\u202fms reference; labeling it increased is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=357.94 ms; typical: ~350-450 ms. **\u26a0\ufe0f Borderline prolonged.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.94\u202fms falls inside the 350\u2011450\u202fms range; calling it borderline prolonged is not supported by the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=69.1 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 69.1\u202fms exceeds the \u226550\u202fms normal threshold."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=18.68 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.68\u202fbreaths/min is within the 12\u201120 range; describing it as borderline tachypnea is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time ratio (RESP_insp_time/RESP_exp_time): median=1.62/1.56 s; normal ratio varies but often close to 1. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insp/exp ratio \u22481.04 is close to unity, matching typical expectations."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=83.92 bpm; compare with ECG_HR_bpm. **\u26a0\ufe0f Discordant with ECG HR.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.92\u202fbpm matches ECG HR 84.03\u202fbpm (difference <1\u202fbpm); stating discordance is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.42; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated vs typical resting range.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated resting reference range exists for PPG_SI; claiming it is elevated cannot be substantiated."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=454.00 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 454\u202fms exceeds the heuristic 150\u2011250\u202fms range; describing it as prolonged aligns with the knowledge base (caveat noted)."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Concern**: Increased atrial and ventricular systole phases, suggesting possible cardiac dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is increased, but ventricular phase is normal; suggesting possible cardiac dysfunction is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Concern**: Borderline prolonged corrected QT interval, warranting further monitoring or investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is within normal limits; labeling it borderline prolonged and recommending monitoring exceeds the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**Normal**: Heart rate variability within normal range, indicating preserved autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is normal but RMSSD (96.5\u202fms) is above typical range, so stating overall HRV is normal is only partially correct."
+  }
+ ]
+}

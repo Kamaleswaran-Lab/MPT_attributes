@@ -1,0 +1,123 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc36|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc36",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 72.82 bpm. Within typical resting range (60-100 bpm). \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 72.82\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 368.00 ms. Prolonged compared to typical (250-350 ms). \u26a0\ufe0f May indicate delayed ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 368\u202fms exceeds the heuristic range 250\u2011350\u202fms and is within plausibility limits."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 48.00 ms. Shortened compared to typical (80-120 ms). \u26a0\ufe0f May suggest atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 48\u202fms is below the reference 80\u2011120\u202fms, but single\u2011lead P\u2011wave values are unreliable; the bullet omits this caveat."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 99.00 ms. Shortened compared to typical (120-200 ms). \u26a0\ufe0f Possible pre-excitation or conduction abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 99\u202fms is short relative to 120\u2011200\u202fms, yet interpretation should note possible artifact; the bullet does not mention uncertainty."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 466.99 ms. Prolonged compared to typical (350-450 ms). \u26a0\ufe0f Risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.99\u202fms exceeds the reference 350\u2011450\u202fms and aligns with the risk statement."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 24.9 ms. Below typical (>50 ms). \u26a0\ufe0f Reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 24.9\u202fms is below the \u226550\u202fms guideline, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.62 breaths/min. Within typical resting range (12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.62\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.72 breaths/min. Consistent with RESP_resp_rate_Bpm. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 18.72\u202fbreaths/min matches RESP rate and is within normal limits."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 72.82 bpm. Matches ECG_HR_bpm. \u2705 Consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate equals ECG HR (\u224873\u202fbpm) and lies in the normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.58. Elevated, indicating increased arterial stiffness. \u26a0\ufe0f Potential vascular health concern.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling it \u2018elevated\u2019 and linking to stiffness is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 469.00 ms. Prolonged compared to typical (150-250 ms). \u26a0\ufe0f Suggests more compliant arteries or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 469\u202fms exceeds the heuristic 150\u2011250\u202fms; interpretation correctly notes possible compliance or measurement uncertainty."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: Risk of arrhythmias; monitor closely.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (>450\u202fms) is a recognized risk factor for arrhythmias per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN)**: Indicates reduced autonomic variability; assess for underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced SDNN reflects lowered autonomic variability as described in the reference."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness (PPG_SI)**: Suggests potential vascular health issues; consider further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Claims increased arterial stiffness from PPG_SI despite lack of a validated reference; this interpretation is not supported."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Elevated compared to typical resting heart rate (60-100 bpm). Indicates mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "94 bpm is within the 60\u2011100\u202fbpm reference range; calling it elevated and indicating tachycardia is inaccurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Prolonged compared to normal range (350-450 ms). Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the 350\u2011450\u202fms normal range, correctly described as prolonged with uncertain arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 97.3 ms. Within normal range (50-150 ms). Reflects normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms is above the \u226550\u202fms lower limit and reasonably described as within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 142 ms. Elevated compared to typical values (20-50 ms). Indicates high parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "RMSSD value is correctly identified as elevated, but attributing it to high parasympathetic activity overreaches the knowledge base caution."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 bpm. Within normal range (12-20 bpm). Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 seconds. No reference range provided; appears typical for adult breathing cycle.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported without reference; statement that it appears typical is acceptable."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 seconds. No reference range provided; appears typical for adult breathing cycle.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time reported without reference; description as typical is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.04 bpm. Elevated compared to typical resting pulse rate (60-100 bpm). Consistent with ECG findings.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94\u202fbpm is within the 60\u2011100\u202fbpm range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.35. No reference range provided; significance unclear (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference; noting unclear significance is appropriate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 75.19 mmHg. Low compared to normal systolic blood pressure (90-120 mmHg). Suggests hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the normal 90\u2011140\u202fmmHg range, correctly identified as low/hypotensive."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 36.54 mmHg. Low compared to normal diastolic blood pressure (60-80 mmHg). Suggests hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36.54\u202fmmHg is below the normal 60\u201190\u202fmmHg range, correctly described as low."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 49.37 mmHg. Low compared to normal mean arterial pressure (70-100 mmHg). Indicates inadequate perfusion pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 49.37\u202fmmHg is below the normal 70\u2011105\u202fmmHg range, indicating inadequate perfusion."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged, suggesting a potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats QTc prolongation finding; consistent with knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension**: ABP_SBP and ABP_DBP are both low, indicating hypotension and potential risk for inadequate tissue perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summarises hypotension findings correctly."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: RESP_resp_rate_Bpm is within the normal range, indicating stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Confirms normal respiratory rate as per data."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Elevated heart rate. May indicate tachycardia or stress response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 98.20 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Shortened QTc interval. Could suggest electrolyte imbalance or measurement error (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 230.85 ms, which is within the reference range of 350-450 ms. The claim of a 'shortened QTc interval' is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms. Low variability. Suggests reduced autonomic flexibility, possibly due to stress or cardiac conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 9.03 ms, which is below the reference range of >=50 ms. The interpretation of low variability is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.988. Balanced LF/HF ratio. Indicates normal autonomic balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.988, which is within the reference range of 0.5-3.0. The interpretation of a balanced LF/HF ratio is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm. Within normal range. Suggests normal respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 11.51 bpm, which is within the reference range of 12-20 bpm. The interpretation of normal respiratory function is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.23 seconds. Normal inspiratory time. Indicates regular breathing pattern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 2.23 seconds, which is within the physiological plausibility limits of 0.3-10 seconds. The interpretation of normal inspiratory time is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.64 seconds. Normal expiratory time. Consistent with healthy respiratory cycle.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 2.64 seconds, which is within the physiological plausibility limits of 0.3-15 seconds. The interpretation of normal expiratory time is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm. Elevated pulse rate. Aligns with elevated ECG heart rate, suggesting increased cardiovascular activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 98.20 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated pulse rate aligning with ECG heart rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms. Normal pulse arrival time. Suggests normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 484.00 ms, which is well above the reference range of 150-250 ms. The claim of 'normal pulse arrival time' is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: Both ECG and PPG indicate an elevated heart rate, which may suggest tachycardia or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about elevated heart rate is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory metrics are within normal ranges, indicating healthy respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about normal respiratory function is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Heart Rate Variability**: Reduced HRV_SDNN suggests decreased autonomic flexibility, potentially due to stress or cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about low heart rate variability is supported by the data and the knowledge base."
+  }
+ ]
+}

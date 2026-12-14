@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=80.54 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 80.54\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "QT interval (ECG_qt_interval_ms): median=208 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 208\u202fms is below, not above, the reference 350\u2011450\u202fms; labeling it prolonged is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=230.42 ms; typical range: ~350-450 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 230.42\u202fms is well below the reference 350\u2011450\u202fms; calling it prolonged is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=122 ms, n=1; typical value >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 122\u202fms exceeds the >50\u202fms normal threshold."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=16.83 breaths/min; typical resting range: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.83\u202fbreaths/min lies within the 12\u201120\u202frange; not borderline tachypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Inspiratory/expiratory time ratio (RESP_insp_time/RESP_exp_time): median=1.44; typical value ~1 indicates balanced breathing. **\u2705 Normal.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Ratio 1.44 is slightly above the informal ~1 balance point but no validated range; stating it as normal is a mild over\u2011statement."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=80.54 bpm; compare with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is within normal limits."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=2.13; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated vs typical resting range.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated resting reference for PPG stiffness index; claiming it is elevated lacks basis."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=447 ms; typical range: ~150-250 ms. **\u26a0\ufe0f Prolonged.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 447\u202fms exceeds the heuristic range 150\u2011250\u202fms, so labeling it prolonged aligns with knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Concern**: Prolonged QT interval and corrected QT interval may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The QT and QTc values are not prolonged; concern about arrhythmia risk is unfounded."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Recommendation**: Monitor ECG continuously for any rhythm abnormalities, especially during stress or exercise. **\ud83d\udccc Consider cardiac consultation.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommending continuous ECG monitoring and cardiac consult goes beyond data\u2011driven insight and is a treatment suggestion."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Normal**: Heart rate variability within normal range suggests preserved autonomic function. **Uncertainty Note**: Some features have limited data points (n=1), which may affect the precision of the reported median values and ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV SDNN within normal range; note about limited n=1 is accurate."
+  }
+ ]
+}

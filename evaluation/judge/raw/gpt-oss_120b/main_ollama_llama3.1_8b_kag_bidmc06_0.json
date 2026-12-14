@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: ECG_atrialSys_phase is above reference range (162.00 ms). May accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the 100\u2011150\u202fms heuristic range; statement matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**Shortened Ventricular Systole Phase**: ECG_ventSys_phase is below reference range (185.00 ms). Often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 185\u202fms is below the 250\u2011350\u202fms range; comment about typical rate\u2011related shortening is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Prolonged QT Interval**: ECG_qt_interval_ms is above reference range (479.00 ms). Assess QTc because QT is strongly rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms range; recommendation to assess QTc follows guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**Low Diastolic Blood Pressure**: ABP_DBP is below reference range (48.54 mmHg). Suggests vasodilation or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.54\u202fmmHg is below the 60\u201190\u202fmmHg range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 breaths/min. Within reference range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.47 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.47\u202fbreaths/min is slightly above the 12\u201120\u202frange, correctly labeled as high surrogate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 585.00 ms. Above reference range (150-250 ms). Long pulse arrival time suggests slower propagation and/or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 585\u202fms is above the 150\u2011250\u202fms heuristic; interpretation of slower propagation is plausible but the knowledge base cautions that absolute PAT values are uncertain and should not be read definitively."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Above reference range. Wide pulse pressure is common with arterial stiffness in older adults, and with vasodilation or aortic regurgitation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.68\u202fmmHg exceeds the 30\u201150\u202fmmHg range; description of possible causes matches knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular Rhythm or Ectopy Suspected**: Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV variability (SDNN 112\u202fms, RMSSD 185\u202fms) fits rule R_IRREGULAR_RHYTHM suggesting ectopy or artifact."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Respiratory Rate Concordance**: ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels. RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG and PPG rates match within 5\u202fbpm; RESP and EDR rates differ by <2\u202fbreaths/min, satisfying concordance rules."
+  }
+ ]
+}

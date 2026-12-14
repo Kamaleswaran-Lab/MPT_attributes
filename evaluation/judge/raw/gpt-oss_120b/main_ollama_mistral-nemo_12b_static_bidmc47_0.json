@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): 83.57 bpm (typical resting range: ~60-100 bpm) \u26a0\ufe0f Increased",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 83.57\u202fbpm is within the normal range but labeled as increased."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Tachycardia may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation assumes tachycardia despite HR being normal; speculative cause not supported by data."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): 296.67 ms (typical: ~350-450 ms) \u26a0\ufe0f Prolonged",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 296.67\u202fms is below the reference range yet described as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Prolonged QTc may indicate risk of arrhythmias, especially in combination with other factors.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Clinical significance refers to a prolonged QTc that does not exist in this patient."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): 34.9 ms (typical: >50 ms) \u26a0\ufe0f Decreased",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 34.9\u202fms is below the >50\u202fms reference, correctly identified as decreased."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Lower HRV may indicate reduced autonomic variability and increased risk of adverse cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV (SDNN) is appropriately linked to reduced autonomic variability per knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "Systolic Blood Pressure (ABP_SBP): 108.23 mmHg (typical resting range: ~90-140 mmHg) \u26a0\ufe0f Increased",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 108.23\u202fmmHg lies within normal range but labeled as increased."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "Clinical Significance: Elevated systolic blood pressure may indicate hypertension and increased risk of cardiovascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Clinical significance assumes hypertension despite SBP being normal."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): 21.99 breaths/min (typical resting range: ~12-20 breaths/min) \u26a0\ufe0f Increased",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.99\u202fbpm exceeds the 12\u201120\u202fbpm range, correctly called increased."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "Clinical Significance: Tachypnea may indicate respiratory distress or anxiety.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation of tachypnea as possible distress follows from the increased RR."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): 105.00 ms (typical range: ~150-250 ms) \u26a0\ufe0f Shortened",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 105\u202fms is below the 150\u2011250\u202fms heuristic, correctly described as shortened."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical Significance: Shorter pulse arrival time may indicate increased arterial stiffness, which is associated with cardiovascular disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened PAT is linked to increased arterial stiffness per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): Not available (NA)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly reports that Stiffness Index is not available."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "Reflection Index (PPG_RI): NA",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly reports that Reflection Index is not available."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Patient's heart rate, corrected QT interval, heart rate variability, and systolic blood pressure are abnormal. Further investigation is warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Claims multiple markers are abnormal (HR, QTc, SBP) which are actually within normal limits."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate within normal range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is slightly elevated; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\ud83d\udccc Recommendation: Monitor ECG continuously for any arrhythmias or further changes in heart rate and rhythm. Consider further cardiac evaluation based on patient's history and symptoms. **\ud83d\udcc8 Trend**",
+   "verdict": "SUPPORTED",
+   "overreach": true,
+   "reason": "Provides a clinical monitoring recommendation not derived from data alone."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "Monitor heart rate variability trends over time to assess autonomic function and risk stratification.",
+   "verdict": "SUPPORTED",
+   "overreach": true,
+   "reason": "Recommends HRV trend monitoring; advisory beyond pure data interpretation."
+  }
+ ]
+}

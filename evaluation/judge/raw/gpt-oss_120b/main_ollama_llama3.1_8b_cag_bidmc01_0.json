@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|cag|bidmc01|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "cag",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340.00 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 340\u202fms is below the 350\u2011450\u202fms reference; comment about rate dependence and using QTc matches knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 390.93 ms. Above range. Prolonged QTc increases risk of torsade de pointes; review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 390.93\u202fms lies within the normal 350\u2011450\u202fms range, yet bullet calls it above range and suggests clinical review."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.05 bpm. Below range. Low surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 21.05\u202fbpm is slightly above the 12\u201120\u202fbpm normal range, not below."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 breaths/min. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 21.19\u202fbreaths/min exceeds the 12\u201120\u202fbpm reference; bullet incorrectly labels it low."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not reported (no data).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG-derived respiratory rate is present in the data, and the bullet correctly notes it as not reported."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unreliable measurement (below plausibility limit). Values outside are unreliable measurements and must not be interpreted.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "ABP systolic pressure is missing (nan); the bullet asserts an unreliable measurement below plausibility limits without any data."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=87.98 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=87.98 is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=214.61 (elevated vs typical resting range) \u26a0\ufe0f (prolonged QTc may indicate risk for arrhythmias)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=214.61 is above the reference range of 350-450 ms (corrected to 350-450 ms for QTc)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=14.8 (low; reduced autonomic variability) \u26a0\ufe0f (may indicate reduced HRV, possible autonomic dysfunction)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN mean=14.8 is below the reference range of >=50 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=20.9 (low; reduced vagal activity) \u26a0\ufe0f (suggests decreased parasympathetic tone)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD mean=20.9 is below the reference range of 20-50 ms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=500.00 (elevated vs typical range) \u26a0\ufe0f (delayed pulse arrival time may indicate increased arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median=500.00 is above the reference range of 150-250 ms, but the interpretation of 'elevated' is incorrect as the value is outside the physiological plausibility limits (80-600 ms) and should be flagged as unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (missing data) (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP/DBP/MAP data are missing (nan), so no comparison to reference ranges is possible."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.19 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=15.19 is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.80 s (normal for resting breathing) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time median=1.80 s has no validated reference range in the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=2.10 s (normal for resting breathing) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time median=2.10 s has no validated reference range in the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: not present (uncertain)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not present in the data, so no assessment can be made."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.23 (elevated vs typical range) \u26a0\ufe0f (suggests increased arterial stiffness)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=1.23 has no validated reference range in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=1.04 (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI median=1.04 is within the plausible range and no reference range is provided, so it is considered normal."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=464.00 (elevated vs typical range) \u26a0\ufe0f (prolonged systolic duration may indicate vascular stiffness)",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms median=464.00 has no validated reference range in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=348.00 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tdias_ms median=348.00 is within the physiological plausibility limits of 50-1500 ms."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: sample='True' (normal presence of dicrotic notch) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists sample='True' indicates the presence of a dicrotic notch, which is normal."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (214.61 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc interval (214.61 ms) is correctly identified as being above the reference range and associated with risk for arrhythmias."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=14.8 ms, RMSSD=20.9 ms) suggests possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced HRV (SDNN=14.8 ms, RMSSD=20.9 ms) is correctly identified as being below the reference ranges and associated with possible autonomic dysfunction."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_SI** (1.23) and **delayed PPG_pat_ms** (500 ms) suggest increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated PPG_SI (1.23) is mentioned without a reference range, which is unsupported. Delayed PPG_pat_ms (500 ms) is incorrectly labeled as 'elevated' and should be flagged as outside the physiological plausibility limits."
+  }
+ ]
+}

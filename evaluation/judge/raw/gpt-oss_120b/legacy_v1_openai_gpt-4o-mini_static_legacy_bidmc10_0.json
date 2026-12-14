@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc10|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc10",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 82.19 bpm (typical range: 60-100 bpm) - Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and lies within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 66 ms (typical range: 80-120 ms) - Decreased P wave duration; may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below the heuristic range; suggestion of conduction issues is possible but single\u2011lead measurements are unreliable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331 ms (typical range: 350-450 ms) - Shortened QT interval; potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval is shorter than reference; interpretation acknowledges uncertainty."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 45.1 ms (typical: >50 ms) - Decreased overall HRV; may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN below the >50\u202fms guideline, correctly described as decreased HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.96% (typical: ~10-20% in middle-aged) - Very low parasympathetic activity; suggests autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 is well below typical values; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.79 bpm (typical range: 12-20 bpm) - Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate lies within normal adult range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.48 s (uncertain) - Inspiratory time within expected range (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is within physiological plausibility limits; statement correctly qualified as uncertain."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 82.19 bpm (typical range: 60-100 bpm) - Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and falls in normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479 ms (typical range: 150-250 ms) - Prolonged pulse arrival time; suggests increased arterial stiffness (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is markedly above heuristic range; interpretation notes uncertainty about stiffness."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased P wave duration** and **shortened QT interval** may indicate potential cardiac conduction issues and arrhythmia risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Combines two findings to suggest conduction issues and arrhythmia risk \u2013 plausible but somewhat speculative without confirming diagnostics."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV** and **very low pNN50** suggest significant autonomic dysfunction, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV metrics correctly linked to autonomic dysfunction; recommendation for further evaluation is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate** indicate stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal heart and respiratory rates are accurately described as indicating stability."
+  }
+ ]
+}

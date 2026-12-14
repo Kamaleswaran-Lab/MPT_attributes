@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 75.95\u202fbpm is within the 60\u2011100\u202fbpm reference range and description matches."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.50 ms. Within normal range. Suggests normal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 314\u202fms is below the 350\u2011450\u202fms normal range but bullet claims it is normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 339.49 ms. Within normal range. Indicates no significant risk for prolonged QT syndrome.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 339\u202fms is below the 350\u2011450\u202fms reference; bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 801 ms. (n=1). Uncertain due to limited data. Suggests potential for normal autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 801\u202fms lies in the 600\u20111000\u202fms range; uncertainty note is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 125 ms. (n=1). Uncertain due to limited data. Indicates variability in heart rate, which may reflect autonomic nervous system health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 125\u202fms exceeds the \u226550\u202fms lower limit; statement of possible autonomic relevance is acceptable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 174 ms. (n=1). Uncertain due to limited data. High value may indicate good parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 174\u202fms far exceeds the typical 20\u201150\u202fms range; high value likely reflects ectopy, not good parasympathetic tone as claimed."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.09\u202fbpm is within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 s. Within normal range. Suggests adequate inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.71\u202fs falls inside plausibility limits; description of normal effort is reasonable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.61 s. Within normal range. Indicates normal expiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.61\u202fs is within plausible limits; statement is acceptable."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm. Within normal range. Reflects consistent peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.05\u202fbpm matches normal range and agrees with ECG HR."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.51. Within normal range. Suggests adequate peripheral circulation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG stiffness index; claiming it is within normal range cannot be substantiated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.46. Within normal range. Indicates normal vascular tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG reflection index lacks a reference range; stating it is normal is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Cardiovascular Function**: Heart rate and ECG intervals are within normal ranges, indicating stable cardiovascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Conclusion of stable cardiovascular function ignores QT and QTc values that are below normal; diagnostic claim is inaccurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Respiratory metrics suggest adequate respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal and inspiratory/expiratory times are plausible; insight aligns with data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Limited Data Reliability**: Several HRV metrics are based on a single measurement, making interpretations uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that HRV metrics are based on a single sample, making interpretation uncertain."
+  }
+ ]
+}

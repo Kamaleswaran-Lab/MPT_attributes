@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Indicates tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 94\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms (elevated vs typical range of 350-450 ms). Clinical significance: Suggests prolonged QT interval, potential risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the reference upper limit (450\u202fms) indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 75.19 mmHg (decreased vs typical resting range of 90-140 mmHg). Clinical significance: Indicates hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the normal 90\u2011140\u202fmmHg range, consistent with hypotension."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 36.54 mmHg (decreased vs typical resting range of 60-90 mmHg). Clinical significance: Further supports hypotensive state.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36.54\u202fmmHg is below the normal 60\u201190\u202fmmHg range, supporting a hypotensive state."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 97.3 ms (elevated vs typical >50 ms). Clinical significance: Suggests good overall heart rate variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms meets the \u226550\u202fms criterion but calling it \u2018elevated\u2019 is not warranted; value is normal rather than clearly high."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 bpm (normal vs typical resting range of 12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s (uncertain). Clinical significance: Requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; stating it is uncertain and needs context is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 94.04 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 94\u202fbpm is within normal limits; describing it as elevated and tachycardia is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.35 (elevated; typical values not provided). Clinical significance: Suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG_SI; labeling the value \u2018elevated\u2019 and implying increased stiffness is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 537.00 ms (elevated vs typical range of 150-250 ms). Clinical significance: Indicates slower pulse wave propagation, potentially more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 537\u202fms exceeds the heuristic 150\u2011250\u202fms range, indicating slower pulse wave propagation/compliance as described."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (94.04 bpm) and prolonged QT interval (458.86 ms) raise concerns for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR is not elevated; calling it tachycardia and linking to arrhythmia risk based on that is inaccurate."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Hypotension**: Significantly low systolic (75.19 mmHg) and diastolic (36.54 mmHg) blood pressure indicate potential hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SBP and DBP suggest possible hemodynamic instability, consistent with the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Stable Respiratory Function**: Respiratory rate within normal limits (17.15 bpm).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate within normal range indicates stable respiratory function."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm. Elevated (>60). Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "98 bpm is within normal resting range (60\u2011100) and not tachycardia; statement mislabels as elevated and tachycardic."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 166.00\u00b0. Within normal range (140\u00b0 - 220\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Feature is in ms with reference 100\u2011150\u202fms; bullet uses degrees and incorrect normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 151.00\u00b0. Within normal range (130\u00b0 - 210\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase reference is 250\u2011350\u202fms; value 151\u202fms is below normal, not within claimed range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 87.00 ms. Elevated (>60). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011duration 87\u202fms lies within normal 80\u2011120\u202fms; bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Within normal range (30 - 45 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration reference is 160\u2011200\u202fms; 35\u202fms is far below, not within normal range cited."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 160.00 ms. Elevated (>120). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 160\u202fms is within normal 120\u2011200\u202fms; labeling as prolonged is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 124.00 ms. Elevated (>90). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval reference 300\u2011400\u202fms; 124\u202fms is below normal, not prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 87.50 ms. Elevated (>60). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 87.5\u202fms falls within normal 80\u2011120\u202fms; calling it elevated/prolonged is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 196.00 ms. Elevated (>130). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 196\u202fms is well below the normal 350\u2011450\u202fms range; bullet misstates as prolonged."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms. Elevated (>450). Prolonged.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 230.85\u202fms is below normal 350\u2011450\u202fms; stating it exceeds 450\u202fms is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.54 bpm. Elevated (>10). Increased heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR rate is a respiratory surrogate, not a HRV metric; interpretation as increased HRV is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm. Low (<16). Bradypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbpm is below the normal adult range (12\u201120), consistent with bradypnea."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.23 s. Within normal range (1 - 4 s).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.23\u202fs lies within physiological plausibility limits; description as normal is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 2.64 s. Within normal range (1 - 4 s).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 2.64\u202fs is within plausible limits; statement is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** are unreliable measurements due to missing values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP values are missing (NaN); noting them as unreliable is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 98.20 bpm, indicating possible cardiac stress or disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate of 98\u202fbpm is not tachycardic; labeling it as tachycardia and implying pathology overreaches."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged ECG intervals**: Multiple ECG intervals are prolonged, suggesting potential conduction abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Most ECG intervals are within normal ranges; claim of multiple prolonged intervals is inaccurate."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Increased heart rate variability**: EDR rate of 21.54 bpm indicates a healthy level of heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "EDR rate does not measure heart\u2011rate variability; interpreting it as increased HRV is unsupported."
+  }
+ ]
+}

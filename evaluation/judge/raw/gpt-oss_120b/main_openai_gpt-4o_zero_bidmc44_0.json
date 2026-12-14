@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. Elevated heart rate. May indicate tachycardia or stress response.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 91 bpm is within normal range (60-100) but bullet calls it elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 142\u202fms falls inside the reference 120\u2011200\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 160.00 ms. Shortened QT interval (uncertain). Could indicate measurement error or physiological variation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 160\u202fms is below the normal 350\u2011450\u202fms; bullet notes it is shortened and uncertain."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms. Elevated variability. Suggests good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 132\u202fms is high; knowledge base warns high values often reflect ectopy, not good autonomic function."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191 ms. Elevated variability. Indicates high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RMSSD 191\u202fms far exceeds normal and likely reflects artifact/ectopy, not parasympathetic tone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.774. Low ratio. Suggests parasympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "LF/HF 0.774 is within the broad reference (0.5\u20113); labeling it as parasympathetic dominance is speculative."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbpm lies in normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 seconds. Normal inspiratory time. Suggests normal breathing pattern.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for inspiratory time; stating 'normal' is reasonable but not verifiable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.48 seconds. Normal expiratory time. Indicates balanced respiratory cycle.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for expiratory time; claim of normality is plausible but unverified."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm. Elevated pulse rate. Consistent with elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 90.77\u202fbpm is within normal range; bullet incorrectly calls it elevated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44. Within normal range. Suggests normal arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating 'within normal range' lacks basis."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. Unreliable measurement. Requires further investigation for accuracy.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 455\u202fms exceeds the heuristic 150\u2011250\u202fms, so noting unreliability is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate and Variability**: The patient exhibits an elevated heart rate and high heart rate variability, which may indicate stress or autonomic imbalance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Heart rate is not elevated; high HRV likely artifact. Bullet makes unsupported inference."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory parameters are within normal ranges, suggesting stable respiratory health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory parameters are within normal ranges per knowledge base."
+  }
+ ]
+}

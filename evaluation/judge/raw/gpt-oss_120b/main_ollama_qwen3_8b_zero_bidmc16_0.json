@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|zero|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "zero",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Elevated. Suggests tachycardia, possibly due to stress, infection, or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110\u202fbpm is above the 60\u2011100\u202fbpm resting range; description of tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00 ms. Prolonged. May indicate conduction delay or atrial dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "158\u202fms exceeds the 100\u2011150\u202fms atrial systole reference, correctly labeled prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280.00 ms. Prolonged. Suggests ventricular conduction delay or bundle branch block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "280\u202fms lies within the 250\u2011350\u202fms ventricular systole range; calling it prolonged is wrong."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Prolonged. May indicate first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval of 81\u202fms is short (below 120\u202fms), not prolonged; first\u2011degree AV block is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Prolonged. Could suggest risk for torsades de pointes, especially with other risk factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms falls within the 350\u2011450\u202fms reference; labeling it prolonged is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Prolonged. Strongly suggests QTc prolongation, which may be associated with arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 482.99\u202fms exceeds the 350\u2011450\u202fms range, correctly identified as prolonged."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 553 ms. Low. Indicates reduced heart rate variability, possibly due to autonomic imbalance or disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 553\u202fms is below the normal range (fast HR), but interpreting it as reduced HRV is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 104 ms. Low. Suggests reduced overall variability, consistent with autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 104\u202fms meets the \u226550\u202fms reference; describing it as low is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 148 ms. Low. Indicates reduced short-term variability, possibly reflecting sympathetic suppression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 148\u202fms is well above the 20\u201150\u202fms range; calling it low is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.726. High. Suggests dominance of sympathetic activity over parasympathetic, possibly due to stress or disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.726 lies within the 0.5\u20113.0 reference; labeling it high is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Elevated. Indicates tachypnea, possibly due to respiratory distress, fever, or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm is within the 12\u201120\u202fbpm range; describing it as elevated tachypnea is incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 446.00 ms. Prolonged. May indicate impaired peripheral perfusion or vascular stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 446\u202fms exceeds the 150\u2011250\u202fms heuristic, correctly noted as prolonged with appropriate caveats."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: False. Absent. Suggests no detectable diastolic notch, which may be normal or indicative of reduced vascular compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Absence of a dicrotic notch is reported accurately; interpretation as non\u2011specific is consistent with knowledge."
+  }
+ ]
+}

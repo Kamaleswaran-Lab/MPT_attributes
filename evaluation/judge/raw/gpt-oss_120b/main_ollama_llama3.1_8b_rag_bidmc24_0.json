@@ -1,0 +1,67 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Above range. Elevated heart rate may reflect fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range, not above it."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 620 ms. Within range. Normal mean NN interval corresponds to a heart rate of approximately 60 bpm.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 620\u202fms is within the 600\u20111000\u202fms range, but the statement that this corresponds to ~60\u202fbpm is inaccurate (\u224897\u202fbpm)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.1 ms. Below range. Reduced overall HRV indicates reduced autonomic variability, associated with illness severity and adverse outcomes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN of 89.1\u202fms exceeds the lower limit of \u226550\u202fms, so it is not below range; the bullet misclassifies it."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 breaths/min. Within range. Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate of 20.03\u202fbreaths/min falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate of 22.60\u202fbreaths/min is above the 12\u201120\u202fbpm range, correctly described as elevated."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Within range. Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic BP of 117.25\u202fmmHg lies within the 90\u2011140\u202fmmHg reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Below range. Low diastolic pressure suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Diastolic BP of 62.17\u202fmmHg is within the 60\u201190\u202fmmHg range, not below it; the bullet incorrectly labels it low and suggests sepsis."
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+# MPT PHYSIOMARKER KNOWLEDGE BASE v1.0.0
+Curated, citation-backed knowledge for grounding LLM summaries of MPT physiomarkers. Reference ranges are adult resting heuristics (matched to the MPT v1 prompt where it defines them) and are NOT diagnostic thresholds. Plausibility limits are physiological bounds used to flag likely measurement artifacts.
+
+## Feature cards
+FEATURE ECG_HR_bpm (Heart rate (ECG); aliases: heart rate, HR, ventricular rate). Modality ECG; report section: Cardiovascular Health; unit bpm.
+Definition: Beats per minute derived from successive ECG R-R intervals.
+Reference range (adult resting heuristic): 60-100 bpm.
+Below range (bradycardia): Slow ventricular rate; may reflect high vagal tone, conduction block, drugs (e.g., beta-blockers) or hypothermia.
+Above range (tachycardia): Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.
+Physiological plausibility limits: 25-250 bpm; values outside are unreliable measurements and must not be interpreted.
+Caveat: Adult resting range; critically ill patients frequently exceed it. Interpret with rhythm context.
+Sources: KLIGFIELD2007; NEWS2
+
+FEATURE ECG_atrialSys_phase (Atrial systole phase; aliases: atrial systole phase, atrial systole). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Duration of the ECG-defined atrial systolic phase (P peak to R peak) computed with NeuroKit2 ecg_phase.
+Reference range (adult resting heuristic): 100-150 ms.
+Below range (shortened atrial systole phase): Short P-to-R timing; may accompany short PR interval or delineation error.
+Above range (prolonged atrial systole phase): Long P-to-R timing; may accompany delayed AV conduction.
+Physiological plausibility limits: 40-400 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Heuristic range; depends strongly on P-wave delineation quality.
+Sources: MAKOWSKI2021
+
+FEATURE ECG_ventSys_phase (Ventricular systole phase; aliases: ventricular systole phase, ventricular systole). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Duration of the ECG-defined ventricular systolic phase (R peak to T offset) computed with NeuroKit2 ecg_phase.
+Reference range (adult resting heuristic): 250-350 ms.
+Below range (shortened ventricular systole phase): Short electrical systole; often rate-related (tachycardia).
+Above range (prolonged ventricular systole phase): Long electrical systole; parallels QT prolongation.
+Physiological plausibility limits: 150-700 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Heuristic range; rate-dependent and sensitive to T-offset delineation.
+Sources: MAKOWSKI2021
+
+FEATURE ECG_P_duration (P-wave duration; aliases: P wave duration, P-wave duration, P duration). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Duration from P onset to P offset (atrial depolarisation).
+Reference range (adult resting heuristic): 80-120 ms.
+Below range (short P-wave duration): Short P wave; rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.
+Above range (prolonged P-wave duration): Prolonged P wave (>120 ms) suggests interatrial conduction delay or left atrial abnormality.
+Physiological plausibility limits: 40-200 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Single-lead bedside ECG delineation of P waves is unreliable; treat isolated abnormalities as uncertain.
+Sources: KLIGFIELD2007; HANCOCK2009
+
+FEATURE ECG_QRS_duration (QRS duration; aliases: QRS duration, QRS width, QRS). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Duration of the QRS complex (ventricular depolarisation).
+Reference range (adult resting heuristic): 80-120 ms.
+Below range (narrow QRS): Narrow QRS is not abnormal by itself.
+Above range (wide QRS): QRS >=120 ms suggests bundle branch block, ventricular conduction delay, paced or ventricular rhythm.
+Physiological plausibility limits: 40-250 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Confirm on a diagnostic 12-lead ECG.
+Sources: SURAWICZ2009
+
+FEATURE ECG_T_duration (T-wave duration; aliases: T wave duration, T-wave duration, T duration). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Duration from T onset to T offset (ventricular repolarisation).
+Reference range (adult resting heuristic): 160-200 ms.
+Below range (short T-wave duration): Short T wave; usually reflects delineation limits rather than disease.
+Above range (prolonged T-wave duration): Long T wave; may accompany repolarisation abnormality or QT prolongation.
+Physiological plausibility limits: 50-400 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Heuristic range from the MPT v1 context; no guideline reference range exists. Treat as uncertain.
+Sources: RAUTAHARJU2009
+
+FEATURE ECG_pr_interval_ms (PR interval; aliases: PR interval, PR). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Time from P-wave onset to QRS onset (atrioventricular conduction time).
+Reference range (adult resting heuristic): 120-200 ms.
+Below range (short PR interval): Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.
+Above range (prolonged PR interval (first-degree AV block pattern)): PR >200 ms is consistent with first-degree atrioventricular block.
+Physiological plausibility limits: 60-400 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Confirm on 12-lead ECG.
+Sources: KLIGFIELD2007; HANCOCK2009
+
+FEATURE ECG_st_interval_ms (ST interval; aliases: ST interval). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Time from QRS offset (J point) to T-wave offset.
+Reference range (adult resting heuristic): 300-400 ms.
+Below range (short ST interval): Short ST interval; rate-related or delineation-related.
+Above range (long ST interval): Long ST interval; contributes to QT prolongation.
+Physiological plausibility limits: 100-600 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Heuristic range from the MPT v1 context; rate-dependent.
+Sources: RAUTAHARJU2009
+
+FEATURE ECG_st_segment_ms (ST segment; aliases: ST segment). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Time from QRS offset (J point) to T-wave onset.
+Reference range (adult resting heuristic): 80-120 ms.
+Below range (short ST segment): Short ST segment; may occur with hypercalcaemia or tachycardia.
+Above range (long ST segment): Long ST segment; may occur with hypocalcaemia.
+Physiological plausibility limits: 0-300 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Segment duration does not assess ST elevation/depression (ischaemia), which MPT does not measure.
+Sources: RAUTAHARJU2009
+
+FEATURE ECG_qt_interval_ms (QT interval; aliases: QT interval, QT). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: Time from QRS onset to T-wave offset (total ventricular depolarisation and repolarisation).
+Reference range (adult resting heuristic): 350-450 ms.
+Below range (short QT interval): Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.
+Above range (prolonged QT interval): Long QT; assess QTc because QT is strongly rate-dependent.
+Physiological plausibility limits: 200-700 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Uncorrected QT is rate dependent; prefer QTc for clinical interpretation.
+Sources: RAUTAHARJU2009
+
+FEATURE ECG_qtc_interval_ms (Corrected QT interval (QTc, Bazett); aliases: QTc, corrected QT, QTc interval). Modality ECG; report section: Cardiovascular Health; unit ms.
+Definition: QT interval corrected for heart rate using Bazett's formula (QT/sqrt(RR)).
+Reference range (adult resting heuristic): 350-450 ms.
+Below range (short QTc): QTc <350 ms is short; true short-QT syndrome is rare, so delineation error is more likely on monitoring ECG.
+Above range (prolonged QTc): Prolonged QTc increases risk of torsade de pointes; >500 ms is high risk (review QT-prolonging drugs and electrolytes).
+Physiological plausibility limits: 250-700 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Bazett over-corrects at high heart rates. Sex-specific upper limits are ~450 ms (men) and ~460 ms (women).
+Sources: RAUTAHARJU2009; DREW2010
+
+FEATURE ECG_edr_rate_Bpm (ECG-derived respiratory rate (EDR); aliases: ECG-derived respiratory rate, EDR rate, EDR). Modality ECG; report section: Respiratory Function; unit breaths/min.
+Definition: Respiratory rate estimated from respiratory modulation of the ECG (R-peak amplitude/interval).
+Reference range (adult resting heuristic): 12-20 breaths/min.
+Below range (bradypnoea (ECG-derived)): Low surrogate respiratory rate.
+Above range (tachypnoea (ECG-derived)): High surrogate respiratory rate.
+Physiological plausibility limits: 4-60 breaths/min; values outside are unreliable measurements and must not be interpreted.
+Caveat: Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred. Disagreement >5 breaths/min suggests surrogate error.
+Sources: CHARLTON2018
+
+FEATURE HRV_HRV_MeanNN (Mean NN interval; aliases: MeanNN, mean NN, mean NN interval). Modality HRV; report section: Cardiovascular Health; unit ms.
+Definition: Mean of normal-to-normal beat intervals (inverse of heart rate).
+Reference range (adult resting heuristic): 600-1000 ms.
+Below range (short mean NN (fast rate)): Short NN intervals correspond to heart rate above ~100 bpm.
+Above range (long mean NN (slow rate)): Long NN intervals correspond to heart rate below ~60 bpm.
+Physiological plausibility limits: 240-2400 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Range derived from the 60-100 bpm heart-rate range.
+Sources: TASKFORCE1996
+
+FEATURE HRV_HRV_SDNN (SDNN; aliases: SDNN). Modality HRV; report section: Cardiovascular Health; unit ms.
+Definition: Standard deviation of NN intervals; overall heart rate variability over the analysis window.
+Reference range (adult resting heuristic): >= 50 ms.
+Below range (reduced overall HRV): Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.
+Physiological plausibility limits: 1-250 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Short-term (5-min) norms are population dependent (healthy mean ~50 ms). Very high values in ICU patients usually reflect ectopy or irregular rhythm rather than healthy vagal tone.
+Sources: TASKFORCE1996; NUNAN2010; SHAFFER2017
+
+FEATURE HRV_HRV_RMSSD (RMSSD; aliases: RMSSD). Modality HRV; report section: Cardiovascular Health; unit ms.
+Definition: Root mean square of successive NN-interval differences; short-term, vagally mediated variability.
+Reference range (adult resting heuristic): 20-50 ms.
+Below range (reduced short-term (vagal) HRV): Low RMSSD suggests reduced parasympathetic modulation.
+Above range (elevated beat-to-beat variability): High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.
+Physiological plausibility limits: 1-250 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Range from the MPT v1 context; healthy 5-min values ~19-75 ms. Requires sinus rhythm for physiological interpretation.
+Sources: NUNAN2010; SHAFFER2017
+
+FEATURE HRV_HRV_LF (Low-frequency HRV power; aliases: LF power, low-frequency power). Modality HRV; report section: Cardiovascular Health; unit NeuroKit2 power units.
+Definition: Spectral power of NN intervals in 0.04-0.15 Hz.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: MPT reports NeuroKit2 band powers that are not on the ms^2 scale of published norms; do not compare to ms^2 reference values. Interpret only relatively (e.g., via LF/HF).
+Sources: TASKFORCE1996; MAKOWSKI2021
+
+FEATURE HRV_HRV_HF (High-frequency HRV power; aliases: HF power, high-frequency power). Modality HRV; report section: Cardiovascular Health; unit NeuroKit2 power units.
+Definition: Spectral power of NN intervals in 0.15-0.40 Hz (respiratory sinus arrhythmia band).
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Not on the ms^2 scale of published norms; interpret only relatively.
+Sources: TASKFORCE1996; MAKOWSKI2021
+
+FEATURE HRV_HRV_LFHF (LF/HF ratio; aliases: LF/HF, LFHF, LF/HF ratio). Modality HRV; report section: Cardiovascular Health; unit ratio.
+Definition: Ratio of low- to high-frequency HRV power; a contested index of sympathovagal balance.
+Reference range (adult resting heuristic): 0.5-3.0 ratio.
+Below range (low LF/HF ratio): Relative predominance of HF power (often respiratory-linked).
+Above range (high LF/HF ratio): Relative predominance of LF power.
+Physiological plausibility limits: 0.01-100 ratio; values outside are unreliable measurements and must not be interpreted.
+Caveat: Very approximate, context-dependent range; LF/HF does not cleanly measure sympathetic tone. Interpret with caution.
+Sources: TASKFORCE1996; NUNAN2010; BILLMAN2013
+
+FEATURE HRV_HRV_pNN50 (pNN50; aliases: pNN50). Modality HRV; report section: Cardiovascular Health; unit %.
+Definition: Percentage of successive NN intervals differing by more than 50 ms.
+Reference range (adult resting heuristic): >= 5 %.
+Below range (low pNN50 (reduced vagal modulation)): pNN50 below ~5% is common in older adults and in autonomic dysfunction.
+Physiological plausibility limits: 0-100 %; values outside are unreliable measurements and must not be interpreted.
+Caveat: Strongly age dependent (~20-30% young adults, ~10-20% middle age). Very high values in ICU usually reflect irregular rhythm.
+Sources: SHAFFER2017
+
+FEATURE HRV_HRV_CSI (Cardiac Sympathetic Index; aliases: CSI, cardiac sympathetic index). Modality HRV; report section: Cardiovascular Health; unit dimensionless.
+Definition: Poincare-plot-derived index (SD2/SD1) proposed as a marker of sympathetic modulation.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: No established reference range; descriptive only.
+Sources: TOICHI1997
+
+FEATURE HRV_HRV_CVI (Cardiac Vagal Index; aliases: CVI, cardiac vagal index). Modality HRV; report section: Cardiovascular Health; unit dimensionless.
+Definition: Poincare-plot-derived index (log10(SD1*SD2)) proposed as a marker of vagal modulation.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: No established reference range; descriptive only.
+Sources: TOICHI1997
+
+FEATURE HRV_HRV_MSEn (Multiscale entropy; aliases: MSEn, multiscale entropy). Modality HRV; report section: Cardiovascular Health; unit dimensionless.
+Definition: Mean sample entropy of the NN series across coarse-graining scales (complexity).
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Reduced complexity is associated with ageing and disease, but no reference range exists for 5-min recordings; descriptive only.
+Sources: COSTA2002
+
+FEATURE PPG_PR (Pulse rate (PPG); aliases: pulse rate, PR (PPG)). Modality PPG; report section: Vascular Health; unit bpm.
+Definition: Pulse rate from successive PPG systolic peaks.
+Reference range (adult resting heuristic): 60-100 bpm.
+Below range (low pulse rate): Slow peripheral pulse rate.
+Above range (elevated pulse rate): Fast peripheral pulse rate.
+Physiological plausibility limits: 25-250 bpm; values outside are unreliable measurements and must not be interpreted.
+Caveat: Should agree with ECG heart rate within ~10 bpm; discordance suggests arrhythmia with pulse deficit or PPG artifact.
+Sources: ALLEN2007
+
+FEATURE PPG_SI (PPG stiffness index (MPT definition); aliases: stiffness index, SI). Modality PPG; report section: Vascular Health; unit a.u..
+Definition: MPT computes SI as 1000 x systolic amplitude divided by the systolic-to-diastolic peak time; the classical SI (height / delta-T, m/s) requires subject height.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Not height-normalised and amplitude-dependent, so it has no validated reference range; higher values loosely suggest stiffer arteries but must be interpreted as uncertain.
+Sources: MILLASSEAU2002; ELGENDI2012
+
+FEATURE PPG_RI (PPG reflection index; aliases: reflection index, RI). Modality PPG; report section: Vascular Health; unit ratio.
+Definition: Ratio of diastolic to systolic PPG peak amplitude; reflects wave reflection and peripheral vascular tone.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Sensitive to vasomotor tone, probe site and filtering; no validated reference range for bedside PPG. Negative values indicate fiducial-point errors.
+Sources: MILLASSEAU2002; ELGENDI2012
+
+FEATURE PPG_pat_ms (Pulse arrival time; aliases: pulse arrival time, PAT). Modality PPG; report section: Vascular Health; unit ms.
+Definition: Delay from the ECG R peak to the PPG pulse onset (pre-ejection period plus pulse transit time).
+Reference range (adult resting heuristic): 150-250 ms.
+Below range (short pulse arrival time): Short PAT suggests faster pulse-wave propagation (stiffer arteries or higher blood pressure) and/or short pre-ejection period.
+Above range (long pulse arrival time): Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.
+Physiological plausibility limits: 80-600 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Absolute PAT from bedside monitors includes device/filter delays between ECG and PPG channels and is not a direct stiffness measure; interpret absolute values as uncertain and prefer within-patient trends.
+Sources: MUKKAMALA2015
+
+FEATURE PPG_Tsys_ms (PPG systolic time; aliases: systolic time, systolic duration). Modality PPG; report section: Vascular Health; unit ms.
+Definition: Time from PPG pulse onset to the dicrotic notch (systolic phase of the pulse).
+Reference range (adult resting heuristic): no validated reference range.
+Physiological plausibility limits: 50-700 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Rate dependent; descriptive only.
+Sources: ELGENDI2012
+
+FEATURE PPG_Tdias_ms (PPG diastolic time; aliases: diastolic time, diastolic duration). Modality PPG; report section: Vascular Health; unit ms.
+Definition: Time from the dicrotic notch to the end of the PPG pulse.
+Reference range (adult resting heuristic): no validated reference range.
+Physiological plausibility limits: 50-1500 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Shortens markedly with tachycardia; descriptive only.
+Sources: ELGENDI2012
+
+FEATURE PPG_DN_exists (Dicrotic notch present; aliases: dicrotic notch). Modality PPG; report section: Vascular Health; unit binary.
+Definition: Whether a dicrotic notch was detected in the PPG pulse (1 = present).
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Notch visibility decreases with age, arterial stiffness and vasoconstriction; absence is non-specific.
+Sources: ELGENDI2012
+
+FEATURE PPG_A_dn (Dicrotic notch amplitude; aliases: dicrotic notch amplitude). Modality PPG; report section: Vascular Health; unit a.u..
+Definition: PPG amplitude at the dicrotic notch.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Device-dependent arbitrary units; descriptive only.
+Sources: ELGENDI2012
+
+FEATURE PPG_max_upslope (Maximum PPG upslope; aliases: maximum upslope, max upslope). Modality PPG; report section: Vascular Health; unit a.u..
+Definition: Maximum slope of the PPG systolic upstroke.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Amplitude-dependent arbitrary units; descriptive only.
+Sources: ELGENDI2012
+
+FEATURE PPG_A_AC (PPG pulsatile (AC) amplitude; aliases: AC amplitude, pulsatile amplitude). Modality PPG; report section: Vascular Health; unit a.u..
+Definition: Amplitude of the pulsatile PPG component, related to local blood-volume change and perfusion.
+Reference range (adult resting heuristic): no validated reference range.
+Caveat: Depends on monitor gain and probe placement; compare only within a patient.
+Sources: ALLEN2007
+
+FEATURE PPG_Delta_T_sd (Systolic-diastolic peak time; aliases: delta T, peak-to-peak time). Modality PPG; report section: Vascular Health; unit ms.
+Definition: Time between PPG systolic and diastolic peaks; shortens with arterial stiffening.
+Reference range (adult resting heuristic): no validated reference range.
+Physiological plausibility limits: 50-800 ms; values outside are unreliable measurements and must not be interpreted.
+Caveat: Age and height dependent; descriptive only.
+Sources: MILLASSEAU2002
+
+FEATURE PPG_pdr_rate_Bpm (PPG-derived respiratory rate; aliases: PPG-derived respiratory rate, PDR). Modality PPG; report section: Respiratory Function; unit breaths/min.
+Definition: Respiratory rate estimated from respiratory modulation of the PPG.
+Reference range (adult resting heuristic): 12-20 breaths/min.
+Below range (bradypnoea (PPG-derived)): Low surrogate respiratory rate.
+Above range (tachypnoea (PPG-derived)): High surrogate respiratory rate.
+Physiological plausibility limits: 4-60 breaths/min; values outside are unreliable measurements and must not be interpreted.
+Caveat: Least preferred surrogate; used only when RESP and EDR are unavailable.
+Sources: CHARLTON2018; PIMENTEL2017
+
+FEATURE RESP_resp_rate_Bpm (Respiratory rate (RESP); aliases: respiratory rate, RR, breathing rate). Modality RESP; report section: Respiratory Function; unit breaths/min.
+Definition: Breaths per minute from the impedance-pneumography (RESP) channel.
+Reference range (adult resting heuristic): 12-20 breaths/min.
+Below range (bradypnoea): Low respiratory rate; consider sedation, opioids or neurological depression.
+Above range (tachypnoea): Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).
+Physiological plausibility limits: 4-60 breaths/min; values outside are unreliable measurements and must not be interpreted.
+Caveat: Impedance pneumography can be affected by cardiogenic oscillation and movement.
+Sources: CRETIKOS2008; NEWS2
+
+FEATURE RESP_insp_time (Inspiratory time; aliases: inspiratory time, inspiration time). Modality RESP; report section: Respiratory Function; unit s.
+Definition: Duration of the inspiratory phase of each breath.
+Reference range (adult resting heuristic): no validated reference range.
+Physiological plausibility limits: 0.3-10 s; values outside are unreliable measurements and must not be interpreted.
+Caveat: Descriptive; depends on respiratory rate and ventilator settings.
+Sources: CHARLTON2018
+
+FEATURE RESP_exp_time (Expiratory time; aliases: expiratory time, expiration time). Modality RESP; report section: Respiratory Function; unit s.
+Definition: Duration of the expiratory phase of each breath.
+Reference range (adult resting heuristic): no validated reference range.
+Physiological plausibility limits: 0.3-15 s; values outside are unreliable measurements and must not be interpreted.
+Caveat: Descriptive; prolonged expiration can accompany airflow obstruction.
+Sources: CHARLTON2018
+
+FEATURE ABP_SBP (Systolic blood pressure; aliases: systolic blood pressure, SBP, systolic pressure). Modality ABP; report section: Cardiovascular Health; unit mmHg.
+Definition: Peak arterial pressure per beat from the invasive arterial line.
+Reference range (adult resting heuristic): 90-140 mmHg.
+Below range (hypotension (systolic)): SBP <90 mmHg indicates hypotension and possible hypoperfusion.
+Above range (hypertension (systolic)): SBP >140 mmHg is in the hypertensive range.
+Physiological plausibility limits: 40-300 mmHg; values outside are unreliable measurements and must not be interpreted.
+Caveat: Arterial-line damping can distort systolic values.
+Sources: WHELTON2018; NEWS2
+
+FEATURE ABP_DBP (Diastolic blood pressure; aliases: diastolic blood pressure, DBP, diastolic pressure). Modality ABP; report section: Cardiovascular Health; unit mmHg.
+Definition: Minimum arterial pressure per beat.
+Reference range (adult resting heuristic): 60-90 mmHg.
+Below range (low diastolic pressure): Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.
+Above range (diastolic hypertension): DBP >90 mmHg is in the hypertensive range.
+Physiological plausibility limits: 15-200 mmHg; values outside are unreliable measurements and must not be interpreted.
+Caveat: Adult resting range.
+Sources: WHELTON2018
+
+FEATURE ABP_MAP (Mean arterial pressure; aliases: mean arterial pressure, MAP). Modality ABP; report section: Cardiovascular Health; unit mmHg.
+Definition: Mean arterial pressure, computed by MPT as (SBP + 2*DBP)/3.
+Reference range (adult resting heuristic): 70-105 mmHg.
+Below range (low mean arterial pressure): MAP below ~65 mmHg is the usual ICU threshold for inadequate organ perfusion (vasopressor target in septic shock).
+Above range (high mean arterial pressure): Elevated MAP increases afterload.
+Physiological plausibility limits: 25-250 mmHg; values outside are unreliable measurements and must not be interpreted.
+Caveat: Formula-based MAP approximates the true time-averaged MAP.
+Sources: EVANS2021
+
+FEATURE ABP_PP_ABP (Pulse pressure; aliases: pulse pressure, PP). Modality ABP; report section: Cardiovascular Health; unit mmHg.
+Definition: Systolic minus diastolic arterial pressure.
+Reference range (adult resting heuristic): 30-50 mmHg.
+Below range (narrow pulse pressure): Narrow pulse pressure can reflect low stroke volume (e.g., hypovolaemia, tamponade, heart failure).
+Above range (wide pulse pressure): Wide pulse pressure is common with arterial stiffness in older adults, and with vasodilation or aortic regurgitation.
+Physiological plausibility limits: 5-150 mmHg; values outside are unreliable measurements and must not be interpreted.
+Caveat: Age-dependent; values >60 mmHg are common in older adults.
+Sources: WHELTON2018
+
+FEATURE ABP_CO (Cardiac output surrogate (pulse-pressure method); aliases: cardiac output, CO). Modality ABP; report section: Cardiovascular Health; unit L/min.
+Definition: Uncalibrated surrogate computed by MPT as pulse pressure x heart rate / 1000.
+Reference range (adult resting heuristic): 4-8 L/min.
+Below range (low cardiac output surrogate): Low surrogate value; trend-only indicator of reduced flow.
+Above range (high cardiac output surrogate): High surrogate value; trend-only indicator of increased flow.
+Physiological plausibility limits: 0.5-20 L/min; values outside are unreliable measurements and must not be interpreted.
+Caveat: Uncalibrated pulse-pressure surrogate, not a measured cardiac output; absolute comparison to 4-8 L/min is uncertain.
+Sources: SUN2009
+
+FEATURE ABP_ShockIndex (Shock index; aliases: shock index). Modality ABP; report section: Cardiovascular Health; unit bpm/mmHg.
+Definition: Heart rate divided by systolic blood pressure.
+Reference range (adult resting heuristic): 0.5-0.9 bpm/mmHg.
+Below range (low shock index): Low shock index is not concerning by itself.
+Above range (elevated shock index): Shock index >0.9 is associated with haemodynamic compromise; >=1.0 suggests shock physiology.
+Physiological plausibility limits: 0.2-3 bpm/mmHg; values outside are unreliable measurements and must not be interpreted.
+Caveat: Normal ~0.5-0.7.
+Sources: KOCH2019
+
+## Cross-feature rules
+RULE R_HR_PR_DISCORDANCE (ECG-PPG rate discordance): ECG heart rate and PPG pulse rate differ by more than 10 bpm, suggesting an arrhythmia with pulse deficit or a detection artifact in one channel. Sources: ALLEN2007; LICLIFFORD2012
+RULE R_HR_PR_CONCORDANCE (ECG-PPG rate concordance): ECG heart rate and PPG pulse rate agree within 5 bpm, supporting reliable beat detection in both channels. Sources: LICLIFFORD2012
+RULE R_RESP_EDR_DISCORDANCE (Respiratory-rate discordance): RESP-derived and ECG-derived respiratory rates differ by more than 5 breaths/min; the RESP-channel value is preferred and the surrogate is likely unreliable. Sources: CHARLTON2018
+RULE R_RESP_EDR_CONCORDANCE (Respiratory-rate concordance): RESP-derived and ECG-derived respiratory rates agree within 2 breaths/min, supporting a reliable respiratory-rate estimate. Sources: CHARLTON2018
+RULE R_SIRS_HR_RR (SIRS heart-rate and respiratory-rate criteria): Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria (temperature and white-cell count are not available). Sources: BONE1992
+RULE R_QSOFA_PARTIAL (qSOFA physiological criteria): Respiratory rate >=22 breaths/min and SBP <=100 mmHg together give a qSOFA score of at least 2 (mentation not assessed), indicating higher risk if infection is suspected. Sources: SEYMOUR2016
+RULE R_TACHY_HYPOTENSION (Tachycardia with hypotension): Tachycardia combined with systolic hypotension suggests haemodynamic instability (possible shock physiology). Sources: KOCH2019; EVANS2021
+RULE R_MAP_BELOW_65 (MAP below ICU perfusion target): MAP is below 65 mmHg, the usual ICU threshold for adequate organ perfusion. Sources: EVANS2021
+RULE R_QTC_GT_500 (Markedly prolonged QTc): QTc exceeds 500 ms, a high-risk threshold for torsade de pointes; review QT-prolonging drugs and electrolytes. Sources: DREW2010
+RULE R_GLOBAL_LOW_HRV (Globally reduced HRV): Both SDNN and RMSSD are reduced, indicating globally depressed heart rate variability, which is associated with illness severity. Sources: TASKFORCE1996; SHAFFER2017
+RULE R_IRREGULAR_RHYTHM (Irregular rhythm or ectopy suspected): Very high beat-to-beat variability in a critically ill adult more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic health. Sources: TASKFORCE1996; SHAFFER2017
+RULE R_PAT_DEVICE_DELAY (Absolute PAT caveat): Pulse arrival time is above the 150-250 ms heuristic range; absolute bedside PAT includes device and pre-ejection delays, so this is uncertain and should not be read as definite arterial compliance. Sources: MUKKAMALA2015
+RULE R_TACHYPNOEA_TACHYCARDIA (Combined tachycardia and tachypnoea): Concurrent tachycardia and tachypnoea indicate increased cardiorespiratory demand and warrant clinical review. Sources: NEWS2; CRETIKOS2008
+
+## Guidance
+GUIDANCE G_ARTIFACT (Measurement artifacts and implausible values): Physiomarkers outside physiological plausibility limits (e.g., heart rate >250 bpm, QTc <250 ms, ventricular systole >700 ms, PAT <80 ms) are far more likely to arise from delineation or sensor errors than from disease. They must be reported as unreliable measurements and must not be interpreted clinically.
+GUIDANCE G_ICU_CONTEXT (Reference ranges in critically ill patients): Reference ranges in this knowledge base are adult resting heuristics. Critically ill patients often lie outside them; deviation should be described factually (above/below range) without asserting a diagnosis. Diagnostic conclusions require clinical context, laboratory data and a 12-lead ECG.
+GUIDANCE G_HRV_RHYTHM (HRV requires sinus rhythm): Heart rate variability indices assume sinus rhythm and artifact-free NN intervals. Ectopy and atrial fibrillation inflate SDNN, RMSSD and pNN50. Band powers from short recordings are unstable; LF/HF is a contested index of sympathovagal balance.
+GUIDANCE G_RESP_HIERARCHY (Respiratory-rate source hierarchy): When available, respiratory rate from the RESP (impedance) channel is preferred; ECG-derived respiration is the first fallback and PPG-derived respiration the second. Surrogate estimates are less accurate in critically ill patients.
+GUIDANCE G_SINGLE_LEAD (Single-lead ECG intervals): ECG intervals measured automatically from a single monitoring lead (especially P-wave, T-wave and PR measurements) are less reliable than diagnostic 12-lead measurements. Isolated interval abnormalities should be stated as uncertain and confirmed on a 12-lead ECG.
+GUIDANCE G_NO_DIAGNOSIS (Scope of automated summaries): Automated physiomarker summaries describe measurements relative to reference ranges and highlight patterns for review. They do not establish diagnoses, prescribe treatment, or replace clinician judgement.

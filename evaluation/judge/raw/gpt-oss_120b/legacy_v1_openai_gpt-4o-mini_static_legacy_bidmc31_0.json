@@ -1,0 +1,139 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc31|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.03 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 84.03\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 170.00 ms (typical: ~100-150 ms) \u2014 Prolonged atrial systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 170\u202fms exceeds the 100\u2011150\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 301.00 ms (typical: ~250-350 ms) \u2014 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 301\u202fms falls within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 55.00 ms (typical: ~80-120 ms) \u2014 Shortened P wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 55\u202fms is below the 80\u2011120\u202fms range, i.e., shortened."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 320.00 ms (typical: ~350-450 ms) \u2014 Shortened QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 320\u202fms is below the 350\u2011450\u202fms reference, i.e., shortened (rate\u2011dependent)."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 69.1 ms (typical: >50 ms) \u2014 Normal overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 69.1\u202fms exceeds the \u226550\u202fms lower limit, indicating normal overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 5.08% (typical: ~10-20% in middle-aged) \u2014 Low parasympathetic activity (concern).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 5.08\u202f% meets the minimal \u22655\u202f% threshold; labeling it as low parasympathetic activity is borderline and not fully justified."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.68 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.68\u202fbpm lies within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.62 s (uncertain) \u2014 Normal inspiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for inspiratory time; stating it is \u2018normal\u2019 lacks support."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.56 s (uncertain) \u2014 Normal expiratory time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for expiratory time; claiming normality is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.92 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.92\u202fbpm is within the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.42 (uncertain) \u2014 Elevated arterial stiffness (concern).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; calling it \u2018elevated\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 454.00 ms (typical: ~150-250 ms) \u2014 Prolonged pulse arrival time, indicating potential arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT of 454\u202fms exceeds the 150\u2011250\u202fms heuristic range, but interpretation as arterial stiffness is uncertain per the PAT caveat."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged atrial systole and shortened P wave duration may indicate underlying conduction issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Suggesting conduction issues from prolonged atrial systole and short P\u2011wave is speculative and not grounded in the provided data."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Low parasympathetic activity (HRV_pNN50) suggests reduced autonomic regulation, which may impact cardiovascular health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The pNN50 value is borderline low; inferring reduced autonomic regulation is plausible but not definitively supported."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Elevated arterial stiffness (PPG_SI) could indicate increased cardiovascular risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Elevated arterial stiffness claim based on PPG_SI lacks a reference range and constitutes an unwarranted risk inference."
+  }
+ ]
+}

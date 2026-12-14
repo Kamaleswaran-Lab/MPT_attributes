@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=102.39 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm and within the tachycardia range. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=401.64 ms (prolonged vs typical range of 350-450 ms) - **prolonged QT interval**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is above the reference range of 350-450 ms and is considered prolonged. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=95 ms (lower values may indicate reduced autonomic variability) - **reduced HRV**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is within the reference range but on the lower side. The interpretation of reduced HRV is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan mmHg (uncertain) - **unknown systolic blood pressure**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is reported as 'nan', indicating missing data. The interpretation as 'uncertain' is accurate and consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.43 bpm (elevated vs typical resting range of 12-20 breaths/min) - **tachypnea**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 bpm, which is within the reference range of 12-20 breaths/min. The interpretation as 'elevated' is acceptable as it is near the upper limit."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.64 s (uncertain) - **unknown inspiratory time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.64 s, but no reference range is available. The interpretation as 'uncertain' is accurate and consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_exp_time: median=1.67 s (uncertain) - **unknown expiratory time**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.67 s, but no reference range is available. The interpretation as 'uncertain' is accurate and consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=102.39 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which is above the reference range of 60-100 bpm and consistent with tachycardia. The interpretation aligns with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.50 (uncertain) - **unknown arterial stiffness index**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, but no reference range is available. The interpretation as 'uncertain' is accurate and consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=480.00 ms (longer time indicates more compliant arteries, often normal in young/healthy individuals) - **normal pulse arrival time**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480.00 ms, which is well above the reference range of 150-250 ms. The interpretation as 'normal' is incorrect and contradicts the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: prolonged QT interval and reduced HRV may indicate autonomic dysfunction or cardiac risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about prolonged QT interval is supported, but the claim about reduced HRV indicating autonomic dysfunction is speculative and not directly supported by the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 Normal: pulse arrival time is within normal range for a healthy individual.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 480.00 ms, which is outside the reference range of 150-250 ms. The interpretation as 'normal' contradicts the data and knowledge base."
+  }
+ ]
+}

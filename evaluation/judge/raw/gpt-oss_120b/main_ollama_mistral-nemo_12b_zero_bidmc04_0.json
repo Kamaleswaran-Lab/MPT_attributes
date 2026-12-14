@@ -1,0 +1,179 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Above reference range of 60-100 bpm. Tachycardia, likely due to physical exertion or stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "HR 94\u202fbpm is within the reference range (60\u2011100) but the bullet claims it is above and labels tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00\u00b0. Within normal range of 120-180\u00b0. Normal atrial depolarization.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value 147\u202fms falls inside the knowledge\u2011base normal range (100\u2011150\u202fms); however the bullet uses incorrect unit (\u00b0) and a slightly different reference interval."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 321.00\u00b0. Above normal range of 270-330\u00b0. Left bundle branch block pattern (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Venticular systole phase 321\u202fms is within the normal 250\u2011350\u202fms range; the bullet incorrectly calls it above normal and suggests LBBB without evidence."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 61.00 ms. Within normal range of 50-120 ms. Normal P wave duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 61\u202fms is below the reference 80\u2011120\u202fms, yet the bullet states it is within a (incorrect) normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 73.00 ms. Above normal range of 40-80 ms. Prolonged QRS complex, likely due to right ventricular hypertrophy or bundle branch block.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 73\u202fms is far below the reference 160\u2011200\u202fms; the bullet mislabels it as prolonged and confuses it with QRS width."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within normal range of 120-200 ms. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms lies within the reference 120\u2011200\u202fms range and is correctly described as normal."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 282.00 ms. Above normal range of 240-360 ms. Prolonged ST segment, suggestive of ischemia (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 282\u202fms is below the reference 300\u2011400\u202fms; the bullet incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 201.00 ms. Within normal range of 150-250 ms. Normal ST segment duration.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 201\u202fms exceeds the reference 80\u2011120\u202fms; the bullet wrongly states it is within normal limits."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Above normal range of 360-480 ms. Prolonged QT interval, suggestive of long QT syndrome (uncertain).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms is inside the reference 350\u2011450\u202fms, but the bullet claims it is above normal."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Above normal range of 400-450 ms. Corrected QT interval prolonged, suggestive of long QT syndrome.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the upper limit of 450\u202fms, correctly identified as prolonged."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 19.19 bpm. Within normal range of 10-30 bpm. Normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 19.19\u202fbpm falls within the reference 12\u201120\u202fbpm; description is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 bpm. Below reference range of 12-20 bpm. Bradycardia, likely due to sleep or sedation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate 17.15\u202fbpm is within the normal 12\u201120\u202fbpm range, yet the bullet says it is below and uses the term bradycardia (incorrect)."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Within normal range of 1.5-2.5 s. Normal inspiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No formal reference range for inspiratory time; the bullet\u2019s \u201cnormal\u201d statement is plausible but not directly sourced."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 s. Within normal range of 1.5-2.5 s. Normal expiratory time.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same as above for expiratory time \u2013 plausibly normal but no explicit reference range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 75.19 mmHg. Below reference range of 90-140 mmHg. Hypotension, likely due to vasodilation or blood loss.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SBP 75.19\u202fmmHg is below the reference 90\u2011140\u202fmmHg; the cause (vasodilation or blood loss) is speculative."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 36.54 mmHg. Below reference range of 60-90 mmHg. Diastolic hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36.54\u202fmmHg is clearly below the reference 60\u201190\u202fmmHg and described correctly as hypotension."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 49.37 mmHg. Below reference range of 70-100 mmHg. Mean arterial pressure hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 49.37\u202fmmHg is below the reference 70\u2011105\u202fmmHg; interpretation as hypotension is accurate."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 38.52 mmHg. Within normal range of 30-60 mmHg. Normal pulse pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 38.52\u202fmmHg lies within the reference 30\u201150\u202fmmHg and is correctly called normal."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**ABP_CO**: 3.63 L/min/m\u00b2. Below reference range of 4.5-7.0 L/min/m\u00b2. Decreased cardiac output, likely due to hypotension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "CO surrogate 3.63\u202fL/min is below the typical adult range (4\u20118\u202fL/min); however the bullet cites a different unit (per m\u00b2) and attributes the low value to hypotension, which is speculative."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with prolonged QT interval**: Patient may be at risk for ventricular arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The patient is not tachycardic (HR\u202f94\u202fbpm) and only QTc is prolonged; linking tachycardia with arrhythmia risk is inaccurate."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u2705 **Normal atrial depolarization and heart rate variability**: No evidence of atrial fibrillation or other rhythm disturbances.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "While HRV metrics are within or above normal limits, high RMSSD may reflect ectopy; stating definitively that there is no atrial fibrillation and that HRV is normal overreaches the data."
+  }
+ ]
+}

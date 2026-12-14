@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc26|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc26",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.09 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate, indicating no tachycardia or bradycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 89.09 bpm, which is within the reference range of 60-100 bpm. The interpretation is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 417.85 ms (typical range: 350-450 ms) \u2014 Normal corrected QT interval, indicating no significant risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 417.85 ms, which is within the reference range of 350-450 ms. The interpretation is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 201 ms (typical: >50 ms) \u2014 Elevated overall heart rate variability, suggesting good autonomic function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 201 ms, which is well above the reference range of >=50 ms. However, the interpretation of 'elevated overall heart rate variability' is misleading. In critically ill patients, high SDNN often reflects ectopy or irregular rhythm, not good autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 306 ms (typical: ~20-50 ms) \u2014 Significantly elevated short-term vagal activity, indicating strong parasympathetic influence.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 306 ms, which is well above the reference range of 20-50 ms. The interpretation of 'significantly elevated short-term vagal activity' is misleading. In critically ill patients, high RMSSD often reflects ectopy or irregular rhythm, not strong parasympathetic influence."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Data unavailable (uncertain) \u2014 Blood pressure assessment is incomplete.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP/DBP data is marked as unavailable in the patient data. The interpretation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.54 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate, indicating no distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.54 bpm, which is within the reference range of 12-20 bpm. The interpretation is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.42 s (uncertain) \u2014 Inspiratory time appears within normal limits but lacks comparative data.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.42 s, but the reference knowledge base does not provide a validated reference range. The statement 'within normal limits' is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.89 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate, consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 88.89 bpm, which is within the reference range of 60-100 bpm. The interpretation is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.97 (uncertain) \u2014 Arterial stiffness index is within expected limits, suggesting normal arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 0.97, but the reference knowledge base states that PPG_SI has no validated reference range and is device-dependent. The interpretation of 'within expected limits' is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 503 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time, indicating potential arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 503 ms, which is well above the reference range of 150-250 ms. The interpretation of 'prolonged pulse arrival time' is correct, but the conclusion of 'potential arterial stiffness' is speculative and unsupported by the knowledge base, which notes that absolute PAT is influenced by devi"
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV metrics (RMSSD)** suggest strong vagal tone but may indicate autonomic imbalance if not corroborated by other metrics.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of 'elevated HRV metrics (RMSSD) suggest strong vagal tone' is misleading. In critically ill patients, high RMSSD often reflects ectopy or irregular rhythm, not strong vagal tone. The statement 'may indicate autonomic imbalance' is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PPG pulse arrival time** may indicate increased arterial stiffness, warranting further vascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of 'prolonged PPG pulse arrival time may indicate increased arterial stiffness' is speculative. The knowledge base explicitly states that absolute PAT should not be interpreted as definite arterial compliance due to device and pre-ejection delays."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and QT interval** suggest stable cardiovascular status without immediate arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The interpretation of 'normal heart rate and QT interval' is accurate based on the data and reference ranges."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 99.83 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG_HR_bpm of 99.83\u202fbpm is within the reference range (60\u2011100\u202fbpm); the bullet incorrectly labels it as above range and tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 396 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval of 396\u202fms lies within the reference range (350\u2011450\u202fms); the bullet wrongly states it is below range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.31 bpm. Within range. Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm of 21.31\u202fbpm exceeds the adult resting range (12\u201120\u202fbpm); the bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 21.19 bpm. Within range. Normal respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm of 21.19\u202fbpm is above the reference range (12\u201120\u202fbpm); the bullet incorrectly labels it as within normal range."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 99.83 bpm. Above range. Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG_PR of 99.83\u202fbpm is within the reference range (60\u2011100\u202fbpm); the bullet incorrectly states it is above range and tachycardic."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: unreliable measurement (outside physiological plausibility limits). Unreliable measurement; must not be interpreted clinically.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_MAP is missing (nan), so it cannot be judged as outside plausibility limits; however, noting the measurement is unreliable and should not be interpreted is appropriate."
+  }
+ ]
+}

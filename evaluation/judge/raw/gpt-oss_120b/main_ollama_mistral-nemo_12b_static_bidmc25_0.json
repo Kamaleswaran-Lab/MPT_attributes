@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=124.74 bpm; elevated vs typical resting range of 60-100 bpm \u2192 **tachycardia** (\u26a0\ufe0f)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 124.74\u202fbpm is above the resting range 60\u2011100 and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=422.65 ms; prolonged (>450 ms) \u2192 **prolonged QTc** (\u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.65\u202fms lies within the normal 350\u2011450\u202fms range; labeling it prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=33.4 ms; decreased vs typical range of >50 ms \u2192 **reduced HRV** (\u26a0\ufe0f)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 33.4\u202fms is below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=0.636; elevated \u2192 **increased sympathetic activity** (\u26a0\ufe0f)",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "CSI has no validated reference; calling it elevated and inferring increased sympathetic activity is not supported."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=15.96 bpm; normal range: 12-20 breaths/min \u2192 **normal respiratory rate** (\u2705)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 15.96\u202fbpm falls within the normal 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=17.20 bpm; consistent with RESP_resp_rate_Bpm \u2192 **consistent respiratory rates** (\u2705)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 17.2\u202fbpm is within 2\u202fbpm of RESP rate, meeting concordance rule."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=125.52 bpm; elevated vs typical resting range of 60-100 bpm \u2192 **tachycardia** (\u26a0\ufe0f)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 125.52\u202fbpm exceeds the resting range, indicating tachycardia."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=0.76; higher \u2192 stiffer arteries \u2192 **increased arterial stiffness** (\u26a0\ufe0f)",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness Index has no validated reference; stating it indicates stiffer arteries is not evidence\u2011based."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=9.00 ms; shorter time (<150 ms) \u2192 faster pulse wave \u2192 **increased arterial stiffness** (\u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT value of 9\u202fms is far below the physiological plausibility limit (80\u2011600\u202fms); interpreting it as increased stiffness is erroneous."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**Tachycardia and prolonged QTc interval** suggest potential risk of arrhythmias or ischemia (\u26a0\ufe0f)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is not prolonged; linking tachycardia and QTc to arrhythmia risk is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**Reduced HRV and increased sympathetic activity** may indicate stress, anxiety, or autonomic dysfunction (\u26a0\ufe0f)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Reduced HRV is correct, but the claim of increased sympathetic activity lacks a reference range for CSI."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**Increased arterial stiffness** could contribute to hypertension or cardiovascular disease (\u26a0\ufe0f) **\ud83d\udccc Recommendation**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The statement rests on previously unsupported stiffness interpretations; no evidence provided."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Monitor ECG continuously for any arrhythmias or ischemia",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Recommendation to monitor ECG is a clinical action not derived from the data; exceeds summarisation scope."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "Consider further evaluation of autonomic function and vascular health",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Suggesting further autonomic/vascular evaluation is a treatment recommendation beyond the presented measurements."
+  }
+ ]
+}

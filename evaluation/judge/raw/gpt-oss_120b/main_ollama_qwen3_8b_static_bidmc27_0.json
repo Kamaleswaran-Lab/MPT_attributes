@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 88.37 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 422.43 ms (elevated vs typical resting range \u26a0\ufe0f) \u2014 Prolonged QTc may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms lies inside the normal 350\u2011450\u202fms range; labeling it elevated is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 73.9 ms (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms exceeds the \u226550\u202fms lower limit and is therefore within typical range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Median = 104 ms (elevated vs typical range \u26a0\ufe0f) \u2014 Suggests increased vagal activity, possibly due to parasympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 104\u202fms is above the 20\u201150\u202fms reference, but attributing it to increased vagal activity contradicts guidance that high RMSSD in critically ill often reflects ectopy or artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median = 409 ms (elevated vs typical range \u26a0\ufe0f) \u2014 Longer pulse arrival time may indicate increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 409\u202fms exceeds the 150\u2011250\u202fms heuristic; longer PAT suggests slower wave travel (more compliant arteries), not increased stiffness as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: Missing data (uncertain) \u2014 Incomplete blood pressure assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing; noting incomplete assessment is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 11.16 bpm (within typical range) \u2705",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.16\u202fbpm is below the 12\u201120\u202fbpm resting range; calling it within typical range is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 3.46 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 3.46\u202fs falls within plausibility limits (0.3\u201110\u202fs)."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.93 s (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.93\u202fs is within plausibility limits (0.3\u201115\u202fs)."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not reported (uncertain) \u2014 Respiratory rate not assessed for qSOFA.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Report does not provide a qSOFA respiratory component; statement of uncertainty is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 1.42 (elevated vs typical range \u26a0\ufe0f) \u2014 Suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; calling it \u2018elevated\u2019 and linking to stiffness lacks basis in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.17 (within typical range) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI has no defined normal range; stating it is within typical range cannot be verified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 322 ms (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms value is plausible but there is no reference range to label it \u2018within typical range\u2019."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: Median = 357.5 ms (within typical range) \u2705",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_Tdias_ms is plausible; however, no reference range exists to confirm the claim of being within typical range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (normal finding) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence (True) is a normal observation."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (422.43 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.43\u202fms is not prolonged; flagging it as a risk for arrhythmia is inaccurate."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_SI** (1.42) suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Elevated PPG_SI claim lacks reference and the link to arterial stiffness is speculative."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory rate** and **HRV_RMSSD** within expected range for parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is below typical range and RMSSD is above normal; stating both are normal and reflect parasympathetic dominance is incorrect."
+  }
+ ]
+}

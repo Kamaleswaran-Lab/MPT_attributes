@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc33|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc33",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 84.27 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 84.27\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 146.00 ms (typical: ~100-150 ms) \u2014 Within normal range for atrial systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 146\u202fms is inside the heuristic range 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 355.00 ms (typical: ~250-350 ms) \u2014 Prolonged ventricular systole; may indicate potential cardiac dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 355\u202fms exceeds the upper limit (350\u202fms) and is correctly described as prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 128 ms (typical: >50 ms) \u2014 Elevated overall heart rate variability, indicating good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High SDNN in a critically ill adult more likely reflects ectopy/artifact; cannot be interpreted as good autonomic function."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 81.2% (typical: ~10-30%) \u2014 Significantly increased parasympathetic activity; suggests strong vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Very high pNN50 usually indicates irregular rhythm or artifact, not strong vagal tone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP Features**: All blood pressure metrics are missing (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are NaN in the data, so they are indeed missing/uncertain."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 13.23 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 13.23\u202fbpm lies within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.61 s (uncertain) \u2014 Inspiratory time appears within normal limits.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range is provided for inspiratory time; stating it appears normal is tentative."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.89 s (uncertain) \u2014 Expiratory time appears within normal limits.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for expiratory time; claim of normality is uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 86.08 bpm (typical range: compare with ECG_HR) \u2014 Consistent with heart rate findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 86.08\u202fbpm matches ECG HR (84.27) within a few bpm, indicating consistency."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.69 (uncertain) \u2014 Arterial stiffness is within an acceptable range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "There is no validated reference range for PPG stiffness index; cannot claim it is within an acceptable range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms (typical: ~150-250 ms) \u2014 Prolonged pulse arrival time; may indicate increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the heuristic 150\u2011250\u202fms and may suggest increased arterial stiffness (with noted caveats)."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged **ECG_ventSys_phase** may warrant further cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged ventricular systole is correctly flagged as warranting further cardiac evaluation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Elevated **PPG_pat_ms** suggests potential vascular compliance issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated PAT is appropriately linked to possible vascular compliance issues."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 Overall heart rate and respiratory metrics are within normal ranges, indicating stable cardiovascular and respiratory function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate and respiratory rate are normal, but other markers (e.g., HRV) raise concerns; stating overall stability is only partially justified."
+  }
+ ]
+}

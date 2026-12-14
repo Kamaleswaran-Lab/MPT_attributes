@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. **Above range** (tachycardia). Fast ventricular rate; common responses include fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.14 bpm is above the reference range 60-100 and interpretation matches KB."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 96.00 ms. **Below range** (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 96\u202fms is below the 120\u2011200\u202fms range; description aligns with KB."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 279.29 ms. **Within range**. QTc is within the adult resting heuristic range; no specific concern unless in the context of other QT-prolonging factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 279.29\u202fms is below the reference range 350\u2011450\u202fms, not within range as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 567 ms. **Below range** (short mean NN (fast rate)). Short NN intervals correspond to heart rate above ~100 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 567\u202fms is below the 600\u20111000\u202fms range; comment matches KB."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 88.6 ms. **Within range** (reduced overall HRV). Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms is within the \u226550\u202fms range, but bullet calls it \u2018reduced HRV\u2019, which is not supported by the reference."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 125 ms. **Above range** (elevated beat-to-beat variability). High RMSSD in a critically ill adult more often reflects ectopic beats, atrial fibrillation or artifact than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 125\u202fms exceeds the 20\u201150\u202fms range; interpretation follows KB."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.74 ratio. **Within range** (LF/HF ratio). Ratio of low- to high-frequency HRV power; a contested index of sympathovagal balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.74 lies within the 0.5\u20113.0 reference; statement is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 breaths/min. **Above range** (tachypnoea). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.86\u202fbpm is within the 12\u201120\u202fbpm range, not tachypnoea."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 19.09 breaths/min. **Within range**. Surrogate estimate; when a RESP channel is available, the RESP-derived rate is preferred. Disagreement >5 breaths/min suggests surrogate error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 19.09\u202fbpm falls inside the 12\u201120\u202fbpm reference; note about hierarchy is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm. **Above range** (elevated pulse rate). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds the 60\u2011100\u202fbpm range; description matches KB."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 465.00 ms. **Within range** (normal pulse arrival time). Long PAT suggests slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms is above the heuristic normal range 150\u2011250\u202fms, yet bullet claims it is within range."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present (True) matches data; statement is factual."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.06 ratio. **Within range** (normal reflection index). Ratio of diastolic to systolic PPG peak amplitude; reflects wave reflection and peripheral vascular tone.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for RI; claiming it is \u2018normal\u2019 cannot be derived from KB."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia with Tachypnoea**: Concurrent tachycardia and tachypnoea indicate increased cardiorespiratory demand and warrant clinical review.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Tachypnoea criterion not met (resp rate normal); insight is inaccurate and gives clinical advice."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced Overall HRV**: Low SDNN indicates reduced overall autonomic variability; associated with illness severity and adverse outcomes.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 88.6\u202fms is not low per reference; stating reduced HRV is unsupported."
+  }
+ ]
+}

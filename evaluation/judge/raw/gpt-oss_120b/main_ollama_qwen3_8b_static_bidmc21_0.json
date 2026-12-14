@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=123.20 bpm (elevated vs typical resting range) \u26a0\ufe0f \u2013 Tachycardia may indicate stress, arrhythmia, or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123 bpm is above the resting reference 60\u2011100 and described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=3984.50 ms (extremely prolonged vs typical range) \u26a0\ufe0f \u2013 Abnormal ventricular systole timing; could suggest conduction delay or arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 3984\u202fms far exceeds physiological plausibility (150\u2011700\u202fms); interpreting it as a physiologic abnormality is invalid."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=9.48 ms (very low vs typical >50 ms) \u26a0\ufe0f \u2013 Reduced overall HRV; may indicate autonomic dysfunction or sympathetic overactivity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is well below the \u226550\u202fms reference and correctly noted as reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=1.73 ms (very low vs typical ~20-50 ms) \u26a0\ufe0f \u2013 Minimal vagal activity; suggests reduced parasympathetic tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is far below the 20\u201150\u202fms range; interpretation matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=0% (severely reduced vs typical ~10-30%) \u26a0\ufe0f \u2013 Severe reduction in heart rate variability; may indicate autonomic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below typical \u22655\u202f% and described appropriately."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=296.50 ms (normal vs typical 150-250 ms) \u2705 \u2013 Pulse arrival time within normal range, suggesting moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 296.5\u202fms exceeds the normal heuristic 150\u2011250\u202fms; stating it is normal is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain) \u2013 Unable to assess hemodynamic stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes SBP not available."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.43 bpm (elevated vs typical 12-20) \u26a0\ufe0f \u2013 Tachypnea may indicate respiratory distress, anxiety, or metabolic acidosis.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm is within the 12\u201120\u202fbpm range; labeling it elevated is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.66 s (normal vs typical 1.5-2.5 s) \u2705 \u2013 Inspiratory time within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.66\u202fs falls in a plausible clinical window and is described as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.55 s (normal vs typical 1.5-2.5 s) \u2705 \u2013 Expiratory time within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is plausible; description as normal is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=16.71 bpm (normal vs typical 12-20) \u2705 \u2013 Respiratory rate estimated from ECG is within normal range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 16.71\u202fbpm lies within the 12\u201120\u202fbpm reference and is correctly called normal."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not available (uncertain) \u2013 Unable to assess respiratory rate from PPG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate not available \u2013 factual statement."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.25 (normal vs typical 1.0-2.0) \u2705 \u2013 Suggests moderate arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference range; citing a typical 1.0\u20112.0 range is invented."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=-0.44 (abnormal vs typical 0-1) \u26a0\ufe0f \u2013 Negative reflection index may indicate increased peripheral resistance or abnormal wave reflection.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI is abnormal per KB, but attributing it to increased peripheral resistance goes beyond the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=369 ms (normal vs typical 200-400 ms) \u2705 \u2013 Systolic duration within normal range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for systolic time; stating a normal 200\u2011400\u202fms window is not in the KB."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=169 ms (normal vs typical 100-300 ms) \u2705 \u2013 Diastolic duration within normal range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time lacks a validated reference; claiming a normal range is unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: Not available (uncertain) \u2013 Unable to assess vascular stiffness via time difference.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes the feature unavailable."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Severe HRV reduction** (SDNN, RMSSD, pNN50) \u2013 Suggests autonomic instability; may indicate sepsis, shock, or severe stress.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "HRV reduction is factual, but linking it to sepsis or shock is speculative diagnosis."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated heart rate** (ECG_HR_bpm) \u2013 Tachycardia may be due to sympathetic overdrive, arrhythmia, or underlying pathology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia noted; possible causes are plausible explanations, not definitive diagnoses."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abnormal ventricular systole timing** (ECG_ventSys_phase) \u2013 May indicate conduction delay or arrhythmia; requires further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase value is implausible; interpreting it as a physiologic abnormality is invalid and speculative."
+  }
+ ]
+}

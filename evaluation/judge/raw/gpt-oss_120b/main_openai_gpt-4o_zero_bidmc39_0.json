@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc39|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc39",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 73.89 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches reference range and interpretation is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 162.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval within 120\u2011200\u202fms reference; statement correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 278.42 ms. Below normal range. May indicate shortened repolarization (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc below 350\u202fms reference; wording reflects uncertainty as per guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 348 ms. Unreliable measurement. Typically, SDNN values are much lower.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN far exceeds plausibility limit (250\u202fms); claim of unreliability is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 492 ms. Unreliable measurement. Typically, RMSSD values are much lower.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD exceeds plausibility limit; statement correctly flags it as unreliable."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.665. Within normal range. Suggests balanced autonomic nervous system activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio within heuristic range; balanced interpretation is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.91 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate within adult resting reference."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.84 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated normal range for inspiratory time; saying \"within normal range\" is imprecise though value is plausible."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.76 seconds. Within normal range. Suggests normal expiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Same issue as bullet\u202f8 \u2013 no reference range defined, but value is plausibly normal."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 74.26 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate within 60\u2011100\u202fbpm reference; interpretation correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.04. Within normal range. Suggests normal stiffness index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; claiming \"within normal range\" is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.45. Within normal range. Suggests normal reflection index.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index lacks reference range; statement of normality cannot be justified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 393.00 ms. Within normal range. Indicates normal systolic time.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference range; labeling it as normal is unsupported despite plausible value."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable HRV Measurements**: HRV_HRV_SDNN and HRV_HRV_RMSSD values are physiologically implausible, suggesting potential data error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Accurately flags HRV SDNN and RMSSD as physiologically implausible."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most ECG, PPG, and RESP features are within normal ranges, indicating stable cardiovascular and respiratory health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Overall claim of stable health overreaches the data; some PPG metrics lack reference ranges and HRV is abnormal."
+  }
+ ]
+}

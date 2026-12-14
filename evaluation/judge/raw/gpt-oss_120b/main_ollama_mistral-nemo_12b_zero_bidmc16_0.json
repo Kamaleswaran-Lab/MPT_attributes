@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.09 bpm. Elevated (>60). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110\u202fbpm is above the resting reference (60\u2011100) and correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 158.00\u00b0. Within normal range (120\u00b0-180\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is given in ms; reference range 100\u2011150\u202fms. Value 158\u202fms is slightly above the normal range, not within a claimed 120\u00b0\u2011180\u00b0 range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 280.00\u00b0. Prolonged (>270\u00b0). Right bundle branch block suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular systole phase 280\u202fms lies within the normal reference (250\u2011350\u202fms); labeling it prolonged and diagnosing RBBB is unsupported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 65.00 ms. Within normal range (40-120 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 65\u202fms is below the adult resting reference (80\u2011120\u202fms); stating it is within normal range is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 135.00 ms. Prolonged (>120 ms). Left ventricular hypertrophy suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 135\u202fms is below the reference (160\u2011200\u202fms); calling it prolonged and linking to LVH is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Within normal range (120-200 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 81\u202fms is short relative to the reference (120\u2011200\u202fms); describing it as normal is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 245.00 ms. Prolonged (>230 ms). Long QT syndrome suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval 245\u202fms is below the reference (300\u2011400\u202fms); stating it is prolonged and suggesting Long QT syndrome is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within normal range (<160 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms falls within the normal reference (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Elevated (>450 ms). Long QT syndrome suspected.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms is within the normal range (350\u2011450\u202fms); describing it as elevated (>450\u202fms) is wrong."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 482.99 ms. Elevated (>470 ms). Long QT syndrome suspected.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QTc 482.99\u202fms exceeds the reference upper limit (450\u202fms), correctly noted as prolonged; however, labeling this as a diagnosis of Long QT syndrome is overreaching."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 20.18 bpm. Within normal range (<30).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.18\u202fbpm lies within the normal adult range (12\u201120\u202fbpm)."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.33 bpm. Low (<25). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbpm is normal; calling it low/bradypnea is inaccurate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** unavailable. Unreliable measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP measurements are missing (nan), so stating they are unavailable/unreliable matches the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 110 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight correctly restates tachycardia based on HR 110\u202fbpm."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long QT Syndrome Suspected**: Prolonged QTc interval (482 ms) and prolonged Qt interval (395 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is prolonged but QT interval is not; diagnosing Long QT syndrome exceeds the data\u2019s scope."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Right Bundle Branch Block Suspected**: Prolonged ventricular depolarization phase (280\u00b0).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Ventricular phase value is normal; asserting RBBB is unsupported and diagnostic."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal Atrial Depolarization Phase**: Within normal range at 158\u00b0.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 158\u202fms is slightly above the typical resting range (100\u2011150\u202fms) but still within plausibility limits; stating it is normal is marginally acceptable."
+  }
+ ]
+}

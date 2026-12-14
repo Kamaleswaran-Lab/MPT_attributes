@@ -1,0 +1,75 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc51|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc51",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=89.69 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median=89.69 is within the reference range (60-100 bpm) and the interpretation as normal heart rate is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=403.55 (uncertain) - above typical range (~350-450 ms) + Clinical significance: prolonged QT interval, may indicate risk of arrhythmia or cardiac dysfunction",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median=403.55 is above the reference range (350-450 ms) and the interpretation as prolonged QTc is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=15.6 (uncertain) - below typical range (>50 ms often seen in healthy adults) + Clinical significance: reduced heart rate variability, may indicate autonomic dysfunction",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean=15.6 is below the reference range (>=50 ms) and the interpretation as reduced HRV is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess blood pressure",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP is missing (nan), and the interpretation as 'unable to assess blood pressure' is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.13 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median=18.13 is within the reference range (12-20 breaths/min) and the interpretation as normal respiratory rate is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.67 (uncertain) - unable to determine due to missing data + Clinical significance: unable to assess inspiratory time",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is missing (nan), and the interpretation as 'unable to assess inspiratory time' is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=89.89 (uncertain) - within typical range + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median=89.89 is within the reference range (60-100 bpm) and the interpretation as normal pulse rate is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.92 (uncertain) - above typical range (~0-1) + Clinical significance: increased arterial stiffness, may indicate risk of cardiovascular disease",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median=1.92 is not compared to a valid reference range (none exists for this feature), and the interpretation of increased arterial stiffness is speculative and unsupported by the knowledge base."
+  }
+ ]
+}

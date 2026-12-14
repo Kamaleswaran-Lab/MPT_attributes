@@ -1,0 +1,163 @@
+{
+ "key": "main|openai:gpt-4o|cag|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "cag",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 75.95\u202fbpm is within the reference range 60\u2011100\u202fbpm and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 161.00 ms. Above reference range (100-150 ms). Prolonged atrial systole phase; may indicate delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "161\u202fms exceeds the atrial systole reference (100\u2011150\u202fms) \u2013 correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 191.00 ms. Below reference range (250-350 ms). Shortened ventricular systole phase; often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "191\u202fms is below the ventricular systole reference (250\u2011350\u202fms); description matches."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 28.50 ms. Below physiological plausibility limits (40-200 ms). Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "28.5\u202fms falls outside plausibility limits (40\u2011200\u202fms); flagged as unreliable correctly."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 57.00 ms. Below physiological plausibility limits (50-400 ms). Unreliable measurement.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "57\u202fms is above the lower plausibility limit of 50\u202fms, so it is NOT below physiological plausibility limits; claim is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 72.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "72\u202fms is below PR reference (120\u2011200\u202fms); interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 153.00 ms. Below reference range (300-400 ms). Short ST interval; may be rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "153\u202fms is below ST interval reference (300\u2011400\u202fms); description correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.50 ms. Below reference range (350-450 ms). Short QT interval; interpret QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "314.5\u202fms is below QT reference (350\u2011450\u202fms); interpretation appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 339.49 ms. Below reference range (350-450 ms). Short QTc; delineation error more likely than true short-QT syndrome (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "339.49\u202fms is below QTc reference (350\u2011450\u202fms); caveat matches knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 801 ms. Within reference range (600-1000 ms). Normal mean NN interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "801\u202fms lies within MeanNN reference (600\u20111000\u202fms)."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 125 ms. Above reference range (>= 50 ms). High SDNN; may reflect ectopy or irregular rhythm (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "125\u202fms exceeds the lower bound of SDNN (\u226550\u202fms); note about possible ectopy is consistent."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 174 ms. Above reference range (20-50 ms). High RMSSD; may reflect ectopy or artifact rather than high vagal tone (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "174\u202fms exceeds RMSSD reference (20\u201150\u202fms); caveat matches guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.98 breaths/min. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "18.98 breaths/min is within EDR reference (12\u201120)."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "18.09 breaths/min falls inside RESP reference (12\u201120)."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "76.05\u202fbpm is within PPG pulse rate reference (60\u2011100\u202fbpm)."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 637.00 ms. Above physiological plausibility limits (80-600 ms). Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "637\u202fms exceeds PAT plausibility limits (80\u2011600\u202fms); flagged correctly as unreliable."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Unreliable Measurements**: Several ECG intervals (P duration, T duration, PAT) are outside physiological plausibility limits, indicating potential measurement artifacts.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P duration is outside plausibility but T duration is within; statement overstates the number of implausible ECG intervals."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Atrial Systole Phase**: The ECG_atrialSys_phase is prolonged, suggesting possible delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole phase correctly linked to possible delayed AV conduction."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High HRV Indices**: Elevated HRV_HRV_SDNN and HRV_HRV_RMSSD may reflect ectopy or irregular rhythm rather than high vagal tone (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High SDNN and RMSSD may reflect ectopy/irregular rhythm; aligns with guidance."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc50|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc50",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=76.53 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 76.53\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=52.00 ms (decreased compared to typical 80-120ms) \u26a0\ufe0f - Shortened P wave duration may indicate atrial abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52\u202fms is below the 80\u2011120\u202fms heuristic; uncertainty noted aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=470.26 ms (borderline prolonged, typical ~350-450ms) \u26a0\ufe0f - QTc interval is slightly elevated; warrants further investigation for potential drug effects or electrolyte imbalances.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470.26\u202fms exceeds the 350\u2011450\u202fms range, but attributing it to drugs/electrolytes is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=28.1 ms (decreased compared to >50ms) \u26a0\ufe0f - Low SDNN suggests reduced overall HRV, potentially indicating autonomic dysfunction or decreased adaptability to stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 28.1\u202fms is below the \u226550\u202fms guideline, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=44.9 ms (within typical range ~20-50ms) \u2705 - RMSSD is within a normal range, suggesting reasonable short-term vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 44.9\u202fms falls within the 20\u201150\u202fms normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP/DBP/MAP: Data unavailable \u2013 Unable to assess blood pressure status. \ud83d\udccc Recommend obtaining these measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing; statement correctly notes unavailability and suggests measurement."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=14.84 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.84\u202fbpm lies within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Data unavailable \u2013 Unable to assess respiratory distress risk. \ud83d\udccc Recommend obtaining this data if clinically indicated.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component not present; statement accurately reflects missing data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=76.24 bpm (consistent with ECG HR) \u2705 - Pulse rate aligns with heart rate, suggesting accurate pulse detection.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 76.24\u202fbpm matches ECG HR within <1\u202fbpm, indicating concordance."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=468.00 ms (elevated compared to typical 150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 468\u202fms is above the 150\u2011250\u202fms heuristic, but absolute interpretation as stiffness ignores device delay caveat."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.21 (within a reasonable range, but comparison difficult without context) \u2705 - Amplitude of AC component appears acceptable; further assessment with trend data would be beneficial.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for AC amplitude; claiming it is \u201creasonable\u201d cannot be substantiated."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P wave duration and borderline prolonged QTc interval:** These ECG findings warrant investigation to rule out atrial abnormalities or drug/electrolyte effects.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Values are correct, but recommending investigation introduces speculation beyond the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased HRV (SDNN):** Low SDNN suggests reduced autonomic adaptability, potentially linked to underlying health conditions; longitudinal monitoring is recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Low SDNN is correctly noted; suggesting longitudinal monitoring adds a recommendation not derived from data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate:** Current respiratory rate appears within normal limits. **Note:** The limited data available (many \"n=unknown\" and missing values) restricts the depth of interpretation. A more complete dataset with larger sample sizes would improve accuracy and clinical utility.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal and the comment about limited data is accurate."
+  }
+ ]
+}

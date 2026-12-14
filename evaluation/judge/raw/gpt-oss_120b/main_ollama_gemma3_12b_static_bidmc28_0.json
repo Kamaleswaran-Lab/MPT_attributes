@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc28|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc28",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=79.58 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 79.58\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=41.00 ms (decreased compared to typical 80-120ms) \u26a0\ufe0f - Shortened P wave duration may indicate atrial conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the adult resting heuristic (80\u2011120\u202fms) and may reflect conduction abnormality or artifact as noted."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=314.00 ms (shortened compared to typical 350-450ms) \u2705 - QT interval is shortened, which can be normal or associated with specific conditions; further evaluation needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 314\u202fms is shorter than the reference range 350\u2011450\u202fms; interpretation as possibly normal is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=119 ms (within a reasonable range, but single data point limits interpretation) \u2705 - Overall HRV appears acceptable based on limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 119\u202fms exceeds the \u226550\u202fms lower limit and is therefore within a reasonable range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=175 ms (elevated compared to typical 20-50ms) \u26a0\ufe0f - Elevated RMSSD suggests increased vagal tone; may reflect high fitness or influence of other factors (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 175\u202fms is markedly above the typical 20\u201150\u202fms; while increased vagal tone is one possible explanation, the knowledge base also warns that high values often reflect ectopy/artifact, which was omitted."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_pNN50: mean=61.9% (significantly elevated compared to typical ranges, especially in older adults) \u26a0\ufe0f - Very high pNN50 indicates substantial parasympathetic activity and/or reduced sympathetic tone; clinical significance uncertain without further context.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 61.9\u202f% is far above the \u22655\u202f% reference; the statement attributes it to parasympathetic activity but does not note that such high values frequently indicate irregular rhythm or artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.33 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.33\u202fbpm falls within the reference range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.18 (within a reasonable range, but interpretation depends on age and other factors) \u2705 - Arterial stiffness index appears acceptable based on limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; stating it is reasonable is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=465.00 ms (prolonged compared to typical 150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests slower pulse wave velocity and potentially increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 465\u202fms exceeds the heuristic 150\u2011250\u202fms and is correctly interpreted as prolonged, suggesting slower wave velocity or stiffness."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: sample='True' \u2705 - Presence of a dicrotic notch is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence (True) is normal per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P Wave Duration:** Requires further investigation to rule out atrial conduction abnormalities. Consider ECG review and potentially additional cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Calls for further ECG review of shortened P\u2011wave duration; aligns with guidance to investigate possible conduction issues."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** Suggests arterial stiffness, which may be age-related or indicative of underlying vascular disease; consider assessing blood pressure trends and other cardiovascular risk factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Notes prolonged PAT may reflect arterial stiffness; consistent with knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate & Respiratory Rate:** These vital signs are within expected ranges based on the available data. **\ud83d\udccc Recommendation:** Due to limited data (n=1 for many features) and some concerning findings, a repeat assessment with more comprehensive data collection is recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "States normal HR & RR and recommends repeat assessment; a reasonable clinical suggestion without overreaching diagnosis."
+  }
+ ]
+}

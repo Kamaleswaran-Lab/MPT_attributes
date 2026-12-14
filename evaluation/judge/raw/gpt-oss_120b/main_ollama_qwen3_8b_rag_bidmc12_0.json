@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.74 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 91.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 81.00 ms. Slightly above reference range (120-200 ms). Mildly prolonged PR interval; may suggest delayed AV conduction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval is 81\u202fms, which is below (short), not above, the 120\u2011200\u202fms reference; description of prolonged PR is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 211.00 ms. Within reference range (250-350 ms). Normal ventricular systole duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 211\u202fms is below the 250\u2011350\u202fms reference range, yet bullet claims it is within range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63.00 ms. Below reference range (80-120 ms). Shortened P-wave duration; likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the 80\u2011120\u202fms range; interpretation as likely artifact matches knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 35.00 ms. Below reference range (160-200 ms). Short T-wave duration; likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms is below the 160\u2011200\u202fms range; artifact note aligns with guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 125.00 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 125\u202fms exceeds the 80\u2011120\u202fms reference; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 91.60 bpm. Within reference range (60-100 bpm). Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 91.6\u202fbpm falls inside the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 451.00 ms. Above reference range (150-250 ms). Prolonged pulse arrival time; suggests slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms is above the 150\u2011250\u202fms heuristic; interpretation of prolonged PAT is consistent with knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.37 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbreaths/min lies within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.37 breaths/min. Slightly above reference range (12-20 breaths/min). Mildly elevated ECG-derived respiratory rate; may reflect subtle respiratory effort or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.37\u202fbreaths/min is slightly above the upper limit of 20; description matches reference."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch detected; suggests normal arterial function and adequate peripheral perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is factual, but claiming it indicates normal arterial function goes beyond the knowledge base which says the finding is non\u2011specific."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 451.00 ms (repeated). Prolonged pulse arrival time; suggests slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeated PAT value assessment matches bullet 8 and is correct."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: PR interval of 81 ms is slightly above the reference range, possibly indicating delayed AV conduction or a delineation artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval of 81\u202fms is short, not prolonged; the statement mischaracterises the measurement."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Rate**: Both ECG-derived and RESP-derived respiratory rates are within normal limits, suggesting stable respiratory function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate is slightly above normal (20.37\u202fbpm), so saying both rates are within normal limits is inaccurate."
+  }
+ ]
+}

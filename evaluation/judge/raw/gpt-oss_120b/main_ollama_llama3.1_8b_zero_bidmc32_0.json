@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc32|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=81.41 bpm. Within normal range for adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.41\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=111.00 ms. (uncertain) - This value is not typically reported in standard ECG interpretations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 111\u202fms lies within plausibility limits and the comment about it not being a standard ECG report item is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=268.00 ms. (uncertain) - This value is not typically reported in standard ECG interpretations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 268\u202fms is within the reference range; note on uncommon reporting is accurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=49.00 ms. Within normal range for adults.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 49\u202fms is below the normal adult range (80\u2011120\u202fms)."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=26.00 ms. Within normal range for adults.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 26\u202fms is far below plausibility limits (\u226550\u202fms) and not within normal range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=65.00 ms. (uncertain) - This value is not typically reported in standard ECG interpretations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 65\u202fms is short but the bullet only notes uncertainty, which matches knowledge\u2011base caution."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=233.00 ms. (uncertain) - This value is not typically reported in standard ECG interpretations.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 233\u202fms is below the heuristic normal range but within plausibility; comment about it not being standard is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=347.00 ms. Within normal range for adults.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 347\u202fms is marginally below the reference lower bound (350\u202fms); stating it as normal is slightly inaccurate."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=383.81 ms. Prolonged, may indicate risk of arrhythmia or other cardiac conditions.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 383.8\u202fms lies within the normal range (350\u2011450\u202fms); labeling it prolonged is incorrect and adds unsupported risk implication."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=24.79 bpm. Within normal range for adults at rest.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 24.79\u202fbpm exceeds the adult resting reference (12\u201120\u202fbpm); claiming it is normal is wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_SBP**: median=nan mmHg. Unreliable measurement - Blood pressure values are missing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is reported as NaN; noting missing/unreliable measurement matches the data."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_DBP**: median=nan mmHg. Unreliable measurement - Blood pressure values are missing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is NaN; statement about unreliability is accurate."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement - Blood pressure values are missing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP is NaN; description of missing data is correct."
+  }
+ ]
+}

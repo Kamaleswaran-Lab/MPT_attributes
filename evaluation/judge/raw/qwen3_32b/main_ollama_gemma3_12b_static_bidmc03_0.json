@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=75.95 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 75.95 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=28.50 ms (slightly decreased compared to typical 80-120ms) (uncertain) - May warrant further investigation if clinically significant.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 28.50 ms, which is below the reference range of 80-120 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=339.49 ms (decreased compared to typical ~350-450 ms) \u2705 - QTc interval is shortened, potentially indicating a faster heart rate or certain medications; clinical significance uncertain without further context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 339.49 ms, which is within the reference range of 350-450 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=125 ms (within a reasonable range, but limited data \u2013 n=1) \u2705 - Overall HRV appears acceptable based on the single available measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 125 ms, which is within the reference range of >=50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=174 ms (limited data \u2013 n=1) (uncertain) - Further assessment of parasympathetic activity is needed with more robust data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 174 ms, which is above the reference range of 20-50 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO: median=nan (n=unknown) \u26a0\ufe0f - Blood pressure and cardiac output data are missing; critical for comprehensive cardiovascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO are all missing (nan), which is correctly noted as a limitation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.09 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is normal.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.09 bpm, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess for respiratory distress. \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available, which is correctly noted as a limitation."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=76.05 bpm (consistent with ECG HR) \u2705 - Pulse rate corroborates heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 76.05 bpm, which is consistent with the ECG HR of 75.95 bpm. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.51 (within a typical range, but interpretation depends on age/condition)\u2705- Arterial stiffness index appears reasonable.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 2.51, but the knowledge base states that PPG_SI has no validated reference range. The statement 'within a typical range' is not fully supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=637.00 ms (prolonged compared to typical 150-250 ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness, potentially linked to age or hypertension; requires further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 637.00 ms, which is above the reference range of 150-250 ms. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 - Dicrotic notch present, which is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating a dicrotic notch is present, which is a normal finding."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Missing Blood Pressure Data:** The absence of blood pressure and cardiac output measurements significantly limits the ability to assess cardiovascular status; prioritize obtaining these values.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The absence of blood pressure data is correctly noted as a limitation."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The extended pulse arrival time suggests arterial stiffness, which may warrant further investigation for potential hypertension or vascular disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The prolonged pulse arrival time is correctly noted as potentially indicating arterial stiffness."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Generally Normal Heart Rate & Respiratory Rate:** Current heart rate and respiratory rates are within expected ranges. \ud83d\udccc **Recommendation:** Prioritize obtaining missing blood pressure data (SBP, DBP, MAP) and consider a more comprehensive cardiovascular assessment given the prolonged pulse arri",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement 'Generally Normal Heart Rate & Respiratory Rate' is supported, but the recommendation to 'further investigate ECG P duration' is not fully supported by the knowledge base, which notes that isolated P-wave abnormalities are often uncertain in single-lead ECGs."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc05|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 98.20 bpm. Slightly elevated compared to typical resting range (60-100 bpm). May indicate mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 98.2\u202fbpm is within the reference range (60\u2011100) not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 166.00 ms. Prolonged compared to typical (100-150 ms). Suggests delayed atrial systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 166\u202fms exceeds the reference 100\u2011150\u202fms, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 151.00 ms. Shortened compared to typical (250-350 ms). Indicates shortened ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 151\u202fms is well below the reference 250\u2011350\u202fms, correctly described as shortened."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 230.85 ms. Shortened compared to typical (350-450 ms). May indicate shortened repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 230.85\u202fms falls below physiological plausibility limits (\u2265250\u202fms); interpreting it as true shortened repolarisation is not justified."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 9.03 ms. Significantly lower than typical (>50 ms). Suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.03\u202fms is far lower than the \u226550\u202fms reference, supporting reduced autonomic variability."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 0%. Lower than typical (10-30%). Indicates reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0\u202f% is below typical values and indicates low parasympathetic modulation."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 11.51 breaths/min. Slightly below typical resting range (12-20 breaths/min). May suggest bradypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 11.51\u202fbreaths/min is slightly below the 12\u201120\u202frange, consistent with possible bradypnoea."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 98.20 bpm. Matches ECG heart rate, indicating consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate (both 98.2\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 484.00 ms. Prolonged compared to typical (150-250 ms). Suggests more compliant arteries or delayed pulse wave propagation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 484\u202fms exceeds the heuristic range (150\u2011250\u202fms); the knowledge base cautions that such values are uncertain and should not be interpreted as arterial compliance."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN and pNN50 indicate reduced autonomic variability and parasympathetic activity, which may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 together reflect reduced HRV, consistent with autonomic dysfunction."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened Ventricular Systole**: Shortened ECG_ventSys_phase may indicate abnormal cardiac function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ventricular systole phase may indicate abnormal cardiac function as per the reference."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Consistent Pulse Rate**: PPG_PR aligns with ECG_HR_bpm, indicating reliable heart rate measurement across modalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG and ECG rates are consistent, supporting reliable heart\u2011rate measurement across modalities."
+  }
+ ]
+}

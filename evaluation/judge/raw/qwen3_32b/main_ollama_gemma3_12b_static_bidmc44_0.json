@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=91.05 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may warrant further investigation into potential causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.05 bpm, which is above the reference range of 60-100 bpm. The interpretation of mild tachycardia is accurate and appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=171 ms (prolonged vs typical ~100-150ms) (uncertain) - Potential atrial dysfunction; requires correlation with other findings and clinical context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_atrialSys_phase is 171 ms, which is above the reference range of 100-150 ms. The interpretation of prolonged atrial systole is accurate and appropriately labeled as uncertain."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=121 ms (shortened vs typical ~250-350ms) \u26a0\ufe0f - Abbreviated ventricular systole may indicate reduced contractility or altered cardiac cycle timing.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 121 ms, which is below the reference range of 250-350 ms. However, the interpretation of 'abbreviated ventricular systole' is contradicted by the knowledge base, which states that this is often rate-related (tachycardia)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=183.67 ms (significantly shortened vs typical ~350-450ms) \u26a0\ufe0f - Shortened QTc interval can be associated with hypercalcemia, hyperthyroidism, or certain medications; requires investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 183.67 ms, which is below the reference range of 350-450 ms. The interpretation of 'significantly shortened' is contradicted by the knowledge base, which states that QTc <350 ms is short and likely a delineation error on monitoring ECG."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=132 ms \u2705 - Within a reasonable range suggesting adequate overall HRV (though limited data).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_SDNN is 132 ms, which is within the reference range of >=50 ms. The interpretation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=191 ms \u2705 - Suggests acceptable short-term vagal activity, but with very limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_RMSSD is 191 ms, which is within the reference range of 20-50 ms. The interpretation is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_LFHF: mean=0.774 (within typical range ~0.5-3) \u2705 - Indicates a relatively balanced sympathovagal tone, though interpretation is context dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_LFHF is 0.774, which is within the reference range of 0.5-3.0. The interpretation is accurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=16.58 bpm \u2705 - Within the normal resting respiratory rate range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.58 bpm, which is within the reference range of 12-20 bpm. The interpretation is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess for respiratory distress using this metric. \ud83d\udccc Consider assessing respiratory function clinically.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA_rr is not available in the data. The statement is accurate but unsupported as the metric is not present."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_PR: median=90.77 bpm (consistent with ECG HR) \u2705 - Confirms heart rate measurement consistency between modalities.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.77 bpm, which is consistent with ECG_HR_bpm of 91.05 bpm. The interpretation is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_SI: median=7.44 (elevated vs typical range, uncertain) \u26a0\ufe0f - Potentially indicates increased arterial stiffness; requires further assessment and correlation with other markers.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 7.44, which is described as elevated. However, the knowledge base states that PPG_SI has no validated reference range and is amplitude-dependent. The interpretation is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=455 ms (prolonged vs typical ~150-250ms) \u26a0\ufe0f - Suggests slower pulse wave propagation and potentially reduced arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 455 ms, which is above the reference range of 150-250 ms. The interpretation of 'prolonged' is contradicted by the knowledge base, which states that absolute PAT is not a direct stiffness measure and should be interpreted as uncertain."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 \u2013 Dicrotic notch present, a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_DN_exists is 'True', indicating a dicrotic notch is present. This is a normal finding and the interpretation is accurate."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant QTc interval shortening:** Requires prompt investigation to rule out underlying metabolic or pharmacological causes.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The statement about 'significant QTc interval shortening' is unsupported because the QTc value is 183.67 ms, which is below the reference range but not 'significant' in the absence of a clear threshold. The knowledge base also states that short QTc is rare and likely a delineation error."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Abbreviated ventricular systole & Prolonged atrial systole:** These ECG findings suggest potential cardiac dysfunction and warrant further evaluation (e.g., echocardiogram).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The statement about 'abbreviated ventricular systole & prolonged atrial systole' suggesting 'potential cardiac dysfunction' is unsupported. The knowledge base states that ventricular systole phase is often rate-related and atrial systole phase is strongly dependent on P-wave delineation quality."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Generally acceptable HRV metrics:** While limited data, initial HRV assessment doesn't indicate severe autonomic dysfunction. **Note:** The \"n=unknown\" for many features limits the reliability of these interpretations. A larger dataset is needed to draw more definitive conclusions. ABP and other",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about 'generally acceptable HRV metrics' is partially supported. While the values are within reference ranges, the note about 'n=unknown' is accurate and the suggestion to obtain more data is reasonable. However, the statement about 'ABP and other missing data' is speculative."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. Elevated. This indicates tachycardia, which may suggest increased sympathetic activity or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29 bpm is above the resting range (60-100) and correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 292.00 ms. Shortened. This may indicate a risk for arrhythmias, particularly if associated with other clinical factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the reference range (350\u2011450\u202fms); description of shortening and possible arrhythmia risk aligns with knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. Within normal range. This suggests a normal corrected QT interval, reducing the risk of torsades de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.18\u202fms falls within the normal range (350\u2011450\u202fms) and interpretation is consistent."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. High. This indicates good autonomic regulation and cardiovascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High SDNN (>50\u202fms) may reflect ectopy or irregular rhythm in critically ill patients; stating it indicates good autonomic health contradicts guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.39. Within normal range. This suggests a balanced autonomic nervous system activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 1.39 lies within the normal heuristic range (0.5\u20113.0) and balanced activity description is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 bpm. Within normal range. This indicates a stable respiratory rate, suggesting adequate ventilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm is within the resting range (12\u201120) and interpretation is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.69 s. Within normal range. This indicates normal inspiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.69\u202fs is within physiological plausibility limits; stating it is normal is acceptable."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.97 s. Within normal range. This indicates normal expiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.97\u202fs is within plausibility limits; description as normal is reasonable."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 109.89 bpm. Elevated. This suggests increased peripheral pulse rate, which may correlate with cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the resting range (60\u2011100) and is correctly labeled elevated."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.48. Within normal range. This indicates adequate peripheral circulation.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG stiffness index; claiming it is within normal range cannot be substantiated."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 18.29. Within normal range. This suggests normal arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope has no established normal values; stating it is within normal range is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (110.29 bpm) may indicate underlying stress or cardiovascular strain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight restates tachycardia and possible stress without making diagnostic claims; aligns with data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QT Interval**: The shortened QT interval (292.00 ms) could pose a risk for arrhythmias, warranting further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened QT interval may increase arrhythmia risk; interpretation matches knowledge."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Good Autonomic Regulation**: High HRV_SDNN (122 ms) suggests favorable autonomic function and cardiovascular health.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "High SDNN does not reliably indicate good autonomic regulation in ICU settings; claim contradicts guidance."
+  }
+ ]
+}

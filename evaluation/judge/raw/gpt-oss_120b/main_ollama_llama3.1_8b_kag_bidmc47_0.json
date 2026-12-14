@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm 83.57\u202fbpm is within the 60\u2011100\u202fbpm reference range and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase (ECG_ventSys_phase)**: 217.50 ms. Below reference range. May indicate tachycardia or other cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 217.5\u202fms is below the 250\u2011350\u202fms reference; interpretation as possible tachycardia\u2011related shortening is acceptable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within reference range. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 138\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Short QTc interval (ECG_qtc_interval_ms)**: 296.67 ms. Below reference range. May be a concern for arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 296.67\u202fms is below the 350\u2011450\u202fms reference; noting possible arrhythmic concern is speculative but not contradictory."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 breaths/min. Above reference range. Tachypnoea, indicating respiratory distress or other issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate 21.99\u202fbreaths/min exceeds the 12\u201120\u202fbreaths/min range, indicating tachypnoea."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.52 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate 20.52\u202fbreaths/min is slightly above the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.57 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR 83.57\u202fbpm falls within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Short pulse arrival time (PPG_pat_ms)**: 105.00 ms. Below reference range. May indicate arterial stiffness or high blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms 105\u202fms is below the 150\u2011250\u202fms heuristic; short PAT can suggest arterial stiffness or higher BP."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and PR interval**: ECG_HR_bpm and ECG_pr_interval_ms are within normal ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG_HR_bpm and ECG_pr_interval_ms are within their normal reference ranges."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase and short QTc interval**: These findings may indicate cardiac issues, such as tachycardia or arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Linking shortened ventricular systole and short QTc to tachycardia or arrhythmias is speculative; the measurements themselves are correct."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal pulse rate and respiratory rates concordance**: PPG_PR and RESP_resp_rate_Bpm are within normal ranges, supporting reliable beat detection in both channels.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet conflates pulse rate (PPG_PR) with respiratory rate (RESP_resp_rate); concordance should refer to heart\u2011rate vs pulse\u2011rate, not these two different metrics."
+  }
+ ]
+}

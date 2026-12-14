@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00 ms. Above reference range; prolonged atrial systole phase, may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183\u202fms exceeds the heuristic range 100\u2011150\u202fms and is correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Below reference range; short P-wave duration, treat as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is below the reference 80\u2011120\u202fms; uncertainty note matches single\u2011lead caveat."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Below reference range; short T-wave duration, treat as uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 144\u202fms is below the reference 160\u2011200\u202fms and the statement follows the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Below reference range; short ST interval, rate-related or delineation-related.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 242\u202fms is below the reference 300\u2011400\u202fms; description aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 75.25 ms. Above reference range; elevated beat-to-beat variability, treat with caution in critically ill adults.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 75.25\u202fms exceeds the reference 20\u201150\u202fms and cautionary interpretation matches guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 2.52 %. Below reference range; low pNN50, reduced vagal modulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 2.52\u202f% is below the \u22655\u202f% reference; low value correctly linked to reduced vagal modulation."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 breaths/min. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.89\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 breaths/min. Within reference range; surrogate estimate, preferred RESP-derived rate available.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.5\u202fbreaths/min is within the reference and correctly noted as a surrogate with RESP preferred."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm lies inside the 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. Above reference range; long pulse arrival time, suggests slower propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 483\u202fms is above the heuristic 150\u2011250\u202fms, but the knowledge base cautions that absolute values are uncertain due to device delay; the interpretation as slower propagation is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: Not applicable (binary).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Data indicate the dicrotic notch flag is 'False'; stating 'Not applicable' does not reflect the recorded value."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial systole duration**: Prolonged atrial systole phase may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Insight repeats the prolonged atrial systole interpretation, which aligns with the measured value and knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Beat-to-beat variability**: Elevated RMSSD in critically ill adults requires cautious interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated RMSSD caution matches bullet\u202f6 and the guidance for critically ill adults."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Heart rate and respiratory rate concordance**: Reliable beat detection and respiratory-rate estimate support accurate monitoring.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement links heart\u2011rate and respiratory\u2011rate concordance, a relationship not defined in the knowledge base; while both rates are within ranges, the specific concordance claim is unsupported."
+  }
+ ]
+}

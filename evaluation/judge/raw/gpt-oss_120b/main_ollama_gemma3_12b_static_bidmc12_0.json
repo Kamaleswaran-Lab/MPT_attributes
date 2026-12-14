@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc12|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc12",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=91.74 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may warrant further investigation into cause.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.74\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_atrialSys_phase: median=106.00 ms (within typical range ~100-150ms) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 106\u202fms lies inside the reference 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_ventSys_phase: median=211.00 ms (shortened vs typical range ~250-350ms) \u26a0\ufe0f - Reduced ventricular systole duration may indicate impaired contractility or loading conditions (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole 211\u202fms is shortened relative to 250\u2011350\u202fms, but the speculative cause is not directly supported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=63.00 ms (decreased vs typical range ~80-120ms) \u26a0\ufe0f - Shortened P wave duration could suggest altered atrial conduction (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 63\u202fms is below the reference range; interpretation as possible altered conduction is uncertain."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ECG_T_duration: median=35.00 ms (markedly decreased vs typical range ~160-200ms) \u26a0\ufe0f - Significantly shortened T wave duration is concerning and requires investigation; may reflect electrolyte imbalance or cardiac ischemia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 35\u202fms falls below physiological plausibility limits (\u226550\u202fms); likely artifact, not a true physiologic finding."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=20.4 ms (decreased vs typical >50ms) \u26a0\ufe0f - Low SDNN suggests reduced overall HRV, potentially indicating autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.4\u202fms is below the \u226550\u202fms reference; reduced HRV noted but assumes sinus rhythm which isn\u2019t confirmed."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=14.8 ms (decreased vs typical ~20-50ms) \u26a0\ufe0f - Reduced RMSSD indicates diminished parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 14.8\u202fms is below the 20\u201150\u202fms range; interpretation of parasympathetic loss is plausible but not definitively proven."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "ABP_SBP, ABP_DBP, ABP_MAP, ABP_CO: Data unavailable \u2013 crucial hemodynamic parameters are missing for a complete assessment. \ud83d\udccc Obtain these measurements urgently.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are indeed unavailable (nan) in the data."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.37 bpm (slightly elevated vs typical ~12-20 breaths/min) \u26a0\ufe0f - Mild tachypnea may indicate respiratory distress or underlying condition.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.37\u202fbpm is within the normal 12\u201120\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Data unavailable \u2013 Respiratory rate component of qSOFA is missing, limiting sepsis risk assessment. \ud83d\udccc Obtain this value.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is missing from the data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=451.00 ms (prolonged vs typical ~150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 451\u202fms exceeds the typical heuristic range but remains within plausibility limits; interpretation of increased stiffness is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_A_dn: median=0.21 (within expected range, but context dependent) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for PPG_A_dn; stating it is \u2018within expected range\u2019 cannot be verified."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "PPG_max_upslope: median=2.54 (within expected range, but context dependent) \u2705",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for max upslope; claim of being within expected range is not supported by the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant T-wave shortening:** This is a critical finding requiring immediate investigation to rule out ischemia or electrolyte abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave shortening is likely an artifact; recommending urgent investigation exceeds what data justify."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV metrics (SDNN & RMSSD):** Suggests autonomic dysfunction and warrants further evaluation of cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reduced SDNN and RMSSD are correctly identified as lowered HRV metrics."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Elevated heart rate:** While slightly elevated, the tachycardia may be secondary to other factors; correlation with clinical presentation is needed. **Note:** The limited data available (many \"nan\" or \"unknown\" values) significantly restricts the accuracy and completeness of this interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 91.74\u202fbpm is not elevated relative to the normal range; statement is inaccurate."
+  }
+ ]
+}

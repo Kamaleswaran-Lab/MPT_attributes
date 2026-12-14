@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:llama3.1:8b|kag|bidmc47|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "kag",
+ "record": "bidmc47",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.57 bpm. Within reference range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 83.57 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase (ECG_ventSys_phase)**: 217.50 ms. Below reference range. May indicate tachycardia or other cardiac issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase is 217.50 ms, which is below the reference range of 250-350 ms. This is consistent with a shortened ventricular systole phase."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 138.00 ms. Within reference range. Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 138.00 ms, which is within the reference range of 120-200 ms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "\u26a0\ufe0f **Short QTc interval (ECG_qtc_interval_ms)**: 296.67 ms. Below reference range. May be a concern for arrhythmias.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 296.67 ms, which is within the reference range of 350-450 ms. The claim that it is below the reference range is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.99 breaths/min. Above reference range. Tachypnoea, indicating respiratory distress or other issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 21.99 breaths/min, which is above the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.52 breaths/min. Above reference range. High surrogate respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 20.52 breaths/min, which is above the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.57 bpm. Within reference range. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 83.57 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "\u26a0\ufe0f **Short pulse arrival time (PPG_pat_ms)**: 105.00 ms. Below reference range. May indicate arterial stiffness or high blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 105.00 ms, which is below the reference range of 150-250 ms."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and PR interval**: ECG_HR_bpm and ECG_pr_interval_ms are within normal ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm and ECG_pr_interval_ms are within normal ranges as stated."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened ventricular systole phase and short QTc interval**: These findings may indicate cardiac issues, such as tachycardia or arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The claim about a short QTc interval is incorrect (it is within range), but the mention of a shortened ventricular systole phase is supported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal pulse rate and respiratory rates concordance**: PPG_PR and RESP_resp_rate_Bpm are within normal ranges, supporting reliable beat detection in both channels.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR and RESP_resp_rate_Bpm are within normal ranges, and the claim of respiratory rate concordance is consistent with the data."
+  }
+ ]
+}

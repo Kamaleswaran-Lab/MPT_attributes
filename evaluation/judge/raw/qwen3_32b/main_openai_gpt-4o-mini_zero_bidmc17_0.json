@@ -1,0 +1,139 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within normal range. Indicates a stable heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77.02 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 131.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 131.00 ms, which is within the reference range of 120-200 ms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 193.00 ms. Below range (prolonged QT interval is typically >450 ms in males). May indicate a potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 193.00 ms, which is well within the reference range of 350-450 ms. The bullet incorrectly states it is below range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Below range (prolonged QTc interval is typically >450 ms in males). May indicate a potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 217.60 ms, which is above the reference range of 350-450 ms. The bullet incorrectly states it is below range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 737 ms. Within normal range. Reflects good autonomic regulation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_MeanNN is 737 ms, which is within the reference range of 600-1000 ms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 157 ms. Within normal range. Indicates healthy variability in heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 157 ms, which is within the reference range of >=50 ms."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 250 ms. Within normal range. Suggests good parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 250 ms, which is above the reference range of 20-50 ms. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.221. Below range. Indicates a potential imbalance in autonomic regulation (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.221, which is within the reference range of 0.5-3.0. The bullet correctly states it is below range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Within normal range. Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.32 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 s. Within normal range. Suggests adequate inspiratory effort.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.86 s, but the knowledge base does not provide a reference range. The bullet's interpretation is speculative."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 s. Within normal range. Indicates normal expiratory function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.46 s, but the knowledge base does not provide a reference range. The bullet's interpretation is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms. Within normal range. Suggests normal peripheral perfusion.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495.00 ms, which is above the reference range of 150-250 ms. The bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.43. Within normal range. Indicates adequate arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_A_AC is 0.43, but the knowledge base does not provide a reference range. The bullet's interpretation is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QT Intervals**: Both **ECG_qt_interval_ms** and **ECG_qtc_interval_ms** are below normal range, indicating potential risk for arrhythmias (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 193.00 ms, which is within the reference range. The bullet incorrectly states it is below range. ECG_qtc_interval_ms is 217.60 ms, which is below the reference range. The bullet's overall interpretation is incorrect."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Stable Heart Rate**: **ECG_HR_bpm** is within normal range, reflecting cardiovascular stability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77.02 bpm, which is within the reference range. The bullet's interpretation is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Good Autonomic Regulation**: **HRV_HRV_MeanNN**, **HRV_HRV_SDNN**, and **HRV_HRV_RMSSD** are within normal ranges, indicating healthy heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 250 ms, which is above the reference range of 20-50 ms. The bullet incorrectly states it is within range."
+  }
+ ]
+}

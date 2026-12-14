@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc03|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 75.95 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 75.95 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 314.50 ms (typical range: 350-450 ms) \u2014 Decreased QT interval; potential risk for arrhythmias (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 314.50 ms, which is below the reference range of 350-450 ms. The interpretation of a decreased QT interval is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 125 ms (typical: >50 ms) \u2014 Normal overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 125 ms, which is above the reference range of >=50 ms. The interpretation of normal overall heart rate variability is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 6.76% (typical: ~10-20% in middle-aged) \u2014 Low parasympathetic activity; may indicate reduced autonomic function (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 6.76%, which is below the reference range of ~10-20% in middle-aged adults. The interpretation of low parasympathetic activity is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP**: Not available (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP_SBP/DBP is not available in the patient data. The interpretation is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.09 bpm (typical range: 12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.09 bpm, which is within the reference range of 12-20 bpm. The interpretation of normal respiratory rate is correct."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 s (uncertain) \u2014 Normal inspiratory time (context-dependent).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.71 s, but the reference range is not provided in the knowledge base. The interpretation of normal inspiratory time is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 76.05 bpm (typical range: compare with ECG_HR) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 76.05 bpm, which is close to the ECG_HR_bpm of 75.95 bpm. The interpretation of normal pulse rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.51 (uncertain) \u2014 Elevated stiffness index; may indicate increased arterial stiffness (\u26a0\ufe0f).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 2.51, but the reference range is not provided in the knowledge base. The interpretation of elevated stiffness index is speculative."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 637 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests decreased arterial compliance (\u26a0\ufe0f).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 637 ms, which is well above the reference range of 150-250 ms. The interpretation of prolonged pulse arrival time is correct, but the conclusion about decreased arterial compliance is contradicted by the knowledge base caveat that absolute PAT is not a direct measure of arterial compli"
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased QT interval** may increase arrhythmia risk; further evaluation recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about decreased QT interval is consistent with the data and the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low parasympathetic activity** suggests potential autonomic dysfunction; consider monitoring.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about low parasympathetic activity is consistent with the data and the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness** indicated by PPG findings; assess cardiovascular risk factors.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The insight about increased arterial stiffness is not supported by the knowledge base, which states that PPG_SI has no validated reference range and must be interpreted as uncertain."
+  }
+ ]
+}

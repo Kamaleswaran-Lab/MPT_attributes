@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc08|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc08",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=99.83 bpm (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 99.83\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=470.03 ms (prolonged) \u26a0\ufe0f *Prolonged QTc may indicate risk for arrhythmias*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms exceeds the 350\u2011450\u202fms heuristic range; labeling it prolonged is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=13.3 ms (low) \u26a0\ufe0f *Reduced HRV suggests diminished autonomic variability*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 13.3\u202fms is far below the \u226550\u202fms reference, indicating low HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=0.806 (high) \u26a0\ufe0f *High parasympathetic activity may indicate vagal dominance or autonomic imbalance*",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "pNN50 of 0.806\u202f% is well below the \u22655\u202f% threshold; describing it as high is incorrect and leads to an unsupported claim of vagal dominance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=442.00 ms (elevated) \u26a0\ufe0f *Prolonged pulse arrival time suggests increased arterial stiffness*",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 442\u202fms is above the 150\u2011250\u202fms heuristic range, but a long PAT suggests slower wave propagation/compliance, not increased stiffness as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not present; stating it is unavailable is factual."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=21.31 bpm (elevated) \u26a0\ufe0f *Tachypnea may indicate respiratory distress or metabolic acidosis*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.31\u202fbpm exceeds the 12\u201120\u202fbpm range, correctly labeled elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=21.19 bpm (elevated) \u26a0\ufe0f *Consistent with tachypnea; may reflect hypoxia or hypercapnia*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 21.19\u202fbpm is slightly above the 12\u201120\u202fbpm range, correctly described as elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.49 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.49\u202fs lies within plausibility limits (0.3\u201110\u202fs); calling it normal is reasonable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.34 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.34\u202fs is within plausibility limits; labeling as normal is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.70 (elevated) \u26a0\ufe0f *Increased stiffness index suggests arterial stiffness*",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated reference range; calling it elevated is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.21 (low) \u26a0\ufe0f *Low reflection index may indicate reduced peripheral resistance or increased arterial compliance*",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Reflection index lacks a reference range; labeling it low is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=332.00 ms (elevated) \u26a0\ufe0f *Prolonged systolic duration may reflect vascular stiffness or reduced compliance*",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Systolic time has no validated reference; describing it as elevated is not grounded in the knowledge base."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Delta_T_sd_***: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Feature not available; stating uncertainty is factual."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (470 ms) raises concern for arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 470\u202fms is prolonged; noting arrhythmia risk is a permissible cautionary comment."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (21.3 bpm) and **low HRV** suggest potential autonomic or respiratory instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate and low HRV are present; linking them to possible instability is reasonable."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time** (442 ms) and **elevated stiffness index** indicate possible arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Long PAT suggests slower propagation/compliance, not stiffness, and SI lacks a reference; the combined inference is incorrect."
+  }
+ ]
+}

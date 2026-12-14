@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|rag|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "rag",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 83.80 bpm. Within reference range (60-100 bpm). Indicates a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 83.80\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 142.00 ms. Within reference range (100-150 ms). Suggests normal atrial systolic timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "142\u202fms lies between 100\u2011150\u202fms; interpretation of normal atrial systole is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 347.00 ms. Above reference range (250-350 ms). May indicate prolonged ventricular systole, potentially related to heart rate or conduction issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "347\u202fms is within the 250\u2011350\u202fms reference range, not above it; stating a prolonged ventricular systole is inaccurate and suggests pathology."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 101.00 ms. Within reference range (80-120 ms). Reflects normal atrial depolarization duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "101\u202fms falls in the 80\u2011120\u202fms range for P\u2011wave duration; description of normal depolarisation is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 125.00 ms. Below reference range (160-200 ms). Suggests a short T-wave duration, likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "125\u202fms is below the 160\u2011200\u202fms T\u2011duration reference; noting it as short and likely an artifact matches the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 163.00 ms. Above reference range (120-200 ms). Indicates a prolonged PR interval, consistent with first-degree AV block.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "163\u202fms is within the 120\u2011200\u202fms PR interval range; calling it above reference and implying first\u2011degree AV block is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 388.00 ms. Within reference range (350-450 ms). Suggests normal total ventricular depolarization and repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "388\u202fms lies between 350\u2011450\u202fms QT interval reference; described as normal is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 433.51 ms. Above reference range (350-450 ms). Indicates a prolonged QTc, which may increase the risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc of 433.51\u202fms is within the 350\u2011450\u202fms range; labeling it as above reference and prolonged is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.38 breaths/min. Within reference range (12-20 breaths/min). Indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "17.38 breaths/min falls in the 12\u201120\u202fbpm respiratory rate reference; interpretation of normal is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 83.68 bpm. Within reference range (60-100 bpm). Suggests a normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 83.68\u202fbpm is within the 60\u2011100\u202fbpm range; statement of normal peripheral pulse rate is appropriate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Presence of a dicrotic notch indicates normal arterial function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "The dicrotic notch is present as indicated, but the knowledge base states its presence does not definitively indicate normal arterial function; the claim overreaches."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: The QTc of 433.51 ms is prolonged, necessitating monitoring for potential arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 433.51\u202fms is not prolonged per reference (350\u2011450\u202fms); warning of prolonged QTc is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PR Interval**: The PR interval of 163.00 ms suggests first-degree AV block, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PR interval 163\u202fms is within normal range; stating it is prolonged and suggests first\u2011degree AV block is inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. Above range. Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 102.39\u202fbpm is above the resting reference range (60\u2011100) and described as tachycardia, which matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 102.39 bpm. Above range. Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 102.39\u202fbpm exceeds the resting reference range (60\u2011100) and is correctly labeled tachycardia."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.43 breaths/min. Below range. Bradypnoea (low surrogate respiratory rate) may accompany sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.43\u202fbreaths/min falls within the reference range (12\u201120); bullet incorrectly calls it below range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 breaths/min. Below range. Low respiratory rate; consider sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.43\u202fbreaths/min is within normal limits; bullet wrongly labels it as below range."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: 17.43 breaths/min. Below range. Bradypnoea (low surrogate respiratory rate) may accompany sedation, opioids or neurological depression.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG-derived respiratory rate 17.43\u202fbreaths/min is within the reference range, not below it as stated."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: unreliable measurement (outside physiological plausibility limits). This value is far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ABP_MAP value is missing (nan); cannot claim it is outside physiological plausibility limits."
+  }
+ ]
+}

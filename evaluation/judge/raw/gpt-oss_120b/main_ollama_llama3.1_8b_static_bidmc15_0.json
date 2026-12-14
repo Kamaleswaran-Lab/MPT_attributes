@@ -1,0 +1,83 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=107.91 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR of 107.9\u202fbpm is above the resting reference range (60\u2011100) and within plausibility limits, so labeling as tachycardia is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=557 (decreased/shortened/low; typically >50 ms in healthy adults) - **Reduced autonomic variability**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 557\u202fms is below the reference range (600\u20111000\u202fms), indicating a shortened interval, but the statement incorrectly cites \u201c>50\u202fms\u201d as the typical healthy value."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "PPG_PR: median=107.72 (elevated vs typical resting range of 60-100 bpm) - **Tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate of 107.7\u202fbpm exceeds the resting reference (60\u2011100\u202fbpm) and is within plausibility limits, so calling it tachycardia is appropriate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - **Cannot determine blood pressure status**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); stating that blood pressure status cannot be determined is accurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.19 (decreased/shortened/low; typically 12-20 breaths/min in healthy adults) - **Bradypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate of 15.2\u202fbpm lies within the normal range (12\u201120\u202fbpm); labeling it as bradypnea is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=2.02 (uncertain) - **Cannot determine respiratory pattern**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; stating inability to determine pattern is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_exp_time: median=1.91 (uncertain) - **Cannot determine respiratory pattern**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time also lacks a reference range; the claim of uncertainty is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.47 (increased/elevated/prolonged/high; typically <2 in healthy adults) - **Increased arterial stiffness**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The knowledge base provides no validated reference for PPG_SI, so asserting increased arterial stiffness exceeds what can be concluded from the data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_RI: median=0.47 (decreased/shortened/low; typically >0.5 in healthy adults) - **Decreased peripheral resistance**",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG_RI also lacks a validated reference range; claiming decreased peripheral resistance is not supported by the knowledge base."
+  }
+ ]
+}

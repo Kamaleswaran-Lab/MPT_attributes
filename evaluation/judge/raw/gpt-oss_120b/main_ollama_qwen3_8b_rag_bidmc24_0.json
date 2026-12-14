@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value and range assessment are correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below reference range (120-200 ms). Short PR interval; may indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short PR interval correctly identified with appropriate caveats."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within reference range (250-350 ms). Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase within reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below reference range (80-120 ms). Short P-wave duration; likely a delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration below range and likely artifact as noted."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 113.00 ms. Below reference range (80-120 ms). Short ST segment; may occur with hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 113\u202fms is within the 80\u2013120\u202fms reference, not below it."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.1 ms. Within reference range (\u226550 ms). Suggests moderate overall HRV.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN value correctly interpreted as within normal range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 127 ms. Above reference range (20-50 ms). Elevated short-term (vagal) HRV; may reflect increased parasympathetic activity or artifact.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is high; the bullet adds a possible parasympathetic interpretation which conflicts with knowledge that high RMSSD in ICU often reflects artifact/ectopy."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.449. Within reference range (0.5-3.0). Normal LF/HF ratio; suggests balanced sympathovagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.449 is below the lower reference bound of 0.5, not within range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 64.8%. Above reference range (\u22655%). High vagal modulation; may reflect young adult or healthy autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 value is high but attributing it to healthy vagal tone ignores knowledge that such elevations in critically ill patients usually indicate irregular rhythm or artifact."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Above reference range (12-20 breaths/min). Tachypnoea; may indicate early deterioration or respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate correctly identified as tachypnoea."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 bpm. Within reference range (12-20 breaths/min). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate is within the reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**PPG_pdr_rate_Bpm**: Not provided. No data available for PPG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No PPG\u2011derived respiratory rate provided; statement matches data availability."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within reference range (60-100 bpm). Normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate within normal range."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 453.00 ms. Above reference range (150-250 ms). Long pulse arrival time; suggests slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is above heuristic range; interpretation aligns with knowledge."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 269.00 ms. No reference range. Descriptive; rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range; descriptive comment appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 352.00 ms. No reference range. Descriptive; shortens with tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Descriptive statement matches knowledge."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43. No reference range. Descriptive; reflects wave reflection and vascular tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI value reported with correct lack of reference range."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20. No reference range. Descriptive; higher values loosely suggest stiffer arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI value described appropriately without definitive reference."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachypnoea (ECG-derived)**: 20.03 bpm. Above reference range; may indicate early deterioration or respiratory distress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate of 20.03\u202fbpm is within the 12\u201320\u202fbpm range, not above it."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u2705 **Normal resting heart rate**: 97.56 bpm. Within normal range; no immediate concern.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Resting heart rate correctly labeled as normal."
+  }
+ ]
+}

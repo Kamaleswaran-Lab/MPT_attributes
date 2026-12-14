@@ -1,0 +1,171 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|cag|bidmc30|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "cag",
+ "record": "bidmc30",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 88.37 bpm. Within reference range (60-100 bpm). Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 183.00 ms. Above range (>150 ms). Prolonged atrial systole phase, possibly indicating delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 183\u202fms exceeds the 100\u2011150\u202fms heuristic, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 316.00 ms. Above range (>350 ms). Prolonged ventricular systole phase, suggesting prolonged QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase 316\u202fms is within the 250\u2011350\u202fms range, not >350\u202fms as claimed."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 74.00 ms. Below range (<80 ms). Shortened P-wave duration; may reflect delineation artifact on single-lead monitoring ECG (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 74\u202fms is below the 80\u2011120\u202fms range; note about possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 144.00 ms. Below range (<160 ms). Short T-wave duration; usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 144\u202fms is below the 160\u2011200\u202fms range; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 148.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 148\u202fms lies within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 242.00 ms. Above range (>300 ms). Long ST interval; contributes to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ST interval 242\u202fms is below the 300\u2011400\u202fms heuristic, not above it as stated."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 104.00 ms. Within reference range (80-120 ms). Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 104\u202fms falls within the 80\u2011120\u202fms reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 372.00 ms. Above range (>350 ms). Prolonged QT interval; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QT interval 372\u202fms is within the 350\u2011450\u202fms range; labeling it as prolonged (>350\u202fms) misrepresents the reference."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 423.30 ms. Above range (>450 ms). Markedly prolonged QTc (>500 ms); high risk for torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 423.3\u202fms is within the 350\u2011450\u202fms range; claim of >500\u202fms and marked prolongation is false."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.50 bpm. Within reference range (12-20 bpm). Normal respiratory rate estimated from ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.5\u202fbpm lies in the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "...",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content missing; cannot verify against data or knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.89 bpm. Above range (>20 bpm). Tachypnoea; raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP respiratory rate 18.89\u202fbpm is within normal range, not >20\u202fbpm as claimed."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "...",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content missing; cannot verify."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 88.24 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 483.00 ms. Above range (>250 ms). Absolute PAT caveat: absolute bedside PAT includes device/filter delays between ECG and PPG channels; this is uncertain and should not be read as definite arterial compliance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 483\u202fms exceeds the 150\u2011250\u202fms heuristic; caveat about device delay matches rule R_PAT_DEVICE_DELAY."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "...",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Bullet content missing; cannot verify."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **QTc above 500 ms**: Markedly prolonged QTc (>500 ms) indicates high risk for torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc is 423\u202fms, not >500\u202fms; the warning about marked prolongation is unsupported."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u2705 **Tachypnoea with normal ECG-derived respiratory rate**: Tachypnoea (RESP_resp_rate_Bpm=18.89 bpm) combined with normal ECG-derived respiratory rate (ECG_edr_rate_Bpm=17.50 bpm) suggests reliable respiratory-rate measurement from the RESP channel.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "RESP rate 18.89\u202fbpm is not tachypnoea (>20\u202fbpm); statement incorrectly labels it as tachypnoea."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm or ectopy suspected**: Very high beat-to-beat variability in HRV indices (HRV_HRV_RMSSD=75.3 ms, HRV_HRV_pNN50=2.52%) more likely reflects ectopic beats, atrial fibrillation or detection artifact than high vagal tone; time-domain HRV should not be interpreted as autonomic healt",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High RMSSD and low pNN50 suggest possible ectopy/irregular rhythm; interpretation follows guidance G_HRV_RHYTHM."
+  }
+ ]
+}

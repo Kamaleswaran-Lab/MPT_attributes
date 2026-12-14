@@ -1,0 +1,195 @@
+{
+ "key": "main|ollama:qwen3:8b|cag|bidmc43|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "cag",
+ "record": "bidmc43",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 89.42 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 110.00 ms. Within reference range (100-150 ms). Normal atrial systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase matches data and is within reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 288.00 ms. Above reference range (250-350 ms). Prolonged ventricular systole phase, possibly related to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase (288\u202fms) lies inside the 250\u2011350\u202fms reference; bullet incorrectly calls it above range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 83.00 ms. Within reference range (80-120 ms). Normal P-wave duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration matches data and is within reference range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 155.00 ms. Above reference range (160-200 ms). Prolonged T-wave duration, possibly associated with repolarization abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration (155\u202fms) is below the 160\u2011200\u202fms reference but bullet says it is above."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 124.00 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval matches data and falls within reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 274.00 ms. Above reference range (300-400 ms). Prolonged ST interval, contributing to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval (274\u202fms) is below the 300\u2011400\u202fms reference; bullet incorrectly states it is above."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 109.00 ms. Below reference range (80-120 ms). Shortened ST segment, possibly due to hypercalcaemia or tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment (109\u202fms) lies within 80\u2011120\u202fms range; bullet wrongly calls it below range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 329.00 ms. Within reference range (350-450 ms). Normal QT interval (uncorrected).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval (329\u202fms) is below the 350\u2011450\u202fms reference but bullet says it is within."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 375.29 ms. Within reference range (350-450 ms). Normal QTc interval (Bazett-corrected).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value matches data and is within reference range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 17.39 bpm. Within reference range (12-20 bpm). Normal ECG-derived respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate matches data and falls within reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.13 bpm. Within reference range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate matches data and is within reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.82 s. No validated reference range. Descriptive; inspiratory time is within typical range for resting breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated range; descriptive comment is acceptable."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.65 s. No validated reference range. Descriptive; expiratory time is within typical range for resting breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time has no validated range; descriptive comment is acceptable."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_PR**: 89.69 bpm. Within reference range (60-100 bpm). Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches data and lies within reference range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 461.00 ms. Above reference range (150-250 ms). Long pulse arrival time, suggesting slower pulse-wave propagation or lower blood pressure.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT value is correctly identified as above heuristic range; interpretation of slower propagation or lower BP is speculative."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 296.00 ms. No validated reference range. Descriptive; systolic time is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference; descriptive statement is fine."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 388.00 ms. No validated reference range. Descriptive; diastolic time is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time has no reference; descriptive statement is fine."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch present, indicating normal wave reflection and vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch is factual; linking it to normal wave reflection and tone adds unsupported inference."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.39. No validated reference range. Descriptive; reflection index is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index value reported; no reference range needed."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.39 a.u. No validated reference range. Descriptive; stiffness index is within typical range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index value reported; no reference range needed."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular Parameters**: Most ECG and PPG features are within reference ranges, suggesting no acute arrhythmia or significant conduction abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Summary claims most ECG/PPG features are within ranges, but several earlier bullets were out of range."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Ventricular Systole and T-Wave Duration**: Prolonged ventricular systole (288 ms) and T-wave duration (155 ms) may indicate delayed ventricular repolarization or conduction delay, warranting further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Claims prolonged ventricular systole and T\u2011wave duration, which the data do not support."
+  }
+ ]
+}

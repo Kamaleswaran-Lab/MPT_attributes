@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:gemma3:12b|cag|bidmc18|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "cag",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.23 bpm. Within reference range (60-100 bpm). Suggests a normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.23\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 139.00 ms. Within reference range (100-150 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 139\u202fms falls inside the heuristic range 100\u2011150\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 312.00 ms. Within reference range (250-350 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 312\u202fms is within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 103.00 ms. Within reference range (80-120 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 103\u202fms lies in the 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 95.00 ms. Within reference range (160-200 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 95\u202fms is below the reference range 160\u2011200\u202fms; bullet incorrectly states it is within range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 150.00 ms. Within reference range (120-200 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 150\u202fms is within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 244.00 ms. Within reference range (300-400 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 244\u202fms is below the reference range 300\u2011400\u202fms; bullet wrongly claims it is within range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 357.00 ms. Within reference range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 357\u202fms falls inside the 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 409.17 ms. Within reference range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.17\u202fms is within the reference range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 21.12 bpm. Within physiological plausibility limits (4-60 bpm); surrogate estimate, when a RESP channel is available, the RESP-derived rate is preferred.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 21.12\u202fbpm lies within plausibility limits 4\u201160\u202fbpm; note about surrogate is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 breaths/min. Within reference range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbreaths/min is within the reference range 12\u201120."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.09 bpm. Within physiological plausibility limits (25-250 bpm); should agree with ECG heart rate within ~10 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.09\u202fbpm is within plausibility limits and matches ECG HR within ~1\u202fbpm."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: 2.05 a.u.. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated range; description is appropriate."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.36 ratio. Descriptive only; no validated reference range exists.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index has no validated range; description is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 488.00 ms. Within physiological plausibility limits (80-600 ms); absolute PAT includes device and pre-ejection delays, so this is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms is within plausibility limits; caveat about device delay is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Descriptive only; absence is non-specific.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True; descriptive only."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Heart Rate & Respiratory Rate Concordance:** ECG heart rate (90 bpm) and respiratory rate (18 breaths/min) are within expected ranges, suggesting a stable cardiorespiratory state.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "States concordance and suggests a stable state \u2013 the data support concordance but the stability inference goes beyond the knowledge base."
+  }
+ ]
+}

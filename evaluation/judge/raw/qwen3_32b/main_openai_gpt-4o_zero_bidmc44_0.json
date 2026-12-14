@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.05 bpm. Elevated heart rate. May indicate tachycardia or stress response.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 91.05 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 142.00 ms. Within normal range. Suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 142.00 ms, which is within the reference range of 120-200 ms. The interpretation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 160.00 ms. Shortened QT interval (uncertain). Could indicate measurement error or physiological variation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 160.00 ms, which is within the reference range of 350-450 ms. The statement that it is 'shortened' is incorrect. The correct interpretation is that it is within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 132 ms. Elevated variability. Suggests good autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 132 ms, which is above the reference range of >=50 ms. The interpretation of elevated variability is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 191 ms. Elevated variability. Indicates high parasympathetic activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 191 ms, which is above the reference range of 20-50 ms. The interpretation of elevated variability is incorrect. The value is outside the reference range, but the interpretation of 'high parasympathetic activity' is not supported by the knowledge base, which warns that high values i"
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.774. Low ratio. Suggests parasympathetic dominance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.774, which is within the reference range of 0.5-3.0. The interpretation of low ratio and parasympathetic dominance is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.58 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.58 bpm, which is within the reference range of 12-20 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 2.11 seconds. Normal inspiratory time. Suggests normal breathing pattern.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 2.11 seconds. The knowledge base states there is no validated reference range for this parameter. The statement 'normal inspiratory time' is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.48 seconds. Normal expiratory time. Indicates balanced respiratory cycle.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.48 seconds. The knowledge base states there is no validated reference range for this parameter. The statement 'normal expiratory time' is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.77 bpm. Elevated pulse rate. Consistent with elevated heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 90.77 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated pulse rate is correct."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 7.44. Within normal range. Suggests normal arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 7.44. The knowledge base states there is no validated reference range for this parameter. The statement 'within normal range' is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 455.00 ms. Unreliable measurement. Requires further investigation for accuracy.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 455.00 ms, which is above the reference range of 150-250 ms. The interpretation of 'unreliable measurement' is correct based on the knowledge base caveat."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate and Variability**: The patient exhibits an elevated heart rate and high heart rate variability, which may indicate stress or autonomic imbalance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The statement about elevated heart rate is supported. However, the claim about 'high heart rate variability' is incorrect, as HRV_HRV_RMSSD is outside the reference range and may reflect artifact or ectopy, not high vagal tone."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal Respiratory Function**: Respiratory parameters are within normal ranges, suggesting stable respiratory health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The respiratory parameters are within the reference ranges where available. The interpretation is correct."
+  }
+ ]
+}

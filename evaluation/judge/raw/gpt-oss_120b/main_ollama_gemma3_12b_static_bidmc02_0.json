@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc02|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc02",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=90.77 bpm (within typical resting range ~60-100 bpm) \u2705 - Heart rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches reference range and statement is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=51.00 ms (decreased compared to typical 80-120ms) \u26a0\ufe0f - Shortened P wave duration may indicate atrial abnormalities (uncertain). Further investigation warranted.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below the heuristic range; interpretation as possible atrial abnormality is speculative given known artifact risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=427.26 ms (within typical resting range ~350-450 ms) \u2705 - Corrected QT interval is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc lies within the 350\u2013450\u202fms reference and statement reflects that."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_SDNN: mean=34.4 ms (decreased compared to >50ms typically seen in healthy adults) \u26a0\ufe0f - Low SDNN suggests reduced overall HRV, potentially indicating autonomic dysfunction or decreased adaptability to stress (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is below \u226550\u202fms threshold; reduced HRV comment aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_RMSSD: mean=47.9 ms (within typical range ~20-50 ms) \u2705 - RMSSD is within a normal range, suggesting reasonable short-term vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD falls within the 20\u201350\u202fms range; interpretation is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP/DBP/MAP: median=nan (unavailable) \u26a0\ufe0f - Blood pressure data missing; critical for cardiovascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are NaN; statement correctly notes missing data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.28 bpm (within typical resting range ~12-20 breaths/min) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within the 12\u201320\u202fbpm range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess respiratory distress using qSOFA criteria.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component not available; statement accurately reflects data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=91.19 bpm (within typical range, consistent with ECG HR) \u2705 - Pulse rate aligns with heart rate, suggesting reasonable signal transmission.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and is within normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.87 (uncertain \u2013 no direct comparison available) \ud83d\udccc - Stiffness Index requires further context and comparison to age-matched norms for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for SI; statement correctly calls for context."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=462.00 ms (prolonged compared to typical ~150-250ms) \u26a0\ufe0f - Prolonged pulse arrival time suggests increased arterial stiffness, potentially indicating vascular aging or hypertension (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is above the heuristic range, but absolute values are uncertain; claim of increased stiffness is tentative."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 \u2013 Dicrotic notch present, a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch present; normal finding."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern:** Shortened P wave duration warrants further cardiac evaluation to rule out atrial abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Suggests further cardiac evaluation for short P\u2011wave, which is reasonable but may be artifact."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern:** Reduced HRV (SDNN) suggests potential autonomic dysfunction; longitudinal monitoring and assessment of underlying causes are recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN interpreted as possible autonomic dysfunction with monitoring recommendation aligns with guidance."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern:** Prolonged pulse arrival time indicates increased arterial stiffness, potentially linked to vascular aging or hypertension \u2013 requires follow-up with blood pressure measurement and further vascular assessment.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Interpretation of prolonged PAT as stiffness is tentative given measurement caveats; recommendation for follow\u2011up is acceptable."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\ud83d\udccc **Recommendation:** Obtain complete blood pressure measurements (SBP, DBP, MAP) for a comprehensive cardiovascular evaluation. **Note:** The limited data available (particularly the \"n=unknown\" values and missing ABP features) significantly restricts the certainty of these interpretations. Further",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Calls for missing BP measurements; statement is factual and does not overstep."
+  }
+ ]
+}

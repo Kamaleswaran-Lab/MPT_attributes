@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=123.20 bpm. High. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the 60\u2011100\u202fbpm reference range and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=119.00 ms. Within normal range. Normal atrial systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 119\u202fms falls within the 100\u2011150\u202fms normal heuristic."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: median=3984.50 ms. Unreliable measurement. Duration of ventricular systole is physiologically implausible.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 3984.5\u202fms exceeds plausibility limits (150\u2011700\u202fms); flagged as unreliable."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=43.00 ms. High. Prolonged P wave duration, suggesting possible right bundle branch block or other intraventricular conduction delays.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "P\u2011wave duration 43\u202fms is far below the normal range (80\u2011120\u202fms) yet described as prolonged and linked to bundle\u2011branch block."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=27.00 ms. Within normal range. Normal T wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 27\u202fms is well below the reference 160\u2011200\u202fms but reported as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=94.00 ms. High. Prolonged PR interval, suggesting possible first-degree atrioventricular block.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 94\u202fms is shorter than the normal 120\u2011200\u202fms range; described incorrectly as prolonged."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: median=133.00 ms. High. Prolonged ST segment duration, suggestive of possible myocardial ischemia or other abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 133\u202fms is below the 300\u2011400\u202fms heuristic yet labeled as prolonged and suggestive of ischemia."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: median=100.00 ms. Within normal range. Normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 100\u202fms lies within the normal 80\u2011120\u202fms range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: mean=489 ms (n=1). Low. Decreased heart rate variability, suggestive of sympathetic overactivity or vagal withdrawal.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms is below the 600\u20111000\u202fms reference (low), but linking it to sympathetic overactivity adds speculative interpretation."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: mean=9.48 ms (n=1). Low. Decreased SDNN, suggesting possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is far below the \u226550\u202fms guideline, correctly noted as low."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.43 bpm. Within normal range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.66 s. High. Prolonged inspiratory time, suggestive of possible obstructive lung disease or other respiratory abnormalities.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Inspiratory time 1.66\u202fs is within plausibility limits; labeling it as high and attributing obstructive disease is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.55 s. Within normal range. Normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fs is plausible and described as normal without unjustified inference."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO** are all unreliably measured or missing. Unable to interpret vascular health based on available data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); statement correctly notes inability to interpret vascular health."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 123.20 bpm, suggesting possible sinus tachycardia or other arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates tachycardia finding without adding diagnosis; appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased heart rate variability**: Mean NN interval is low at 489 ms, suggestive of sympathetic overactivity or vagal withdrawal.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV indices are correctly identified, but attributing them to sympathetic overactivity is speculative."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Normal respiratory rate**: Respiratory rate is within normal range at 18.43 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal range as previously stated; no overreach."
+  }
+ ]
+}

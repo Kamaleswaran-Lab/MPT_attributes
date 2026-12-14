@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc46|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc46",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 107.14 bpm. Above range. Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 107.14\u202fbpm is above the 60\u2011100\u202fbpm reference range, correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 230.00 ms. Below range. Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 230\u202fms is below the 350\u2011450\u202fms reference; note to use QTc aligns with guidance."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.86 bpm. Above range. Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 15.86\u202fbpm is within the 12\u201120\u202fbpm range, not above; claim of raised rate and deterioration is incorrect."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_PR**: 106.95 bpm. Above range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 106.95\u202fbpm exceeds the 60\u2011100\u202fbpm reference, correctly described as fast."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_MAP**: unreliable measurement. Values outside physiological plausibility limits are far more likely to arise from delineation or sensor errors than from disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP value is missing (nan); stating it is unreliable cannot be derived from data or knowledge base."
+  }
+ ]
+}

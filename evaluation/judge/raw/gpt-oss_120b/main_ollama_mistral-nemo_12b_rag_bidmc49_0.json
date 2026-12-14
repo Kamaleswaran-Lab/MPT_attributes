@@ -1,0 +1,195 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|rag|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "rag",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 85.11 bpm. Above range (>60-100 bpm). Tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 85.11\u202fbpm is within the 60\u2011100\u202fbpm range, not above it; labeling as tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 150.00 ms. Within range (100-150 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 150\u202fms lies at the upper edge of the 100\u2011150\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 337.00 ms. Above range (>250-350 ms). Prolonged ventricular systole.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 337\u202fms is within the 250\u2011350\u202fms range, not above it."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 62.00 ms. Below range (<80-120 ms). Shortened P-wave duration (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 62\u202fms is below the 80\u2011120\u202fms reference; short duration noted correctly with uncertainty caveat."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 122.00 ms. Within range (160-200 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 122\u202fms is below the 160\u2011200\u202fms range, not within it."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 102.00 ms. Within range (120-200 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 102\u202fms is below the 120\u2011200\u202fms reference, not within it."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 277.00 ms. Below range (<300-400 ms). Short ST interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 277\u202fms is below the 300\u2011400\u202fms range as stated."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 155.00 ms. Above range (>80-120 ms). Long ST segment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 155\u202fms exceeds the 80\u2011120\u202fms reference; correctly identified as long."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 430.00 ms. Within range (350-450 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 430\u202fms falls within the 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 483.56 ms. Above range (>350-450 ms). Prolonged QTc.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 483.56\u202fms is above the 350\u2011450\u202fms reference; prolonged QTc correctly noted."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Within range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 16.71\u202fbpm lies within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.86 bpm. Within range (12-20 breaths/min).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.86\u202fbpm is within the 12\u201120\u202fbreaths/min reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 84.99 bpm. Below range (<60-100 bpm). Bradypnoea.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 84.99\u202fbpm is within the 60\u2011100\u202fbpm range; labeling as below range/bradypnoea is wrong."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.86 a.u.. No reference range; uncertain interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for SI; statement of uncertainty is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.63 ratio. Negative value suggests fiducial-point error.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative RI indicates fiducial\u2011point error as described in the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 297.00 ms. Within physiological plausibility limits (50-700 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time 297\u202fms is within plausibility limits (50\u2011700\u202fms)."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 105.00 ms. Within physiological plausibility limits (50-1500 ms).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG diastolic time 105\u202fms is within plausibility limits (50\u20111500\u202fms)."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 500.00 ms. Above range (>150-250 ms). Long pulse arrival time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the heuristic 150\u2011250\u202fms range; correctly identified as long."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate above normal range may indicate fever, pain, hypovolaemia, sepsis, anaemia, hypoxaemia or arrhythmia.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Heart rate is not above normal; claiming tachycardia and listing causes is unsupported."
+  },
+  {
+   "bullet": 19,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc**: Prolonged QTc increases risk of torsade de pointes. Review QT-prolonging drugs and electrolytes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc (>450\u202fms) correctly linked to torsade risk and medication/electrolyte review."
+  },
+  {
+   "bullet": 20,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Short ST interval**: Short ST interval may occur with hypercalcaemia or tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Short ST interval is correctly described with possible causes."
+  },
+  {
+   "bullet": 21,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Long ST segment**: Long ST segment may occur with hypocalcaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Long ST segment is correctly described with possible cause."
+  },
+  {
+   "bullet": 22,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnoea**: Low peripheral pulse rate may indicate hypotension, bradycardia or arrhythmia.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG pulse rate is normal; stating bradypnoea and its implications is not supported by data."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc20|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc20",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=87.98 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 87.98\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=214.61 ms; prolonged (>450 ms). **\u26a0\ufe0f Prolonged QTc may indicate risk of arrhythmias.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 214.61\u202fms is below the normal 350\u2011450\u202fms range; the bullet incorrectly labels it as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=14.8 ms; lower values may indicate reduced autonomic variability. **\u26a0\ufe0f Decreased HRV may suggest autonomic dysfunction.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 14.8\u202fms is well below the \u226550\u202fms reference, indicating reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Blood pressure (ABP_SBP, ABP_DBP): data missing. **\ud83d\udccc Consider obtaining blood pressure measurements.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP systolic and diastolic values are missing (nan) in the data."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=15.19 breaths/min; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=15.98 breaths/min; consistent with RESP_resp_rate_Bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 15.98\u202fbreaths/min is consistent with the RESP value and within normal limits."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=87.85 bpm; consistent with ECG_HR_bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 87.85\u202fbpm matches ECG HR (difference <1\u202fbpm) and lies in the normal range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.23; higher values indicate stiffer arteries. **\ud83d\udcc8 Trend towards increased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness Index has no validated reference; saying \u2018higher values indicate stiffer arteries\u2019 is a vague cue, but claiming a trend toward increased stiffness lacks a comparative baseline."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=500 ms; longer time (>250 ms) may indicate more compliant arteries. **\u2705 Normal.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 500\u202fms exceeds the heuristic normal range (150\u2011250\u202fms); labeling it as \u2018Normal\u2019 is incorrect and ignores the caveat about uncertainty."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "Prolonged QTc interval (ECG_qtc_interval_ms): median=214.61 ms. **\u26a0\ufe0f Consider cardiac monitoring and review of medications that may prolong QT.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats the erroneous claim that QTc 214.61\u202fms is prolonged; also suggests clinical monitoring without justification."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "Decreased heart rate variability (HRV_HRV_SDNN): mean=14.8 ms. **\ud83d\udccc Consider further evaluation for autonomic dysfunction, e.g., tilt table test or other provocative maneuvers.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Low SDNN is correctly identified, but recommending a tilt\u2011table test exceeds the data\u2019s scope."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Missing blood pressure data (ABP_SBP, ABP_DBP). **\ud83d\udccc Obtain blood pressure measurements to assess hemodynamic stability.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that blood pressure measurements are missing."
+  }
+ ]
+}

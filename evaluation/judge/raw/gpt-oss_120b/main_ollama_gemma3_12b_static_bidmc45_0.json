@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc45|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc45",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=63.46 bpm (typical range ~60-100 bpm) \u2705 - Heart rate is within normal resting limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate value 63.46\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=466.83 ms (typical range ~350-450 ms) \u26a0\ufe0f - QTc interval is slightly prolonged, potentially indicating a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 466.83\u202fms exceeds the heuristic upper limit 450\u202fms, correctly described as slightly prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=186 ms (typical >50ms) \u2705 - SDNN suggests reasonable overall HRV, but limited data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 186\u202fms is well above the \u226550\u202fms reference, indicating reasonable overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=201 ms (typical ~20-50 ms) \u2705 - RMSSD is elevated; may reflect higher parasympathetic tone or a measurement artifact due to the small sample size.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 201\u202fms is far above the typical 20\u201150\u202fms range; the note that it may reflect artifact aligns with knowledge."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP/DBP/MAP: median=nan \u2013 Blood pressure data unavailable, limiting assessment of hemodynamic status. \ud83d\udccc Obtain blood pressure measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are NaN, correctly reported as unavailable."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=15.85 bpm (typical 12-20) \u2705 - Respiratory rate is within normal limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.85\u202fbpm falls within the 12\u201120\u202fbpm reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "qSOFA_rr: Not available \u2013 Unable to assess respiratory distress using qSOFA criteria due to missing data.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is missing in the data, correctly noted."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=6.07 (typical range unknown) (uncertain) - Arterial stiffness index is elevated, potentially indicating reduced arterial compliance; further assessment needed.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; labeling it as \"elevated\" is not supported by the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=527 ms (typical ~150-250 ms) \u26a0\ufe0f - Pulse arrival time is prolonged, supporting the finding of increased arterial stiffness and slower pulse wave propagation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 527\u202fms exceeds the heuristic 150\u2011250\u202fms range, correctly described as prolonged and suggestive of slower wave propagation."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 \u2013 Dicrotic notch present, which is a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence is reported as true; this is a normal observation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval:** Requires further investigation to rule out electrolyte imbalances or medication effects that could increase arrhythmia risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Prolonged QTc is correctly identified, but recommending further investigation exceeds the scope of a physiomarker summary."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Arterial Stiffness Indices (SI & PAT):** Suggests potential vascular dysfunction; consider assessing for hypertension and cardiovascular disease risk factors.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Claims of elevated arterial stiffness based on SI (which lacks a reference) and suggestions to assess hypertension are speculative and not derivable from the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Generally Normal Heart Rate & Respiratory Rate:** These vital signs are within expected ranges, although limited data restricts definitive conclusions. **Note:** The \"n=unknown\" values across many features significantly limit the reliability of these interpretations. A larger dataset is needed t",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Overall heart rate and respiratory rate are within expected ranges; the note about limited data is accurate."
+  }
+ ]
+}

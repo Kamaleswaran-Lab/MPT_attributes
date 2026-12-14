@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc22|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm. Within range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 81.19\u202fbpm falls within the reference range 60\u2011100\u202fbpm and plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 414 ms. Above range (prolonged QT interval). Uncertain; may accompany repolarisation abnormality or QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 414\u202fms is inside the reference range 350\u2011450\u202fms, not above it as claimed."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.28 breaths/min. Within range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.28\u202fbreaths/min lies within the reference range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.83 breaths/min. Above range (tachypnoea). Uncertain; may reflect respiratory distress, sepsis, metabolic acidosis, or pain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.83\u202fbreaths/min is slightly above the 12\u201120\u202frange, correctly described as above range (tachypnoea)."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 129.02 mmHg. Within range. Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic BP 129.02\u202fmmHg is within the reference range 90\u2011140\u202fmmHg."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 487 ms. Above range (long pulse arrival time). Uncertain; may suggest slower propagation (more compliant arteries or lower blood pressure) and/or long pre-ejection period.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse arrival time 487\u202fms exceeds the heuristic range 150\u2011250\u202fms; interpretation aligns with knowledge\u2011base description of long PAT."
+  }
+ ]
+}

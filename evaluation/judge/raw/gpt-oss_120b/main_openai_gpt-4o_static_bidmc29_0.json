@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 90.36 bpm, within typical resting range (~60-100 bpm). Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.36\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 160 ms, slightly prolonged compared to typical (~100-150 ms). May suggest delayed atrial contraction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 160\u202fms is above the typical 100\u2011150\u202fms range, indicating slight prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 333 ms, within typical range (~250-350 ms). Normal ventricular systole duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 333\u202fms lies within the reference 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 47 ms, shortened compared to typical (~80-120 ms). May indicate abnormal atrial conduction (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 47\u202fms is below the 80\u2011120\u202fms range; interpretation as shortened is correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 439.45 ms, within typical range (~350-450 ms). Normal corrected QT interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 439.45\u202fms is within the normal 350\u2011450\u202fms reference."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 96.8 ms, above typical (>50 ms). Indicates good autonomic variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 96.8\u202fms exceeds the \u226550\u202fms lower limit, but stating it indicates \"good\" variability ignores guidance that high values may reflect ectopy."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 147 ms, elevated compared to typical (~20-50 ms). Suggests high short-term vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 147\u202fms is far above the typical 20\u201150\u202fms; knowledge base warns such high values likely reflect ectopy, not increased vagal tone."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.10 breaths/min, within typical resting range (~12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbreaths/min is within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 19.63 breaths/min, consistent with RESP_resp_rate_Bpm. Confirms normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 19.63\u202fbreaths/min matches RESP value and lies in the normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 90.36 bpm, consistent with ECG_HR_bpm. Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm equals ECG HR and is within the normal 60\u2011100\u202fbpm range."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 1.81, no typical range provided. Interpretation uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for SI; stating uncertainty is appropriate."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 506 ms, prolonged compared to typical (~150-250 ms). Suggests more compliant arteries (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the 150\u2011250\u202fms heuristic, indicating prolonged arrival time; interpretation as possibly more compliant arteries is consistent and flagged as uncertain."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal Heart Rate and Rhythm**: Both ECG and PPG heart rates are within normal ranges, indicating stable cardiovascular function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate is normal, but rhythm was not directly measured; claiming stable rhythm extends beyond available data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Suggests increased arterial compliance, but clinical significance is uncertain without additional context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT suggests increased arterial compliance, and the statement correctly notes uncertainty."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Good Autonomic Variability**: Elevated HRV metrics indicate healthy autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV metrics are unusually high; guidance indicates they may reflect ectopy rather than healthy autonomic function, so the claim is unsupported."
+  }
+ ]
+}

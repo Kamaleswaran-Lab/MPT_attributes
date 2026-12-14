@@ -1,0 +1,147 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Elevated. Indicates possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 97.6\u202fbpm is within the normal 60\u2011100\u202fbpm range; labeling it elevated and implying tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Shortened. May suggest pre-excitation or other conduction abnormalities (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below the 120\u2011200\u202fms reference, correctly described as shortened with appropriate uncertainty."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 620 ms. Unreliable measurement due to lack of variability.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN of 620\u202fms lies within the normal range; the claim that the measurement is unreliable is not supported by the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 89.1 ms. Normal. Reflects normal heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 89.1\u202fms exceeds the \u226550\u202fms normal threshold, correctly described as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 127 ms. Elevated. Suggests high parasympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 127\u202fms is above the 20\u201150\u202fms reference, but interpreting it as high parasympathetic activity ignores the caveat that high values may reflect ectopy/artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.449. Low. Indicates a dominance of parasympathetic over sympathetic activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.449 is slightly below the 0.5\u20113.0 reference; stating a parasympathetic dominance goes beyond the cautious interpretation advised."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 bpm. Elevated. Suggests tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.6\u202fbpm exceeds the 12\u201120\u202fbpm normal range, correctly labeled elevated/tachypnea."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.28 seconds. Normal. Indicates typical inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; describing it as typical is acceptable."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.37 seconds. Normal. Indicates typical expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time similarly lacks a reference; calling it typical is reasonable."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Elevated. Consistent with elevated heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate 97.6\u202fbpm falls within the normal 60\u2011100\u202fbpm range; labeling it elevated and implying tachycardia is incorrect."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.20. Normal. Suggests normal arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it is \u2018normal\u2019 is not grounded in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.43. Normal. Indicates typical vascular resistance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index also lacks a reference range; calling it normal is unsupported."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Normal. Reflects normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.3\u202fmmHg lies within the 90\u2011140\u202fmmHg normal range, correctly described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Low. May indicate hypotension or reduced vascular resistance (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "DBP 62.2\u202fmmHg is within the 60\u201190\u202fmmHg normal range; describing it as low/hypotensive is inaccurate."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: Both ECG_HR_bpm and PPG_PR are elevated, suggesting possible tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both ECG and PPG rates are not elevated; asserting tachycardia overreaches the data."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u2705 **Normal Blood Pressure**: ABP_SBP is within normal range, indicating stable systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is within normal limits, correctly noted as stable blood pressure."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Parasympathetic Activity**: Elevated HRV_HRV_RMSSD and low HRV_HRV_LFHF suggest increased parasympathetic tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD is high and LF/HF low, but concluding \u2018high parasympathetic activity\u2019 exceeds the cautious interpretation recommended for HRV in critically ill patients."
+  }
+ ]
+}

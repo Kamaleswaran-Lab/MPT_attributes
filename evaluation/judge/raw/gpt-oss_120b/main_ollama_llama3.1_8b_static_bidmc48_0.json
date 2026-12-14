@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=101.69 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the resting range 60\u2011100 and within plausibility limits."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=338.00 ms (prolonged vs typical range of 350-450 ms) - **prolonged QT interval**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the reference 350\u2011450\u202fms; the report incorrectly calls it prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=80.8 ms (lower values may indicate reduced autonomic variability) - **reduced HRV**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the \u226550\u202fms threshold; the statement that HRV is reduced is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan mmHg (uncertain) - **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is NaN, so uncertainty is correctly noted."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=17.55 bpm (elevated vs typical resting range of 12-20 breaths/min) - **tachypnea**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm lies within the normal 12\u201120 range; labeling it elevated/tachypnea is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.73 s (uncertain) - **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no validated reference; marking it uncertain is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "PPG_PR: median=101.69 bpm (elevated vs typical resting range of 60-100 bpm) - **tachycardia**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm exceeds the resting range, correctly described as tachycardia."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=4.17 (uncertain) - **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no reference; uncertainty label is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_RI: median=-0.43 (uncertain) - **(uncertain)**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates fiducial\u2011point error; marking it uncertain matches the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Elevated heart rate and prolonged QT interval may indicate cardiac stress or arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated heart rate is correct, but QT interval is not prolonged; the concern mixes a true and a false premise."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 Normal: Respiratory rate is within normal range, but inspiratory time is uncertain.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate is within normal limits; noting inspiratory time as uncertain aligns with the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern: Reduced HRV may indicate autonomic dysfunction. Note: The report prioritizes clinically actionable findings and top 2-3 concerns. The uncertain values are noted as such to avoid misinterpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV metrics do not show reduction; stating reduced HRV is inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 110.29 bpm. **Above range** (tachycardia). Fast ventricular rate; may reflect fever, pain, or arrhythmia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value correctly identified as tachycardia; suggested causes are speculative but not a definitive diagnosis."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 99.00 ms. **Below range** (short PR interval). May indicate pre-excitation or delineation artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval is below the reference range and possible explanations match knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 357.18 ms. **Within range**. Corrected QT is normal; no immediate risk of torsade de pointes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc lies within the normal reference range; interpretation aligns with guidance."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. **Below range** (reduced overall HRV). Low SDNN suggests reduced autonomic variability, possibly associated with illness severity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN of 122\u202fms is above the lower limit (\u226550\u202fms); labeling it as \u2018below range\u2019 is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 173 ms. **Above range** (elevated short-term HRV). May reflect ectopic beats or artifact rather than high vagal tone.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD exceeds the normal range; interpretation that high values may reflect ectopy/artifact matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 1.39 ratio. **Within range** (LF/HF ratio). No clear indication of sympathovagal imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 1.39 is within the reference 0.5\u20113.0; statement is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.36 breaths/min. **Within range**. Normal respiratory rate; no immediate signs of respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.36\u202fbpm falls within normal range; interpretation correct."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 18.23 breaths/min. **Within range**. ECG-derived respiratory rate aligns with RESP rate, suggesting no significant artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 18.23\u202fbpm aligns with RESP rate (difference \u22642\u202fbpm), indicating concordance as per rules."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 449.00 ms. **Below range** (short pulse arrival time). Suggests faster pulse-wave propagation, possibly due to stiffer arteries or higher blood pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT of 449\u202fms is above the heuristic range (150\u2011250\u202fms); bullet incorrectly calls it \u2018below range\u2019."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Dicrotic notch is present; may indicate normal arterial compliance or adequate vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Notch presence is correctly reported; implication of normal compliance is uncertain and not guaranteed by knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.25 ratio. **Within range**. Reflects wave reflection and vascular tone, but no validated reference range exists for interpretation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for RI; stating it is \u2018within range\u2019 is inaccurate."
+  }
+ ]
+}

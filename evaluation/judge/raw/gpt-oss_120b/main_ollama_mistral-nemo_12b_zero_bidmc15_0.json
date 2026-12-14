@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|zero|bidmc15|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "zero",
+ "record": "bidmc15",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=107.91 bpm. High (>60). Tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 107.9\u202fbpm is above the 60\u2011100\u202fbpm resting range, correctly described as tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: median=142.00 ms. Unreliable measurement (nan).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The atrial systole phase value is present (142\u202fms), not NaN; the bullet incorrectly calls it unreliable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: median=87.00 ms. Normal (70-120 ms).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "87\u202fms falls within the knowledge\u2011base range (80\u2011120\u202fms); the bullet\u2019s stated normal range (70\u2011120\u202fms) is slightly off but the conclusion is essentially correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: median=89.00 ms. Normal (50-150 ms).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration of 89\u202fms is below the reference 160\u2011200\u202fms; it should be described as short, not normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: median=129.00 ms. High (>120 ms). Prolonged PR interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 129\u202fms lies within the normal range (120\u2011200\u202fms); labeling it prolonged is inaccurate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=nan, n=unknown. Unreliable measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc value is NaN, correctly noted as unreliable."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: median=15.84 bpm. Normal (0-30 bpm).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 15.84\u202fbpm is within the resting range (12\u201120\u202fbpm); bullet\u2019s broader \u201c0\u201130\u202fbpm\u201d normal range is imprecise but not wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=15.19 bpm. Low (<16 bpm). Bradypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.19\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it low/bradypnea is incorrect."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_SBP**, **ABP_DBP**, **ABP_MAP**, **ABP_PP_ABP**, **ABP_CO**: Unreliable measurements (all nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All listed ABP values are NaN, correctly described as unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate is elevated at 107.91 bpm, which may indicate stress or cardiac pathology.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Tachycardia is factual; the suggestion of stress or cardiac pathology is speculative but not a definitive diagnosis."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Bradypnea**: Respiratory rate is low at 15.19 bpm, suggesting possible respiratory depression or neurological disorder.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is normal; labeling it bradypnea and implying depression is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u274c **Unreliable Blood Pressure Measurements**: All blood pressure values are unavailable (nan), preventing clinical interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Correctly notes that blood\u2011pressure measurements are unavailable, preventing interpretation."
+  }
+ ]
+}

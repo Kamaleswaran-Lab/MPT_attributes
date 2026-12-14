@@ -1,0 +1,155 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc19|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc19",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 73.53 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 73.53\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 312.67 ms (within normal range) \u2705",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc median 312.67\u202fms is below the reference range 350\u2011450\u202fms; cannot be described as within normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: 21.7 ms (low; may indicate reduced autonomic variability) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 21.7\u202fms is below the \u226550\u202fms reference, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: 15.9 ms (low; suggests reduced vagal activity) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 15.9\u202fms is below the 20\u201150\u202fms reference, suggesting reduced vagal activity."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: Median 509 ms (elevated; may indicate increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 509\u202fms exceeds the heuristic 150\u2011250\u202fms range; elevation may reflect increased arterial stiffness."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP not present in the data, so noting it is unavailable is accurate."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 15.99 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.99\u202fbpm falls within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median 2.27 s (normal for resting state) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 2.27\u202fs is a plausible value for resting breathing; no reference contradicts this."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median 1.41 s (normal for resting state) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.41\u202fs is a reasonable resting value."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate for qSOFA not provided in the data."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 73.71 bpm (matches ECG HR; consistent) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 73.71\u202fbpm matches ECG HR (difference <1\u202fbpm), indicating concordance."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.08 (low; may indicate reduced peripheral perfusion) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude 0.08 is low relative to typical values; may reflect reduced peripheral perfusion, consistent with knowledge that no absolute range exists."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_SI**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index not present in the data."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_RI**: Not available (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index not present in the data."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 509 ms (elevated; may indicate increased arterial stiffness) \u26a0\ufe0f",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Duplicate of bullet\u202f5; interpretation remains appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN, RMSSD)**: Suggests possible autonomic dysfunction or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and RMSSD suggest reduced HRV, which may reflect autonomic dysfunction or stress."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated PPG_pat_ms**: Indicates potential arterial stiffness or vascular aging.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated PAT aligns with possible arterial stiffness/vascular aging per knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u2705 **ECG and respiratory rates within normal range**: No immediate concern for rhythm or breathing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG HR and respiratory rate are within normal ranges; no immediate concern indicated."
+  }
+ ]
+}

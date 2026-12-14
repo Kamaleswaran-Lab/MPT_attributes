@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|zero|bidmc04|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "zero",
+ "record": "bidmc04",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 94.04 bpm. Normal range (60\u2013100 bpm). Suggests mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Value 94 bpm is within normal range; stating mild tachycardia is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 147.00 ms. Normal range (120\u2013160 ms). Suggests normal atrial systole timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "147\u202fms lies within the reference 100\u2011150\u202fms and interpretation is correct."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 321.00 ms. Normal range (280\u2013340 ms). Suggests normal ventricular systole timing.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "321\u202fms is within the 250\u2011350\u202fms reference range; description matches."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Normal range (120\u2013200 ms). Suggests normal AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "125\u202fms falls in the 120\u2011200\u202fms PR interval range; interpretation correct."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 201.00 ms. Normal range (120\u2013240 ms). Suggests normal ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment reference is 80\u2011120\u202fms; 201\u202fms is prolonged yet reported as normal with wrong range."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 395.00 ms. Prolonged (normal < 440 ms). May indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms is within normal 350\u2011450\u202fms; reporting it as prolonged is inaccurate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 458.86 ms. Prolonged (normal < 470 ms). Suggests possible QTc prolongation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 458.86\u202fms exceeds the correct upper limit (450\u202fms) so prolongation is true, but the cited normal cutoff (<470\u202fms) is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 97.3 ms. Normal range (50\u2013100 ms). Suggests moderate parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 97.3\u202fms meets the \u226550\u202fms reference; interpretation reasonable."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 142 ms. Elevated (normal 50\u2013150 ms). Suggests increased vagal tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 142\u202fms is far above the correct normal (20\u201150\u202fms); stating it is elevated is right, but the quoted normal range (50\u2011150\u202fms) is incorrect."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.327. Normal range (0.4\u20131.0). Suggests reduced LF/HF ratio, possibly indicating increased sympathetic activity or reduced baroreflex sensitivity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.327 is below the knowledge\u2011base lower bound (0.5); noting it is low is correct, but the reported normal range (0.4\u20111.0) is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 8.95%. Normal range (10\u201320%). Suggests reduced variability, possibly indicating autonomic imbalance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 8.95\u202f% is above the minimal \u22655\u202f% threshold yet below typical 10\u201120\u202f%; describing reduced variability fits, but the cited normal range (10\u201120\u202f%) is not from the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.15 bpm. Elevated (normal 12\u201320 bpm). Suggests mild tachypnea.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.15\u202fbpm lies within the 12\u201120\u202fbpm normal range; labeling it elevated is wrong."
+  },
+  {
+   "bullet": 12,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 s. Normal range (1.0\u20132.0 s). Suggests normal inspiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.70\u202fs falls within physiological plausibility limits and is reasonably described as normal."
+  },
+  {
+   "bullet": 13,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.75 s. Normal range (1.0\u20132.0 s). Suggests normal expiratory time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.75\u202fs is within plausible limits; description of normal is appropriate."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 75.19 mmHg. Normal range (90\u2013120 mmHg). Suggests hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 75.19\u202fmmHg is below the 90\u2011140\u202fmmHg reference; interpretation as hypotension is correct."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 36.54 mmHg. Low (normal 60\u201380 mmHg). Suggests reduced diastolic pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 36.54\u202fmmHg is below the 60\u201190\u202fmmHg range; description of low diastolic pressure is accurate."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 49.37 mmHg. Low (normal 70\u2013100 mmHg). Suggests hypotension.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 49.37\u202fmmHg is well under the 70\u2011105\u202fmmHg reference; stating hypotension is correct."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 38.52 mmHg. Normal range (30\u201360 mmHg). Suggests normal pulse pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 38.52\u202fmmHg lies within the 30\u201150\u202fmmHg normal range; description matches."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**ABP_CO**: 3.63 L/min. Normal range (4\u20138 L/min). Suggests mild hypovolemia or reduced cardiac output.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "CO 3.63\u202fL/min is below the 4\u20118\u202fL/min reference yet reported as within normal range; interpretation is inconsistent."
+  }
+ ]
+}

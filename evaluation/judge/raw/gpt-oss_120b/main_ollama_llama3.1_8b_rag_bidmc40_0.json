@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc40|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc40",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=110.29 bpm. Above range (>100 bpm). Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, or hypoxaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.29\u202fbpm is above the resting reference range (60\u2011100) and described as tachycardia; causes listed are generic and not diagnostic."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=292.00 ms. Below range (<350 ms). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 292\u202fms is below the resting reference (350\u2011450\u202fms); note to use QTc is appropriate."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=16.36 bpm. Above range (>20 bpm). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 16.36\u202fbpm lies within the normal range (12\u201120), yet bullet claims it is above >20\u202fbpm and suggests deterioration."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=18.23 bpm. Above range (>20 bpm). High surrogate respiratory rate.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 18.23\u202fbpm is within the reference range (12\u201120); bullet incorrectly labels it as above >20\u202fbpm but otherwise correctly notes it is a surrogate."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=109.89 bpm. Above range (>100 bpm). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 109.89\u202fbpm exceeds the resting range (60\u2011100) and is described as fast peripheral pulse rate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg (unreliable measurement).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP value is NaN, correctly reported as unreliable measurement."
+  }
+ ]
+}

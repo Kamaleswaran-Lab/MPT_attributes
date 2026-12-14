@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=114.72 bpm (elevated vs typical resting range). \u26a0\ufe0f Tachycardia may indicate underlying stress or cardiac issue; further investigation warranted.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.7\u202fbpm is above the 60\u2011100\u202fbpm resting range; description of tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_T_duration: median=42 ms (shortened). (uncertain) - May reflect altered repolarization, clinical significance unclear without context.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 42\u202fms is far below plausibility limits (50\u2011400\u202fms); should be flagged as unreliable, not interpreted."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=6 ms (significantly decreased). \u26a0\ufe0f Severely reduced overall HRV suggests autonomic dysfunction; requires further assessment and potential intervention.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is well below the \u226550\u202fms reference, indicating markedly reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=7.78 ms (decreased). Consistent with low vagal tone, potentially linked to SDNN findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.78\u202fms is below the 20\u201150\u202fms range, consistent with low vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_pNN50: mean=0% (very low). \u26a0\ufe0f Minimal beat-to-beat variability suggests impaired parasympathetic activity; concerning for autonomic imbalance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is below the \u22655\u202f% reference, reflecting minimal beat\u2011to\u2011beat variability."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=249.16 ms (shortened). (uncertain) - May be related to tachycardia, but requires assessment of drug effects and electrolyte balance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 249\u202fms is below the 350\u2011450\u202fms range; statement of shortening is correct but adds speculative drug/electrolyte assessment without data."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.32 bpm (slightly elevated vs typical resting range). Slightly increased respiratory rate may indicate mild distress or compensatory mechanism; monitor closely.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm lies within the 12\u201120\u202fbpm normal range; calling it elevated is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "ECG_edr_rate_Bpm: median=18.55 bpm (slightly elevated vs typical resting range). Consistent with RESP_resp_rate_Bpm, suggesting a possible respiratory pattern.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.55\u202fbpm is also within normal limits; description as slightly elevated is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=114.72 bpm (consistent with ECG HR). Confirms tachycardia via alternative measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR and both exceed the resting range, confirming tachycardia."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=315 ms (prolonged). \u26a0\ufe0f Longer pulse arrival time suggests increased arterial stiffness and slower pulse wave propagation; potential indicator of vascular aging or hypertension.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PAT 315\u202fms exceeds the heuristic 150\u2011250\u202fms range; knowledge states absolute PAT is uncertain and should not be interpreted as arterial stiffness."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_SI: median=5.72 (elevated vs typical range). \ud83e\ude78 Elevated Stiffness Index supports the finding of increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Stiffness index has no validated reference; labeling it \u2018elevated\u2019 and linking to stiffness is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Significant Tachycardia & Reduced HRV:** The elevated heart rate coupled with severely diminished HRV indices strongly suggest autonomic dysfunction and potential cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Combining tachycardia with markedly low HRV appropriately highlights possible autonomic stress without making a definitive diagnosis."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness:** Prolonged pulse arrival time and elevated stiffness index indicate increased arterial rigidity, which may contribute to hypertension risk.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Inference of arterial stiffness relies on PAT and SI values that are either uncertain or lack reference ranges."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 RESP_resp_rate_Bpm: Respiratory rate is slightly elevated but within a potentially acceptable range given the tachycardia; requires ongoing monitoring. **Note:** The data summary indicates \"n=unknown\" for many features, and several values have 'nan' (Not a Number) as their standard deviation. This",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Notes data limitations correctly but incorrectly calls the respiratory rate \u2018slightly elevated\u2019; otherwise summary is reasonable."
+  }
+ ]
+}

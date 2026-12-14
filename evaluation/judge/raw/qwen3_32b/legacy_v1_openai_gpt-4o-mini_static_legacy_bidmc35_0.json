@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc35|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: tachycardia may indicate stress or underlying pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 63 ms (decreased vs typical range of 80-120 ms). Clinical significance: potential atrial conduction abnormality.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration is 63 ms, which is below the reference range of 80-120 ms. The interpretation of potential atrial conduction abnormality is consistent with the knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 335 ms (decreased vs typical range of 350-450 ms). Clinical significance: shortened QT interval may increase risk of arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 335 ms, which is below the reference range of 350-450 ms. The interpretation of a shortened QT interval is consistent with the knowledge base."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 95 ms (elevated vs typical >50 ms). Clinical significance: indicates good overall heart rate variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is within the reference range of >=50 ms. The interpretation of 'elevated' is incorrect and contradicts the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 9.15% (decreased vs typical 10-20% in middle-aged). Clinical significance: reduced parasympathetic activity may suggest autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 9.15%, which is below the reference range of >=5% in middle-aged adults. The interpretation of reduced parasympathetic activity is consistent with the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 breaths/min (normal vs typical resting range of 12-20 breaths/min). Clinical significance: indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation of stable respiratory function is consistent with the knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.64 s (uncertain). Clinical significance: requires further context for interpretation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.64 s, for which no reference range is available. The interpretation of 'uncertain' is consistent with the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 102.39 bpm (elevated vs typical resting range of 60-100 bpm). Clinical significance: consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.50 (uncertain). Clinical significance: requires further context for arterial stiffness assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, for which no reference range is available. The interpretation of 'uncertain' is consistent with the knowledge base."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 480 ms (elevated vs typical range of 150-250 ms). Clinical significance: suggests increased arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "PPG_pat_ms is 480 ms, which is above the reference range of 150-250 ms. The interpretation of 'increased arterial stiffness' is speculative and not supported by the knowledge base, which states that absolute PAT values should not be interpreted as definite arterial compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Heart rate of 102.39 bpm indicates potential stress or pathology.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about tachycardia is consistent with the ECG_HR_bpm value and the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Atrial Conduction Abnormality**: Decreased P wave duration may suggest conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The insight about atrial conduction abnormality is consistent with the ECG_P_duration value and the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Good HRV**: Elevated SDNN indicates favorable heart rate variability, suggesting a healthy autonomic response.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "The insight about 'good HRV' is incorrect because HRV_HRV_SDNN is within the reference range, not elevated. The interpretation of 'favorable heart rate variability' and 'healthy autonomic response' is speculative and not supported by the data."
+  }
+ ]
+}

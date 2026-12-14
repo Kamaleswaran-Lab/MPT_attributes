@@ -1,0 +1,243 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc52|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc52",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 114.72 bpm. Elevated. Suggests tachycardia; potential implications for cardiac workload and oxygen delivery.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 114.72\u202fbpm is above the resting reference (60\u2011100) and within plausibility limits, so describing it as elevated tachycardia is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 141.00. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Reference range exists (100\u2011150\u202fms); value 141\u202fms is within range, so saying significance is uncertain because no reference is inaccurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 153.00. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase reference is 250\u2011350\u202fms; 153\u202fms is below it. The bullet omits this and claims uncertainty due to missing reference."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 95.50 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011duration reference 80\u2011120\u202fms; value is normal. Bullet incorrectly states lack of reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 42.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration 42\u202fms is below physiological plausibility (\u226550\u202fms); the bullet fails to flag it as implausible and only notes uncertainty."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 128.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 128\u202fms lies within normal range; stating significance is uncertain because no reference exists is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 96.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 96\u202fms is below plausibility limits (100\u2011600\u202fms); the bullet does not identify this implausibility."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 53.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST segment 53\u202fms is short but within plausibility; a reference range exists (80\u2011120\u202fms) which the bullet ignores."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 201.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 201\u202fms is well below normal (350\u2011450\u202fms); the bullet\u2019s claim of uncertainty without reference is incomplete."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 249.16 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 249\u202fms is below the normal range (350\u2011450\u202fms) and likely artifact; bullet does not mention this despite claiming uncertainty."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 18.55 bpm. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR rate 18.55\u202fbpm falls within normal respiratory range; bullet\u2019s \u201csignificance uncertain\u201d ignores the available reference."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 523. Value reported; single data point makes interpretation unreliable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 523\u202fms matches HR ~115\u202fbpm and single\u2011point limitation is correctly noted."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6. Extremely low value; measurement likely unreliable. Indicates very limited beat-to-beat variability, potentially reflecting a lack of physiological adaptability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6\u202fms is far below the \u226550\u202fms reference; interpretation as very low and possibly unreliable aligns with guidance."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.78. Low value; measurement likely unreliable. Suggests reduced parasympathetic nervous system activity (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.78\u202fms is below the 20\u201150\u202fms range; description of low value and uncertainty follows knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.000692. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF power has no reference; stating significance uncertain is appropriate."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0108. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HF power similarly lacks a reference; uncertainty statement is correct."
+  },
+  {
+   "bullet": 16,
+   "section": "cardiovascular",
+   "text": "**PPG_PR**: 114.72. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 114.72\u202fbpm exceeds the resting range (60\u2011100) but bullet does not note elevation, only uncertainty."
+  },
+  {
+   "bullet": 17,
+   "section": "cardiovascular",
+   "text": "**PPG_SI**: 5.72. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; uncertainty wording is appropriate."
+  },
+  {
+   "bullet": 18,
+   "section": "cardiovascular",
+   "text": "**PPG_RI**: 0.07. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI lacks a reference; stating uncertainty matches guidance."
+  },
+  {
+   "bullet": 19,
+   "section": "cardiovascular",
+   "text": "**PPG_Tsys_ms**: 303.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG systolic time is within plausibility limits and has no reference; uncertainty note is fine."
+  },
+  {
+   "bullet": 20,
+   "section": "cardiovascular",
+   "text": "**PPG_Tdias_ms**: 222.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time is plausible and unreferenced; bullet\u2019s wording is acceptable."
+  },
+  {
+   "bullet": 21,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: 315.00 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 315\u202fms exceeds the heuristic 150\u2011250\u202fms range; bullet should mention this but only says uncertainty."
+  },
+  {
+   "bullet": 22,
+   "section": "cardiovascular",
+   "text": "**PPG_DN_exists**: True (sample). Indicates the presence of diastolic noise; potential artifact or physiological signal requiring further investigation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch is correctly described as needing further review."
+  },
+  {
+   "bullet": 23,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Value reported, significance uncertain without reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.32\u202fbpm is within normal range; bullet\u2019s uncertainty statement omits this reference."
+  },
+  {
+   "bullet": 24,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.71 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time reported as 1.71\u202fms is far below physiological plausibility (0.3\u201110\u202fs); bullet fails to flag artifact."
+  },
+  {
+   "bullet": 25,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 ms. Value reported, significance uncertain without reference range.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.55\u202fms is similarly implausible; bullet does not identify measurement error."
+  },
+  {
+   "bullet": 26,
+   "section": "vascular",
+   "text": "All ABP features (SBP, DBP, MAP, PP_ABP, CO) are NaN; measurement unreliable or unavailable.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "All ABP features are NaN; stating they are unavailable/unreliable is correct."
+  },
+  {
+   "bullet": 27,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate**: The elevated heart rate (114.72 bpm) warrants further investigation to determine the underlying cause and assess potential impact on cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Highlighting elevated HR as needing investigation is appropriate without making a diagnosis."
+  },
+  {
+   "bullet": 28,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV Metrics**: The extremely low SDNN and RMSSD values suggest a severely limited ability of the heart to adapt to changing conditions, which is concerning. These measurements are likely unreliable given the single data point and very small range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Comment on low HRV metrics being concerning and likely unreliable matches the data and guidance."
+  }
+ ]
+}

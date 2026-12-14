@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 92.74 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm median 92.74 bpm is within the reference range (60-100 bpm) and correctly labeled as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 308 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_ventSys_phase median 308 ms is within the reference range (250-350 ms) and correctly labeled as normal."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66 ms. Below typical range. \u26a0\ufe0f Shortened P wave duration; may indicate atrial conduction issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_P_duration median 66 ms is below the reference range (80-120 ms) and correctly flagged as shortened P wave duration."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 409.09 ms. Within typical range. \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms median 409.09 ms is within the reference range (350-450 ms) and correctly labeled as normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 118 ms. Above typical range. \u26a0\ufe0f Elevated HRV; may indicate high autonomic variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN mean 118 ms is within the reference range (>=50 ms), not above it. The claim of 'elevated HRV' is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 166 ms. Above typical range. \u26a0\ufe0f Elevated RMSSD; suggests increased vagal activity.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD mean 166 ms is above the reference range (20-50 ms), but the interpretation of 'increased vagal activity' is speculative and unsupported in a critically ill patient."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.52 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm median 19.52 breaths/min is within the reference range (12-20 breaths/min) and correctly labeled as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.61 breaths/min. Within typical range. \u2705 Consistent with respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm median 18.61 breaths/min is within the reference range (12-20 breaths/min) and correctly labeled as consistent with respiratory rate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 93.17 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR median 93.17 bpm is consistent with ECG heart rate (92.74 bpm) and correctly labeled as normal."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 12.21. Elevated; indicates increased arterial stiffness. \u26a0\ufe0f Potential vascular stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI median 12.21 is not validated to have a reference range, and the claim of 'increased arterial stiffness' is speculative and unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 494 ms. Prolonged; suggests compliant arteries. \u26a0\ufe0f May indicate vascular compliance issues.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms median 494 ms is well above the reference range (150-250 ms), but the interpretation of 'compliant arteries' is incorrect. A prolonged PAT suggests slower propagation, not compliance."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P wave duration**: May indicate atrial conduction issues; further investigation recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened P wave duration is correctly flagged and the interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV and RMSSD**: Suggests increased autonomic variability and vagal activity; monitor for potential autonomic dysfunction.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Elevated HRV and RMSSD are incorrectly interpreted as 'increased autonomic variability and vagal activity.' The values are outside the reference range and likely reflect artifact or irregular rhythm, not physiological vagal activity."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness**: Elevated PPG_SI suggests potential vascular health concerns; consider further vascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is not validated to have a reference range, and the claim of 'increased arterial stiffness' is speculative and unsupported."
+  }
+ ]
+}

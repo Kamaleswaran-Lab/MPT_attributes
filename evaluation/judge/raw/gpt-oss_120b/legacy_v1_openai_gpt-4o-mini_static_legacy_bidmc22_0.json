@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc22|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc22",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.19 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.19\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 459.07 ms (typical range: 350-450 ms) \u2014 Prolonged QTc interval; may increase risk of arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 459.07\u202fms exceeds the 350\u2011450\u202fms heuristic range, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 27.4 ms (typical: >50 ms) \u2014 Decreased HRV; may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 27.4\u202fms is below the \u226550\u202fms reference, reflecting reduced HRV."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 129.02 mmHg (typical range: 90-140 mmHg) \u2014 Normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 129.02\u202fmmHg lies within the 90\u2011140\u202fmmHg range."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 51.72 mmHg (typical range: 60-90 mmHg) \u2014 Decreased diastolic blood pressure; may indicate hemodynamic instability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 51.72\u202fmmHg is below the 60\u201190\u202fmmHg range and may signal hemodynamic instability."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.28 breaths/min (typical range: 12-20 breaths/min) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.28\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.72 s (uncertain) \u2014 Inspiratory time within expected range (typical not provided).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time has no defined reference; saying it is \u2018within expected range\u2019 is plausible but not verifiable."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.97 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 80.97\u202fbpm is within the 60\u2011100\u202fbpm normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.64 (uncertain) \u2014 Arterial stiffness not clearly defined; further assessment may be needed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SI has no validated reference; noting uncertainty and need for further assessment matches knowledge."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 487.00 ms (typical range: 150-250 ms) \u2014 Increased pulse arrival time; suggests decreased arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 487\u202fms is above the 150\u2011250\u202fms heuristic and indicates longer, not shorter, arterial compliance; the bullet reverses this interpretation."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Prolonged QTc interval (459.07 ms) may necessitate further cardiac evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged QTc warrants further cardiac evaluation per knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Decreased diastolic blood pressure (51.72 mmHg) could indicate potential hemodynamic concerns.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low DBP may reflect hemodynamic concerns, consistent with the reference guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 Normal heart rate (81.19 bpm) and respiratory rate (18.28 breaths/min) suggest stable cardiovascular and respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both HR and RR are within normal ranges, supporting a statement of stability."
+  }
+ ]
+}

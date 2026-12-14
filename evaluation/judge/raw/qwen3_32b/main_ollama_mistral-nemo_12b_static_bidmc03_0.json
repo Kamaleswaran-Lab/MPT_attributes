@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc03|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc03",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=75.95 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 75.95 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_MeanNN: mean=801 ms; typical: >500 ms. **\u26a0\ufe0f Decreased, may indicate reduced autonomic variability.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_MeanNN is 801 ms, which is above the reference range of 600-1000 ms. However, the bullet incorrectly states it as 'decreased' when it is actually increased."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=174 ms; typical: ~20-50 ms. **\u26a0\ufe0f Elevated, suggests increased vagal activity.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 174 ms, which is above the reference range of 20-50 ms. The bullet correctly identifies it as elevated, but the interpretation of 'increased vagal activity' is misleading in a critically ill patient, as high RMSSD may reflect artifact or irregular rhythm."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=339.49 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval, may indicate risk of arrhythmias.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 339.49 ms, which is below the reference range of 350-450 ms. The bullet correctly identifies it as prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "qSOFA_sbp: systolic blood pressure not available. **\ud83d\udccc Monitor and assess blood pressure.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet mentions 'qSOFA_sbp' and states that systolic blood pressure is not available, but this feature is not present in the patient data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=18.09 bpm; typical resting range: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.09 bpm, which is within the reference range of 12-20 breaths/min."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=1.71 s; RESP_exp_time: median=1.61 s. **\ud83d\udcc8 Trend towards increased inspiratory time, may warrant further monitoring.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet mentions a 'trend towards increased inspiratory time' but provides no reference range for comparison. The values are within plausible limits, but the interpretation is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_SI: median=2.51; higher values indicate stiffer arteries. **\u26a0\ufe0f Elevated stiffness index.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 2.51, but the knowledge base states that PPG_SI has no validated reference range and is not height-normalized. The bullet incorrectly interprets it as 'elevated' and suggests it indicates arterial stiffness."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=637 ms; typical range: ~150-250 ms. **\u26a0\ufe0f Prolonged pulse arrival time, suggests decreased arterial stiffness.**",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 637 ms, which is well above the reference range of 150-250 ms. The bullet correctly identifies it as prolonged but incorrectly interprets it as 'suggesting decreased arterial stiffness' when prolonged PAT typically suggests slower propagation (more compliant arteries or lower blood pre"
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_A_AC: median=0.46; higher values indicate better peripheral perfusion. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_A_AC is 0.46, and the bullet correctly states it as 'normal' since no reference range is provided and the value is within plausible limits."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Decreased HRV_HRV_MeanNN and prolonged ECG_qtc_interval_ms suggest potential cardiac risk factors.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet mentions 'decreased HRV_HRV_MeanNN' which is incorrect (it is increased), and 'prolonged ECG_qtc_interval_ms' which is correct. The overall interpretation is partially correct but contains an error."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Elevated PPG_SI indicates increased arterial stiffness, which may contribute to cardiovascular disease.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet interprets PPG_SI as 'elevated' and suggests it indicates arterial stiffness, but the knowledge base states that PPG_SI has no validated reference range and is not a reliable indicator of arterial stiffness."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate and respiratory rate are within typical ranges.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly states that heart rate and respiratory rate are within typical ranges."
+  }
+ ]
+}

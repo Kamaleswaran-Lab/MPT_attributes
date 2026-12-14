@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|zero|bidmc35|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "zero",
+ "record": "bidmc35",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 102.39 bpm. Elevated. This indicates a higher than normal heart rate, which may suggest tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate and possible tachycardia is consistent with the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 154.00 ms. Within normal range. This suggests normal atrioventricular conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_pr_interval_ms is 154.00 ms, which is within the reference range of 120-200 ms. The interpretation of normal atrioventricular conduction is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 335.00 ms. Within normal range. This indicates a normal duration of ventricular repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 335.00 ms, which is within the reference range of 350-450 ms. The interpretation of normal ventricular repolarization is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 401.64 ms. Within normal range. This suggests a normal corrected QT interval, indicating no significant risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 401.64 ms, which is above the reference range of 350-450 ms. The statement that it is within normal range is incorrect. The corrected QT interval is prolonged."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 592 ms. (uncertain). This value is based on a single measurement and may not reflect overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_MeanNN is 592 ms, which is within the reference range of 600-1000 ms. The note about uncertainty due to a single measurement is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 95 ms. (uncertain). This value is based on a single measurement and may not reflect overall heart rate variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 95 ms, which is within the reference range of >=50 ms. The note about uncertainty due to a single measurement is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 121 ms. (uncertain). This value is based on a single measurement and may not reflect overall heart rate variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 121 ms, which is above the reference range of 20-50 ms. The interpretation of it being within normal range is incorrect. The value is elevated and may indicate irregular rhythm or artifact."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.43 bpm. Within normal range. This indicates a normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 17.43 bpm, which is within the reference range of 12-20 bpm. The interpretation of normal respiratory rate is correct."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 102.39. Elevated. This suggests a higher than normal pulse rate, which may correlate with cardiovascular stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 102.39 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated pulse rate is correct."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.50. Within normal range. This indicates a normal signal intensity, suggesting good peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.50, but the knowledge base states that PPG_SI has no validated reference range. The claim that it is within normal range is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.08. Within normal range. This indicates normal reflection index, suggesting healthy arterial compliance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG_RI is 0.08, but the knowledge base states that PPG_RI has no validated reference range. The claim that it is within normal range is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: The elevated heart rate (ECG_HR_bpm) may indicate underlying cardiovascular stress or other conditions.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The elevated heart rate (ECG_HR_bpm) is correctly identified as potentially indicating cardiovascular stress. The interpretation is consistent with the knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Uncertain HRV Metrics**: The heart rate variability metrics (HRV_HRV_MeanNN, HRV_HRV_SDNN, HRV_HRV_RMSSD) are based on single measurements and may not provide reliable insights into autonomic function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The note about uncertain HRV metrics due to single measurements is accurate and consistent with the knowledge base."
+  }
+ ]
+}

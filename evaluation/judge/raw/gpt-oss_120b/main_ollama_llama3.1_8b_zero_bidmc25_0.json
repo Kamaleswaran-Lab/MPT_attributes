@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|zero|bidmc25|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "zero",
+ "record": "bidmc25",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 124.74 bpm. Within normal range (60-100 bpm). Normal heart rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Heart rate 124.74\u202fbpm exceeds the reference range 60\u2011100\u202fbpm; bullet incorrectly calls it normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 140.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 140\u202fms is within plausibility limits (40\u2011400) and reference range (100\u2011150); bullet wrongly labels it unreliable."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 252.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 252\u202fms falls inside both plausibility (150\u2011700) and reference (250\u2011350) ranges; bullet incorrectly calls it implausible."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 58.00 ms. Within normal range (40-120 ms). Normal P-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 58\u202fms is below the reference range 80\u2011120\u202fms (though within plausibility); bullet states it is normal."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 100.00 ms. Within normal range (80-140 ms). Normal T-wave duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 100\u202fms is below the reference range 160\u2011200\u202fms; bullet uses an incorrect normal range and calls it normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 95.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval 95\u202fms is plausible (60\u2011400) but short relative to reference 120\u2011200\u202fms; bullet incorrectly labels it unreliable."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 197.00 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 197\u202fms lies within plausibility limits (100\u2011600) though below reference (300\u2011400); bullet wrongly calls it implausible."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 331.00 ms. Within normal range (300-450 ms). Normal QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 331\u202fms is below the reference range 350\u2011450\u202fms; bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 422.65 ms. Unreliable measurement (physiologically implausible).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 422.65\u202fms is within the reference range (350\u2011450\u202fms); bullet wrongly calls it unreliable."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 15.96 bpm. Within normal range (12-20 bpm). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 15.96\u202fbpm matches the normal reference range 12\u201120\u202fbpm; statement is accurate."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**ABP_SBP**: Unavailable (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is reported as NaN in patient data; bullet correctly notes it unavailable."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_DBP**: Unavailable (nan).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP is reported as NaN in patient data; bullet correctly notes it unavailable."
+  }
+ ]
+}

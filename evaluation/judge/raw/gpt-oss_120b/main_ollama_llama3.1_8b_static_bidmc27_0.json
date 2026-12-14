@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:llama3.1:8b|static|bidmc27|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "static",
+ "record": "bidmc27",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=88.37 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal heart rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 88.37\u202fbpm is within the 60\u2011100\u202fbpm reference range and described as normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_qt_interval_ms: median=372.00 (uncertain) - slightly prolonged (>350 ms) + Clinical significance: potential for arrhythmia or electrolyte imbalance",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 372\u202fms lies inside the 350\u2011450\u202fms reference; stating it is prolonged is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=422.43 (uncertain) - significantly prolonged (>450 ms) + Clinical significance: \u26a0\ufe0f concern for QT interval prolongation, potentially life-threatening",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 422.43\u202fms is within the 350\u2011450\u202fms range; labeling it as significantly prolonged and a safety concern is unsupported."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=73.9 (uncertain) - within typical range (>50 ms often seen in healthy adults) + Clinical significance: normal heart rate variability",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 73.9\u202fms exceeds the \u226550\u202fms lower limit, consistent with normal HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "ABP_SBP: median=nan (uncertain) - unable to determine due to missing data + Clinical significance: \ud83d\udccc recommendation for blood pressure measurement",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP is missing (nan); noting inability to determine and recommending measurement matches the data."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=11.16 (uncertain) - within typical resting range (~12-20 breaths/min) + Clinical significance: normal respiratory rate",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 11.16\u202fbpm is below the 12\u201120\u202fbpm reference; claiming it is within normal range is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_insp_time: median=3.46 (uncertain) - within typical range + Clinical significance: normal inspiratory time",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 3.46\u202fs falls within plausibility limits, but no validated \u2018typical\u2019 range exists to label it as normal."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "PPG_PR: median=88.24 (uncertain) - within typical resting range (~60-100 bpm) + Clinical significance: normal pulse rate",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 88.24\u202fbpm is within the 60\u2011100\u202fbpm reference and described as normal."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_SI: median=1.42 (uncertain) - slightly elevated (>1) + Clinical significance: potential for increased arterial stiffness",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating >1 is elevated lacks support."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f Concern for QT interval prolongation due to significantly prolonged ECG_qtc_interval_ms",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats the inaccurate claim that QTc is significantly prolonged; not supported by data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "Normal heart rate and respiratory rate, but uncertain values for many metrics",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate is actually low; stating it is normal contradicts the reference range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Recommendation for blood pressure measurement due to missing data",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Recommending BP measurement due to missing SBP data aligns with the available information."
+  }
+ ]
+}

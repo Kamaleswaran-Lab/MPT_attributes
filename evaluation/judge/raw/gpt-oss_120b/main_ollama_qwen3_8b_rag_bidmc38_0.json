@@ -1,0 +1,107 @@
+{
+ "key": "main|ollama:qwen3:8b|rag|bidmc38|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "rag",
+ "record": "bidmc38",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 80.54 bpm. Within reference range (60-100 bpm). Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Value 80.54 bpm is within the reference range 60-100 and described correctly."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 144 ms. Within reference range (120-200 ms). Normal PR interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 144\u202fms falls inside the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.42 ms. Within reference range (350-450 ms). Normal corrected QT interval.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 230.42\u202fms is below the 350\u2011450\u202fms reference; bullet incorrectly calls it within range and normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 122 ms. Below reference range (>= 50 ms). Reduced overall HRV, suggesting decreased autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN 122\u202fms is above the lower limit (>=50\u202fms), not below; interpretation of reduced HRV is unsupported."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 183 ms. Above reference range (20-50 ms). Elevated short-term HRV, possibly due to irregular rhythm or artifact.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 183\u202fms exceeds the 20\u201150\u202fms range and the note about possible artifact aligns with knowledge."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.498. Within reference range (0.5-3.0). Normal LF/HF ratio, suggesting balanced sympathovagal activity.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.498 is just below the lower bound of 0.5; bullet says within range\u2014a minor inaccuracy."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 16.83 breaths/min. Within reference range (12-20 breaths/min). Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.83\u202fbreaths/min lies within the 12\u201120 reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.24 breaths/min. Above reference range (12-20 breaths/min). Suggests elevated ECG-derived respiratory rate, possibly due to artifact or increased respiratory effort.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 20.24\u202fbreaths/min is slightly above the 12\u201120 range and the comment about possible artifact is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 80.54 bpm. Within reference range (60-100 bpm). Normal pulse rate, consistent with ECG HR.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (80.54\u202fbpm) and is within the 60\u2011100 reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 447 ms. Within reference range (150-250 ms). Normal pulse arrival time, suggesting moderate arterial compliance.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 447\u202fms exceeds the heuristic 150\u2011250\u202fms range; bullet incorrectly labels it normal."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_RI**: 0.24. Within reference range (no validated range). Normal reflection index, suggesting balanced wave reflection and vascular tone.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for RI; stating it is \u2018normal\u2019 is not grounded, though the value itself is reported correctly."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 439.50 ms. Descriptive only (no validated range). Suggests prolonged systolic time, possibly due to tachycardia or arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time has no reference range; describing it as prolonged and suggesting possible causes is speculative beyond the data."
+  }
+ ]
+}

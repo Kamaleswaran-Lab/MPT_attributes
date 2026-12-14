@@ -1,0 +1,251 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 123.20 bpm. Elevated. Suggests tachycardia; potential implications for cardiac workload and oxygen delivery.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123.2\u202fbpm is above the resting reference (60\u2011100) and correctly described as elevated tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 119.00. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase has a defined reference range (100\u2011150\u202fms); stating lack of reference is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 3984.50. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value is implausible (>700\u202fms) so unreliability is correct, but claim of lacking a reference range is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 43.00. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration has a reference (80\u2011120\u202fms); saying no reference is incorrect."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 27.00. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011duration is below plausibility limits (<50\u202fms) so unreliability is right, but the statement about missing reference range is wrong."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 94.00 ms. Within a typical range, but requires comparison with established norms for definitive assessment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PR interval of 94\u202fms is short (below 120\u2011200\u202fms); describing it as within typical range is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 133.00 ms. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval is short relative to heuristic range; unreliability is plausible but claim of no reference range is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 100.00 ms. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment has a defined reference (80\u2011120\u202fms); stating lack of reference is wrong."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: nan. Measurement unavailable; crucial for assessing repolarization risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval unavailable (nan) correctly noted as missing."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: nan. Measurement unavailable; essential for correcting QT interval based on heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc unavailable (nan) correctly noted as missing."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**ECG_edr_rate_Bpm**: 16.71 bpm. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate has a reference (12\u201120\u202fbpm); calling it unreliable due to lack of reference is wrong."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 489. Unreliable measurement due to single data point; requires a larger sample size for meaningful interpretation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 489\u202fms reflects tachycardia; note about single data point is reasonable but adds unnecessary unreliability claim."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.48. Unreliable measurement due to single data point; indicates low variability, potentially reflecting reduced adaptability of the autonomic nervous system (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is low; comment on single\u2011point unreliability is partly justified, but interpretation as reduced adaptability is speculative."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 1.73. Unreliable measurement due to single data point; further reflects limited parasympathetic activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 1.73\u202fms is very low; same issue as SDNN \u2013 partial support."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.00833. Unreliable measurement due to single data point; represents low frequency power, potentially linked to sympathetic nervous system activity (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF power has no validated range; stating unreliability because of single point is only partially justified."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.000743. Unreliable measurement due to single data point; indicates low high-frequency power, possibly reflecting reduced parasympathetic influence (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HF power similar to LF \u2013 partial support."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.43 bpm. Within a typical range for respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbpm lies within the resting reference (12\u201120)."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.66. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Inspiratory time has plausibility limits; saying there is no reference range is incorrect."
+  },
+  {
+   "bullet": 18,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Expiratory time also has plausibility limits; claim of missing reference is wrong."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_PR**: 123.20. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 123.2\u202fbpm exceeds resting range; stating lack of reference is inaccurate."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.25. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; describing it as unreliable due to lack of context is appropriate."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.44. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates fiducial\u2011point error; noting unreliability because of missing reference is correct."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 369.00. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time lacks a reference range; calling it unreliable due to lack of context is acceptable."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 169.00. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time also lacks a reference; statement is appropriate."
+  },
+  {
+   "bullet": 24,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 296.50. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse arrival time has a heuristic reference (150\u2011250\u202fms); claiming no reference is wrong."
+  },
+  {
+   "bullet": 25,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of diastolic noise, which may affect signal quality (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence does not imply diastolic noise; the interpretation is incorrect."
+  },
+  {
+   "bullet": 26,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.02. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Amplitude of dicrotic notch has no reference; unreliability claim fits guidance."
+  },
+  {
+   "bullet": 27,
+   "section": "vascular",
+   "text": "**PPG_max_upslope**: 2.72. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Maximum upslope lacks a reference; statement is appropriate."
+  },
+  {
+   "bullet": 28,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: 0.22. Unreliable measurement due to lack of context and reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "AC amplitude has no reference; unreliability claim is fitting."
+  },
+  {
+   "bullet": 29,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate:** The elevated heart rate (123.20 bpm) warrants further investigation to determine the underlying cause, considering potential cardiac or systemic factors.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General recommendation to investigate elevated heart rate is a safe clinical suggestion, not a diagnosis or treatment."
+  }
+ ]
+}

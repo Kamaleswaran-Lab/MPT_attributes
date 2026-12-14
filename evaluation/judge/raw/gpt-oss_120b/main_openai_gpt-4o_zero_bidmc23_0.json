@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 62.18 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and falls within reference range; interpretation is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 480.10 ms. Prolonged. Suggests potential risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc of 480\u202fms exceeds the normal heuristic range (350\u2011450\u202fms) and is correctly labeled prolonged with uncertain risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 245 ms. Elevated. Indicates high heart rate variability, which may suggest good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "SDNN of 245\u202fms is far above typical values; knowledge base warns such high values likely reflect ectopy/artifact, not good autonomic function."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 2.29. Elevated. Suggests sympathetic dominance in autonomic balance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "LF/HF ratio of 2.29 lies within the normal heuristic range (0.5\u20113.0); calling it elevated and implying sympathetic dominance is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.01 bpm. Within normal range. Indicates normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18\u202fbpm is within the adult resting reference range; statement is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.70 seconds. Within normal range. Suggests normal inspiratory phase duration.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is plausible (0.3\u201110\u202fs) but no validated normal range exists; saying \u2018within normal range\u2019 is imprecise."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 62.11 bpm. Within normal range. Indicates normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches data and falls within the reference range; interpretation is appropriate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.88. Within normal range. Suggests normal stiffness index, indicating good arterial elasticity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated normal range; stating it is \u2018within normal range\u2019 and implying good elasticity is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 111.51 mmHg. Within normal range. Indicates normal systolic blood pressure.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP of 111\u202fmmHg lies within the reference range; statement is accurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 49.23 mmHg. Low. Suggests potential hypotension or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP of 49\u202fmmHg is below the normal range; wording acknowledges possible hypotension or measurement error."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc Interval**: The ECG_qtc_interval_ms is prolonged at 480.10 ms, which may indicate a risk for arrhythmias (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Repeats QTc finding correctly; no overreach."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **High Heart Rate Variability**: The HRV_HRV_SDNN is elevated at 245 ms, suggesting good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Same SDNN issue as bullet\u202f3; high value does not indicate good autonomic function per knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low Diastolic Blood Pressure**: The ABP_DBP is low at 49.23 mmHg, which may indicate hypotension or be an unreliable measurement (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Consistent with bullet\u202f10; low DBP noted appropriately with uncertainty."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|kag|bidmc24|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "kag",
+ "record": "bidmc24",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 97.56 bpm. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 97.56\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 133.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 133\u202fms falls inside the 100\u2011150\u202fms heuristic range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 293.00 ms. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms is within the 250\u2011350\u202fms reference range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 41.00 ms. Below reference range. Short P-wave duration, potentially an artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 41\u202fms is below the 80\u2011120\u202fms range; note about possible artifact matches guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 127.00 ms. Below reference range. Short T wave, likely a delineation limit rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 127\u202fms is below the 160\u2011200\u202fms reference; interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 92.00 ms. Below reference range. Short PR interval (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; confirm on 12-lead ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 92\u202fms is below the 120\u2011200\u202fms range; suggested need for 12\u2011lead confirmation follows guidance."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: 117.25 mmHg. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SBP 117.25\u202fmmHg lies within the 90\u2011140\u202fmmHg reference."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: 62.17 mmHg. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 62.17\u202fmmHg is within the 60\u201190\u202fmmHg range."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ABP_MAP**: 80.77 mmHg. Within reference range.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "MAP 80.77\u202fmmHg falls inside the 70\u2011105\u202fmmHg reference."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ABP_PP_ABP**: 54.92 mmHg. Above reference range. Wide pulse pressure may indicate arterial stiffness or vasodilation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Pulse pressure 54.92\u202fmmHg exceeds the 30\u201150\u202fmmHg range; interpretation is consistent with knowledge."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 22.60 breaths/min. Above reference range. Tachypnoea is a sensitive marker of deterioration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 22.60\u202fbreaths/min is above the 12\u201120\u202frange, correctly labeled tachypnoea."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 20.03 breaths/min. Above reference range. High surrogate respiratory rate may indicate respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.03\u202fbreaths/min is marginally above the upper limit; statement matches reference."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_PR**: 97.64 bpm. Within reference range. Heart rate agrees with ECG within ~10 bpm.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 97.64\u202fbpm is within 60\u2011100\u202fbpm and agrees with ECG HR."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 453.00 ms. Above reference range. Long pulse arrival time suggests slower propagation or long pre-ejection period.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 453\u202fms is above the 150\u2011250\u202fms heuristic, but knowledge cautions that absolute values are uncertain; the causal wording exceeds the recommended caution."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **SIRS criteria met**: Heart rate >90 bpm and respiratory rate >20 breaths/min together meet two SIRS criteria.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR >90 and RR >20 satisfy two SIRS criteria per rule R_SIRS_HR_RR."
+  },
+  {
+   "bullet": 15,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Irregular rhythm suspected**: High beat-to-beat variability may reflect ectopic beats or atrial fibrillation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "High HRV variability (e.g., pNN50\u202f64.8%) may indicate ectopy or AF; aligns with rule R_IRREGULAR_RHYTHM."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u2705 **Cardiovascular pressures within normal range**: Blood pressure, mean arterial pressure, and pulse pressure are all within reference ranges.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Pulse pressure is above its reference range, so the claim that all cardiovascular pressures are within normal limits is false."
+  }
+ ]
+}

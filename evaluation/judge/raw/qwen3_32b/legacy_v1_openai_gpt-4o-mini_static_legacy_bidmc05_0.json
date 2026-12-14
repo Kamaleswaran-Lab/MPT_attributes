@@ -1,0 +1,91 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc05|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 98.20 bpm (elevated vs typical resting range of ~60-100 bpm). Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 98.20 bpm, which is above the reference range of 60-100 bpm and consistent with tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 230.85 ms (prolonged vs typical range of ~350-450 ms). Suggests significant risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 230.85 ms, which is below the reference range of 350-450 ms, not prolonged. The bullet incorrectly states it as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 9.03 ms (decreased vs typical >50 ms). Indicates reduced autonomic variability, potentially reflecting stress or health issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 9.03 ms, which is below the reference range of >=50 ms, indicating reduced autonomic variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 0% (decreased vs typical ~10-30%). Suggests low parasympathetic activity, indicating potential autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 0%, which is below the reference range of >=5%, indicating low parasympathetic activity."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 11.51 bpm (normal vs typical resting range of ~12-20 bpm). Indicates bradypnea, which may require further evaluation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 11.51 bpm, which is within the reference range of 12-20 bpm. The bullet incorrectly labels it as bradypnea."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 98.20 bpm (consistent with ECG_HR_bpm). Confirms heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 98.20 bpm, which matches ECG_HR_bpm, confirming heart rate measurement."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 484.00 ms (elevated vs typical range of ~150-250 ms). Suggests increased arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 484.00 ms, which is above the reference range of 150-250 ms. However, the bullet states it as 'elevated,' which is correct, but the interpretation of 'increased arterial stiffness' is speculative and not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** and **prolonged QTc** interval are concerning for potential cardiac complications.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly identifies tachycardia but incorrectly states that the QTc is prolonged. The interpretation of potential cardiac complications is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** and **low parasympathetic activity** indicate possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet correctly identifies reduced HRV and low parasympathetic activity, which are supported by the data."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u2705 **Respiratory rate** is within normal limits, but bradypnea should be monitored.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet incorrectly labels the respiratory rate as bradypnea, as the value is within the reference range."
+  }
+ ]
+}

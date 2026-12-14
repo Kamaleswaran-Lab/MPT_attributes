@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc10|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc10",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 82.19 bpm. Within typical resting range (~60-100 bpm). \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate 82.19\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 99.00 ms. Slightly below typical range (~100-150 ms). \u26a0\ufe0f Shortened atrial systole phase (uncertain clinical significance).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 99\u202fms is just below the heuristic range 100\u2011150\u202fms; description matches knowledge."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 268.00 ms. Within typical range (~250-350 ms). \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 268\u202fms falls within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66.00 ms. Below typical range (~80-120 ms). \u26a0\ufe0f Shortened P wave duration, may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration is below the reference range, but knowledge cautions that short P waves are often artefactual; stating possible atrial conduction issues is speculative."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 366.06 ms. Within typical range (~350-450 ms). \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 366\u202fms lies within the normal heuristic range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 45.1 ms. Slightly below typical (>50 ms). \u26a0\ufe0f Reduced overall heart rate variability, may indicate reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 45.1\u202fms is slightly below the \u226550\u202fms guideline and may reflect reduced overall HRV."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 67.4 ms. Above typical range (~20-50 ms). \u2705 Elevated short-term vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 67.4\u202fms exceeds the typical range; knowledge notes high values in ICU often indicate ectopy/artifact, not elevated vagal activity."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.79 breaths/min. Within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.79\u202fbreaths/min is within the reference range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 20.43 breaths/min. Slightly elevated but within typical range. \u2705 Normal respiratory rate estimated from ECG.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 20.43\u202fbreaths/min is above the upper limit of the typical range; bullet incorrectly calls it \u201cwithin typical range.\u201d"
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 82.19 bpm. Matches ECG heart rate. \u2705 Consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate (both 82.19\u202fbpm), satisfying concordance."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 479.00 ms. Above typical range (~150-250 ms). \u26a0\ufe0f Prolonged pulse arrival time, may indicate increased arterial compliance or vascular issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms is well above the heuristic 150\u2011250\u202fms; knowledge links prolonged PAT to stiffer arteries/higher BP, not increased compliance as stated."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.41. Reflects blood volume changes; higher values often seen in better peripheral perfusion. \u2705 Normal peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference for PPG_A_AC; claiming \u201cnormal peripheral perfusion\u201d is not supported by the data or knowledge base."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P wave duration**: May indicate atrial conduction issues; further investigation recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Short P\u2011wave duration is noted, but attributing it to atrial conduction issues is speculative given the artefact risk."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged pulse arrival time**: Suggests increased arterial compliance; consider vascular assessment.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Interpretation of prolonged PAT as increased arterial compliance contradicts knowledge that suggests stiffness or device delay; statement unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Overall cardiovascular and respiratory metrics**: Largely within normal ranges, indicating stable function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Overall metrics are mostly within ranges, but several bullets contain inaccurate interpretations, so the blanket \u201cstable function\u201d claim is only partially justified."
+  }
+ ]
+}

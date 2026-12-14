@@ -1,0 +1,115 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc18|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc18",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 90.23 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 90.23\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 312 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 312\u202fms falls inside the normal range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 409.17 ms. Within typical range. \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.17\u202fms is within the reference range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 5.43 ms. Significantly lower than typical >50 ms. \u26a0\ufe0f Reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 5.43\u202fms is far below the \u226550\u202fms reference, indicating reduced variability."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: Mean 2.87. Within typical range. \u2705 Normal sympathovagal balance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 2.87 lies within the typical range 0.5\u20113.0."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.01 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.01\u202fbreaths/min is inside the normal 12\u201120\u202fbreaths/min range."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 21.12 bpm. Slightly elevated. \u26a0\ufe0f Possible increased respiratory effort (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "EDR 21.12\u202fbpm is slightly above the 12\u201120\u202frange; attributing it to increased respiratory effort is speculative."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 90.09 bpm. Matches ECG heart rate. \u2705 Consistent pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.09\u202fbpm matches ECG HR (difference <5\u202fbpm)."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 2.05. No typical range provided (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "No reference range exists for PPG_SI; the bullet correctly notes uncertainty."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 488 ms. Longer than typical 150-250 ms. \u26a0\ufe0f Suggests more compliant arteries.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 488\u202fms exceeds the heuristic 150\u2011250\u202fms; longer PAT suggests greater arterial compliance per knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV (SDNN)**: Indicates decreased autonomic variability, which may suggest stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN reflects decreased autonomic variability, consistent with the reference guidance."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged PPG Pulse Arrival Time**: Suggests increased arterial compliance, potentially normal in young/healthy individuals but warrants further evaluation in context.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT indicates increased arterial compliance; the comment about further evaluation is cautious."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Overall Cardiovascular and Respiratory Function**: Heart rate, QTc interval, and respiratory rate are within normal ranges, indicating stable cardiovascular and respiratory health.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Heart rate, QTc and respiratory rate are normal, but other markers (low HRV, elevated EDR, long PAT) are abnormal; stating overall stable health omits these nuances."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|zero|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "zero",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 77.02 bpm. Within normal range. Indicates normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 77.02 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 217.60 ms. Below normal range (uncertain). May suggest shortened repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 217.60 ms, which is well within the reference range of 350-450 ms. The bullet incorrectly states it is below normal range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 157 ms. Elevated. Suggests high heart rate variability, potentially indicating good autonomic function.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 157 ms, which is well within the reference range of >=50 ms. The bullet incorrectly states it is elevated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 250 ms. Elevated. Reflects high parasympathetic activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_RMSSD is 250 ms, which is well above the reference range of 20-50 ms. The bullet incorrectly states it is elevated."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.221. Low. Indicates a dominance of parasympathetic over sympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_LFHF is 0.221, which is within the reference range of 0.5-3.0. The bullet correctly states it is low."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 18.32 bpm. Within normal range. Suggests normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 18.32 bpm, which is within the reference range of 12-20 bpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.86 seconds. Within normal range. Indicates normal inspiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.86 seconds, which is within the physiological plausibility limits of 0.3-10 seconds."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.46 seconds. Within normal range. Indicates normal expiratory duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_exp_time is 1.46 seconds, which is within the physiological plausibility limits of 0.3-15 seconds."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: 78.53 bpm. Within normal range. Suggests normal peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 78.53 bpm, which is within the reference range of 60-100 bpm."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 495.00 ms. No reference range provided (uncertain). Indicates pulse arrival time, but significance is unclear without reference.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 495.00 ms, which is outside the reference range of 150-250 ms but within the physiological plausibility limits of 80-600 ms. The bullet correctly states there is no reference range and the significance is uncertain."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u2705 **Normal Cardiovascular and Respiratory Function**: Most cardiovascular and respiratory markers are within normal ranges, indicating stable physiological function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "The bullet is generally correct in stating that most markers are within normal ranges, but it is an overgeneralization given that some HRV markers are outside the reference ranges."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **High Heart Rate Variability**: Elevated HRV markers suggest high autonomic flexibility, which is generally positive but should be interpreted in clinical context.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "The bullet states HRV markers are elevated, but HRV_HRV_SDNN and HRV_HRV_RMSSD are well above the reference ranges, not just elevated. The interpretation is imprecise."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened QTc Interval**: The QTc interval is below the typical range, which may warrant further investigation to rule out measurement error or clinical significance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "The bullet incorrectly states that the QTc interval is below the typical range when it is well within the reference range of 350-450 ms."
+  }
+ ]
+}

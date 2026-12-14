@@ -1,0 +1,123 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 92.74 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 92.74\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 308 ms. Within typical range. \u2705 Normal ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase 308\u202fms is inside the normal range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 66 ms. Below typical range. \u26a0\ufe0f Shortened P wave duration; may indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the heuristic range (80\u2011120\u202fms); the knowledge base notes this often reflects delineation error, so stating possible atrial conduction issues is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 409.09 ms. Within typical range. \u2705 Normal QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.09\u202fms lies within the normal range 350\u2011450\u202fms."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 118 ms. Above typical range. \u26a0\ufe0f Elevated HRV; may indicate high autonomic variability.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 118\u202fms is above the lower limit (\u226550\u202fms) but no upper reference exists; labeling it as \u2018elevated HRV\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 166 ms. Above typical range. \u26a0\ufe0f Elevated RMSSD; suggests increased vagal activity.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 166\u202fms far exceeds the typical range (20\u201150\u202fms); the knowledge base states high values more likely reflect ectopy/artifact, not increased vagal activity."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 19.52 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbreaths/min is within the normal range 12\u201120\u202fbreaths/min."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 18.61 breaths/min. Within typical range. \u2705 Consistent with respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 18.61\u202fbreaths/min is within the reference 12\u201120\u202fbreaths/min and matches the RESP value."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 93.17 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 93.17\u202fbpm is in the normal range 60\u2011100\u202fbpm and agrees with ECG HR."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 12.21. Elevated; indicates increased arterial stiffness. \u26a0\ufe0f Potential vascular stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index has no validated reference; calling it \u2018elevated\u2019 or linking it to arterial stiffness is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 494 ms. Prolonged; suggests compliant arteries. \u26a0\ufe0f May indicate vascular compliance issues.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms exceeds the heuristic range (150\u2011250\u202fms); prolonged PAT suggests more compliant arteries per the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P wave duration**: May indicate atrial conduction issues; further investigation recommended.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Short P\u2011wave may hint at conduction issues, but recommending further investigation is a clinical recommendation beyond data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated HRV and RMSSD**: Suggests increased autonomic variability and vagal activity; monitor for potential autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "High SDNN/RMSSD are interpreted as increased vagal activity, which contradicts the knowledge base that such high values likely reflect ectopy/artifact; monitoring suggestion adds overreach."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased arterial stiffness**: Elevated PPG_SI suggests potential vascular health concerns; consider further vascular assessment.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index interpretation lacks a reference range; stating increased arterial stiffness and recommending vascular assessment is not supported by the data."
+  }
+ ]
+}

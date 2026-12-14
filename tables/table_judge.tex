@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering\small
+\caption{Blinded LLM-judge assessment (bullet level). Mean with 95\% bootstrap CI below. Support score: mean bullet score (supported 1, partially supported 0.5, unsupported or contradicted 0). Overreach: share of bullets with an unwarranted diagnosis or recommendation. All shares are computed per report and averaged over reports. Prototype (v1) reports: previously generated reports of the first MPT summariser.}
+\label{tab:table_judge}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ &  & Support & Contradicted & Unsupported & Overreach \\
+Strategy & Reports & score (\%) & bullets (\%) & bullets (\%) & (\%) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{gpt-oss-120b judge}} \\
+Prototype (v1) reports & 106 & \begin{tabular}[t]{@{}r@{}}71.2\\[-1pt]{\scriptsize[68.4, 74.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}12.0\\[-1pt]{\scriptsize[9.6, 14.5]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}7.4\\[-1pt]{\scriptsize[5.7, 9.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}13.9\\[-1pt]{\scriptsize[11.1, 16.9]}\end{tabular} \\[2pt]
+No context & 318 & \begin{tabular}[t]{@{}r@{}}52.2\\[-1pt]{\scriptsize[50.3, 54.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}33.8\\[-1pt]{\scriptsize[31.8, 36.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}8.2\\[-1pt]{\scriptsize[7.0, 9.6]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}6.8\\[-1pt]{\scriptsize[5.5, 8.1]}\end{tabular} \\[2pt]
+Static prompt (v1) & 318 & \begin{tabular}[t]{@{}r@{}}63.9\\[-1pt]{\scriptsize[61.8, 65.8]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}21.9\\[-1pt]{\scriptsize[20.2, 23.7]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}7.2\\[-1pt]{\scriptsize[6.2, 8.3]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}15.2\\[-1pt]{\scriptsize[13.4, 17.2]}\end{tabular} \\[2pt]
+RAG & 318 & \begin{tabular}[t]{@{}r@{}}76.6\\[-1pt]{\scriptsize[74.7, 78.4]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}19.8\\[-1pt]{\scriptsize[18.0, 21.7]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}1.1\\[-1pt]{\scriptsize[0.7, 1.5]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}6.1\\[-1pt]{\scriptsize[4.9, 7.4]}\end{tabular} \\[2pt]
+CAG & 318 & \begin{tabular}[t]{@{}r@{}}71.8\\[-1pt]{\scriptsize[69.8, 73.9]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}23.9\\[-1pt]{\scriptsize[22.1, 25.9]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}2.7\\[-1pt]{\scriptsize[2.1, 3.2]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}5.4\\[-1pt]{\scriptsize[4.2, 6.6]}\end{tabular} \\[2pt]
+KAG & 318 & \begin{tabular}[t]{@{}r@{}}97.5\\[-1pt]{\scriptsize[97.1, 97.9]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.5\\[-1pt]{\scriptsize[0.3, 0.7]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.1\\[-1pt]{\scriptsize[0.0, 0.2]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}1.0\\[-1pt]{\scriptsize[0.7, 1.3]}\end{tabular} \\[2pt]
+Template (no LLM) & 53 & \begin{tabular}[t]{@{}r@{}}98.8\\[-1pt]{\scriptsize[98.2, 99.4]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.0\\[-1pt]{\scriptsize[0.0, 0.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.2\\[-1pt]{\scriptsize[0.0, 0.5]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.5\\[-1pt]{\scriptsize[0.0, 1.1]}\end{tabular} \\[2pt]
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textit{Qwen3-32B judge (20-record subset)}} \\
+Prototype (v1) reports & 40 & \begin{tabular}[t]{@{}r@{}}81.3\\[-1pt]{\scriptsize[76.5, 86.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}6.4\\[-1pt]{\scriptsize[3.2, 10.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}8.3\\[-1pt]{\scriptsize[4.1, 13.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}1.4\\[-1pt]{\scriptsize[0.2, 2.8]}\end{tabular} \\[2pt]
+No context & 120 & \begin{tabular}[t]{@{}r@{}}58.7\\[-1pt]{\scriptsize[55.6, 61.8]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}13.4\\[-1pt]{\scriptsize[10.3, 16.7]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}22.6\\[-1pt]{\scriptsize[18.7, 27.3]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.9\\[-1pt]{\scriptsize[0.3, 1.8]}\end{tabular} \\[2pt]
+Static prompt (v1) & 120 & \begin{tabular}[t]{@{}r@{}}75.5\\[-1pt]{\scriptsize[72.7, 78.3]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}5.5\\[-1pt]{\scriptsize[3.9, 7.3]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}13.4\\[-1pt]{\scriptsize[10.7, 16.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}2.1\\[-1pt]{\scriptsize[1.1, 3.3]}\end{tabular} \\[2pt]
+RAG & 120 & \begin{tabular}[t]{@{}r@{}}87.0\\[-1pt]{\scriptsize[84.5, 89.4]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}8.9\\[-1pt]{\scriptsize[6.8, 11.1]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}2.8\\[-1pt]{\scriptsize[1.7, 4.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.2\\[-1pt]{\scriptsize[0.0, 0.3]}\end{tabular} \\[2pt]
+CAG & 120 & \begin{tabular}[t]{@{}r@{}}87.9\\[-1pt]{\scriptsize[85.6, 90.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}7.6\\[-1pt]{\scriptsize[5.9, 9.5]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}3.7\\[-1pt]{\scriptsize[2.4, 5.3]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.4\\[-1pt]{\scriptsize[0.1, 0.7]}\end{tabular} \\[2pt]
+KAG & 120 & \begin{tabular}[t]{@{}r@{}}97.0\\[-1pt]{\scriptsize[96.1, 97.9]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.7\\[-1pt]{\scriptsize[0.3, 1.2]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}2.0\\[-1pt]{\scriptsize[1.3, 2.8]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.2\\[-1pt]{\scriptsize[0.0, 0.4]}\end{tabular} \\[2pt]
+Template (no LLM) & 20 & \begin{tabular}[t]{@{}r@{}}96.6\\[-1pt]{\scriptsize[93.6, 99.2]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.0\\[-1pt]{\scriptsize[0.0, 0.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}2.5\\[-1pt]{\scriptsize[0.4, 5.0]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.0\\[-1pt]{\scriptsize[0.0, 0.0]}\end{tabular} \\[2pt]
+\bottomrule
+\end{tabular}}
+\end{table*}

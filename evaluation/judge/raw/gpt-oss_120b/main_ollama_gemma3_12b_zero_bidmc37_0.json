@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc37|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc37",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Within normal range. Suggests a resting heart rate within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 90.36\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 135.00. Unreliable measurement; atrial systole duration is typically shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Atrial systole phase of 135\u202fms lies inside the normal 100\u2011150\u202fms range; claim of it being unusually short is wrong."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 349.00. Unreliable measurement; ventricular systole duration is typically shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase of 349\u202fms is within the normal 250\u2011350\u202fms range, not shorter as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 80.00 ms. Within normal range. Suggests normal atrial depolarization time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 80\u202fms matches the lower bound of the 80\u2011120\u202fms reference."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 138.00 ms. Within normal range. Suggests normal ventricular repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 138\u202fms is below the 160\u2011200\u202fms normal range; report incorrectly says it is normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within normal range. Indicates a normal delay between atrial and ventricular depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms falls within the 120\u2011200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 306.00 ms. Within normal range. Suggests normal ST segment duration.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ST interval 306\u202fms is inside the normal 300\u2011400\u202fms range."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 168.00 ms. Within normal range. Indicates a typical ST segment elevation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 168\u202fms exceeds the normal 80\u2011120\u202fms range; report incorrectly calls it normal."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 392.00 ms. Within normal range. Suggests normal ventricular depolarization and repolarization time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 392\u202fms lies within the 350\u2011450\u202fms reference."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 449.54 ms. Within normal range. Indicates a corrected QT interval within expected limits, reducing risk of arrhythmia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 449.5\u202fms is within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 664. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Mean NN 664\u202fms is normal, but noting lack of variability is cautious rather than incorrect."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 6.93. Very low value. Suggests very limited beat-to-beat variability, potentially indicating reduced autonomic nervous system activity or a pathological state (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 6.93\u202fms is far below the \u226550\u202fms reference, indicating very low overall HRV as described."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 7.31. Low value. Similar to SDNN, suggests reduced parasympathetic influence on heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 7.31\u202fms is below the 20\u201150\u202fms normal range, consistent with reduced parasympathetic tone."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0297. Very low value. Suggests a diminished contribution of the low-frequency component to HRV, potentially reflecting autonomic imbalance.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for LF power; labeling it \u2018very low\u2019 cannot be substantiated."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.0193. Very low value. Indicates reduced parasympathetic activity (vagal tone).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "HF power also lacks a reference range; the claim of \u2018very low\u2019 is not grounded in the knowledge base."
+  },
+  {
+   "bullet": 15,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.27 bpm. Within normal range. Suggests a typical respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.27\u202fbpm falls within the normal 12\u201120\u202fbpm range."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Unreliable measurement; single data point with no standard deviation makes interpretation difficult.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time value is given; stating it\u2019s unreliable due to a single point adds caution but isn\u2019t contradictory."
+  },
+  {
+   "bullet": 17,
+   "section": "vascular",
+   "text": "All ABP features (ABP_SBP, ABP_DBP, ABP_MAP, ABP_PP_ABP, ABP_CO) are NaN. Data unavailable for assessment of blood pressure and cardiac output.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP features are NaN, correctly reported as unavailable."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV**: The extremely low values for SDNN, RMSSD, LF, and HF components of heart rate variability suggest a significant reduction in overall autonomic nervous system function. This warrants further investigation to determine the underlying cause (e.g., medication effects, disease state).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN/RMSSD support reduced autonomic activity, but LF/HF lack reference; overall statement mixes supported and unsupported elements."
+  }
+ ]
+}

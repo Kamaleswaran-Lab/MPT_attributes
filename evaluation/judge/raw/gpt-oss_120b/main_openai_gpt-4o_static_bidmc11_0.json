@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc11|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc11",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 92.59 bpm. Elevated compared to typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates mild tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "HR 92.59\u202fbpm is within the normal 60\u2011100\u202fbpm range; stating it is elevated and tachycardic is incorrect."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 293 ms. Within typical range (~250-350 ms). \u2705 Normal ventricular systole phase.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 293\u202fms falls inside the reference 250\u2011350\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 52.50 ms. Shortened compared to typical (~80-120 ms). \u26a0\ufe0f May suggest atrial conduction issues (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 52.5\u202fms is below the 80\u2011120\u202fms heuristic; wording reflects uncertainty appropriately."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: Median 108 ms. Shortened compared to typical (~120-200 ms). \u26a0\ufe0f Possible pre-excitation or conduction abnormality (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 108\u202fms is shorter than the 120\u2011200\u202fms range; possible pre\u2011excitation noted as uncertain aligns with guidance."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median 334 ms. Shortened compared to typical (~350-450 ms). \u26a0\ufe0f May indicate risk of arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "QT interval 334\u202fms is indeed shortened, but claiming it indicates arrhythmia risk goes beyond the knowledge base which flags short QT as likely artifact."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 20.2 ms. Lower than typical (>50 ms). \u26a0\ufe0f Suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 20.2\u202fms is below the \u226550\u202fms reference, correctly interpreted as reduced autonomic variability."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: Mean 12.6 ms. Below typical range (~20-50 ms). \u26a0\ufe0f Indicates reduced vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 12.6\u202fms is below the 20\u201150\u202fms range, appropriately described as reduced vagal activity."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 14.77 breaths/min. Within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 14.77\u202fbreaths/min lies within the normal 12\u201120\u202frange."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 92.59 bpm. Matches ECG heart rate, confirming tachycardia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PPG pulse rate matches ECG (92.59\u202fbpm) but neither indicates tachycardia; stating it confirms tachycardia is inaccurate."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 494 ms. Prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Suggests decreased arterial compliance or increased vascular resistance.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms exceeds the 150\u2011250\u202fms heuristic, correctly labeled prolonged and linked to decreased compliance."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate observed in both ECG and PPG, indicating potential cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "No tachycardia is present (HR ~92\u202fbpm); asserting elevated heart rate is false."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN and RMSSD suggest decreased autonomic regulation, possibly due to stress or underlying condition.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and RMSSD are correctly identified as reduced HRV."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time**: Indicates potential vascular stiffness or resistance, warranting further vascular assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT is appropriately interpreted as possible vascular stiffness."
+  }
+ ]
+}

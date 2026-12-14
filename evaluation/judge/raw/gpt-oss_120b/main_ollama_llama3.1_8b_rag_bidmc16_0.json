@@ -1,0 +1,51 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc16|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc16",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=110.09 bpm. Above range (>100 bpm). Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, or hypoxaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 110.09\u202fbpm is above the resting reference (60\u2011100) and described as tachycardia, which matches the knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: median=395.00 ms. Below range (<350 ms). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QT interval 395\u202fms lies within the normal range (350\u2011450\u202fms); the bullet incorrectly labels it as below range."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=19.33 breaths/min. Above range (>20 breaths/min). Raised respiratory rate is a sensitive early marker of deterioration (respiratory distress, sepsis, metabolic acidosis, pain).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.33\u202fbreaths/min is within the normal range (12\u201120); the bullet wrongly states it is above range."
+  },
+  {
+   "bullet": 3,
+   "section": "vascular",
+   "text": "**PPG_PR**: median=110.29 bpm. Above range (>100 bpm). Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 110.29\u202fbpm exceeds the resting reference (60\u2011100) and is correctly described as fast."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**ABP_MAP**: median=nan mmHg. Unreliable measurement (outside physiological plausibility limits: 25-250 mmHg).",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "MAP value is missing (nan); the claim that it is outside plausibility limits cannot be verified."
+  }
+ ]
+}

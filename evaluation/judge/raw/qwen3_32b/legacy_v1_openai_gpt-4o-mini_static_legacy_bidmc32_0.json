@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc32|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc32",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.41 bpm (typical range: 60-100 bpm) \u2014 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 81.41 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 347 ms (typical range: 350-450 ms) \u2014 Slightly shortened QT interval; potential risk for arrhythmias (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qt_interval_ms is 347 ms, which is slightly below the reference range of 350-450 ms. The interpretation of a slightly shortened QT interval is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 15.2 ms (typical: >50 ms) \u2014 Decreased HRV; may indicate reduced autonomic variability (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 15.2 ms, which is below the reference range of >=50 ms. The interpretation of decreased HRV is correct."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 74.6% (typical: ~10-30%) \u2014 Elevated parasympathetic activity; suggests good vagal tone.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_pNN50 is 74.6%, which is well above the typical range of ~10-30%. The interpretation of 'elevated parasympathetic activity' is incorrect; high pNN50 in critically ill patients usually reflects irregular rhythm or artifact, not good vagal tone."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 24.79 bpm (typical range: 12-20 bpm) \u2014 Elevated respiratory rate; potential tachypnea indicating distress (\u26a0\ufe0f).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 24.79 bpm, which is above the reference range of 12-20 bpm. The interpretation of elevated respiratory rate is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.18 s (uncertain) \u2014 Inspiratory time appears normal but requires further context.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_insp_time is 1.18 s, but the reference range is not defined in the knowledge base. The statement 'appears normal' is speculative and not supported by the data."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 81.19 bpm (typical range: 60-100 bpm) \u2014 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_PR is 81.19 bpm, which is within the reference range of 60-100 bpm. The interpretation is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 0.82 (uncertain) \u2014 Arterial stiffness is within a typical range; further assessment needed.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 0.82, but the knowledge base states that PPG_SI has no validated reference range. The interpretation of 'within a typical range' is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 565 ms (typical range: 150-250 ms) \u2014 Prolonged pulse arrival time; suggests increased arterial compliance (\u2705).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 565 ms, which is well above the reference range of 150-250 ms. The interpretation of 'prolonged pulse arrival time' is correct, but the claim that it 'suggests increased arterial compliance' is incorrect. Prolonged PAT is more likely due to device/filter delay or long pre-ejection peri"
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concerns**: Elevated respiratory rate and decreased HRV may indicate underlying stress or autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about elevated respiratory rate and decreased HRV is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concerns**: Shortened QT interval could pose a risk for arrhythmias; monitoring recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about a shortened QT interval and potential arrhythmia risk is supported by the data and the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u2705 **Normal**: Heart rate and pulse rate are within normal limits, indicating stable cardiovascular function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The statement that heart rate and pulse rate are within normal limits is accurate and supported by the data."
+  }
+ ]
+}

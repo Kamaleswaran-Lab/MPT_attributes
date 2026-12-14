@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc31|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc31",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=84.03 (normal range ~60-100) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value 84.03\u202fbpm is within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=357.94 (normal ~350-450) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 357.94\u202fms falls inside the normal 350\u2011450\u202fms range."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=69.1 (normal >50) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 69.1\u202fms exceeds the \u226550\u202fms threshold for normal variability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: mean=96.5 (normal ~20-50) \u26a0\ufe0f (elevated, possibly due to increased vagal activity or artifact)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 96.5\u202fms is above the 20\u201150\u202fms reference, but attributing it to vagal activity or artifact is speculative."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=5.08 (normal ~10-20% in middle-aged) \u26a0\ufe0f (low, possibly reduced parasympathetic activity)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "pNN50 5.08\u202f% meets the \u22655\u202f% normal criterion; labeling it low is incorrect."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**PPG_pat_ms**: median=454.00 (normal ~150-250) \u26a0\ufe0f (elevated, suggests increased arterial stiffness or delayed pulse wave propagation)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 454\u202fms exceeds the 150\u2011250\u202fms heuristic, but linking it definitively to arterial stiffness is speculative."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are NaN; stating they are uncertain matches the data."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=18.68 (normal ~12-20) \u26a0\ufe0f (elevated, tachypnea, may indicate distress or increased metabolic demand)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.68\u202fbpm is within the normal 12\u201120\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: median=1.62 s (normal ~1-2 s) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.62\u202fs lies in typical 1\u20112\u202fs window."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: median=1.56 s (normal ~1-2 s) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.56\u202fs is within the usual 1\u20112\u202fs range."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=19.87 (normal ~12-20) \u26a0\ufe0f (elevated, possibly due to respiratory rate estimation artifact or true tachypnea)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 19.87\u202fbpm is within the normal 12\u201120\u202fbpm range; calling it elevated is wrong."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=1.42 (normal ~1-2) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG stiffness index 1.42 falls in the informal 1\u20112 range."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.31 (normal ~0.2-0.5) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reflection index 0.31 is within the typical 0.2\u20110.5 interval."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: median=374.00 (normal ~200-400) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic PPG time 374\u202fms is inside the plausible 200\u2011400\u202fms window."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: median=342.00 (normal ~200-400) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic PPG time 342\u202fms lies within the plausible range."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True (normal, dicrotic notch present) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence reported as True; no abnormality implied."
+  },
+  {
+   "bullet": 16,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: median=0.16 (normal ~0.1-0.3) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch amplitude 0.16 is within the informal 0.1\u20110.3 range."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate (18.68 bpm)** and **elevated PPG_pat_ms (454 ms)** suggest possible increased arterial stiffness or respiratory distress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Respiratory rate is not elevated; linking it with PAT to suggest stiffness or distress overstates the data."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV_pNN50 (5.08%)** may indicate reduced parasympathetic activity, potentially linked to autonomic dysfunction or stress.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 value meets normal criteria; stating it is low and implies autonomic dysfunction is inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc17|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc17",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=77.02 bpm; typical resting range: ~60-100 bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG HR 77\u202fbpm is within the reference range 60\u2011100\u202fbpm and correctly labeled normal."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=217.6 ms; prolonged (>450 ms). **\u26a0\ufe0f Prolonged QTc may indicate risk of arrhythmias.**",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 217.6\u202fms is below the reference range (350\u2011450\u202fms), not prolonged; the bullet incorrectly calls it prolonged and warns of arrhythmia risk."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=157 ms; typical: >50 ms often seen in healthy adults. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 157\u202fms exceeds the \u226550\u202fms reference for healthy adults, correctly described as normal."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Cardiac sympathetic index (HRV_HRV_CSI): mean=0.767; typical range uncertain. **\ud83d\udccc Monitor for trends.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "CSI value is given; knowledge base states no validated range, so monitoring trends is appropriate."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=18.32 bpm; typical resting: ~12-20 breaths/min. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP rate 18.32\u202fbpm lies within the 12\u201120\u202fbpm reference range and is correctly labeled normal."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "Estimated respiratory rate from ECG (ECG_edr_rate_Bpm): median=18.99 bpm; consistent with RESP_resp_rate_Bpm. **\u2705 Normal.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 18.99\u202fbpm agrees with RESP rate (difference <2\u202fbpm), satisfying concordance rule."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Pulse arrival time (PPG_pat_ms): median=495 ms; prolonged (>250 ms). **\u26a0\ufe0f Prolonged PAT may indicate increased arterial stiffness.**",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "PAT 495\u202fms is above the heuristic 150\u2011250\u202fms range, but knowledge base cautions that absolute values are uncertain due to device delay; stating it indicates increased arterial stiffness overreaches."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Reflection index (PPG_RI): median=nan, n=unknown. **\ud83d\udccc Insufficient data for interpretation.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RI is missing (nan); the bullet correctly notes insufficient data."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged QTc interval (217.6 ms) may indicate risk of arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Repeats the incorrect claim that QTc 217.6\u202fms is prolonged, which contradicts the reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern:** Prolonged pulse arrival time (495 ms) may indicate increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "Repeats the PAT interpretation; while the numeric statement about being prolonged is correct, the implied clinical meaning exceeds what the knowledge base permits."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\u2705 Normal:** Heart rate variability (HRV_HRV_SDNN) is within normal range at 157 ms.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Restates that SDNN 157\u202fms is within normal limits, which aligns with the reference."
+  }
+ ]
+}

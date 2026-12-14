@@ -1,0 +1,123 @@
+{
+ "key": "legacy_v1|openai:gpt-4o|static_legacy|bidmc05|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static_legacy",
+ "record": "bidmc05",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 98.20 bpm. Within typical range but on the higher end; may indicate mild tachycardia.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value correct and within range, but interpretation of mild tachycardia is inaccurate as HR is not >100 bpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 166.00 ms. Prolonged compared to typical 100-150 ms; may suggest atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase is above reference range, correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 151.00 ms. Shortened compared to typical 250-350 ms; may indicate rapid ventricular contraction (uncertain).",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is indeed shortened; the suggested physiological implication is speculative."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 35.00 ms. Significantly shortened compared to typical 160-200 ms; may suggest abnormal repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration of 35\u202fms is below plausibility limits; interpretation as abnormal repolarisation is not allowed."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 230.85 ms. Shortened compared to typical 350-450 ms; may indicate abnormal ventricular repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc of 230.85\u202fms falls outside physiological plausibility (250\u2011700\u202fms); cannot be interpreted as shortened."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 9.03 ms. Significantly lower than typical >50 ms; suggests reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN far below the \u226550\u202fms reference, correctly indicating reduced autonomic variability."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: Mean 0%. Lower than typical 10-30%; indicates reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 of 0% is below typical values and aligns with reduced parasympathetic activity per knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 11.51 breaths/min. Slightly below typical 12-20; may indicate bradypnea (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate slightly below the 12\u201120\u202fbpm range; description as possible bradypnoea is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 98.20 bpm. Matches ECG heart rate; consistent cardiovascular measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate exactly, confirming consistency."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 484.00 ms. Prolonged compared to typical 150-250 ms; suggests more compliant arteries or measurement error (uncertain).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT is above typical range but within plausibility; interpretation as prolonged/compliance or possible error is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_A_AC**: Median 0.24. Reflects blood volume changes; higher values often seen in better peripheral perfusion.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference range for AC amplitude; claim that higher values indicate better perfusion is not in the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Shortened ECG_T_duration and ECG_qtc_interval_ms may indicate abnormal cardiac repolarization.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Both T\u2011duration and QTc are implausibly low; interpreting them as abnormal repolarisation contradicts guidance."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Concern**: Low HRV_HRV_SDNN and HRV_HRV_pNN50 suggest reduced autonomic variability and parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and pNN50 correctly flagged as reduced autonomic/parasympathetic variability."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 **Normal**: PPG_PR aligns with ECG_HR_bpm, indicating consistent cardiovascular measurements.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate aligns with ECG heart rate, indicating consistent measurements."
+  }
+ ]
+}

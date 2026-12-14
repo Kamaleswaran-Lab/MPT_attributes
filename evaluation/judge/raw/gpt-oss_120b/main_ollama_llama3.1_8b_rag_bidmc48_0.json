@@ -1,0 +1,59 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc48|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm. Above range. Tachycardia is a common response to fever, pain, hypovolaemia, sepsis, anaemia, or hypoxaemia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the 60\u2011100\u202fbpm reference range; description of tachycardia causes matches knowledge base."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338 ms. Below range (uncertain). Uncorrected QT shortens with faster heart rates; interpret the corrected QTc instead.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 338\u202fms is below the 350\u2011450\u202fms reference; note about rate\u2011dependence and using QTc aligns with guidance."
+  },
+  {
+   "bullet": 2,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm. Above range. Raised respiratory rate is a sensitive early marker of deterioration, including respiratory distress, sepsis, metabolic acidosis, or pain.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RESP respiratory rate 17.55\u202fbpm lies within the 12\u201120\u202fbpm range, not above it as stated."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: 17.76 bpm. Above range. High surrogate respiratory rate.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ECG-derived respiratory rate 17.76\u202fbpm is within the 12\u201120\u202fbpm reference, not above it."
+  },
+  {
+   "bullet": 4,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm. Above range. Fast peripheral pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 101.69\u202fbpm exceeds the 60\u2011100\u202fbpm range; description of fast peripheral pulse is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**ABP_MAP**: (unreliable measurement). Mean arterial pressure outside physiological plausibility limits.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP MAP value is missing (nan); cannot claim it is outside plausibility limits."
+  }
+ ]
+}

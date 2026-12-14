@@ -1,0 +1,139 @@
+{
+ "key": "main|ollama:llama3.1:8b|rag|bidmc06|0",
+ "experiment": "main",
+ "model_spec": "ollama:llama3.1:8b",
+ "strategy": "rag",
+ "record": "bidmc06",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 81.74 bpm. Within range. Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 81.74\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 162.00 ms. Above range (prolonged atrial systole phase). Uncertain; may accompany delayed AV conduction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 162\u202fms exceeds the 100\u2011150\u202fms heuristic range (prolonged)."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 185.00 ms. Below range (shortened ventricular systole phase). Often rate-related (tachycardia).",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 185\u202fms is below the 250\u2011350\u202fms reference (shortened)."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 37.00 ms. Below range (short P-wave duration). Rarely clinically meaningful in isolation and frequently a delineation artifact on single-lead monitoring ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 37\u202fms is well below the 80\u2011120\u202fms range; short P\u2011waves are often artefactual."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 40.00 ms. Below range (short T-wave duration). Usually reflects delineation limits rather than disease.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 40\u202fms is far below the 160\u2011200\u202fms reference; short T\u2011waves usually reflect delineation limits."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 111.00 ms. Below range (short PR interval). Short PR (<120 ms) can indicate pre-excitation or junctional/ectopic atrial rhythm; frequently a delineation artifact on monitoring leads.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 111\u202fms is below the 120\u2011200\u202fms range (short PR)."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 170.00 ms. Above range (long ST interval). Contributes to QT prolongation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 170\u202fms is below the 300\u2011400\u202fms reference, but bullet incorrectly states it is above (long)."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 479.00 ms. Above range (prolonged QT interval). Long QT; assess QTc because QT is strongly rate-dependent.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 479\u202fms exceeds the 350\u2011450\u202fms range (prolonged); note about QTc is appropriate."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.96 bpm. Within range. Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.96\u202fbpm falls within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.44 s. Descriptive; depends on respiratory rate and ventilator settings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time is presented descriptively; no contradictory claim."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: 1.55 s. Descriptive; prolonged expiration can accompany airflow obstruction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time description is generic and does not misstate data."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**ABP_SBP**: 109.40 mmHg. Above range (hypertension). SBP >140 mmHg is in the hypertensive range.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 109.4\u202fmmHg is within the normal 90\u2011140\u202fmmHg range; bullet incorrectly labels it hypertensive."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**ABP_DBP**: 48.54 mmHg. Below range (low diastolic pressure). Low DBP suggests vasodilation (e.g., sepsis) or aortic run-off and can compromise coronary perfusion.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 48.5\u202fmmHg is below the 60\u201190\u202fmmHg reference (low diastolic)."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**ABP_MAP**: 68.80 mmHg. Within range. Normal mean arterial pressure.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "MAP 68.8\u202fmmHg is slightly below the 70\u2011105\u202fmmHg normal range, yet bullet says it is within range."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**ABP_PP_ABP**: 60.68 mmHg. Below range (narrow pulse pressure). Narrow pulse pressure can reflect low stroke volume (e.g., hypovolaemia, tamponade, heart failure).",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Pulse pressure 60.7\u202fmmHg exceeds the normal 30\u201150\u202fmmHg; bullet incorrectly calls it narrow."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**ABP_CO**: 4.96 L/min. Within range. Normal cardiac output surrogate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Cardiac output surrogate 4.96\u202fL/min lies within the 4\u20118\u202fL/min reference range."
+  }
+ ]
+}

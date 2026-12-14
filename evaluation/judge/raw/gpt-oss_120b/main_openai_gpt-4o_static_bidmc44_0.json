@@ -1,0 +1,131 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc44|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc44",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 91.05 bpm. Within typical resting range. \u2705 Normal heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 91.05\u202fbpm is within the 60\u2011100\u202fbpm reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: Median 171 ms. Prolonged compared to typical 100-150 ms. \u26a0\ufe0f Possible atrial conduction delay.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 171\u202fms exceeds the 100\u2011150\u202fms heuristic, indicating prolongation."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 121 ms. Shortened compared to typical 250-350 ms. \u26a0\ufe0f Possible ventricular conduction abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Venticular systole phase is shortened (121\u202fms vs 250\u2011350\u202fms), but attributing it to a conduction abnormality is speculative; rate\u2011related shortening is more typical."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 40 ms. Shortened compared to typical 80-120 ms. \u26a0\ufe0f Possible atrial conduction issue.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 40\u202fms is well below the 80\u2011120\u202fms range; stating a possible atrial conduction issue is uncertain because short values often reflect artifact."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 39 ms. Shortened compared to typical 160-200 ms. \u26a0\ufe0f Possible repolarization abnormality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "T\u2011wave duration 39\u202fms is far below the 160\u2011200\u202fms range; labeling it a repolarisation abnormality is speculative as short values are usually delineation limits."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median 183.67 ms. Shortened compared to typical 350-450 ms. \u26a0\ufe0f Possible risk of arrhythmia.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 183.7\u202fms is markedly below the 350\u2011450\u202fms range; short QTc does not imply arrhythmia risk and is more likely an artifact."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 132 ms. Elevated, indicating high heart rate variability. \u2705 Good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "SDNN 132\u202fms exceeds the \u226550\u202fms normal threshold, but interpreting it as unequivocally good autonomic function ignores that high values can arise from ectopy or artefact."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 16.58 breaths/min. Within typical resting range. \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 16.58\u202fbreaths/min falls within the 12\u201120\u202fbreaths/min reference range."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: Median 17.73 breaths/min. Consistent with RESP rate. \u2705 Normal respiratory coupling.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG\u2011derived respiratory rate 17.73\u202fbreaths/min is consistent with the RESP value and lies in the normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 90.77 bpm. Consistent with ECG heart rate. \u2705 Normal pulse rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.77\u202fbpm matches ECG HR (difference <1\u202fbpm), satisfying concordance criteria."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median 7.44. Elevated, indicating increased arterial stiffness. \u26a0\ufe0f Potential vascular health concern.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "No validated reference range exists for PPG stiffness index; calling the value \u2018elevated\u2019 and linking it to arterial stiffness is not supported by the knowledge base."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 455 ms. Prolonged compared to typical 150-250 ms. \u26a0\ufe0f Suggests compliant arteries or measurement error (uncertain).",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 455\u202fms exceeds the 150\u2011250\u202fms heuristic; the statement suggests compliant arteries, which contradicts the knowledge that prolonged PAT may indicate stiffness or device delay."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Conduction Abnormalities**: Shortened ECG phases and intervals suggest potential conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Shortened ECG intervals can arise from artefact; suggesting conduction abnormalities is possible but not definitively supported."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Arterial Stiffness**: Elevated PPG stiffness index indicates potential vascular health concerns.",
+   "verdict": "UNSUPPORTED",
+   "overreach": true,
+   "reason": "Stiffness index lacks a reference range; asserting elevated arterial stiffness exceeds the knowledge base."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **Heart Rate and Variability**: Normal heart rate and elevated HRV suggest good autonomic function.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": true,
+   "reason": "While heart rate is normal and HRV is high, labeling this as \u2018good autonomic function\u2019 overreaches because high HRV may reflect artefact or ectopy."
+  }
+ ]
+}

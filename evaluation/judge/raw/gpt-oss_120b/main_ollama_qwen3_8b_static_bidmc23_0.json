@@ -1,0 +1,163 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc23|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc23",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median = 62.18 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 62.18\u202fbpm is within the reference 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: Median = 474.50 ms (prolonged) \u26a0\ufe0f (may indicate risk for arrhythmias)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT 474.5\u202fms exceeds the 350\u2011450\u202fms range, correctly noted as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: Median = 480.10 ms (prolonged) \u26a0\ufe0f (QTc >450 ms, potential risk for torsades de pointes)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 480.1\u202fms is above the 350\u2011450\u202fms normal range; risk comment aligns with knowledge."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: Median = 245 ms (low) \u26a0\ufe0f (suggests reduced autonomic variability, possible autonomic dysfunction)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 245\u202fms is well above the \u226550\u202fms normal threshold, not low."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_RMSSD**: Median = 316 ms (elevated) \u26a0\ufe0f (may indicate increased vagal activity, but context-dependent)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "RMSSD 316\u202fms is far above the 20\u201150\u202fms range; high values usually reflect ectopy/artifact, not vagal tone."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP**: Median = 111.51 mmHg (elevated) \u26a0\ufe0f (mild hypertension)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SBP 111.5\u202fmmHg lies within the normal 90\u2011140\u202fmmHg range; calling it elevated is incorrect."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ABP_DBP**: Median = 49.23 mmHg (low) \u26a0\ufe0f (possible hypotension, consider orthostatic concerns)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "DBP 49.2\u202fmmHg is below the 60\u201190\u202fmmHg reference, correctly identified as low."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**qSOFA_sbp**: Not provided (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement accurately reflects that qSOFA systolic BP was not provided."
+  },
+  {
+   "bullet": 8,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median = 18.01 bpm (within normal range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.0\u202fbpm is within the 12\u201120\u202fbpm normal range."
+  },
+  {
+   "bullet": 9,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: Median = 1.70 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.70\u202fs has no defined reference but is physiologically plausible; description as normal is acceptable."
+  },
+  {
+   "bullet": 10,
+   "section": "respiratory",
+   "text": "**RESP_exp_time**: Median = 1.63 s (normal) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Expiratory time 1.63\u202fs is physiologically plausible; labeling it normal is reasonable."
+  },
+  {
+   "bullet": 11,
+   "section": "respiratory",
+   "text": "**qSOFA_rr**: Not provided (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Statement correctly notes qSOFA respiratory rate not provided."
+  },
+  {
+   "bullet": 12,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median = 486 ms (elevated) \u26a0\ufe0f (suggests increased arterial stiffness)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 486\u202fms exceeds the 150\u2011250\u202fms heuristic, consistent with comment about increased stiffness."
+  },
+  {
+   "bullet": 13,
+   "section": "vascular",
+   "text": "**PPG_SI**: Median = 0.88 (elevated) \u26a0\ufe0f (increased arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; calling it elevated is unsupported."
+  },
+  {
+   "bullet": 14,
+   "section": "vascular",
+   "text": "**PPG_RI**: Median = 0.06 (low) \u26a0\ufe0f (may indicate increased peripheral resistance)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_RI lacks a reference range; labeling it low and linking to peripheral resistance is not supported."
+  },
+  {
+   "bullet": 15,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: Median = 671 ms (elevated) \u26a0\ufe0f (suggests prolonged systolic phase, possible vascular stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG_Tsys_ms has no reference; describing it as elevated and implying stiffness is unsupported."
+  },
+  {
+   "bullet": 16,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc interval** (480.10 ms) may indicate risk for arrhythmias.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Reiterates prolonged QTc risk, consistent with knowledge base."
+  },
+  {
+   "bullet": 17,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Low HRV_SDNN** (245 ms) suggests reduced autonomic variability, possibly due to stress, medication, or disease.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN is high, not low; the interpretation contradicts the data."
+  },
+  {
+   "bullet": 18,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated arterial stiffness** (PPG_SI 0.88, PPG_pat_ms 486 ms) may indicate vascular aging or hypertension.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT elevation supports stiffness claim, but SI lacks a reference; overall insight mixes supported and unsupported elements."
+  }
+ ]
+}

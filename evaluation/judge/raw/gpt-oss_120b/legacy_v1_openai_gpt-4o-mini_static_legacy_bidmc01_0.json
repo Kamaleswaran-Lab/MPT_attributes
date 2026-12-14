@@ -1,0 +1,107 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc01|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc01",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 91.32 bpm (elevated vs typical resting range of ~60-100 bpm). Clinical significance: Tachycardia may indicate stress or underlying cardiac issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 57 ms (decreased vs typical range of ~80-120 ms). Clinical significance: Shortened P wave duration may suggest atrial abnormalities.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value correctly below reference (57\u202fms vs 80\u2011120\u202fms), but interpretation of atrial abnormality is uncertain for single\u2011lead ECG."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 340 ms (decreased vs typical range of ~350-450 ms). Clinical significance: Shortened QT interval may indicate increased risk of arrhythmias.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT 340\u202fms is below the 350\u2011450\u202fms range; stating increased arrhythmia risk overstates evidence."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 23.8 ms (decreased vs typical >50 ms). Clinical significance: Low HRV suggests reduced autonomic variability, potentially indicating stress or poor cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 23.8\u202fms is clearly below \u226550\u202fms reference and interpretation aligns with knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 3.08% (decreased vs typical ~10-20% in middle-aged). Clinical significance: Low pNN50 indicates reduced parasympathetic activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 3.08% is below typical middle\u2011aged values; interpretation matches guidance."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 21.19 bpm (elevated vs typical resting range of ~12-20 breaths/min). Clinical significance: Tachypnea may indicate respiratory distress or metabolic demand.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 21.19\u202fbpm exceeds the 12\u201120\u202fbpm resting range; clinical comment is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_PR**: 91.32 bpm (consistent with ECG_HR). Clinical significance: Correlation suggests reliable heart rate measurement.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (both 91.32\u202fbpm); statement of consistency is correct."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.03 (elevated, typical values not provided). Clinical significance: Increased stiffness index may indicate arterial stiffness.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG_SI; claiming it is elevated is unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479 ms (elevated vs typical range of ~150-250 ms). Clinical significance: Prolonged pulse arrival time suggests decreased arterial compliance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms exceeds the 150\u2011250\u202fms heuristic, but interpretation of decreased compliance is uncertain due to device delays."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia** (HR 91.32 bpm) and **low HRV** (SDNN 23.8 ms) indicate potential cardiovascular stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 91.32\u202fbpm is not tachycardic; linking it with stress is inaccurate."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Shortened P wave** (57 ms) and **QT interval** (340 ms) may suggest atrial and ventricular conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Values are correctly identified as short, but attributing definite conduction issues exceeds the evidence for single\u2011lead data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (21.19 bpm) indicates possible respiratory distress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Elevated respiratory rate is correctly noted and its possible implication is appropriate."
+  }
+ ]
+}

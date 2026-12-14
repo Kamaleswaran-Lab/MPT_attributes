@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart rate (ECG_HR_bpm): median=83.80 bpm; typical resting range: ~60-100 bpm \u26a0\ufe0f*Elevated*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm is within the normal 60\u2011100\u202fbpm range, not elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Tachycardia may indicate stress, anxiety, or cardiac pathology.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Interpretation assumes tachycardia which is not present."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Corrected QT interval (ECG_qtc_interval_ms): median=433.51 ms; typical range: ~350-450 ms \u26a0\ufe0f*Prolonged*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "QTc 433.5\u202fms lies within the reference 350\u2011450\u202fms; it is not prolonged."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Prolonged QTc may indicate risk of arrhythmias, especially in combination with other factors.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Clinical significance is based on a falsely labeled prolonged QTc."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "Heart rate variability (HRV_HRV_SDNN): mean=7.69 ms; typical range: >50 ms \u26a0\ufe0f*Decreased*",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN\u202f7.69\u202fms is well below the >50\u202fms reference, indicating decreased HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "Clinical significance: Lower HRV may indicate reduced autonomic variability and increased risk of adverse cardiac events.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Low HRV is correctly linked to reduced autonomic variability per knowledge base."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "Respiratory rate (RESP_resp_rate_Bpm): median=17.38 breaths/min; typical resting range: ~12-20 breaths/min \u26a0\ufe0f*Elevated*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.38\u202fbreaths/min is within the normal 12\u201120 range, not elevated."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "Clinical significance: Tachypnea may indicate respiratory distress or anxiety.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Interpretation assumes tachypnoea which is not present."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "Pulse rate (PPG_PR): median=83.68 bpm; compare with ECG_HR_bpm \u26a0\ufe0f*Divergence*",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate (83.68) and ECG HR (83.80) differ by <0.2\u202fbpm; there is concordance, not divergence."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "Clinical significance: Divergence between PPG and ECG pulse rates may indicate arrhythmias or artifact.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Statement about divergence is unsupported because rates are concordant."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=6.09; higher values \u2192 stiffer arteries \u26a0\ufe0f*Elevated*",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for SI; labeling it as \u2018elevated\u2019 is not justified, though higher values suggest stiffness."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "Clinical significance: Higher SI may indicate increased arterial stiffness, associated with aging and cardiovascular disease.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "General link between higher SI and arterial stiffness is plausible but uncertain without a reference range."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f *Concern*: Elevated heart rate, prolonged QTc interval, decreased HRV, elevated respiratory rate, and increased arterial stiffness warrant further investigation.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Overall concern aggregates several incorrectly labeled abnormalities (HR, QTc, HRV, RR, SI)."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u2705 *Normal*: No significant abnormalities in pulse wave morphology or timing.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No data on pulse\u2011wave morphology or timing are provided; cannot claim they are normal."
+  }
+ ]
+}

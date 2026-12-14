@@ -1,0 +1,227 @@
+{
+ "key": "main|ollama:gemma3:12b|zero|bidmc29|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "zero",
+ "record": "bidmc29",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 90.36 bpm. Within normal range. Suggests a resting heart rate within expected limits.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR value matches data and is within reference range."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 160.00. Unreliable measurement; atrial systole duration is typically much shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Value correct but claim of unreliability is not justified by knowledge base."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 333.00. Unreliable measurement; ventricular systole duration is typically much shorter. Requires further investigation to rule out artifact or equipment error.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 333\u202fms lies within normal reference; stating it is unreliable and too short contradicts the KB."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: 47.00 ms. Within normal range. Suggests normal atrial depolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "P\u2011duration 47\u202fms is below the normal range (80\u2013120\u202fms); reporting it as normal is wrong."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: 89.00 ms. Within normal range. Suggests normal ventricular repolarization time.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "T\u2011duration 89\u202fms is below the reference (160\u2013200\u202fms) yet described as normal."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**ECG_pr_interval_ms**: 125.00 ms. Within normal range. Indicates a normal delay between atrial and ventricular depolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PR interval 125\u202fms falls within the 120\u2013200\u202fms reference range."
+  },
+  {
+   "bullet": 6,
+   "section": "cardiovascular",
+   "text": "**ECG_st_interval_ms**: 288.00 ms. Within normal range. Suggests normal time from ventricular depolarization to repolarization start.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST interval 288\u202fms is below the 300\u2013400\u202fms normal range; calling it normal is incorrect."
+  },
+  {
+   "bullet": 7,
+   "section": "cardiovascular",
+   "text": "**ECG_st_segment_ms**: 192.00 ms. Within normal range. Indicates a typical ST segment duration.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "ST segment 192\u202fms exceeds the reference (80\u2013120\u202fms); reporting as normal contradicts KB."
+  },
+  {
+   "bullet": 8,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 383.00 ms. Within normal range. Suggests normal ventricular depolarization and repolarization time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 383\u202fms is within the 350\u2013450\u202fms reference range."
+  },
+  {
+   "bullet": 9,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: 439.45 ms. Within normal range. Corrected QT interval remains within expected limits, reducing concern for prolonged repolarization.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 439.45\u202fms lies inside the normal 350\u2013450\u202fms range."
+  },
+  {
+   "bullet": 10,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_MeanNN**: 675. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "MeanNN is within reference but note about single\u2011point unreliability is only partially justified."
+  },
+  {
+   "bullet": 11,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 96.8. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN is normal; comment on unreliability due to single point is partly correct."
+  },
+  {
+   "bullet": 12,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_RMSSD**: 147. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD 147\u202fms exceeds the normal range (20\u201350\u202fms); statement only mentions unreliability, omitting abnormality."
+  },
+  {
+   "bullet": 13,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LF**: 0.0466. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF has no reference; noting unreliability of a single value is acceptable but not fully supported."
+  },
+  {
+   "bullet": 14,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_HF**: 0.113. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "HF also lacks a reference; comment about unreliability is only partially justified."
+  },
+  {
+   "bullet": 15,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: 0.413. Unreliable measurement; single data point with no standard deviation makes interpretation difficult and potentially erroneous.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 0.413 is slightly below the normal 0.5\u20133.0 range but bullet only calls it unreliable."
+  },
+  {
+   "bullet": 16,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.10 bpm. Within normal range. Suggests a typical respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.10\u202fbpm is within the 12\u201320\u202fbpm reference."
+  },
+  {
+   "bullet": 17,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.62. Unreliable measurement; insufficient data to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.62\u202fs is plausible; labeling it unreliable due to insufficient data is only partially justified."
+  },
+  {
+   "bullet": 18,
+   "section": "vascular",
+   "text": "**PPG_PR**: 90.36. Unreliable measurement; insufficient data to interpret.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "PPG pulse rate 90.36\u202fbpm is a valid measurement within normal range; calling it unreliable is incorrect."
+  },
+  {
+   "bullet": 19,
+   "section": "vascular",
+   "text": "**PPG_SI**: 1.81. Within normal range (assuming typical PPG signal index). Suggests a relatively normal pulse shape.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range for PPG_SI; stating it is within normal range is unsupported."
+  },
+  {
+   "bullet": 20,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.08. Within normal range (assuming typical PPG reflection index). Suggests a relatively normal arterial stiffness.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Negative RI (-0.08) indicates fiducial error; reporting it as normal is contradictory to KB."
+  },
+  {
+   "bullet": 21,
+   "section": "vascular",
+   "text": "**PPG_Tsys_ms**: 357.50 ms. Unreliable measurement; insufficient data to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Systolic time value is plausible but without reference; claim of unreliability is only partially justified."
+  },
+  {
+   "bullet": 22,
+   "section": "vascular",
+   "text": "**PPG_Tdias_ms**: 226.00 ms. Unreliable measurement; insufficient data to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Diastolic time is plausible; comment on unreliability is partly justified."
+  },
+  {
+   "bullet": 23,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 506.00 ms. Unreliable measurement; insufficient data to interpret.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 506\u202fms exceeds the typical heuristic range (150\u2013250\u202fms); bullet only notes unreliability without mentioning this."
+  },
+  {
+   "bullet": 24,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True. Indicates the presence of a dicrotic notch in the PPG waveform.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Presence of dicrotic notch correctly reported."
+  },
+  {
+   "bullet": 25,
+   "section": "vascular",
+   "text": "**PPG_A_dn**: 0.06. Within normal range (assuming typical amplitude). Suggests a relatively small dicrotic notch amplitude.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No reference for amplitude; claiming it is within normal range is unsupported."
+  },
+  {
+   "bullet": 26,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **ECG Anomalies**: Several ECG features (atrial and ventricular systole phases) are unreliable, warranting further investigation to rule out artifact or equipment malfunction. The lack of standard deviation across HRV metrics also raises concerns about data quality.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Overall summary correctly flags data\u2011quality concerns but overstates unreliability of ECG phases that are actually within normal limits."
+  }
+ ]
+}

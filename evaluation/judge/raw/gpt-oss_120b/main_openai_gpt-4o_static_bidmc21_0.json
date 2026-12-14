@@ -1,0 +1,107 @@
+{
+ "key": "main|openai:gpt-4o|static|bidmc21|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o",
+ "strategy": "static",
+ "record": "bidmc21",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: Median 123.20 bpm. Elevated compared to typical resting range (~60-100 bpm). \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 123 bpm is above the resting reference range and correctly labeled tachycardia."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: Median 3984.50 ms. Prolonged compared to typical (~250-350 ms). \u26a0\ufe0f Suggests potential ventricular conduction abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Venticular systole phase of 3984\u202fms far exceeds physiological plausibility limits (150\u2011700\u202fms); interpreting it as a conduction abnormality is artifact\u2011driven."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_P_duration**: Median 43.00 ms. Shortened compared to typical (~80-120 ms). \u26a0\ufe0f May indicate atrial conduction issues.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 43\u202fms is below the reference range, but the suggested atrial conduction issue is speculative given single\u2011lead unreliability."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**ECG_T_duration**: Median 27.00 ms. Shortened compared to typical (~160-200 ms). \u26a0\ufe0f Suggests potential repolarization abnormality.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "T\u2011wave duration 27\u202fms is below plausibility limits (\u226550\u202fms); labeling it as a repolarisation abnormality misinterprets an implausible measurement."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: Mean 9.48 ms. Significantly lower than typical (>50 ms). \u26a0\ufe0f Indicates reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 9.48\u202fms is well below the \u226550\u202fms reference, correctly indicating reduced overall HRV."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_LFHF**: Mean 11.2. Elevated compared to typical (~0.5-3). \u26a0\ufe0f Suggests increased sympathetic dominance.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "LF/HF ratio 11.2 exceeds the typical 0.5\u20113 range; stating increased sympathetic dominance is tentative because LF/HF is a contested index."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: Median 18.43 breaths/min. Within typical resting range (~12-20 breaths/min). \u2705 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 18.43\u202fbreaths/min lies within the normal resting reference range."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: Median 123.20 bpm. Elevated, consistent with ECG heart rate. \u26a0\ufe0f Indicates tachycardia.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR at 123\u202fbpm, correctly identified as elevated tachycardia."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: Median 296.50 ms. Prolonged compared to typical (~150-250 ms). \u26a0\ufe0f Suggests more compliant arteries or delayed pulse wave propagation.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "PAT 296.5\u202fms is above the heuristic range (150\u2011250\u202fms) and suggests stiffer arteries when prolonged; the report reverses this interpretation."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Both ECG and PPG indicate elevated heart rate, suggesting increased cardiac workload or stress.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both ECG and PPG show elevated heart rate; inferring increased cardiac workload or stress is a reasonable non\u2011diagnostic insight."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Ventricular Conduction Abnormality**: Prolonged ventricular systole phase and shortened T wave duration may indicate conduction or repolarization issues.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "The ventricular systole phase value is implausible and the T\u2011wave duration is artifactually short; claiming conduction abnormality is unsupported."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low SDNN and high LF/HF ratio suggest reduced autonomic variability and increased sympathetic activity, potentially indicating stress or cardiac dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Low SDNN and high LF/HF suggest reduced HRV and a shift toward sympathetic activity, but the interpretation may overstate certainty given rhythm\u2011related artefacts."
+  }
+ ]
+}

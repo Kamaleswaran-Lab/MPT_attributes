@@ -1,0 +1,115 @@
+{
+ "key": "main|ollama:qwen3:8b|static|bidmc42|0",
+ "experiment": "main",
+ "model_spec": "ollama:qwen3:8b",
+ "strategy": "static",
+ "record": "bidmc42",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: median=83.80 (within typical range) \u2705",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 83.8\u202fbpm falls within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qtc_interval_ms**: median=433.51 (elevated vs typical resting range) \u26a0\ufe0f (prolonged QTc may indicate risk for arrhythmias)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 433.5\u202fms is within the normal 350\u2011450\u202fms range; labeling it elevated and risky is incorrect."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_SDNN**: mean=7.69 (low vs typical range) \u26a0\ufe0f (reduced overall HRV may indicate reduced autonomic variability)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 7.69\u202fms is far below the \u226550\u202fms reference, correctly described as low."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_pNN50**: mean=0 (very low vs typical range) \u26a0\ufe0f (suggests minimal parasympathetic activity, possibly autonomic dysfunction)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50\u202f0% is well below the \u22655\u202f% reference, accurately noted as very low."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**ABP_SBP/DBP/MAP**: median=nan (data missing) (uncertain)",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan); statement reflects data correctly."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: median=17.38 (elevated vs typical resting range) \u26a0\ufe0f (tachypnea may indicate distress or increased metabolic demand)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 17.38\u202fbpm lies within the normal 12\u201120\u202fbpm range; calling it elevated is wrong."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**ECG_edr_rate_Bpm**: median=17.32 (elevated vs typical resting range) \u26a0\ufe0f (consistent with tachypnea, may indicate hypoxia or anxiety)",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "ECG-derived respiratory rate 17.32\u202fbpm is also within normal limits; labeling it elevated is inaccurate."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: median=428.00 (elevated vs typical range) \u26a0\ufe0f (longer pulse arrival time may indicate increased arterial stiffness or reduced peripheral perfusion)",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 428\u202fms exceeds the heuristic 150\u2011250\u202fms range (elevated), but knowledge base cautions that absolute values are uncertain; the suggested interpretation is speculative."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_SI**: median=6.09 (elevated vs typical range) \u26a0\ufe0f (increased stiffness index suggests potential arterial stiffness)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Stiffness index has no validated reference; stating it is elevated is unsupported."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_RI**: median=0.15 (low vs typical range) \u26a0\ufe0f (lower reflection index may indicate reduced peripheral resistance or increased arterial compliance)",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Reflection index lacks a reference range; calling the value low is not supported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged QTc** (433.51 ms) may indicate risk for arrhythmias.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "QTc 433.5\u202fms is not prolonged; asserting arrhythmia risk overstates the data."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV** (SDNN=7.69 ms, pNN50=0) suggests possible autonomic dysfunction.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Both SDNN and pNN50 are markedly low, consistent with reduced HRV and possible autonomic dysfunction."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated respiratory rate** (17.38 bpm) may indicate distress or increased metabolic demand.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Respiratory rate 17.38\u202fbpm is normal; describing it as elevated and implying distress is inaccurate."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "key": "main|openai:gpt-4o-mini|static|bidmc13|0",
+ "experiment": "main",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static",
+ "record": "bidmc13",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 66.82 bpm (typical range: 60-100 bpm) \u2014 Normal resting heart rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 66.82\u202fbpm lies within the reference range 60\u2011100\u202fbpm."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_atrialSys_phase**: 186.00 ms (typical: ~100-150 ms) \u2014 Prolonged atrial systole phase, potential concern for atrial function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Atrial systole phase 186\u202fms exceeds the heuristic range 100\u2011150\u202fms, correctly described as prolonged."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**ECG_ventSys_phase**: 330.00 ms (typical: ~250-350 ms) \u2014 Within normal range for ventricular systole.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Ventricular systole phase 330\u202fms falls within the reference range 250\u2011350\u202fms."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 16.7 ms (typical: >50 ms) \u2014 Decreased overall heart rate variability, indicating reduced autonomic variability.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "SDNN 16.7\u202fms is well below the \u226550\u202fms guideline, indicating reduced overall HRV."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 8.18% (typical: ~10-20% in middle-aged) \u2014 Low parasympathetic activity, suggesting potential autonomic dysfunction.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 8.18\u202f% is above the minimal \u22655\u202f% threshold but lower than typical middle\u2011aged values; labeling it as low parasympathetic activity is a mild overinterpretation."
+  },
+  {
+   "bullet": 5,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 19.43 bpm (typical range: ~12-20 bpm) \u2014 Normal respiratory rate.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.43\u202fbpm lies within the normal range 12\u201120\u202fbpm."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "**RESP_insp_time**: 1.39 s (uncertain) \u2014 Inspiratory time within expected limits, but further context needed for assessment.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Inspiratory time 1.39\u202fs is plausible; no specific reference range needed."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_PR**: 66.74 bpm (typical range: compare with ECG_HR) \u2014 Consistent with heart rate, indicating good peripheral perfusion.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR, but inferring \u201cgood peripheral perfusion\u201d goes beyond the measured data."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "**PPG_pat_ms**: 479.00 ms (typical: ~150-250 ms) \u2014 Prolonged pulse arrival time, suggesting increased arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 479\u202fms is prolonged relative to 150\u2011250\u202fms, suggesting stiffness, yet device delay caveats make a definitive claim uncertain."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "**PPG_DN_exists**: True \u2014 Presence of dicrotic notch indicates normal arterial function.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Presence of a dicrotic notch is non\u2011specific; stating it indicates normal arterial function is not supported by the knowledge base."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged atrial systole phase** may indicate potential atrial dysfunction requiring further evaluation.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged atrial systole may warrant further evaluation, but the causal link to dysfunction is speculative."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Decreased heart rate variability** suggests reduced autonomic function, which could impact cardiovascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Decreased HRV (low SDNN) correctly interpreted as reduced autonomic function."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u2705 **Normal heart rate and respiratory rate** indicate stable cardiovascular and respiratory function at rest.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Normal heart rate and respiratory rate reasonably described as indicating stable resting physiology."
+  }
+ ]
+}

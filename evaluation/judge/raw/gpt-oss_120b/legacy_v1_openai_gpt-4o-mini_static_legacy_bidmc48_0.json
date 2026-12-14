@@ -1,0 +1,99 @@
+{
+ "key": "legacy_v1|openai:gpt-4o-mini|static_legacy|bidmc48|0",
+ "experiment": "legacy_v1",
+ "model_spec": "openai:gpt-4o-mini",
+ "strategy": "static_legacy",
+ "record": "bidmc48",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "**ECG_HR_bpm**: 101.69 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Indicates tachycardia, which may require further evaluation.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "HR 101.69\u202fbpm is above the reference range 60\u2011100\u202fbpm and within plausibility limits; interpretation as tachycardia is appropriate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "**ECG_qt_interval_ms**: 338 ms (decreased vs typical range of 350-450 ms). Clinical significance: Suggests shortened QT interval, which may have implications for arrhythmia risk.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "QT interval 338\u202fms is below the 350\u2011450\u202fms reference range, but QT is rate\u2011dependent and should be interpreted with QTc; statement omits this nuance."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_SDNN**: 80.8 ms (uncertain, as n=1). Clinical significance: Indicates reduced overall heart rate variability, potentially reflecting autonomic dysfunction.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 80.8\u202fms exceeds the lower limit (\u226550\u202fms) and is not reduced; claim of reduced HRV is inaccurate."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "**HRV_HRV_pNN50**: 1.8% (decreased vs typical range of 10-20% in middle-aged adults). Clinical significance: Suggests low parasympathetic activity, indicating reduced autonomic flexibility.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "pNN50 1.8\u202f% is below the \u22655\u202f% typical threshold, indicating low vagal activity, but the cited \u201c10\u201120\u202f% middle\u2011aged range\u201d is not in the knowledge base."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "**RESP_resp_rate_Bpm**: 17.55 bpm (normal vs typical range of 12-20 bpm). Clinical significance: Indicates stable respiratory function.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Respiratory rate 17.55\u202fbpm lies within the reference range 12\u201120\u202fbpm; description as normal is correct."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "**PPG_PR**: 101.69 bpm (elevated vs typical range of 60-100 bpm). Clinical significance: Consistent with tachycardia observed in ECG.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG HR (101.69\u202fbpm) and exceeds the 60\u2011100\u202fbpm reference range; labeling it elevated is appropriate."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "**PPG_SI**: 4.17 (elevated, typical values not provided). Clinical significance: Suggests increased arterial stiffness, which may be a risk factor for cardiovascular events.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for PPG stiffness index; stating it is \u2018elevated\u2019 is not supported by the knowledge base."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "**PPG_RI**: -0.43 (uncertain, as typical range not provided). Clinical significance: Negative reflection index may indicate abnormal peripheral resistance.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Negative reflection index indicates likely fiducial\u2011point error; attributing abnormal peripheral resistance is speculative and unsupported."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Tachycardia**: Elevated heart rate (101.69 bpm) warrants further investigation for underlying causes.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "General insight that tachycardia warrants investigation aligns with the measured HR and does not overstep into diagnosis."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Reduced HRV**: Low HRV metrics suggest potential autonomic dysfunction, indicating a need for monitoring and possible intervention.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV metrics (SDNN 80.8\u202fms, RMSSD 99.3\u202fms) do not indicate reduced variability; the claim of autonomic dysfunction is unsupported."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Increased Arterial Stiffness**: Elevated stiffness index (4.17) may indicate cardiovascular risk, necessitating lifestyle or pharmacological management.",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "Stiffness index claim lacks a reference range; concluding increased arterial stiffness is not justified by the data."
+  }
+ ]
+}

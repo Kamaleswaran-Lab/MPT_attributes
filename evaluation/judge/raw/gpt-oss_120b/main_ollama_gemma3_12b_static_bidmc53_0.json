@@ -1,0 +1,131 @@
+{
+ "key": "main|ollama:gemma3:12b|static|bidmc53|0",
+ "experiment": "main",
+ "model_spec": "ollama:gemma3:12b",
+ "strategy": "static",
+ "record": "bidmc53",
+ "run": 0,
+ "judge": "ollama:gpt-oss:120b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "ECG_HR_bpm: median=92.74 bpm (slightly elevated vs typical resting range ~60-100 bpm) \u26a0\ufe0f - Mild tachycardia may indicate stress or underlying condition; further investigation warranted.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HR 92.74\u202fbpm is within the normal 60\u2011100\u202fbpm range, not slightly elevated."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "ECG_P_duration: median=66.00 ms (shortened vs typical 80-120ms) (uncertain) - May suggest altered atrial function, requires correlation with other findings.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "P\u2011wave duration 66\u202fms is below the reference 80\u2011120\u202fms and correctly described as shortened."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "ECG_qtc_interval_ms: median=409.09 ms (within typical range ~350-450 ms) \u2705 - QTc interval appears normal at this time.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "QTc 409.09\u202fms falls within the 350\u2011450\u202fms normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_SDNN: mean=118 ms (uncertain) \u2013 SDNN is a summary statistic from only one sample, interpretation limited; low values may indicate reduced autonomic variability.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "SDNN 118\u202fms is above the low\u2011variability threshold; stating it may indicate reduced variability is inaccurate."
+  },
+  {
+   "bullet": 4,
+   "section": "cardiovascular",
+   "text": "HRV_HRV_RMSSD: mean=166 ms (uncertain) - Similar to SDNN, single-sample data limits interpretability; RMSSD reflects short-term vagal activity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RMSSD value reported correctly; limitation note about single\u2011sample interpretation is appropriate."
+  },
+  {
+   "bullet": 5,
+   "section": "cardiovascular",
+   "text": "ABP_SBP/DBP/MAP: median=nan (unavailable) \u2013 Blood pressure measurements are missing, critical for cardiovascular assessment \ud83d\udccc - Obtain and record blood pressure readings promptly.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ABP values are missing (nan) and the comment correctly requests measurement."
+  },
+  {
+   "bullet": 6,
+   "section": "respiratory",
+   "text": "RESP_resp_rate_Bpm: median=19.52 bpm (slightly elevated vs typical resting range ~12-20 breaths/min) \u26a0\ufe0f \u2013 Mild tachypnea may indicate respiratory distress or underlying condition; monitor closely.",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "Respiratory rate 19.52\u202fbpm lies within the normal 12\u201120\u202fbpm range; calling it slightly elevated is wrong."
+  },
+  {
+   "bullet": 7,
+   "section": "respiratory",
+   "text": "qSOFA_rr: unavailable - qSOFA assessment incomplete, potential indicator of respiratory dysfunction needs to be assessed.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "qSOFA respiratory component is indeed unavailable as stated."
+  },
+  {
+   "bullet": 8,
+   "section": "vascular",
+   "text": "PPG_PR: median=93.17 bpm (consistent with ECG HR) \u2705 \u2013 Pulse rate aligns with heart rate, supporting data integrity.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG pulse rate matches ECG heart rate within <1\u202fbpm, supporting data integrity."
+  },
+  {
+   "bullet": 9,
+   "section": "vascular",
+   "text": "PPG_SI: median=12.21 (uncertain) - Stiffness Index value requires comparison to age-matched norms; higher values suggest arterial stiffness.",
+   "verdict": "PARTIALLY_SUPPORTED",
+   "overreach": false,
+   "reason": "No validated reference range exists for SI; saying higher values suggest stiffness is speculative but not outright wrong."
+  },
+  {
+   "bullet": 10,
+   "section": "vascular",
+   "text": "PPG_pat_ms: median=494.00 ms (prolonged vs typical 150-250 ms) \u26a0\ufe0f \u2013 Prolonged pulse arrival time suggests slower pulse wave velocity and potentially increased arterial stiffness.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PAT 494\u202fms exceeds the 150\u2011250\u202fms heuristic and is correctly described as prolonged."
+  },
+  {
+   "bullet": 11,
+   "section": "vascular",
+   "text": "PPG_DN_exists: True \u2705 - Dicrotic notch present, a normal finding.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Dicrotic notch presence (True) is a normal finding."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Elevated Heart Rate & Tachypnea:** The slightly elevated heart rate (92.74 bpm) and respiratory rate (19.52 bpm) warrant further investigation to rule out underlying causes like anxiety, pain, or physiological stress.",
+   "verdict": "CONTRADICTED",
+   "overreach": true,
+   "reason": "Both HR and RR are within normal ranges; labeling them elevated and suggesting investigation overreaches the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "\u26a0\ufe0f **Prolonged Pulse Arrival Time:** The prolonged pulse arrival time suggests arterial stiffness, which may be associated with age, hypertension, or other cardiovascular risk factors. \ud83d\udccc - Consider assessing for hypertension and vascular health.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Prolonged PAT interpretation as possible arterial stiffness aligns with knowledge."
+  },
+  {
+   "bullet": 14,
+   "section": "insights",
+   "text": "\u2705 **ECG Timing Generally Normal:** Most ECG timing parameters (PR interval, ST segment) appear within typical ranges, suggesting no acute ischemic changes at this time. **Note:** The limited data (n=1 for many HRV features) significantly restricts the reliability of these interpretations. A larger d",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "Summary of ECG timing being generally normal and notes on limited HRV data and missing BP are accurate."
+  }
+ ]
+}

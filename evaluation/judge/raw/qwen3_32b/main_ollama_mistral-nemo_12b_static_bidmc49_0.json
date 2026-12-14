@@ -1,0 +1,123 @@
+{
+ "key": "main|ollama:mistral-nemo:12b|static|bidmc49|0",
+ "experiment": "main",
+ "model_spec": "ollama:mistral-nemo:12b",
+ "strategy": "static",
+ "record": "bidmc49",
+ "run": 0,
+ "judge": "ollama:qwen3:32b",
+ "bullets": [
+  {
+   "bullet": 0,
+   "section": "cardiovascular",
+   "text": "Heart Rate (ECG_HR_bpm): median=85.11 bpm; typical resting range: ~60-100 bpm. **\u26a0\ufe0f Elevated, possible tachycardia.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_HR_bpm is 85.11 bpm, which is above the reference range of 60-100 bpm. The interpretation of elevated heart rate and possible tachycardia is accurate."
+  },
+  {
+   "bullet": 1,
+   "section": "cardiovascular",
+   "text": "Corrected QT Interval (ECG_qtc_interval_ms): median=483.56 ms; typical: ~350-450 ms. **\u26a0\ufe0f Prolonged QTc interval may indicate risk of arrhythmias.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_qtc_interval_ms is 483.56 ms, which is above the reference range of 350-450 ms. The interpretation of prolonged QTc and potential arrhythmia risk is accurate."
+  },
+  {
+   "bullet": 2,
+   "section": "cardiovascular",
+   "text": "Heart Rate Variability (HRV_HRV_SDNN): mean=19.5 ms; typical: >50 ms often seen in healthy adults. **\u2705 Within normal range, suggesting adequate HRV.**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 19.5 ms, which is below the reference range of >=50 ms. The bullet incorrectly states it is within normal range."
+  },
+  {
+   "bullet": 3,
+   "section": "respiratory",
+   "text": "Respiratory Rate (RESP_resp_rate_Bpm): median=16.86 breaths/min; typical resting: ~12-20 breaths/min. **\u26a0\ufe0f Borderline tachypnea may indicate distress.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "RESP_resp_rate_Bpm is 16.86 breaths/min, which is within the reference range of 12-20 breaths/min. The interpretation of borderline tachypnea is reasonable."
+  },
+  {
+   "bullet": 4,
+   "section": "respiratory",
+   "text": "Respiratory Rate estimated from ECG (ECG_edr_rate_Bpm): median=16.71 breaths/min. **\u2705 Consistent with RESP_resp_rate_Bpm.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "ECG_edr_rate_Bpm is 16.71 breaths/min, which is consistent with RESP_resp_rate_Bpm of 16.86 breaths/min. The interpretation is accurate."
+  },
+  {
+   "bullet": 5,
+   "section": "vascular",
+   "text": "Pulse Pressure (ABP_PP_ABP): median=nan mmHg; typical: ~30-50 mmHg. **(uncertain)** *No data available.*",
+   "verdict": "UNSUPPORTED",
+   "overreach": false,
+   "reason": "ABP_PP_ABP is reported as 'nan', indicating no data available. The bullet correctly states this as uncertain."
+  },
+  {
+   "bullet": 6,
+   "section": "vascular",
+   "text": "Stiffness Index (PPG_SI): median=1.86; higher \u2192 stiffer arteries. **\u26a0\ufe0f Elevated SI may indicate increased arterial stiffness.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_SI is 1.86, and the interpretation of elevated SI as possibly indicating increased arterial stiffness is reasonable, though the reference range is not validated."
+  },
+  {
+   "bullet": 7,
+   "section": "vascular",
+   "text": "Pulse Arrival Time (PPG_pat_ms): median=500 ms; typical: ~150-250 ms. **\u26a0\ufe0f Prolonged PAT may suggest decreased arterial compliance.**",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "PPG_pat_ms is 500 ms, which is above the reference range of 150-250 ms. The interpretation of prolonged PAT and possible decreased arterial compliance is accurate."
+  },
+  {
+   "bullet": 8,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Elevated heart rate and prolonged QTc interval warrant further investigation for potential arrhythmia risk.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about elevated heart rate and prolonged QTc interval is accurate and supported by the data."
+  },
+  {
+   "bullet": 9,
+   "section": "insights",
+   "text": "**\u26a0\ufe0f Concern**: Borderline tachypnea and elevated stiffness index suggest possible respiratory distress and increased arterial stiffness, respectively. Further evaluation recommended.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The concern about borderline tachypnea and elevated stiffness index is accurate and supported by the data."
+  },
+  {
+   "bullet": 10,
+   "section": "insights",
+   "text": "**\u2705 Normal**: Heart rate variability within normal range indicates adequate autonomic function. **\ud83d\udccc Recommendation**",
+   "verdict": "CONTRADICTED",
+   "overreach": false,
+   "reason": "HRV_HRV_SDNN is 19.5 ms, which is below the reference range of >=50 ms. The bullet incorrectly states HRV is within normal range."
+  },
+  {
+   "bullet": 11,
+   "section": "insights",
+   "text": "Monitor heart rhythm closely due to elevated heart rate and prolonged QTc interval.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The recommendation to monitor heart rhythm due to elevated heart rate and prolonged QTc interval is appropriate and supported by the data."
+  },
+  {
+   "bullet": 12,
+   "section": "insights",
+   "text": "Assess respiratory status further given borderline tachypnea.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The recommendation to assess respiratory status due to borderline tachypnea is appropriate and supported by the data."
+  },
+  {
+   "bullet": 13,
+   "section": "insights",
+   "text": "Consider further investigation for arterial stiffness, given elevated stiffness index.",
+   "verdict": "SUPPORTED",
+   "overreach": false,
+   "reason": "The recommendation to investigate arterial stiffness due to elevated SI is reasonable and supported by the data."
+  }
+ ]
+}
