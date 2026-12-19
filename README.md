@@ -9,7 +9,9 @@ This repository contains the attributes of the Multimodal Physiology Toolbox (MP
 - all prompts;
 - per-report metrics and claim-level verdicts;
 - LLM-judge outputs;
-- figures and tables.
+- figures and tables;
+- pdf medical report;
+- MPT Q&A transcription example.
 
 A web-based interactive dashboard of the MPT toolbox will be made publicly available at https://mpt.kamaleswaran.com/.
 
@@ -40,6 +42,8 @@ All data derive from the 53 recordings of the [BIDMC PPG and Respiration dataset
 | `tables/` | Source data of the tables (CSV) and their LaTeX renderings. `tables/numbers/registry.json` holds every number quoted in the paper. |
 | `models.csv` | LLMs used: Ollama model-weight digests and OpenAI snapshot names. |
 | `CHECKSUMS.sha256` | SHA-256 of every file. |
+| `medical_report.pdf` | pdf medical report. |
+| `MPT QA Transcript.pdf` | MPT Q&A transcription example. |
 
 ## Experiments
 
